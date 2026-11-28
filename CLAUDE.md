@@ -428,7 +428,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   Archivio · Chi siamo», sul telefono «Fonti»). Social (28/11/2026, scelta di Valerio «A + B»): Instagram, Facebook e Telegram NON
   più nel piede ma nella testata (`.t-socs`, icone nostre, non i loghi; index.html, pagine statiche con `SOCIAL_TESTATA`, privacy.html;
   sul telefono della pagina principale nel pannello «Altro», `.altro-soc`) e nel riquadro «Segui PureStats» della Home NFL e College
-  (`seguiH`, `SOCIAL`); Facebook = https://www.facebook.com/share/1RubGpLiCt/; «Dove seguirci» in Chi siamo, sameAs con i tre; `senza_grafica` ignora anche il
+  (`seguiH`, `SOCIAL`); Facebook = https://www.facebook.com/purestats; «Dove seguirci» in Chi siamo, sameAs con i tre; `senza_grafica` ignora anche il
   <footer>, così cambiare i collegamenti del piede non cambia dateModified né la sitemap.
   Chi siamo va riletto da Valerio (può aggiungere 2-3 righe sue).
 - Alla prima attivazione del dominio: docs/CNAME con `purestats.it`, og:url/og:image di index.html sul nuovo

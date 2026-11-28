@@ -145,7 +145,7 @@ header.testata{position:relative;background:var(--ts-sfondo,var(--ts-bg));border
 # disegnate da noi, non i loghi ufficiali). Sono collegamenti semplici: nessun codice dei social nella pagina.
 SOCIAL = [("ig", "Instagram", "https://www.instagram.com/purestats1/",
            '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>'),
-          ("fb", "Facebook", "https://www.facebook.com/share/1RubGpLiCt/",
+          ("fb", "Facebook", "https://www.facebook.com/purestats",
            '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/>'),
           ("tg", "Telegram", "https://t.me/purestats1", '<path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/>')]
 SOCIAL_TESTATA = '<span class="t-socs">' + "".join(
@@ -909,7 +909,7 @@ torna non viene pubblicato. Ogni articolo è firmato PureStats e porta la data d
 <p>Il canale <a href="https://t.me/purestats1" rel="noopener">PureStats su Telegram</a> avvisa quando escono anteprime,
 cronache, racconti e carte di 2187, e ogni mattina dei giorni di partita pubblica la guida alle partite NFL in TV in
 Italia. Su <a href="https://www.instagram.com/purestats1/" rel="noopener">Instagram</a> e sulla
-<a href="https://www.facebook.com/share/1RubGpLiCt/" rel="noopener">pagina Facebook</a> escono le stesse cose in immagini: guida TV, carte e reel di 2187,
+<a href="https://www.facebook.com/purestats" rel="noopener">pagina Facebook</a> escono le stesse cose in immagini: guida TV, carte e reel di 2187,
 anteprime, cronache, risultati della settimana e la corsa ai playoff.</p>
 <h2>Dove trovare tutto</h2>
 <p><a href="archivio.html">Archivio di articoli e racconti</a> · <a href="nfl/calendario.html">Calendario NFL in ora
@@ -918,7 +918,7 @@ italiana</a> · <a href="nfl/classifica.html">Classifica NFL</a> · <a href="pri
     ld = ld_pagina(base, percorso, "AboutPage", titolo + " · PureStats", desc, mainEntity={
         "@type": "Organization", "name": "PureStats", "url": base, "email": "info@purestats.it",
         "logo": base + "icona-512.png", "founder": {"@type": "Person", "name": "Valerio La Rocca"},
-        "sameAs": ["https://t.me/purestats1", "https://www.instagram.com/purestats1/", "https://www.facebook.com/share/1RubGpLiCt/"]})
+        "sameAs": ["https://t.me/purestats1", "https://www.instagram.com/purestats1/", "https://www.facebook.com/purestats"]})
     return percorso, pagina(base, percorso, titolo, desc, corpo, ld, tipo_og="website", apri="")
 
 
