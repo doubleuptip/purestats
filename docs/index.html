@@ -1135,6 +1135,30 @@
     background:var(--fb-pill);border:0;border-radius:10px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center}
   html body.fb .testata .t-destra #n-due:hover{background:var(--fb-acc);color:#fff}
   html body.fb .testata .t-destra #n-esci{height:auto;padding:8px 4px;text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+
+  /* Social (28/11/2026, scelta di Valerio «A + B»): icone nella testata (PC), riga «Segui PureStats» nel pannello Altro
+     (telefono) e riquadro nella Home. Icone disegnate da noi, non i loghi ufficiali; colore del social al passaggio. */
+  .soc-ico{width:20px;height:20px;display:block}
+  .soc-ig{--sc:#E1306C}.soc-fb{--sc:#1877F2}.soc-tg{--sc:#27A7E7}
+  .t-socs{display:flex;gap:6px;margin-right:4px;padding-right:10px;border-right:1px solid var(--fb-border)}
+  .t-soc{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--fb-muted);background:var(--fb-pill);transition:background .15s,color .15s}
+  .t-soc:hover,.t-soc:focus-visible{color:#fff;background:var(--sc)}
+  @media (max-width:900px){.t-socs{display:none}}
+  .altro-soc{margin:14px 16px 6px;padding-top:14px;border-top:1px solid var(--fb-border)}
+  .altro-soc small{display:block;font:700 11px/1 var(--f-testo);letter-spacing:.12em;color:var(--fb-muted);text-transform:uppercase;margin-bottom:10px}
+  .altro-soc div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .altro-soc a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:12px;background:var(--fb-pill);color:var(--fb-text);font:600 13px var(--f-testo);text-decoration:none}
+  .altro-soc a .soc-ico{width:24px;height:24px;color:var(--sc)}
+  .segui{margin:22px 0 6px;padding:20px 22px;border-radius:16px;background:var(--fb-card);border:1px solid var(--fb-border);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,3fr);gap:20px;align-items:center}
+  .segui h3{font:800 26px/1 var(--f-tit);text-transform:uppercase;margin:0 0 6px}.segui p{margin:0;color:var(--fb-muted);font:500 14px/1.45 var(--f-testo)}
+  .segui-btn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .segui-btn a{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:var(--fb-pill);color:var(--fb-text);text-decoration:none;border:1px solid transparent;transition:border-color .15s}
+  .segui-btn a:hover,.segui-btn a:focus-visible{border-color:var(--sc)}
+  .segui-btn .tondo{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sc);color:#fff}
+  .segui-btn b{display:block;font:700 15px var(--f-testo)}.segui-btn small{display:block;font:500 12px/1.3 var(--f-testo);color:var(--fb-muted);margin-top:2px}
+  @media (max-width:900px){.segui{grid-template-columns:1fr;gap:12px;padding:16px}.segui h3{font-size:22px}.segui p{font-size:13px}
+    .segui-btn{gap:8px}.segui-btn a{flex-direction:column;gap:8px;padding:12px 4px;text-align:center}.segui-btn small{display:none}
+    .segui-btn b{font-size:13px}.segui-btn .tondo{width:40px;height:40px}}
   html body.fb header.testata .tema-btn{position:static;color:var(--fb-text)}
   html body.fb .testata button:focus-visible,html body.fb .testata a:focus-visible{outline:2px solid var(--fb-acc);outline-offset:-2px}
   /* sotto-lega del calcio: sobria, sotto la barra */
@@ -1279,6 +1303,7 @@ function cambiaTema(){var r=document.documentElement,t=r.dataset.tema==="chiaro"
     <div class="t-destra">
       <button id="n-due" type="button" onclick="apriDuelli()" style="display:none" title="Area privata" aria-label="Matchup"><svg class="n-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 20 4M15 4h5v5M4 4l6 6M14 14l6 6M20 15v5h-5"/></svg><span>Matchup</span></button>
       <button id="n-esci" type="button" onclick="esci()" style="display:none" title="Togli l'accesso privato da questo dispositivo" aria-label="Esci"><svg class="n-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Esci</span></button>
+      <div class="t-socs"><a class="t-soc soc-ig" href="https://www.instagram.com/purestats1/" target="_blank" rel="noopener" title="PureStats su Instagram" aria-label="PureStats su Instagram"><svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a class="t-soc soc-fb" href="https://www.facebook.com/share/1RubGpLiCt/" target="_blank" rel="noopener" title="PureStats su Facebook" aria-label="PureStats su Facebook"><svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/></svg></a><a class="t-soc soc-tg" href="https://t.me/purestats1" target="_blank" rel="noopener" title="PureStats su Telegram" aria-label="PureStats su Telegram"><svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/></svg></a></div>
       <button type="button" class="tema-btn" onclick="cambiaTema()" aria-label="Passa dal tema scuro al chiaro e viceversa" title="Tema chiaro / scuro"><svg class="t-sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="t-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
     </div>
   </div>
@@ -1288,6 +1313,7 @@ function cambiaTema(){var r=document.documentElement,t=r.dataset.tema==="chiaro"
   <div class="altro-pannello" role="dialog" aria-modal="true" aria-label="Altre sezioni">
     <div class="altro-maniglia" aria-hidden="true"></div>
     <div class="altro-lista" id="altroLista"></div>
+    <div class="altro-soc"><small>Segui PureStats</small><div><a class="soc-ig" href="https://www.instagram.com/purestats1/" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a><a class="soc-fb" href="https://www.facebook.com/share/1RubGpLiCt/" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/></svg>Facebook</a><a class="soc-tg" href="https://t.me/purestats1" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/></svg>Telegram</a></div></div>
   </div>
 </div>
 
@@ -1873,7 +1899,7 @@ function render(){
      </div>
      <div class="pie-voci" role="navigation" aria-label="Informazioni sul sito">
        <button type="button" onclick="apriLegale()" aria-expanded="${legaleAperto}">Fonti<span class="pie-lungo"> e condizioni d'uso</span> ${legaleAperto?"▴":"▾"}</button>
-       <a href="privacy.html">Privacy</a><a href="archivio.html">Archivio</a><a href="chi-siamo.html">Chi siamo</a><a href="https://t.me/purestats1" target="_blank" rel="noopener">Telegram</a></div>
+       <a href="privacy.html">Privacy</a><a href="archivio.html">Archivio</a><a href="chi-siamo.html">Chi siamo</a></div>
      ${legaleAperto?testoLegale():""}`;
 
   if(vista==="arbitri"&&arbitroAperto) gScheda();
@@ -3690,6 +3716,16 @@ function cfpOggiH(H){
     <p class="h-nota">Aggiornata ${esc(giornoIt(c.data))}.</p>`, "h-ultima");
 }
 
+/* «Segui PureStats» nella Home (28/11/2026, scelta di Valerio): dove trovare cosa, tre bottoni */
+const SOCIAL=[["ig","Instagram","https://www.instagram.com/purestats1/","Carte 2187, risultati e reel"],
+  ["fb","Facebook","https://www.facebook.com/share/1RubGpLiCt/","Anteprime, cronache e guida TV"],
+  ["tg","Telegram","https://t.me/purestats1","Avvisi: guida TV, meteo, articoli"]];
+const SOC_ICO={ig:`<svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>`,fb:`<svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/></svg>`,tg:`<svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/></svg>`};
+function seguiH(){
+  return `<section class="segui" aria-label="Segui PureStats"><div><h3>Segui PureStats</h3><p>La guida TV ogni mattina, le carte 2187,
+    anteprime e cronache: dove preferisci.</p></div><div class="segui-btn">${SOCIAL.map(([k,n,u,d])=>`<a class="soc-${k}" href="${u}"
+    target="_blank" rel="noopener"><span class="tondo">${SOC_ICO[k]}</span><span><b>${n}</b><small>${d}</small></span></a>`).join("")}</div></section>`;
+}
 function vHome(){
   caricaHome(legaAttiva);
   const H=HOME_D[legaAttiva]||{}, wk=weekCorrente(D), lega=legaAttiva;
@@ -3697,11 +3733,11 @@ function vHome(){
   if(lega==="college"){
     return `<div class="h">${strisciaCollege(wk,H)}
       <div class="h-hero">${copertinaH(art,lega)}${cfpOggiH(H)}</div>
-      ${leggereH(lega)}${collegeCorsaH(H)}${meglioCollegeH()}${altroH(lega)}</div>`;
+      ${seguiH()}${leggereH(lega)}${collegeCorsaH(H)}${meglioCollegeH()}${altroH(lega)}</div>`;
   }
   return `<div class="h">${strisciaH(wk)}
     <div class="h-hero">${copertinaH(art,lega)}${ultimaPartitaH(D)}</div>
-    ${legaH()}${tvH(wk)}${leggereH(lega)}${storiaH(H)}${altroH(lega)}${meglioH(H)}${corsaH(H)}${stradaH(H,wk)}</div>`;
+    ${seguiH()}${legaH()}${tvH(wk)}${leggereH(lega)}${storiaH(H)}${altroH(lega)}${meglioH(H)}${corsaH(H)}${stradaH(H,wk)}</div>`;
 }
 /* college: il meglio della week dalla Giornata (giocata ESPN, miglior passatore e squadra) */
 function meglioCollegeH(){

@@ -126,14 +126,32 @@ html[data-tema="chiaro"] .t-logo{font-family:Archivo,Inter,sans-serif;font-size:
 .t-apri{color:var(--ts-acc);font:600 14px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap}
 .t-apri:hover{text-decoration:underline}
 .testata .tema-btn{position:static;color:var(--ts-testo)}
+.t-socs{display:flex;gap:6px}.soc-ig{--sc:#E1306C}.soc-fb{--sc:#1877F2}.soc-tg{--sc:#27A7E7}
+.t-soc{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ts-muto);background:var(--ts-pill);transition:background .15s,color .15s}
+.t-soc svg{width:18px;height:18px;display:block}.t-soc:hover,.t-soc:focus-visible{color:#fff;background:var(--sc)}
 .testata a:focus-visible,.testata button:focus-visible{outline:2px solid var(--ts-acc);outline-offset:2px}
 @media (max-width:899.98px){
 header.testata{position:relative;background:var(--ts-sfondo,var(--ts-bg));border-bottom:3px solid var(--ts-acc);-webkit-backdrop-filter:none;backdrop-filter:none}
 .testata .t-barra{height:56px;gap:12px}
 .t-logo{font-size:23px}html[data-tema="chiaro"] .t-logo{font-size:21px}.t-simbolo{height:26px}
 .t-sezione{display:none}
+.t-destra{gap:10px}.t-soc{width:30px;height:30px}.t-soc svg{width:16px;height:16px}
 }
+@media (max-width:520px){.t-apri{display:none}}
 """
+
+
+# Social (28/11/2026, scelta di Valerio): Instagram, Facebook e Telegram nella testata, come in index.html (icone
+# disegnate da noi, non i loghi ufficiali). Sono collegamenti semplici: nessun codice dei social nella pagina.
+SOCIAL = [("ig", "Instagram", "https://www.instagram.com/purestats1/",
+           '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>'),
+          ("fb", "Facebook", "https://www.facebook.com/share/1RubGpLiCt/",
+           '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/>'),
+          ("tg", "Telegram", "https://t.me/purestats1", '<path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/>')]
+SOCIAL_TESTATA = '<span class="t-socs">' + "".join(
+    f'<a class="t-soc soc-{k}" href="{u}" target="_blank" rel="noopener" title="PureStats su {n}" aria-label="PureStats su {n}">'
+    f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg></a>'
+    for k, n, u, d in SOCIAL) + '</span>'
 
 
 def testata(radice, apri=None, sezione=None, extra=""):
@@ -141,7 +159,7 @@ def testata(radice, apri=None, sezione=None, extra=""):
     link = f'<a class="t-apri" href="{radice}{e(apri or "")}">Apri il sito →</a>' if apri is not None else ""
     sez = f'<span class="t-sezione" aria-current="page">{e(sezione)}</span>' if sezione else ""
     return (f'<header class="testata"><div class="t-barra"><a class="t-logo" href="{radice}" aria-label="PureStats, pagina principale">'
-            f'{TESTATA_SIMBOLO}<span>PURE<b>STATS</b></span></a>{sez}<div class="t-destra">{link}{extra}{TEMA_BOTTONE}</div></div></header>')
+            f'{TESTATA_SIMBOLO}<span>PURE<b>STATS</b></span></a>{sez}<div class="t-destra">{SOCIAL_TESTATA}{link}{extra}{TEMA_BOTTONE}</div></div></header>')
 
 STILE = """
 :root{--fondo:#E9EDF2;--carta:#fff;--testo:#0B1428;--tenue:#5B6476;--acc:#C8102E;--bordo:#D5DBE3}
@@ -255,7 +273,7 @@ def pagina(base, percorso, titolo, desc, corpo, ld=None, immagine=None, tipo_og=
 <main>
 {corpo}
 </main>
-<footer>PureStats · statistiche NFL e college football · <a href="{r}">pagina principale</a> · <a href="{r}nfl/calendario.html">calendario NFL</a> · <a href="{r}nfl/classifica.html">classifica NFL</a> · <a href="{r}archivio.html">archivio</a> · <a href="{r}chi-siamo.html">chi siamo</a> · <a href="{r}privacy.html">privacy</a> · <a href="https://t.me/purestats1" rel="noopener">canale Telegram</a>{piede_fonti}{modificato}</footer>
+<footer>PureStats · statistiche NFL e college football · <a href="{r}">pagina principale</a> · <a href="{r}nfl/calendario.html">calendario NFL</a> · <a href="{r}nfl/classifica.html">classifica NFL</a> · <a href="{r}archivio.html">archivio</a> · <a href="{r}chi-siamo.html">chi siamo</a> · <a href="{r}privacy.html">privacy</a>{piede_fonti}{modificato}</footer>
 </body>
 </html>
 """
@@ -887,10 +905,12 @@ ufficiali.</p>
 elenco di fatti preparato dai dati. Prima della pubblicazione ogni numero e ogni nome viene controllato su quei dati,
 e le notizie (infortuni, cambi di formazione) sulle fonti citate: un articolo che contiene un numero o un nome che non
 torna non viene pubblicato. Ogni articolo è firmato PureStats e porta la data di pubblicazione.</p>
-<h2>Il canale Telegram</h2>
-<p>Il canale ufficiale <a href="https://t.me/purestats1" rel="noopener">PureStats su Telegram</a> avvisa quando escono anteprime,
+<h2>Dove seguirci</h2>
+<p>Il canale <a href="https://t.me/purestats1" rel="noopener">PureStats su Telegram</a> avvisa quando escono anteprime,
 cronache, racconti e carte di 2187, e ogni mattina dei giorni di partita pubblica la guida alle partite NFL in TV in
-Italia. Il bot del canale risponde anche ai comandi /tv, /meteo, /articoli, /leggende e /carte.</p>
+Italia. Su <a href="https://www.instagram.com/purestats1/" rel="noopener">Instagram</a> e sulla
+<a href="https://www.facebook.com/share/1RubGpLiCt/" rel="noopener">pagina Facebook</a> escono le stesse cose in immagini: guida TV, carte e reel di 2187,
+anteprime, cronache, risultati della settimana e la corsa ai playoff.</p>
 <h2>Dove trovare tutto</h2>
 <p><a href="archivio.html">Archivio di articoli e racconti</a> · <a href="nfl/calendario.html">Calendario NFL in ora
 italiana</a> · <a href="nfl/classifica.html">Classifica NFL</a> · <a href="privacy.html">Informativa privacy</a></p>
@@ -898,7 +918,7 @@ italiana</a> · <a href="nfl/classifica.html">Classifica NFL</a> · <a href="pri
     ld = ld_pagina(base, percorso, "AboutPage", titolo + " · PureStats", desc, mainEntity={
         "@type": "Organization", "name": "PureStats", "url": base, "email": "info@purestats.it",
         "logo": base + "icona-512.png", "founder": {"@type": "Person", "name": "Valerio La Rocca"},
-        "sameAs": ["https://t.me/purestats1"]})
+        "sameAs": ["https://t.me/purestats1", "https://www.instagram.com/purestats1/", "https://www.facebook.com/share/1RubGpLiCt/"]})
     return percorso, pagina(base, percorso, titolo, desc, corpo, ld, tipo_og="website", apri="")
 
 
