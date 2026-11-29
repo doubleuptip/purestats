@@ -63,31 +63,31 @@
     "nome": "Walker Eget",
     "ruolo": "quarterback",
     "misura": "yard passate",
-    "mediaStagione": 199.4,
-    "mediaUltime3": 184.0,
+    "mediaStagione": 186.9,
+    "mediaUltime3": 131.3,
     "mediaAnnoScorso": 277.0,
     "forma": "in calo",
-    "nota": "11 partite su 11 · 11 TD, 5 INT"
+    "nota": "12 partite su 12 · 11 TD, 5 INT"
    },
    {
     "nome": "Nate Sheppard",
     "ruolo": "running back",
     "misura": "yard corse",
-    "mediaStagione": 130.5,
-    "mediaUltime3": 154.7,
+    "mediaStagione": 125.7,
+    "mediaUltime3": 106.3,
     "mediaAnnoScorso": 74.0,
     "forma": "in forma",
-    "nota": "11 partite su 11 · 226 corse, 20 TD"
+    "nota": "12 partite su 12 · 248 corse, 21 TD"
    },
    {
     "nome": "Jeremiah Hasley",
     "ruolo": "ricevitore",
     "misura": "yard ricevute",
-    "mediaStagione": 41.1,
-    "mediaUltime3": 35.3,
+    "mediaStagione": 37.7,
+    "mediaUltime3": 31.3,
     "mediaAnnoScorso": 33.7,
     "forma": null,
-    "nota": "10 partite su 11 · 40 ricezioni, 2 TD"
+    "nota": "11 partite su 12 · 42 ricezioni, 2 TD"
    },
    {
     "nome": "Javen Nicholas",
@@ -97,7 +97,7 @@
     "mediaUltime3": 49.3,
     "mediaAnnoScorso": 61.7,
     "forma": null,
-    "nota": "6 partite su 11 · 17 ricezioni, 0 TD"
+    "nota": "6 partite su 12 · 17 ricezioni, 0 TD"
    }
   ],
   "soprannome": "Duke"
@@ -131,42 +131,42 @@
     "nome": "Gio Lopez",
     "ruolo": "quarterback",
     "misura": "yard passate",
-    "mediaStagione": 270.1,
-    "mediaUltime3": 251.3,
+    "mediaStagione": 265.2,
+    "mediaUltime3": 247.0,
     "mediaAnnoScorso": 158.8,
     "forma": "in forma",
-    "nota": "10 partite su 11 · 21 TD, 1 INT",
-    "corseAPartita": 36.9
+    "nota": "11 partite su 12 · 23 TD, 1 INT",
+    "corseAPartita": 37.1
    },
    {
-    "nome": "Ty Clark III",
+    "nome": "Deuce Lawrence",
     "ruolo": "running back",
     "misura": "yard corse",
-    "mediaStagione": 53.7,
-    "mediaUltime3": 71.7,
-    "mediaAnnoScorso": 21.1,
+    "mediaStagione": 45.3,
+    "mediaUltime3": 72.3,
+    "mediaAnnoScorso": null,
     "forma": "in forma",
-    "nota": "11 partite su 11 · 115 corse, 11 TD"
+    "nota": "12 partite su 12 · 109 corse, 5 TD"
    },
    {
     "nome": "Carlos Hernandez",
     "ruolo": "ricevitore",
     "misura": "yard ricevute",
-    "mediaStagione": 118.4,
-    "mediaUltime3": 109.3,
+    "mediaStagione": 115.5,
+    "mediaUltime3": 108.3,
     "mediaAnnoScorso": 48.9,
     "forma": "in forma",
-    "nota": "10 partite su 11 · 75 ricezioni, 8 TD"
+    "nota": "11 partite su 12 · 80 ricezioni, 8 TD"
    },
    {
     "nome": "Antonio Meeks",
     "ruolo": "ricevitore",
     "misura": "yard ricevute",
-    "mediaStagione": 38.3,
-    "mediaUltime3": 52.7,
+    "mediaStagione": 41.5,
+    "mediaUltime3": 49.3,
     "mediaAnnoScorso": 20.4,
     "forma": "in forma",
-    "nota": "9 partite su 11 · 23 ricezioni, 1 TD"
+    "nota": "10 partite su 12 · 26 ricezioni, 2 TD"
    }
   ],
   "soprannome": "Wake Forest"
@@ -174,5 +174,188 @@
  "colori": {
   "ospite": "#00539b",
   "casa": "#ceb888"
+ },
+ "partitaGiocata": {
+  "risultato": "Duke 7 - Wake Forest 31",
+  "puntiOspite": 7,
+  "puntiCasa": 31,
+  "vincitore": "Wake Forest",
+  "scarto": 24,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "0:32",
+    "squadra": "Duke",
+    "azione": "D.Mahan lancia lungo a destra per J.Burton, 26 yard",
+    "evento": "",
+    "probabilitaVittoria": "Duke da 27% a 34%",
+    "giocatori": [
+     "Dan Mahan",
+     "Jonah Burton"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "10:03",
+    "squadra": "Wake Forest",
+    "azione": "G.Lopez lancia corto a sinistra per C.Hernandez, 17 yard",
+    "evento": "",
+    "probabilitaVittoria": "Wake Forest da 63% a 67%",
+    "giocatori": [
+     "Gio Lopez",
+     "Carlos Hernandez"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "9:16",
+    "squadra": "Duke",
+    "azione": "G.Lopez subisce un sack, −9 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Duke da 37% a 42%",
+    "giocatori": [
+     "Gio Lopez"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "5:46",
+    "squadra": "Wake Forest",
+    "azione": "D.Mahan subisce un sack, −9 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Wake Forest da 59% a 63%",
+    "giocatori": [
+     "Dan Mahan"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "4:33",
+    "squadra": "Wake Forest",
+    "azione": "G.Lopez lancia lungo a sinistra per C.Hernandez, 36 yard",
+    "evento": "",
+    "probabilitaVittoria": "Wake Forest da 61% a 67%",
+    "giocatori": [
+     "Gio Lopez",
+     "Carlos Hernandez"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "3:28",
+    "squadra": "Wake Forest",
+    "azione": "G.Lopez lancia lungo a sinistra per A.Meeks, 27 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Wake Forest da 69% a 77%",
+    "giocatori": [
+     "Gio Lopez",
+     "Antonio Meeks"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 230,
+    "azioni": 59,
+    "palle perse": 2,
+    "penalita": 4,
+    "yardPenalita": 28,
+    "puntiUltimiDueMinuti": 0
+   },
+   "padroniDiCasa": {
+    "yardTotali": 364,
+    "azioni": 61,
+    "palle perse": 1,
+    "penalita": 9,
+    "yardPenalita": 55,
+    "puntiUltimiDueMinuti": 0
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Dan Mahan",
+     "completiTentati": "12/18",
+     "yardLanciate": 109,
+     "tdLancio": 0,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Nate Sheppard",
+     "corse": 22,
+     "yardCorsa": 72,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jonah Burton",
+     "ricezioni": 2,
+     "yardRicevute": 38,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Bryce Davis",
+     "placcaggi": 7,
+     "sack": 2.5,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Gio Lopez",
+     "completiTentati": "13/22",
+     "yardLanciate": 216,
+     "tdLancio": 2,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Deuce Lawrence",
+     "corse": 19,
+     "yardCorsa": 82,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Carlos Hernandez",
+     "ricezioni": 5,
+     "yardRicevute": 86,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Antonio Meeks",
+     "ricezioni": 3,
+     "yardRicevute": 70,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Gabe Kirschke",
+     "placcaggi": 4,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Wake Forest favoriti di 14: hanno vinto con un margine più largo",
+   "totale": "38 punti in tutto contro un totale di 54,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "7-5",
+   "padroniDiCasa": "11-1"
+  },
+  "video": "xI6kamaEszA"
  }
 }
