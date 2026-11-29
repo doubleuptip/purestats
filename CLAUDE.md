@@ -85,7 +85,11 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   `scripts/storico_tabellini.py 2019-2025` (workflow College lanciato a mano, campo «tabellini_storico»:
   circa 800 richieste ESPN a stagione, gratis). Servono allo storico delle assenze (chi sparisce dal tabellino)
 
-## Charlie (scheda nella pagina Matchup, dal 15/11/2026)
+## Charlie Quote (scheda nella pagina Matchup, dal 15/11/2026)
+
+- Nome (29/11/2026, Valerio): lo strumento privato delle quote si chiama «Charlie Quote» nella documentazione, per non
+  confonderlo con Charlie Ardenzi, il conduttore virtuale pubblico (sezione «Charlie Ardenzi»). Nel codice e nel sito
+  restano i nomi di prima (CHARLIE_BOT, /charlie, td_charlie.py, difesa_charlie.py, la scheda «Charlie» in duelli.html).
 
 - Il prezzo giusto contro la quota del bookmaker italiano, due modalità: Partite (spread, totale, punti di una
   squadra) e Giocatori (prop). Tutto in `docs/duelli.html`, calcolato nel browser sui dati cifrati.
@@ -95,19 +99,19 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   di chiusura non aggiunge informazione. Assenze solo con i numeri del Protocollo 7 (spostamento della linea se non
   si è ancora mossa; indizi QB fresco e ricevitore college), vento solo con l'effetto misurato.
 - Linea d'apertura (dal 15/11/2026): dalla stessa voce ESPN (pointSpread.home.open.line, total.over.open.line),
-  nessuna chiamata in più. Charlie mostra apertura → ora e, per ogni assenza, se la notizia è probabilmente già nel
+  nessuna chiamata in più. Charlie Quote mostra apertura → ora e, per ogni assenza, se la notizia è probabilmente già nel
   prezzo; spunta da sola «linea non ancora mossa» solo con linea ferma e notizia della settimana (Valerio controlla).
 - Prop americane (dal 15/11/2026): `mercato.prop_usa` legge da ESPN («propBets» della casa della linea, di solito
   DraftKings; 1-2 richieste per partita, gratis) la linea principale di yard lanciate/corsa/ricevute, ricezioni e
   tentativi, con l'apertura; id ESPN → gsis da players.csv di nflverse. Principale = la linea presente due volte
   (over e under); con le quote (ESPN BET 2023-25) quella più vicina alla parità. Se i campi bet365 sono vuoti
-  Charlie usa questa al 50% (affidabilità B). Niente prop dei difensori su ESPN. Lo storico 2025 ha anche le quote.
+  Charlie Quote usa questa al 50% (affidabilità B). Niente prop dei difensori su ESPN. Lo storico 2025 ha anche le quote.
 - Inattivi (dal 16/11/2026): `mercato.inattivi` legge la lista del giorno ESPN (competitors/<squadra>/roster,
   didNotPlay) entro 2 ore e mezza dal via, 2 richieste per partita, gratis; ESPN lì scrive solo il cognome: nome e
   ruolo dall'id ESPN con players.csv nflverse. `fetch_duelli.applica_inattivi`: in dubbio non inattivo → ATTIVO
   («gioca», ✅), inattivo → INATTIVO (assenza confermata, ⛔); inattivi fuori dal rapporto solo se producono.
 - «Il tuo giudizio» (dal 16/11/2026): comando da −10 a +10 punti di probabilità con il motivo, in tutte le
-  modalità; la carta mostra Charlie e Charlie con giudizio; il codice per il bot finisce con
+  modalità; la carta mostra Charlie Quote e Charlie Quote con giudizio; il codice per il bot finisce con
   `_g<p|m><punti><motivo>` (o linea offensiva, a assenze, m meteo, v motivazioni, x altro).
 - Giocatori: riferimento bet365.it (linea e quote over/under inserite a mano, senza margine) e forma della
   statistica per spostarsi alla linea italiana (Protocollo 9: affidabilità A yard ricevute, di corsa, ricezioni,
@@ -135,9 +139,23 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   di corsa, ricezione e ritorni del tabellino ESPN. A fine stagione salvare data/td_nfl_<stagione>.json.
 - Le tabelle si rifanno con `misure/tabelle_charlie.py` (fuori dal repository) quando cambiano le misure.
 
+## Charlie Ardenzi · conduttore virtuale (dal 29/11/2026, scelta di Valerio)
+
+- Personaggio creato con AI e SEMPRE dichiarato (bio «Charlie è il conduttore virtuale di PureStats · personaggio creato con
+  AI», sottotitolo nei video, etichetta AI delle piattaforme): AI Act art. 50 dal 2/8/2026, linee guida AGCOM (influencer anche
+  tramite personaggi virtuali, #adv). Scheda completa (storia, aspetto e prompt, abbigliamento, voce, valori, format, primo
+  copione): https://claude.ai/artifact/7DSyf65yyW5wEEk9THmG1o . Carlo «Charlie» Ardenzi, 31 anni, ex ricevitore, conduttore
+  (mai «giornalista»); bianco, capelli neri, occhi celesti, fisico allenato, pelle naturale non ritoccata; voce da narratore.
+- Video con Higgsfield (li genera Valerio; piano Starter per la prova, Plus per un reel al giorno): reel misti, volto che
+  parla solo nel gancio di 5-6 s, poi voce sopra le grafiche PureStats con sottotitoli impressi (circa 20-25 crediti a reel).
+- Mai: scommesse, quote, Charlie Quote; prodotti per dimagrire o integratori; testimonianze («io lo uso», risultati
+  personali); loghi NFL/universitari; persone, squadre o città reali nella sua storia. Sponsor ammessi: abbigliamento,
+  attrezzatura, palestre, libri, prodotti PureStats, sempre #adv. Il 21/11 Valerio aveva detto «mai affiliazioni» per il
+  sito: per il personaggio le affiliazioni coerenti sono ammesse, tenute separate dal sito.
+
 ## Duelli «Uno contro uno» in Matchup (dal 28/11/2026, scelta di Valerio)
 
-- Materiale da leggere a vista, NON entra nelle probabilità di Charlie (Protocollo 13 in misure/: contro il mercato il
+- Materiale da leggere a vista, NON entra nelle probabilità di Charlie Quote (Protocollo 13 in misure/: contro il mercato il
   confronto attaccante-difesa non aggiunge nulla; «chi marca chi» non si prevede con dati gratuiti: il difensore
   principale stimato cambia nel 71-73% delle partite, zona 68% nel 2025, participation 2026 non pubblicata in stagione).
 - `scripts/duelli_uno.py`: `Raccolta(lega)` si riempie mentre fetch_duelli legge il play-by-play (nessun download in più);
@@ -152,7 +170,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
 - duelli.html: `bloccoDuelli` (al posto del vecchio «Tabellone reparti», che resta per i file senza duelli): squilibri in
   vista, poi a tendina «Reparto contro reparto» (barre speculari, lunga = migliore), «Dove gioca, dove concede la difesa»
   (`duMappa`: verde concede, rosso chiude, riquadro rosso = zona più usata, frase che spiega), «Assenze: chi entra»,
-  «Stile di gioco». Charlie → Giocatori: «⚔️ Vedi il duello di …» (`apriDuello`) apre la scheda sulla mappa del giocatore.
+  «Stile di gioco». Charlie Quote → Giocatori: «⚔️ Vedi il duello di …» (`apriDuello`) apre la scheda sulla mappa del giocatore.
 - Next Gen Stats e copertura (28/11/2026, `arricchisci_nfl`, dopo i duelli in fetch_duelli): NGS nflverse (ngs_receiving,
   ngs_passing, ngs_rushing: riga «settimana 0» = totale ufficiale, altrimenti media pesata; NGS scrive LAR, il resto LA)
   → separazione e cushion sulle mappe dei ricevitori, yard oltre l'atteso per corsa sugli RB, tempo di lancio del QB;
@@ -234,7 +252,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   da `college_indici.calcola` (stesse righe `_riga` con linee e highlights, video con `video_college` nello stesso tetto
   di ricerche del giro: `massimo` = MAX_RICERCHE_VIDEO meno quelle già fatte); senza, la pagina usa ultimePartite.
   Le schede del tabellone mostrano «Migliori della partita» (giocatoriCasa/Ospite, `rosa`) quando la partita li ha.
-- Indizi di Charlie (16/11/2026), sempre da spuntare, affidabilità C:
+- Indizi di Charlie Quote (16/11/2026), sempre da spuntare, affidabilità C:
   · squadra già fuori dai playoff (NFL, dalla settimana 12): `scripts/nfl_playoff.py` simula 4.000 volte il resto
     della stagione (linee note; per le settimane future linea stimata dalle forze di mercato), «fuori» = probabilità
     sotto 2% e partita che non la cambia (≤ 2 punti). −1,5 punti sulla linea alla squadra fuori (Protocollo 11, B).
@@ -245,7 +263,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   intercetti, placcaggi + assist, fumble forzati, passaggi deviati) e pressioni PFR (advstats_week_def) dell'ultima
   week pubblicata, con l'avviso «week N, non questa» perché arrivano circa 7 giorni dopo. College dai tabellini ESPN
   in archivio (`college_indici._difesa_college`: sack, intercetti, placcaggi, deviati; ESPN non dà i fumble forzati).
-- Charlie, Giocatori → Difesa → «Sack di squadra (over/under)» (16/11/2026): Poisson sui sack attesi della difesa
+- Charlie Quote, Giocatori → Difesa → «Sack di squadra (over/under)» (16/11/2026): Poisson sui sack attesi della difesa
   con la correzione della prova 2023-25 (+4% oltre 2,2 attesi, +9% oltre 3,0); il bot 5.9.8 chiude la giocata
   sommando i sack della squadra nel tabellino ESPN (stat «sq», sigla nflverse; LA→LAR, WAS→WSH).
 - Logo (16/11/2026, disegno di Valerio): simbolo vettoriale nel codice delle pagine (`logo-simbolo`, barre +
@@ -357,7 +375,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   (`testataStat`, `schedaStat`, `ultimaStat`). Classifica ordinata per % vittorie e differenza. NFL e College si
   aprono sulla HOME (dal 21/11/2026), la prima scheda a sinistra del menu. Il calcio tiene il suo menu SQUADRE.
 - Fonti: NFL nflverse (CC-BY 4.0, va citato), College tabellini ESPN. Le pressioni PFR non si ripubblicano: tolte
-  anche dai leader della Giornata, restano solo per Charlie (cifrato).
+  anche dai leader della Giornata, restano solo per Charlie Quote (cifrato).
 
 ## Articoli (dal 19/11/2026, scelta di Valerio)
 
@@ -367,7 +385,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
 - Metodo: `scripts/articoli.py fatti <game_id>` prepara i fatti verificati (nflverse) in `data/articoli/`; Claude scrive
   dalla guida `scripts/ARTICOLI_GUIDA.md`; `pubblica` rifiuta numeri e nomi che non sono nei fatti e scrive
   `docs/articoli/<id>.json` + `indice.json`. Il workflow `articoli-meteo.yml` aggiorna la scheda meteo (NWS/Open-Meteo,
-  regola d'impatto generica e pubblica, non le misure di Charlie). Foto degli stadi in `docs/articoli/stadi/` (Wikimedia,
+  regola d'impatto generica e pubblica, non le misure di Charlie Quote). Foto degli stadi in `docs/articoli/stadi/` (Wikimedia,
   crediti in `crediti.json`).
 - Cronache (dal 21/11/2026): a partita giocata `fatti` aggiunge «partitaGiocata» dal play-by-play nflverse (punteggio per
   quarto, marcature con nome e cognome, momenti decisivi con lo stesso metodo della Giornata, numeri di squadra,
@@ -484,7 +502,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
 - Testata della pagina STATISTICHE: `docs/icone/statistiche_testata.jpg` (immagine di Valerio). La maglia disegnata
   per i racconti è stata tolta il 21/11/2026 (poco professionale secondo Valerio): vedi Leggende, copertine.
 - `scripts/home_nfl.py` (workflow NFL, dopo fetch_duelli) → `docs/home_nfl.json`: corsa ai playoff con
-  `nfl_playoff.corsa` (stessa simulazione di Charlie, tutte le partite rimaste; `stato` di Charlie invariato, verificato
+  `nfl_playoff.corsa` (stessa simulazione di Charlie Quote, tutte le partite rimaste; `stato` di Charlie Quote invariato, verificato
   identico), partite decisive (somma dei salti vittoria/sconfitta), ranking (metà margini corretti per gli avversari,
   metà EPA degli indici se il giro li ha; movimento dalla settimana prima, `storico` nel file), il meglio della week
   (giocata dalla Giornata, giocatore per punti fantasy standard nflverse, squadra EPA; resta l'ultima week completa finché
@@ -529,7 +547,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
 
 ## Pubblico e privato: fonti separate (22/11/2026, scelta di Valerio)
 
-- Parte privata (Matchup, Charlie, bot Radar Assenze): resta su ESPN (mercato.py, contesto.py, fetch_duelli.py,
+- Parte privata (Matchup, Charlie Quote, bot Radar Assenze): resta su ESPN (mercato.py, contesto.py, fetch_duelli.py,
   tabellini per chiudere le giocate). È cifrata o sul server: va bene così.
 - Parte pubblica (pagine del sito in chiaro): solo fonti che ne permettono la ripubblicazione (nflverse,
   CollegeFootballData, Wikimedia, calcoli nostri). Quando si sposta il college pubblico da ESPN, ESPN continua ad
@@ -638,7 +656,7 @@ davvero che si veda quello che deve vedersi.
      in stagione + circa 250 una tantum per lo storico, da ricontare prima di lanciare). DECISO il 23/11 (Valerio): per
      ora tutti i dati college restano su ESPN, compresi classifica e FPI; loghi no (restano gli stemmi PureStats).
      Da riprendere prima di AdSense. La sentinella college oggi interroga ESPN ogni 15 minuti: con CFBD aggiornamenti a orari
-     stimati + riserve. Charlie e bot usano ESPN in privato (rischio solo blocco): decidere se spostarli.
+     stimati + riserve. Charlie Quote e bot usano ESPN in privato (rischio solo blocco): decidere se spostarli.
   2. FATTO il 22/11: pagine pubbliche senza termini da scommesse. In index.html linee, totali, over/under, «Favorite
      oltre la linea», Sorprese e «Contro la linea» delle cronache si vedono solo con l'accesso privato (`privato()`);
      la Giornata pubblica mostra partite, punti a partita, partite decise da 8 punti o meno, vittoria più larga.
@@ -683,7 +701,7 @@ davvero che si veda quello che deve vedersi.
   risponde SOLO a Valerio (chat_id di [telegram]; scelta del 28/11: niente comandi pubblici, gli altri ignorati, menu dei
   comandi solo nella sua chat) con /tv /meteo /articoli /leggende /carte /sito /aiuto. Legge SOLO i file pubblici di
   purestats.it (prove: CANALE_LOCALE=docs). Bot diverso da Radar Assenze (che resta solo per Valerio). Config [purestats_canale] (non [canale], già del bot)
-  token e canale in config.toml. CHARLIE MAI NEL CANALE (Valerio, 28/11): Decreto Dignità art. 9 (pubblicità anche
+  token e canale in config.toml. CHARLIE QUOTE MAI NEL CANALE (Valerio, 28/11): Decreto Dignità art. 9 (pubblicità anche
   indiretta del gioco vietata anche sui social, sanzioni da 50.000 euro) e regola «niente scommesse nella parte pubblica».
 
 - Instagram @purestats1 e Pagina Facebook «PureStats» (28/11/2026, scelta di Valerio; account Azienda, collegamento tramite
