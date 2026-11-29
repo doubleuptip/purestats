@@ -123,19 +123,45 @@ def chrome():
     sys.exit("Chrome non trovato: serve per fotografare le immagini")
 
 
+def assicura_ffmpeg():
+    """I server di GitHub (Ubuntu 24.04) non hanno più ffmpeg: si installa solo nei giri che preparano qualcosa."""
+    if shutil.which("ffmpeg"):
+        return True
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("ffmpeg mancante: lo installo")
+        subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null", shell=True, check=True, timeout=600)
+        return bool(shutil.which("ffmpeg"))
+    return False
+
+
 def fotografa(destinazione, css, corpo, larghezza=1080, altezza=1350):
-    """Una pagina HTML → JPEG. Si ferma se Chrome non produce un'immagine credibile."""
+    """Una pagina HTML → JPEG alla massima qualità (29/11/2026, Valerio): Chrome disegna al doppio della risoluzione in
+    PNG, ffmpeg riduce con Lanczos (testi e stemmi più nitidi) e salva JPEG qualità massima senza sottocampionare il
+    colore (il rosso dei titoli resta pulito anche dopo la ricompressione di Instagram). Senza ffmpeg: JPEG di Chrome."""
     with tempfile.TemporaryDirectory() as t:
-        sorgente, foto = os.path.join(t, "p.html"), os.path.join(t, "p.jpeg")
+        sorgente, png = os.path.join(t, "p.html"), os.path.join(t, "p.png")
         with open(sorgente, "w", encoding="utf-8") as f:
             f.write(BASE % (R, larghezza, altezza, css, corpo))
+        doppio = assicura_ffmpeg()
+        if not doppio:
+            png = os.path.join(t, "p.jpeg")
         r = subprocess.run([chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
                             "--allow-file-access-from-files", f"--window-size={larghezza},{altezza}",
-                            "--virtual-time-budget=4000", "--screenshot=" + foto, "file://" + sorgente],
+                            f"--force-device-scale-factor={2 if doppio else 1}",
+                            "--virtual-time-budget=4000", "--screenshot=" + png, "file://" + sorgente],
                            capture_output=True, text=True, timeout=120)
-        if not os.path.exists(foto) or os.path.getsize(foto) < 15000:
+        if not os.path.exists(png) or os.path.getsize(png) < 15000:
             raise RuntimeError(f"Chrome non ha prodotto {os.path.basename(destinazione)}: {r.stderr[-300:]}")
-        shutil.move(foto, destinazione)
+        if not doppio:
+            shutil.move(png, destinazione)
+            return
+        jpg = os.path.join(t, "p.jpg")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-vf", f"scale={larghezza}:{altezza}:flags=lanczos",
+                        "-pix_fmt", "yuvj444p", "-q:v", "1", jpg], check=True, timeout=120)
+        if os.path.getsize(jpg) > 7_500_000:              # Instagram accetta immagini fino a 8 MB
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", png, "-vf", f"scale={larghezza}:{altezza}:flags=lanczos",
+                            "-pix_fmt", "yuvj444p", "-q:v", "3", jpg], check=True, timeout=120)
+        shutil.move(jpg, destinazione)
 
 
 # ------------------------------------------------------------------ contenuti
@@ -230,10 +256,8 @@ def carte():
 
 def reel_carta(c, dest):
     """Reel 1080×1920 di 8 secondi con solo ffmpeg: la carta entra dal basso, a 3,4 s si gira (fronte → retro)."""
-    if not shutil.which("ffmpeg") and os.environ.get("GITHUB_ACTIONS"):
-        # i server di GitHub (Ubuntu 24.04) non hanno più ffmpeg: si installa solo nei giri che fanno un reel
-        print("ffmpeg mancante: lo installo per il reel")
-        subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null", shell=True, check=True, timeout=600)
+    if not assicura_ffmpeg():
+        raise RuntimeError("ffmpeg non disponibile: il reel non si può fare")
     with tempfile.TemporaryDirectory() as t:
         fondo = os.path.join(t, "fondo.jpg")
         css = f""".t{{position:absolute;top:150px;left:0;right:0;text-align:center;font:800 120px/0.9 'Barlow Condensed';text-transform:uppercase}}
@@ -253,7 +277,7 @@ body{{background:radial-gradient(circle at 50% 45%,#3B2A0C 0,#0B0F1A 60%)}}"""
                   f"[a][r]overlay=x='(W-w)/2':y=380:enable='gte(t,3.9)':eval=frame,format=yuv420p[v]")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-t", "8", "-framerate", "30", "-i", fondo,
                         "-loop", "1", "-t", "8", "-framerate", "30", "-i", fr, "-loop", "1", "-t", "8", "-framerate", "30", "-i", rt,
-                        "-filter_complex", filtro, "-map", "[v]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                        "-filter_complex", filtro, "-map", "[v]", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high",
                         "-r", "30", "-movflags", "+faststart", dest], check=True, timeout=300)
 
 

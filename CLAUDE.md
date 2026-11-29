@@ -693,6 +693,8 @@ davvero che si veda quello che deve vedersi.
   AI), racconto nuovo delle Leggende, anteprime e cronache NFL, risultati della week completa, accadde oggi, corsa ai playoff
   (dalla week 10). Controllo VIETATE_NUOVE su didascalie e slide, massimo 5 hashtag. Tutto nel ramo «social» (coda.json +
   file degli ultimi 7 giorni, ripubblicato da zero a ogni novità: la storia non cresce), letto da raw.githubusercontent.
+  Qualità massima (29/11/2026, Valerio): Chrome disegna al doppio, ffmpeg riduce con Lanczos e salva JPEG q1 4:4:4; reel
+  H.264 crf 16 preset slow; ffmpeg installato sui server di GitHub solo nei giri che preparano qualcosa (`assicura_ffmpeg`).
   Sul server `server/purestats_social.py giro` (crontab ogni 2 minuti con flock) propone ogni contenuto a Valerio in privato
   con il bot PureStats (✅ Instagram + Facebook · 📸 Solo Instagram · ❌ Scarta; i bottoni li riceve purestats_canale.py «bot»
   e scrive data/social_scelte.json) e pubblica SOLO dopo la scelta; `automatici` in [purestats_instagram] per i tipi da
