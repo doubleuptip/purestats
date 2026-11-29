@@ -10,6 +10,7 @@ che Google non indicizza come pagine separate. Questo script scrive, dagli stess
   docs/404.html        pagina «non trovata»
   docs/archivio.html   tutti gli articoli e i racconti, dal più recente (25/11/2026)
   docs/chi-siamo.html  chi fa il sito, fonti, come sono fatti gli articoli (25/11/2026)
+  docs/charlie.html    Charlie Ardenzi, il conduttore virtuale dei reel (29/11/2026, da docs/charlie/charlie.json)
   docs/nfl/...         pagine NFL (25/11/2026, solo NFL: il college dopo il passaggio a CollegeFootballData):
                        week/<stagione>-<N>.html, squadre/<sigla>.html, classifica.html, calendario.html
 
@@ -22,7 +23,9 @@ L'indirizzo di base viene da docs/CNAME (dominio proprio) o, se manca, da quello
 aggiungendo il CNAME le pagine si aggiornano da sole al giro successivo.
 
 Legge SOLO file già pubblici (articoli e racconti): niente dati della parte privata. Un controllo si
-ferma se nel testo compaiono parole della parte privata (Charlie, Matchup, spread...).
+ferma se nel testo compaiono parole della parte privata (Charlie Quote, Matchup, spread...). Dal 29/11/2026 «Charlie»
+da solo è permesso: è Charlie Ardenzi, il conduttore virtuale pubblico; restano vietati i nomi dello strumento privato
+(«Charlie Quote», charlie_bot, td_charlie, difesa_charlie...).
 Scrive tutto in una cartella temporanea e sostituisce i file solo se è andato tutto bene.
 
 Uso: python scripts/pagine_statiche.py
@@ -39,7 +42,7 @@ from datetime import datetime, timezone
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(RADICE, "docs")
 BASE_GITHUB = "https://doubleuptip.github.io/purestats/"
-VIETATE = re.compile(r"\b(charlie|matchup|spread|bet365|snai|sisal|bookmaker|mercato americano|scommess\w*|over/under|contro la linea)\b", re.I)
+VIETATE = re.compile(r"\b(charlie[\s_]*quote|\w*_?charlie_\w+|td_charlie|difesa_charlie|matchup|spread|bet365|snai|sisal|bookmaker|mercato americano|scommess\w*|over/under|contro la linea)\b", re.I)
 
 
 def base_sito():
@@ -392,7 +395,7 @@ def pagina_404(base):
 
 # Controllo più severo per le pagine nuove (testo scritto da noi): nessun termine da scommesse.
 VIETATE_NUOVE = re.compile(r"\b(linea|linee|totali?|over|under|quot[ae]|favorit[aeio]|bookmaker|mercato|"
-                           r"scommess\w*|spread|charlie|matchup|bet365|snai|sisal|pronostic\w*)\b", re.I)
+                           r"scommess\w*|spread|charlie[\s_]*quote|\w*_?charlie_\w+|td_charlie|difesa_charlie|matchup|bet365|snai|sisal|pronostic\w*)\b", re.I)
 SEGNAPOSTO = "@@MODIFICATO@@"
 SEGNAPOSTO_IT = "@@MODIFICATO_IT@@"
 FONTE_NFL = 'Dati: <a href="https://github.com/nflverse" rel="noopener">nflverse</a> (CC BY 4.0) · orari italiani calcolati da PureStats'
@@ -911,8 +914,12 @@ cronache, racconti e carte di 2187, e ogni mattina dei giorni di partita pubblic
 Italia. Su <a href="https://www.instagram.com/purestats1/" rel="noopener">Instagram</a> e sulla
 <a href="https://www.facebook.com/purestats" rel="noopener">pagina Facebook</a> escono le stesse cose in immagini: guida TV, carte e reel di 2187,
 anteprime, cronache, risultati della settimana e la corsa ai playoff.</p>
+<h2>Charlie Ardenzi, il conduttore virtuale</h2>
+<p>Nei reel i numeri della settimana li racconta <a href="charlie.html">Charlie Ardenzi</a>, il conduttore virtuale di
+PureStats. Non è una persona reale: volto e voce sono creati con l'intelligenza artificiale e ogni video lo dichiara.
+I copioni partono dagli stessi dati del sito e vengono controllati prima della pubblicazione.</p>
 <h2>Dove trovare tutto</h2>
-<p><a href="archivio.html">Archivio di articoli e racconti</a> · <a href="nfl/calendario.html">Calendario NFL in ora
+<p><a href="archivio.html">Archivio di articoli e racconti</a> · <a href="charlie.html">Charlie Ardenzi</a> · <a href="nfl/calendario.html">Calendario NFL in ora
 italiana</a> · <a href="nfl/classifica.html">Classifica NFL</a> · <a href="privacy.html">Informativa privacy</a></p>
 </div></article>"""
     ld = ld_pagina(base, percorso, "AboutPage", titolo + " · PureStats", desc, mainEntity={
@@ -920,6 +927,99 @@ italiana</a> · <a href="nfl/classifica.html">Classifica NFL</a> · <a href="pri
         "logo": base + "icona-512.png", "founder": {"@type": "Person", "name": "Valerio La Rocca"},
         "sameAs": ["https://t.me/purestats1", "https://www.instagram.com/purestats1/", "https://www.facebook.com/purestats"]})
     return percorso, pagina(base, percorso, titolo, desc, corpo, ld, tipo_og="website", apri="")
+
+
+CHARLIE_STILE = """<style>
+.ch-eroe{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--bordo);margin:0 0 18px}
+.ch-eroe img{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:620px;object-fit:cover;object-position:50% 20%}
+.ch-eroe .ai{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.62);color:#fff;font:600 12px Inter,sans-serif;
+ letter-spacing:.03em;padding:6px 10px;border-radius:999px}
+.ch-eroe .nome{position:absolute;left:0;right:0;bottom:0;padding:80px 20px 18px;background:linear-gradient(transparent,rgba(5,8,18,.92))}
+.ch-eroe .nome p{margin:0;color:#EF4444;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.ch-eroe .nome h1{margin:2px 0 0;color:#fff;font-size:46px;line-height:1}
+.trasp{border:1px solid var(--bordo);border-left:4px solid var(--acc);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 18px;background:var(--carta)}
+.trasp b{display:block;color:var(--acc);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.ch-campo{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--bordo);margin:4px 0 16px;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}
+.fa{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
+.fa li{background:var(--carta);border:1px solid var(--bordo);border-radius:12px;padding:12px 14px;font-size:15px}
+.fa li b{display:block;font-family:"Barlow Condensed",Inter,sans-serif;font-size:20px;text-transform:uppercase}
+.citaz{font:800 28px/1.1 "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;margin:6px 0 14px}
+.citaz span{color:var(--acc)}
+.corpo a.reel,.reel{display:flex;gap:14px;align-items:center;background:var(--carta);border:1px solid var(--bordo);border-radius:12px;padding:10px;text-decoration:none;color:var(--testo);margin:0 0 10px}
+.reel img{width:84px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;flex:none}
+.reel small{display:block;color:var(--tenue);font-size:13px}
+.reel b{display:block;font-size:16px;line-height:1.3}
+.reel i{font-style:normal;color:var(--acc);font-weight:700;font-size:14px}
+.dove{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.dove a{flex:1;min-width:100px;text-align:center;padding:12px;border-radius:10px;background:var(--carta);border:1px solid var(--bordo);color:var(--testo);text-decoration:none;font-weight:700}
+.dove a:hover{border-color:var(--acc)}
+</style>"""
+
+
+def pagina_charlie(base):
+    """Charlie Ardenzi (29/11/2026, scelta di Valerio): chi è il conduttore virtuale dei reel, sempre dichiarato come
+    personaggio creato con AI. Reel e collegamenti da docs/charlie/charlie.json (senza file: pagina senza reel)."""
+    percorso = "charlie.html"
+    try:
+        dati = leggi_json(os.path.join(DOCS, "charlie", "charlie.json"))
+    except (OSError, ValueError) as err:
+        print(f"Avviso: charlie/charlie.json non letto ({err}): la pagina di Charlie esce senza reel.")
+        dati = {}
+    reel = [r for r in (dati.get("reel") or []) if r.get("titolo") and r.get("url")][:6]
+
+    def data_r(r):
+        d = r.get("data") or ""
+        return data_lunga(d) if re.match(r"\d{4}-\d\d-\d\d$", d) else ""
+
+    righe = "".join(
+        f'<a class="reel" href="{e(r["url"])}" rel="noopener"><img src="{e(r.get("copertina") or "charlie/quadrato.jpg")}" '
+        f'alt="Copertina del reel: {e(r["titolo"])}" loading="lazy"><span><small>{e(r.get("occhiello") or "Reel")}'
+        f'{(" · " + e(data_r(r))) if data_r(r) else ""}</small><b>{e(r["titolo"])}</b><i>▶ Guarda su Instagram</i></span></a>'
+        for r in reel)
+    titolo = "Charlie Ardenzi, il conduttore virtuale di PureStats"
+    desc = ("Chi è Charlie Ardenzi, il conduttore virtuale che racconta nei reel di PureStats i numeri della NFL e del "
+            "college football: un personaggio creato con AI, dichiarato in ogni video.")
+    corpo = CHARLIE_STILE + f"""<div class="ch-eroe"><img src="charlie/ritratto.jpg" width="864" height="1080"
+alt="Charlie Ardenzi, conduttore virtuale di PureStats (immagine creata con AI)">
+<span class="ai">Personaggio creato con AI</span>
+<div class="nome"><p>Il conduttore virtuale di PureStats</p><h1>Charlie Ardenzi</h1></div></div>
+<article><div class="corpo">
+<p>Ogni settimana racconta in mezzo minuto i numeri della NFL e del college football: i risultati che contano, i
+record, le storie dietro le partite. Lo trovi nei reel di PureStats su Instagram e Facebook.</p>
+<div class="trasp"><b>Trasparenza</b>Charlie non è una persona reale: volto e voce sono creati con l'intelligenza
+artificiale e ogni video lo dichiara. I numeri che racconta invece sono veri: sono gli stessi che trovi su PureStats,
+con le loro fonti.</div>
+<h2>La sua storia</h2>
+<img class="ch-campo" src="charlie/campo.jpg" width="864" height="1072" loading="lazy"
+alt="Charlie a bordo campo con un pallone da football (immagine creata con AI)">
+<p>Nella sua storia Carlo «Charlie» Ardenzi ha 31 anni ed è cresciuto con un pallone ovale in mano: giocava
+ricevitore. A 22 anni un infortunio al ginocchio gli ha tolto il campo, non la passione. È ripartito dai numeri: ha
+studiato statistica e ha scoperto che ogni partita nasconde una storia che i dati sanno raccontare.</p>
+<p class="nota">È una storia immaginaria: le persone, le squadre e le città della sua vita non esistono.</p>
+<h2>Cosa fa</h2>
+<ul class="fa">
+<li><b>Il reel della week</b>I risultati che contano, in trenta secondi.</li>
+<li><b>I numeri che sorprendono</b>Record, serie, curiosità che non trovi nei riassunti.</li>
+<li><b>Le leggende</b>Le grandi storie del football raccontate con i dati.</li>
+</ul>
+<h2>In cosa crede</h2>
+<p class="citaz">«Il talento si allena,<br><span>come il fisico.»</span></p>
+<p>Studia prima di parlare, rispetta avversari e arbitri, non urla e non esagera: lascia parlare i numeri. Non fa
+testimonianze e non promuove prodotti per dimagrire né integratori.</p>
+<h2>Perché un conduttore virtuale</h2>
+<p>PureStats è un progetto piccolo e indipendente. Charlie ci permette di raccontare i numeri in video ogni settimana
+senza uno studio televisivo. Non lo facciamo passare per una persona vera: lo diciamo in ogni video, in ogni
+descrizione e in questa pagina, come chiedono le regole europee sui contenuti creati con l'intelligenza artificiale.
+I copioni partono dai dati del sito e vengono controllati prima di ogni pubblicazione.</p>
+{('<h2>Gli ultimi reel</h2>' + righe) if righe else ''}
+<h2>Dove vederlo</h2>
+<div class="dove"><a href="https://www.instagram.com/purestats1/" rel="noopener">Instagram</a><a
+href="https://www.facebook.com/purestats" rel="noopener">Facebook</a><a href="https://t.me/purestats1" rel="noopener">Telegram</a></div>
+<p class="nota">Immagini di Charlie create con AI · copioni e dati di PureStats.</p>
+</div></article>"""
+    ld = ld_pagina(base, percorso, "WebPage", titolo, desc, primaryImageOfPage=base + "charlie/ritratto.jpg")
+    return percorso, pagina(base, percorso, titolo, desc, corpo, ld, immagine=base + "charlie/anteprima.jpg",
+                            tipo_og="website", apri="")
 
 
 def con_data(percorso, testo, oggi):
@@ -951,7 +1051,7 @@ def metti_data(testo, data):
 
 def pagine_nuove(base, indice, racconti, nomi):
     """Tutte le pagine nuove come lista (percorso, testo con segnaposto della data)."""
-    pagine = [pagina_archivio(base, indice, racconti, nomi), pagina_chi_siamo(base)]
+    pagine = [pagina_archivio(base, indice, racconti, nomi), pagina_chi_siamo(base), pagina_charlie(base)]
     try:
         n = DatiNFL(indice)
     except (FileNotFoundError, json.JSONDecodeError) as err:
@@ -1037,7 +1137,7 @@ def main():
             if os.path.isdir(dest):
                 shutil.rmtree(dest)
             shutil.move(os.path.join(tmp, cartella), dest)
-        for nome in ("sitemap.xml", "robots.txt", "404.html", "archivio.html", "chi-siamo.html"):
+        for nome in ("sitemap.xml", "robots.txt", "404.html", "archivio.html", "chi-siamo.html", "charlie.html"):
             shutil.move(os.path.join(tmp, nome), os.path.join(DOCS, nome))
         cambiate = sum(1 for _, d in url_sitemap[1:] if d == oggi)
         print(f"Pagine statiche: {len(url_sitemap) - 1} ({len(indice)} articoli in indice, {len(racconti)} racconti, "

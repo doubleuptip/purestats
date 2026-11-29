@@ -145,9 +145,29 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   AI», sottotitolo nei video, etichetta AI delle piattaforme): AI Act art. 50 dal 2/8/2026, linee guida AGCOM (influencer anche
   tramite personaggi virtuali, #adv). Scheda completa (storia, aspetto e prompt, abbigliamento, voce, valori, format, primo
   copione): https://claude.ai/artifact/7DSyf65yyW5wEEk9THmG1o . Carlo «Charlie» Ardenzi, 31 anni, ex ricevitore, conduttore
-  (mai «giornalista»); bianco, capelli neri, occhi celesti, fisico allenato, pelle naturale non ritoccata; voce da narratore.
-- Video con Higgsfield (li genera Valerio; piano Starter per la prova, Plus per un reel al giorno): reel misti, volto che
-  parla solo nel gancio di 5-6 s, poi voce sopra le grafiche PureStats con sottotitoli impressi (circa 20-25 crediti a reel).
+  (mai «giornalista»); bianco, capelli neri, occhi celesti, fisico allenato, pelle naturale non ritoccata. Volto scelto il
+  29/11 (n. 3 delle prove Gemini: sfumatura corta, barba scura, cicatrice sul sopracciglio DESTRO): ogni immagine nuova si
+  fa su Gemini allegando quel volto («same man as in the reference image»).
+- Strumenti (29/11/2026, al posto di Higgsfield): immagini con Gemini; voce con ElevenLabs, voce sua creata con Voice Design
+  («Uomo medio da podcast», tono da podcast sportivo, usata senza abbassarla; il piano gratuito NON permette uso commerciale e
+  chiede l'attribuzione: per pubblicare serve Starter); gancio parlato con Hedra via API (develop, portafoglio prepagato in
+  dollari, 20 USD caricati il 29/11; Hedra Avatar 9:16 1080p = 6,25 centesimi al secondo, circa 37 centesimi a gancio; si paga
+  alla generazione, anche l'anteprima). Partendo da una foto 3:4 Hedra ignora il 9:16: la foto di partenza va fatta già
+  verticale (studio podcast, microfono di lato, spazio sopra la testa).
+- Reel = gancio Hedra 5-6 s + voce sopra le grafiche PureStats (stemmi, niente loghi) con sottotitoli impressi a 1-3 parole
+  e la scritta «Charlie è un conduttore virtuale · creato con AI». Prova del primo reel (Week 12, pubblicato a mano il
+  29/11 su Instagram e Facebook con etichetta AI): /home/claude/reel/charlie_reel.py, fuori dal repository finché non si
+  automatizza (copione dall'attività programmata, voce ElevenLabs API con i tempi delle parole, Hedra API, montaggio su
+  GitHub, proposta su Telegram con i bottoni come gli altri post).
+- Sul sito (29/11/2026, scelta di Valerio): pagina statica `docs/charlie.html` (pagine_statiche.pagina_charlie: foto,
+  «Trasparenza», storia dichiarata immaginaria, cosa fa, valori, perché un conduttore virtuale, ultimi reel, social), riquadro
+  «Il reel della week · con Charlie» nella Home NFL e College (`charlieH`, prima di «Segui PureStats»), paragrafo in Chi siamo.
+  Dati in `docs/charlie/charlie.json` (reel dal più recente: id, data, occhiello, titolo, copertina in charlie/reel/, url del
+  post Instagram); foto in docs/charlie/ (ritratto 4:5, quadrato, campo, anteprima dei link 1200×630). Un reel nuovo = una
+  voce in charlie.json + la copertina: pagine-statiche.yml rifà la pagina da solo.
+- Filtri delle pagine pubbliche (29/11/2026): «Charlie» da solo è permesso (è il conduttore pubblico, e ci sono giocatori
+  veri che si chiamano Charlie); VIETATE e VIETATE_NUOVE fermano solo i nomi dello strumento privato («Charlie Quote»,
+  charlie_bot e simili, td_charlie, difesa_charlie).
 - Mai: scommesse, quote, Charlie Quote; prodotti per dimagrire o integratori; testimonianze («io lo uso», risultati
   personali); loghi NFL/universitari; persone, squadre o città reali nella sua storia. Sponsor ammessi: abbigliamento,
   attrezzatura, palestre, libri, prodotti PureStats, sempre #adv. Il 21/11 Valerio aveva detto «mai affiliazioni» per il

@@ -87,7 +87,7 @@ jobs:
           [ -f docs/home_nfl.json ] && git add docs/home_nfl.json
           [ -f docs/duelli_nfl.dat ] && git add docs/duelli_nfl.dat
           git add docs/stats/nfl_*.json docs/stats/indice_nfl.json 2>/dev/null || true
-          git add -A docs/nfl docs/a docs/l docs/archivio.html docs/chi-siamo.html docs/sitemap.xml docs/robots.txt docs/404.html 2>/dev/null || true
+          git add -A docs/nfl docs/a docs/l docs/archivio.html docs/chi-siamo.html docs/charlie.html docs/sitemap.xml docs/robots.txt docs/404.html 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Nessuna variazione."
             exit 0
