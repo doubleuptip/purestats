@@ -38,6 +38,9 @@ TEMI = {
     "Aurelion Tempest": {"b1": "#E0A27A", "b2": "#9C5A34", "b3": "#F1C29C", "b4": "#8A4B2A", "linea": "#C98A62",
                          "acc": "#E7B18C", "f1": "#1E5560", "f2": "#0E2F38", "f3": "#081A20",
                          "sotto": "#9FD3DA", "luce": "#5EE6E0", "chip": "#163E47", "chipt": "#BFE7EA"},
+    "Nuova Kemet Monoliths": {"b1": "#E8D3A0", "b2": "#8E7646", "b3": "#F3E4BC", "b4": "#6E5A32", "linea": "#C9AE72",
+                              "acc": "#E3C98F", "f1": "#34303E", "f2": "#1C1B22", "f3": "#0D0C11",
+                              "sotto": "#D8CBA8", "luce": "#F2D27A", "chip": "#2A2730", "chipt": "#EADDB8"},
 }
 
 
