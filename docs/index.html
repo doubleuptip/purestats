@@ -3805,13 +3805,14 @@ const SOCIAL=[["ig","Instagram","https://www.instagram.com/purestats1/","Carte 2
   ["fb","Facebook","https://www.facebook.com/purestats","Anteprime, cronache e guida TV"],
   ["tg","Telegram","https://t.me/purestats1","Avvisi: guida TV, meteo, articoli"]];
 const SOC_ICO={ig:`<svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>`,fb:`<svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/></svg>`,tg:`<svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/></svg>`};
-/* Charlie Ardenzi, conduttore virtuale dei reel (29/11/2026): ultimo reel da charlie/charlie.json, sempre dichiarato AI */
+/* Charlie Ardenzi, conduttore virtuale (29/11/2026): ultimo video da charlie/charlie.json, sempre dichiarato AI.
+   30/11/2026 (Valerio): il riquadro si chiama «Il video della week» (lunedì riepilogo, giovedì presentazione) */
 function charlieH(){
   const r=((CHARLIE_D||{}).reel||[])[0]; if(!r||!r.url) return "";
-  return `<section class="chb" aria-label="Il reel della week con Charlie"><a class="cop" href="${esc(r.url)}" target="_blank" rel="noopener"
-    aria-label="Guarda il reel su Instagram"><img src="${esc(r.copertina||"charlie/quadrato.jpg")}" alt="" loading="lazy"><span><i>▶</i></span></a>
-    <div><div class="occ">Il reel della week · con Charlie</div><h3>${esc(r.titolo)}</h3>
-    <p>Ogni settimana Charlie racconta i numeri del football in trenta secondi.</p>
+  return `<section class="chb" aria-label="Il video della week con Charlie"><a class="cop" href="${esc(r.url)}" target="_blank" rel="noopener"
+    aria-label="Guarda il video su Instagram"><img src="${esc(r.copertina||"charlie/quadrato.jpg")}" alt="" loading="lazy"><span><i>▶</i></span></a>
+    <div><div class="occ">Il video della week · con Charlie</div><h3>${esc(r.titolo)}</h3>
+    <p>Il lunedì il riepilogo della week, il giovedì la presentazione della prossima: il football raccontato da Charlie.</p>
     <div class="az"><a class="pieno" href="${esc(r.url)}" target="_blank" rel="noopener">▶ Guarda su Instagram</a><a class="testo" href="charlie.html">Chi è Charlie →</a></div>
     <span class="ai">Conduttore virtuale · creato con AI</span></div></section>`;
 }

@@ -998,7 +998,7 @@ studiato statistica e ha scoperto che ogni partita nasconde una storia che i dat
 <p class="nota">È una storia immaginaria: le persone, le squadre e le città della sua vita non esistono.</p>
 <h2>Cosa fa</h2>
 <ul class="fa">
-<li><b>Il reel della week</b>I risultati che contano, in trenta secondi.</li>
+<li><b>Il video della week</b>Il lunedì il riepilogo della week appena giocata, il giovedì la presentazione della prossima.</li>
 <li><b>I numeri che sorprendono</b>Record, serie, curiosità che non trovi nei riassunti.</li>
 <li><b>Le leggende</b>Le grandi storie del football raccontate con i dati.</li>
 </ul>
@@ -1011,7 +1011,7 @@ testimonianze e non promuove prodotti per dimagrire né integratori.</p>
 senza uno studio televisivo. Non lo facciamo passare per una persona vera: lo diciamo in ogni video, in ogni
 descrizione e in questa pagina, come chiedono le regole europee sui contenuti creati con l'intelligenza artificiale.
 I copioni partono dai dati del sito e vengono controllati prima di ogni pubblicazione.</p>
-{('<h2>Gli ultimi reel</h2>' + righe) if righe else ''}
+{('<h2>Gli ultimi video</h2>' + righe) if righe else ''}
 <h2>Dove vederlo</h2>
 <div class="dove"><a href="https://www.instagram.com/purestats1/" rel="noopener">Instagram</a><a
 href="https://www.facebook.com/purestats" rel="noopener">Facebook</a><a href="https://t.me/purestats1" rel="noopener">Telegram</a></div>
