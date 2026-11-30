@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Seattle Seahawks",
   "vantaggio": 1.5,
-  "totale": 41.5,
+  "totale": 40.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -485,5 +485,358 @@
  "colori": {
   "ospite": "#002244",
   "casa": "#AA0000"
+ },
+ "partitaGiocata": {
+  "risultato": "Seattle Seahawks 17 - San Francisco 49ers 20",
+  "puntiOspite": 17,
+  "puntiCasa": 20,
+  "vincitore": "San Francisco 49ers",
+  "scarto": 3,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 0,
+    "casa": 3
+   },
+   {
+    "quarto": "2°",
+    "ospite": 17,
+    "casa": 0
+   },
+   {
+    "quarto": "3°",
+    "ospite": 0,
+    "casa": 7
+   },
+   {
+    "quarto": "4°",
+    "ospite": 0,
+    "casa": 10
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "10:44",
+    "squadra": "San Francisco 49ers",
+    "tipo": "field goal",
+    "azione": "Pineiro: field goal da 38 yard riuscito",
+    "chi": [
+     "Pineiro"
+    ],
+    "giocatori": [
+     "Eddy Pineiro"
+    ],
+    "punteggioDopo": "Seattle Seahawks 0 - San Francisco 49ers 3"
+   },
+   {
+    "quarto": "2",
+    "tempo": "13:16",
+    "squadra": "Seattle Seahawks",
+    "tipo": "touchdown",
+    "azione": "Darnold lancia corto a sinistra per Kupp, 7 yard: touchdown",
+    "chi": [
+     "Darnold",
+     "Kupp"
+    ],
+    "giocatori": [
+     "Sam Darnold",
+     "Cooper Kupp"
+    ],
+    "punteggioDopo": "Seattle Seahawks 7 - San Francisco 49ers 3"
+   },
+   {
+    "quarto": "2",
+    "tempo": "04:29",
+    "squadra": "Seattle Seahawks",
+    "tipo": "touchdown",
+    "azione": "Darnold lancia lungo a destra per Smith-Njigba, 56 yard: touchdown",
+    "chi": [
+     "Darnold",
+     "Smith-Njigba"
+    ],
+    "giocatori": [
+     "Sam Darnold",
+     "Jaxon Smith-Njigba"
+    ],
+    "punteggioDopo": "Seattle Seahawks 14 - San Francisco 49ers 3"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:02",
+    "squadra": "Seattle Seahawks",
+    "tipo": "field goal",
+    "azione": "Myers: field goal da 43 yard riuscito",
+    "chi": [
+     "Myers"
+    ],
+    "giocatori": [
+     "Jason Myers"
+    ],
+    "punteggioDopo": "Seattle Seahawks 17 - San Francisco 49ers 3"
+   },
+   {
+    "quarto": "3",
+    "tempo": "00:58",
+    "squadra": "San Francisco 49ers",
+    "tipo": "touchdown",
+    "azione": "Jones lancia lungo al centro per Kittle, 18 yard: touchdown",
+    "chi": [
+     "Jones",
+     "Kittle"
+    ],
+    "giocatori": [
+     "Mac Jones",
+     "George Kittle"
+    ],
+    "punteggioDopo": "Seattle Seahawks 17 - San Francisco 49ers 10"
+   },
+   {
+    "quarto": "4",
+    "tempo": "12:06",
+    "squadra": "San Francisco 49ers",
+    "tipo": "touchdown",
+    "azione": "Jones lancia corto a destra per McCaffrey, 9 yard: touchdown",
+    "chi": [
+     "Jones",
+     "McCaffrey"
+    ],
+    "giocatori": [
+     "Mac Jones",
+     "Christian McCaffrey"
+    ],
+    "punteggioDopo": "Seattle Seahawks 17 - San Francisco 49ers 17"
+   },
+   {
+    "quarto": "4",
+    "tempo": "03:08",
+    "squadra": "San Francisco 49ers",
+    "tipo": "field goal",
+    "azione": "Pineiro: field goal da 22 yard riuscito",
+    "chi": [
+     "Pineiro"
+    ],
+    "giocatori": [
+     "Eddy Pineiro"
+    ],
+    "punteggioDopo": "Seattle Seahawks 17 - San Francisco 49ers 20"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "07:41",
+    "squadra": "Seattle Seahawks",
+    "azione": "Darnold subisce un sack, -11 yard (perdita)",
+    "chi": [
+     "Darnold"
+    ],
+    "giocatori": [
+     "Sam Darnold",
+     "C.J. West"
+    ],
+    "probabilitaVittoria": "San Francisco 49ers da 28% a 36%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "04:29",
+    "squadra": "Seattle Seahawks",
+    "azione": "Darnold lancia lungo a destra per Smith-Njigba, 56 yard: touchdown",
+    "chi": [
+     "Darnold",
+     "Smith-Njigba"
+    ],
+    "giocatori": [
+     "Sam Darnold",
+     "Jaxon Smith-Njigba"
+    ],
+    "probabilitaVittoria": "San Francisco 49ers da 28% a 16%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "00:58",
+    "squadra": "San Francisco 49ers",
+    "azione": "Jones lancia lungo al centro per Kittle, 18 yard: touchdown",
+    "chi": [
+     "Jones",
+     "Kittle"
+    ],
+    "giocatori": [
+     "Mac Jones",
+     "George Kittle"
+    ],
+    "probabilitaVittoria": "San Francisco 49ers da 10% a 17%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "14:35",
+    "squadra": "Seattle Seahawks",
+    "azione": "Darnold intercettato da Stout",
+    "chi": [
+     "Darnold",
+     "Stout"
+    ],
+    "giocatori": [
+     "Sam Darnold",
+     "Jaxon Smith-Njigba",
+     "Upton Stout"
+    ],
+    "probabilitaVittoria": "San Francisco 49ers da 17% a 32%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "06:20",
+    "squadra": "San Francisco 49ers",
+    "azione": "Jones lancia lungo a sinistra per Evans, 30 yard",
+    "chi": [
+     "Jones",
+     "Evans"
+    ],
+    "giocatori": [
+     "Mac Jones",
+     "Mike Evans"
+    ],
+    "probabilitaVittoria": "San Francisco 49ers da 54% a 69%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 256,
+    "yardLancio": 211,
+    "yardCorsa": 111,
+    "azioni": 61,
+    "primiDown": 16,
+    "terziDown": "6/14",
+    "quartiDown": "0/1",
+    "palle perse": 2,
+    "sackSubiti": 9,
+    "penalita": 10,
+    "possesso": "30:40"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 319,
+    "yardLancio": 225,
+    "yardCorsa": 102,
+    "azioni": 62,
+    "primiDown": 17,
+    "terziDown": "6/14",
+    "quartiDown": "0/0",
+    "palle perse": 1,
+    "sackSubiti": 1,
+    "penalita": 7,
+    "possesso": "29:20"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Sam Darnold",
+     "completiTentati": "19/27",
+     "yardLanciate": 211,
+     "tdLancio": 2,
+     "intercettiSubiti": 2,
+     "sackSubiti": 9,
+     "yardCorsa": 26
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Zach Charbonnet",
+     "posizione": "RB",
+     "corse": 15,
+     "yardCorsa": 58,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jaxon Smith-Njigba",
+     "posizione": "WR",
+     "ricezioni": 7,
+     "bersagli": 8,
+     "yardRicevute": 138,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Cooper Kupp",
+     "posizione": "WR",
+     "ricezioni": 4,
+     "bersagli": 5,
+     "yardRicevute": 38,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Josh Jobe",
+     "posizione": "CB",
+     "placcaggi": 6,
+     "sack": 0.0,
+     "intercetti": 1,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Mac Jones",
+     "completiTentati": "18/35",
+     "yardLanciate": 225,
+     "tdLancio": 2,
+     "intercettiSubiti": 1,
+     "sackSubiti": 1,
+     "yardCorsa": 18
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Christian McCaffrey",
+     "posizione": "RB",
+     "corse": 13,
+     "yardCorsa": 55,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Deebo Samuel Sr.",
+     "posizione": "WR",
+     "ricezioni": 6,
+     "bersagli": 8,
+     "yardRicevute": 87,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "George Kittle",
+     "posizione": "TE",
+     "ricezioni": 2,
+     "bersagli": 8,
+     "yardRicevute": 55,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Osa Odighizuwa",
+     "posizione": "DT",
+     "placcaggi": 4,
+     "sack": 2.5,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Seattle Seahawks favoriti di 1,5: hanno perso",
+   "totale": "37 punti in tutto contro un totale di 40,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "6-5",
+   "padroniDiCasa": "10-1"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": "4 vittorie di fila"
+  },
+  "video": "aVuLEYcBGtQ"
  }
 }
