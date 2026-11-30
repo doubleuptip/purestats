@@ -149,8 +149,8 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   29/11 (n. 3 delle prove Gemini: sfumatura corta, barba scura, cicatrice sul sopracciglio DESTRO): ogni immagine nuova si
   fa su Gemini allegando quel volto («same man as in the reference image»).
 - Strumenti (29/11/2026, al posto di Higgsfield): immagini con Gemini; voce con ElevenLabs, voce sua creata con Voice Design
-  («Uomo medio da podcast», tono da podcast sportivo, usata senza abbassarla; il piano gratuito NON permette uso commerciale e
-  chiede l'attribuzione: per pubblicare serve Starter); gancio parlato con Hedra via API (develop, portafoglio prepagato in
+  («Uomo medio da podcast», tono da podcast sportivo, usata senza abbassarla; piano a pagamento dal 30/11/2026: uso
+  commerciale e API; l'audio fatto prima col piano gratuito resta da attribuire a ElevenLabs); gancio parlato con Hedra via API (develop, portafoglio prepagato in
   dollari, 20 USD caricati il 29/11; Hedra Avatar 9:16 1080p = 6,25 centesimi al secondo, circa 37 centesimi a gancio; si paga
   alla generazione, anche l'anteprima). Partendo da una foto 3:4 Hedra ignora il 9:16: la foto di partenza va fatta già
   verticale (studio podcast, microfono di lato, spazio sopra la testa).
@@ -573,6 +573,16 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   CollegeFootballData, Wikimedia, calcoli nostri). Quando si sposta il college pubblico da ESPN, ESPN continua ad
   alimentare la parte cifrata e il bot.
 - Matchup usa anche lui gli stemmi PureStats (Valerio: «lascia così»).
+
+## Strumenti a pagamento per i contenuti (dal 30/11/2026, regola di Valerio)
+
+- Da oggi Valerio paga **ElevenLabs** (voce, uso commerciale e API), **Gemini** (immagini) e **Hedra** (video che parlano,
+  portafoglio API prepagato: 20 USD il 29/11, Hedra Avatar 1080p circa 6,25 centesimi al secondo). Ogni progetto deve
+  tenerne conto: usarli dove servono (voce, immagini e video dei contenuti, Charlie, carte 2187) invece di ripiegare su
+  strumenti gratuiti peggiori, e contare per iscritto il consumo (caratteri ElevenLabs, secondi Hedra, immagini Gemini)
+  rispetto ai crediti del piano prima di automatizzare o lanciare lavori in serie, come per le fonti a credito.
+- Le chiavi API (ElevenLabs, Hedra) solo nei secret di GitHub o nel config.toml del server, mai in chat o nei log.
+- La regola «nessuna fonte a pagamento» qui sotto resta per le FONTI DEI DATI: questi sono strumenti per creare contenuti.
 
 ## Fonti a credito (chiamate limitate)
 
