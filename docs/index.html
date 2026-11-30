@@ -1185,6 +1185,35 @@
     html body.fb .testata .logo span{font-size:22px} html body.fb .testata .logo-simbolo{height:26px}
   }
   .altro-velo{display:none}
+  /* PC (30/11/2026, Valerio: «2187» finiva sopra «Esci» stringendo la finestra): il menu non esce mai dal suo spazio.
+     adattaMenu() sposta le ultime voci che non ci stanno in «Altro ▾», una tendina sotto il bottone; «Esci» resta solo
+     icona sotto i 1180 px e le icone social passano nella tendina sotto i 1060 px. */
+  @media (min-width:900px){
+    html body.fb .testata nav.t-menu{overflow:hidden}
+    html body.fb .testata nav.t-menu button[data-fuori]{display:none!important}
+    html body.fb .testata #n-altro.piu-pc{display:inline-flex!important}
+    html body.fb .testata #n-altro.piu-pc::after{content:"";width:6px;height:6px;margin:-3px 0 0 2px;border:solid currentColor;
+      border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+    .altro-velo{display:block;position:fixed;inset:0;z-index:70;background:transparent}
+    .altro-velo[hidden]{display:none}
+    .altro-pannello{position:absolute;top:var(--piu-top,60px);left:var(--piu-left,auto);min-width:230px;max-width:calc(100vw - 24px);
+      background:var(--fb-card);color:var(--fb-text);border:1px solid var(--fb-border);border-radius:12px;padding:6px;
+      box-shadow:0 14px 34px rgba(0,0,0,.28)}
+    .altro-maniglia{display:none}
+    .altro-lista{display:flex;flex-direction:column;gap:2px}
+    .altro-lista button{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:8px;
+      background:transparent;color:var(--fb-text);font:600 14px var(--f-testo);text-align:left;cursor:pointer;white-space:nowrap}
+    .altro-lista button:hover,.altro-lista button:focus-visible{background:var(--fb-pill);outline:none}
+    .altro-lista button.on{color:var(--fb-acc)}
+    .altro-lista .n-ico{display:block;width:20px;height:20px}
+    .altro-soc{display:none;margin:8px 6px 4px;padding-top:10px}
+    .altro-soc a{padding:10px 4px;font-size:12px}
+  }
+  @media (min-width:900px){
+    .t-barra.stretta-1{gap:12px} .t-barra.stretta-1 nav.t-menu button{padding:0 7px!important;font-size:13.5px!important}
+    .t-barra.stretta-1 #n-esci span{display:none} .t-barra.stretta-1 #n-esci .n-ico{display:block;width:21px;height:21px}
+    .t-barra.stretta-2 .t-socs{display:none} body.socs-in-altro .altro-soc{display:block}
+  }
 
   /* ---- telefono: «C · menu fisso in basso» ---- */
   @media (max-width:899.98px){
@@ -1736,11 +1765,50 @@ function aggiornaMenu(soloFootball){
   // week della striscia in alto (solo telefono)
   const w = document.getElementById("t-week");
   if(w){ let t = ""; try{ if(soloFootball){ const wk = weekCorrente(D); if(wk && wk.settimana) t = "Week " + wk.settimana; } }catch(e){} w.textContent = t; }
+  adattaMenu();
 }
+/* PC: se le voci non stanno nella barra, le ultime passano in «Altro ▾» (mai sovrapposte a Matchup/Esci/social).
+   Si ricalcola a ogni cambio di larghezza della barra e quando i caratteri sono caricati. */
+const PC_MENU = matchMedia("(min-width:900px)");
+function adattaMenu(){
+  const nav = document.getElementById("t-menu"), piu = document.getElementById("n-altro");
+  if(!nav || !piu) return;
+  const voci = [...nav.querySelectorAll("button")].filter(b => b.id !== "n-altro");
+  const barra = nav.parentElement;
+  voci.forEach(b => b.removeAttribute("data-fuori"));
+  piu.classList.remove("piu-pc");
+  barra.classList.remove("stretta-1", "stretta-2");
+  document.body.classList.remove("socs-in-altro");
+  if(!PC_MENU.matches){ if(!document.getElementById("altroVelo").hidden && piu.dataset.modo === "pc") chiudiAltro(); return; }
+  const visibili = voci.filter(b => b.style.display !== "none");
+  const trabocca = () => nav.scrollWidth > nav.clientWidth + 1;
+  // a gradini, prima di togliere voci: 1) voci più fitte ed «Esci» solo icona  2) social nella tendina «Altro»
+  if(trabocca()) barra.classList.add("stretta-1");
+  if(trabocca()){ barra.classList.add("stretta-2"); document.body.classList.add("socs-in-altro"); }
+  if(trabocca()){
+    piu.classList.add("piu-pc");
+    for(let i = visibili.length - 1; i > 0 && trabocca(); i--) visibili[i].setAttribute("data-fuori", "1");
+  }
+  const fuoriAttivo = visibili.some(b => b.hasAttribute("data-fuori") && b.classList.contains("on"));
+  piu.classList.toggle("on", fuoriAttivo);
+  piu.setAttribute("aria-label", piu.classList.contains("piu-pc") ? "Altre sezioni" : "Altro");
+}
+let ATTESA_MENU = 0;
+function adattaMenuPresto(){ cancelAnimationFrame(ATTESA_MENU); ATTESA_MENU = requestAnimationFrame(adattaMenu); }
+if(window.ResizeObserver) new ResizeObserver(adattaMenuPresto).observe(document.querySelector(".t-barra"));
+else addEventListener("resize", adattaMenuPresto);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(adattaMenuPresto);
 let ALTRO_STORIA = false, ALTRO_DOPO = null;
 function apriAltro(){
   const velo = document.getElementById("altroVelo"), lista = document.getElementById("altroLista");
-  lista.innerHTML = MENU_ALTRO.map(id => document.getElementById(id)).filter(b => b && b.hasAttribute("data-altro"))
+  const pc = PC_MENU.matches, piu = document.getElementById("n-altro");
+  piu.dataset.modo = pc ? "pc" : "tel";
+  if(pc){
+    const r = piu.getBoundingClientRect(), pann = velo.querySelector(".altro-pannello");
+    pann.style.setProperty("--piu-top", Math.round(r.bottom + 6) + "px");
+    pann.style.setProperty("--piu-left", Math.round(Math.max(12, Math.min(r.left, innerWidth - 242))) + "px");
+  }
+  lista.innerHTML = MENU_ALTRO.map(id => document.getElementById(id)).filter(b => b && (pc ? b.hasAttribute("data-fuori") : b.hasAttribute("data-altro")))
     .map(b => `<button type="button" class="${b.classList.contains("on")?"on":""}"${b.classList.contains("on")?' aria-current="page"':""} onclick="sceltaAltro('${b.id}')">${b.querySelector("svg").outerHTML}<span>${esc(b.querySelector("span").textContent)}</span></button>`).join("");
   velo.hidden = false;
   requestAnimationFrame(() => velo.classList.add("aperto"));
