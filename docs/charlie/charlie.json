@@ -1,14 +1,24 @@
 {
-  "nota": "Charlie Ardenzi, conduttore virtuale di PureStats (personaggio creato con AI). Reel dal più recente: copertina in charlie/reel/, url = post su Instagram. Letto da index.html (riquadro della Home) e da pagine_statiche.py (charlie.html).",
+  "nota": "Charlie Ardenzi, conduttore virtuale di PureStats (personaggio creato con AI). Contenuti dal più recente (campo «tipo»: Play of the Week, Il video della week, Reel): copertina in charlie/reel/, url = post su Instagram. Letto da index.html (riquadro della Home) e da pagine_statiche.py (charlie.html).",
   "instagram": "https://www.instagram.com/purestats1/",
   "reel": [
+    {
+      "id": "2026-w12-potw",
+      "tipo": "Play of the Week",
+      "data": "2026-12-01",
+      "occhiello": "Play of the Week · Week 12",
+      "titolo": "Milton per Lemon, il touchdown del Ringraziamento",
+      "copertina": "charlie/reel/2026-w12-potw.jpg",
+      "url": "https://www.instagram.com/reel/DgZp0jnAo3x/"
+    },
     {
       "id": "2026-w12-video",
       "data": "2026-11-30",
       "occhiello": "Week 12 · Il video",
       "titolo": "Tre partite decise negli ultimi secondi",
       "copertina": "charlie/reel/2026-w12-video.jpg",
-      "url": "https://www.instagram.com/reel/DgXaZz3u1E6/"
+      "url": "https://www.instagram.com/reel/DgXaZz3u1E6/",
+      "tipo": "Il video della week"
     },
     {
       "id": "2026-w12",
@@ -16,7 +26,8 @@
       "occhiello": "Week 12",
       "titolo": "39 punti in trasferta. Due volte. Nello stesso giorno.",
       "copertina": "charlie/reel/2026-w12.jpg",
-      "url": "https://www.instagram.com/reel/DgViv80OJvE/"
+      "url": "https://www.instagram.com/reel/DgViv80OJvE/",
+      "tipo": "Reel"
     }
   ]
 }
