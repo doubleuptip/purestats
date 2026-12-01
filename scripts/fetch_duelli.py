@@ -633,8 +633,9 @@ def applica_inattivi(sc: dict, quote_nome: dict | None = None) -> None:
             continue
         completo = fonte == "ufficiale" and len(elenco) >= IU.ELENCO_COMPLETO
         inatt = {IU.chiave_nome(n): ruolo for n, ruolo in elenco}
-        etichetta = ("Inattivo (elenco ufficiale della squadra)" if fonte == "ufficiale"
-                     else "Inattivo secondo ESPN (non confermato)")
+        da_immagine = fonte == "ufficiale" and (uff.get(lato) or {}).get("fonte") == "immagine"
+        etichetta = ("Inattivo (elenco ufficiale della squadra" + (", letto da immagine)" if da_immagine else ")")
+                     if fonte == "ufficiale" else "Inattivo secondo ESPN (non confermato)")
         a = sc.get(chiave) or {"n": 0, "nuovi": 0, "impatto": 0.0, "rango": None, "giocatori": [], "altri": 0}
         visti = set()
         for x in a.get("giocatori") or []:
@@ -667,6 +668,7 @@ def applica_inattivi(sc: dict, quote_nome: dict | None = None) -> None:
         a["giocatori"].sort(key=lambda g: (g.get("stato") == "ATTIVO", -(g.get("peso") or 0)))
         a["listaDelGiorno"] = (uff.get(lato) or {}).get("ora") or lista.get("ora")
         a["fonteInattivi"] = fonte
+        a["daImmagine"] = da_immagine
         a["elencoCompleto"] = completo
         sc[chiave] = a
 

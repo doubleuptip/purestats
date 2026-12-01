@@ -75,10 +75,12 @@ jobs:
         continue-on-error: true
         env:
           DUELLI_PASSWORD: ${{ secrets.DUELLI_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}     # inattivi pubblicati come immagine (inattivi_ufficiali.py)
         run: python scripts/aggiorna_contesto.py nfl
       - name: Committa
         env:
           DUELLI_PASSWORD: ${{ secrets.DUELLI_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

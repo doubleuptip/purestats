@@ -58,6 +58,7 @@ jobs:
         env:
           DUELLI_PASSWORD: ${{ secrets.DUELLI_PASSWORD }}
           CHARLIE_BOT: ${{ secrets.CHARLIE_BOT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}     # inattivi pubblicati come immagine (inattivi_ufficiali.py)
         run: python scripts/fetch_duelli.py nfl
 
       - name: Home (corsa ai playoff, ranking, il meglio della week, accadde oggi)

@@ -490,7 +490,7 @@ function bloccoAssenze(g, T){
       if (!a || !a.fonteInattivi) continue;
       const ora = a.listaDelGiorno ? ` delle ${esc(String(a.listaDelGiorno).slice(11, 16))} UTC` : "";
       parti.push(a.fonteInattivi === "ufficiale"
-        ? `${esc(sq)}: ⛔ elenco ufficiale della squadra${ora}${a.elencoCompleto ? " · ✅ = non è tra gli inattivi" : " · elenco forse incompleto, nessuna conferma su chi gioca"}`
+        ? `${esc(sq)}: ⛔ elenco ufficiale della squadra${a.daImmagine ? " (letto da immagine)" : ""}${ora}${a.elencoCompleto ? " · ✅ = non è tra gli inattivi" : " · elenco forse incompleto, nessuna conferma su chi gioca"}`
         : `${esc(sq)}: ⛔ secondo ESPN${ora}, non confermato · nessuna conferma su chi gioca`);
     }
     return parti.map(p => `<span>${p}</span>`).join("");

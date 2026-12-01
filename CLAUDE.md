@@ -111,7 +111,10 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   `rosa_squadra`) solo da 90 minuti prima del via a 30 dopo, a ogni giro (letture più anticipate si buttano);
   `inattivi_ufficiali.ufficiali` cerca nell'RSS del sito ufficiale di ogni squadra l'articolo «inactives» delle
   ultime 5 ore (robots.txt rispettato) e legge le righe «ruolo Nome», riconosciute sul nome completo nella rosa ESPN
-  della partita (sc["inattiviUfficiali"]; gli elenchi solo in immagine qui non si leggono). `applica_inattivi`:
+  della partita (sc["inattiviUfficiali"]). Elenco solo in immagine: lo legge Gemini (secret GEMINI_API_KEY, piano
+  gratuito, modello flash-lite, al massimo 2 immagini per articolo e 20 per giro, ogni articolo provato una volta:
+  sc["inattiviProvati"]); vale solo se la lettura è sicura e TUTTI i nomi sono nelle rose, «letto da immagine».
+  Senza il secret le immagini non si leggono e resta ESPN come riserva. `applica_inattivi`:
   nell'elenco ufficiale → INATTIVO; elenco ufficiale completo (≥ 5 nomi) → chi era in dubbio/fuori e non c'è diventa
   ATTIVO «Gioca (non è tra gli inattivi ufficiali)»; senza elenco ufficiale ESPN vale solo come riserva per chi è
   segnato, «Inattivo secondo ESPN (non confermato)», e non rende mai ATTIVO nessuno; mai confronto sul solo cognome.
