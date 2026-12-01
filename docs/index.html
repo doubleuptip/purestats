@@ -2017,21 +2017,19 @@ function render(){
 
 function apriLegale(){ legaleAperto = !legaleAperto; render(); }
 
-/* Le fonti del calcio (quarto elemento true) compaiono solo con l'accesso privato (22/11/2026):
-   senza, la pagina pubblica non deve nominare il calcio. */
+/* Fonti di NFL e College (01/12/2026, Valerio): il calcio è privato e qui non si nomina più. */
 const FONTI = [
-  ["Premier League, Serie A, LaLiga, Ligue 1, Bundesliga, calendario",
-   "football-data.co.uk", "licenza PDDL (pubblico dominio)", true],
-  ["Designazioni arbitrali Serie A", "AIA e Lega Serie A", "inserite manualmente", true],
-  ["Designazioni arbitrali LaLiga", "RFEF — Comité Técnico de Árbitros", "pubblicazioni ufficiali", true],
-  ["Designazioni arbitrali Ligue 1", "LFP — ligue1.com", "pubblicazioni ufficiali", true],
-  ["Designazioni arbitrali Bundesliga", "DFB Datencenter", "pubblicazioni ufficiali", true],
-  ["Designazioni arbitrali Süper Lig", "Türkiye Futbol Federasyonu (tff.org)",
-   "consentito citando la fonte, uso non commerciale", true],
-  ["Statistiche arbitrali A-League", "Ultimate A-League", "usate con permesso, licenza CC BY", true],
-  ["NFL", "nflverse (github.com/nflverse)", "licenza CC BY 4.0"],
-  ["College Football", "ESPN (calendario, risultati, tabellini) e CollegeFootballData.com (SP+, loghi)", "API pubbliche"],
-  ["Leggende", "Wikipedia", "licenza CC BY-SA, voci citate in pagina"],
+  ["NFL: calendario, risultati, play-by-play, statistiche di squadre e giocatori, Giornata, ranking, Leggende dal 1999",
+   "nflverse (github.com/nflverse)", "licenza CC BY 4.0: si riutilizza citando nflverse"],
+  ["College Football: calendario, risultati, tabellini, classifiche e rating",
+   "ESPN e CollegeFootballData.com", "dati pubblici, citati come fonte"],
+  ["Leggende: carriere, record, premi e racconti", "Wikipedia",
+   "licenza CC BY-SA, voci citate in ogni pagina"],
+  ["Foto degli stadi", "Wikimedia Commons",
+   "licenze libere, autore e licenza indicati sotto ogni foto"],
+  ["Meteo delle partite", "National Weather Service (USA) e Open-Meteo.com",
+   "NWS pubblico dominio, Open-Meteo licenza CC BY 4.0"],
+  ["Partite NFL in TV in Italia", "DAZN Italia", "orari e partite incluse dalle pagine pubbliche di DAZN"],
 ];
 // il calcio è sbloccato solo se dopo l'avvio in LEGHE è rimasto almeno un campionato privato
 const calcioVisibile = () => LEGHE.some(l => l.privato);
@@ -2041,7 +2039,7 @@ const privato = () => calcioVisibile();
 function testoLegale(){
   return `<div class="pie-legale">
     <h4>DA DOVE ARRIVANO I DATI</h4>
-    <ul>${FONTI.filter(f=>!f[3] || calcioVisibile()).map(([cosa,chi,lic])=>
+    <ul>${FONTI.map(([cosa,chi,lic])=>
       `<li><b>${esc(chi)}</b> — ${esc(cosa)}<br>${esc(lic)}</li>`).join("")}</ul>
 
     <h4>COSA PUOI RIUTILIZZARE</h4>
@@ -2049,13 +2047,14 @@ function testoLegale(){
     provengono dalle fonti elencate sopra e restano soggetti alle loro
     licenze. Chi vuole riutilizzarli deve rispettare le condizioni di
     ciascuna fonte, non le nostre. In particolare i dati NFL di nflverse sono
-    CC BY 4.0: si possono riutilizzare citando nflverse${calcioVisibile()
-      ? ", e quelli A-League richiedono di citare Ultimate A-League" : ""}.
+    CC BY 4.0: si possono riutilizzare citando nflverse, i dati meteo di
+    Open-Meteo citando Open-Meteo.com, i testi di Wikipedia con licenza CC BY-SA.
 
     <h4>COSA È DI PURESTATS</h4>
     Sono opera nostra e non possono essere copiati senza consenso: il
-    codice del sito, la grafica e l'impianto dell'interfaccia, le medie
-    e gli indici che calcoliamo, e il modo in cui i dati sono organizzati
+    codice del sito, la grafica e l'impianto dell'interfaccia, gli stemmi
+    delle squadre, le medie, il ranking e gli indici che calcoliamo, gli
+    articoli, i racconti, le carte 2187 e i contenuti di Charlie, e il modo in cui i dati sono organizzati
     e presentati.
 
     <h4>SE RIPRENDI LE NOSTRE ELABORAZIONI</h4>
