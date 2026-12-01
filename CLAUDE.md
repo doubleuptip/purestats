@@ -519,6 +519,9 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   Hail Flutie 1984, The Play 1982, Kick Six 2013, Boise State al Fiesta Bowl 2007. Il collegamento diretto a un
   racconto dell'altro campionato cambia campionato da solo (`LEG_SEGUI`).
 - Un racconto nuovo ogni mercoledì (scelta di Valerio): attività programmata «PureStats: racconto delle Leggende».
+  Racconto preparato in anticipo (01/12/2026, Valerio: il reel di Charlie esce prima e si basa sul testo vero): file
+  `data/leggende/pronti/<id>.json` (il sito non lo legge); l'attività del mercoledì, se lo trova, lo ricontrolla, aggiunge
+  «pubblicato», lo mette in racconti.json e lo sposta in data/leggende/pubblicati/, senza scriverne un altro.
 - Copertine e grafici (21/11/2026, scelta di Valerio «A + E + F» tra sei proposte): ogni racconto ha una copertina
   (`legCopertina`: sfumatura nei due «colori», «grande» enorme in contorno, «LEGGENDE · Nº», anni in pastiglia, titolo
   su vetro smerigliato) usata in lista, in evidenza, in testa al racconto e nella Home; niente foto né maglie. Nel
