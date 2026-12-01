@@ -603,37 +603,42 @@ IN_DUBBIO = ("Q", "QUESTIONABLE", "D", "DOUBTFUL", "O", "OUT")
 
 
 def applica_inattivi(sc: dict, quote_nome: dict | None = None) -> None:
-    """Corregge le assenze con la lista del giorno (sc["inattivi"], da mercato.inattivi): chi era nel rapporto
-    infortuni e non è tra gli inattivi «gioca»; chi è tra gli inattivi è assenza confermata. Gli inattivi che
-    non erano nel rapporto si aggiungono solo se producono (quota > 0): gli altri sono riserve di giornata.
-    Le liste lunghe IR/PUP non cambiano: non giocano comunque."""
+    """Corregge le assenze con gli inattivi del giorno (01/12/2026, strada C scelta da Valerio: mai «gioca» dedotto).
+    Fonte 1, l'elenco ufficiale della squadra (sc["inattiviUfficiali"], inattivi_ufficiali.py): chi c'è è INATTIVO;
+    se l'elenco è completo (almeno 5 nomi), chi era in dubbio o fuori nel rapporto e non c'è diventa ATTIVO
+    («Gioca (non è tra gli inattivi ufficiali)»). Fonte 2, solo se l'elenco ufficiale manca: la lista ESPN della
+    partita (sc["inattivi"], letta da 90 minuti prima del via), solo per chi è segnato inattivo, «secondo ESPN, non
+    confermato»; ESPN non fa mai diventare ATTIVO nessuno. Confronto sul nome completo, mai sul solo cognome.
+    Gli inattivi che non erano nel rapporto si aggiungono solo se producono (quota > 0): gli altri sono riserve di
+    giornata. Le liste lunghe IR/PUP non cambiano: non giocano comunque.
+    Errore corretto: fino al 30/11 la lista ESPN si leggeva da 2 ore e mezza prima e chi non era ancora segnato
+    passava per «gioca» (TB-CAR: Dennis, inattivo, dato in campo in Charlie Quote e nel bot)."""
+    import inattivi_ufficiali as IU
     lista = sc.get("inattivi") or {}
+    uff = sc.get("inattiviUfficiali") or {}
     for lato, chiave in (("casa", "assenzeCasa"), ("ospite", "assenzeOspite")):
-        r = lista.get(lato)
-        if not r:
-            continue
-        def completi(voci):
-            out = []
-            for cognome, pid in voci:
+        ufficiale = (uff.get(lato) or {}).get("nomi") or []
+        if ufficiale:
+            fonte = "ufficiale"
+            elenco = [(nome, ruolo) for ruolo, nome in ufficiale]
+        else:
+            r = lista.get(lato) or {}
+            fonte = "espn"
+            elenco = []
+            for _cognome, pid in r.get("inattivi") or []:
                 nome, ruolo = info_espn(pid)
-                out.append((nome or cognome, ruolo, C.norm(cognome)))
-            return out
-        lista_in, lista_att = completi(r["inattivi"]), completi(r["attivi"])
-        inatt = {C.norm(n): ruolo for n, ruolo, _c in lista_in}
-        attivi = {C.norm(n) for n, _r, _c in lista_att}
-        cogn_in = {c for _n, _r, c in lista_in}
-        cogn_att = {c for _n, _r, c in lista_att}
+                if nome:                    # senza nome completo non si confronta (niente cognome da solo)
+                    elenco.append((nome, ruolo))
+        if not elenco:
+            continue
+        completo = fonte == "ufficiale" and len(elenco) >= IU.ELENCO_COMPLETO
+        inatt = {IU.chiave_nome(n): ruolo for n, ruolo in elenco}
+        etichetta = ("Inattivo (elenco ufficiale della squadra)" if fonte == "ufficiale"
+                     else "Inattivo secondo ESPN (non confermato)")
         a = sc.get(chiave) or {"n": 0, "nuovi": 0, "impatto": 0.0, "rango": None, "giocatori": [], "altri": 0}
         visti = set()
         for x in a.get("giocatori") or []:
-            n = C.norm(x.get("nome"))
-            # se il nome completo non si trova (giocatore non in players.csv) basta il cognome, purché non sia ambiguo
-            cog = C.norm(str(x.get("nome") or "").split(" ")[-1])
-            if n not in inatt and n not in attivi:
-                if cog in cogn_in and cog not in cogn_att:
-                    inatt[n] = ""
-                elif cog in cogn_att and cog not in cogn_in:
-                    attivi.add(n)
+            n = IU.chiave_nome(x.get("nome"))
             visti.add(n)
             st = str(x.get("stato", "")).upper()
             if st in ("INATTIVO", "ATTIVO"):           # già corretto in un giro precedente
@@ -641,24 +646,28 @@ def applica_inattivi(sc: dict, quote_nome: dict | None = None) -> None:
             if n in inatt and st not in ("INJURED RESERVE", "IR"):
                 if st not in ("O", "OUT", "D", "DOUBTFUL", "S", "SUSPENSION"):
                     a["impatto"] = round((a.get("impatto") or 0) + (x.get("peso") or 0), 1)
-                x.update(stato="INATTIVO", statoIt="Inattivo (lista del giorno)")
-            elif n in attivi and st in IN_DUBBIO:
+                x.update(stato="INATTIVO", statoIt=etichetta)
+            elif completo and n not in inatt and st in IN_DUBBIO:
                 if st in ("O", "OUT", "D", "DOUBTFUL"):
                     a["impatto"] = round(max(0.0, (a.get("impatto") or 0) - (x.get("peso") or 0)), 1)
-                x.update(stato="ATTIVO", statoIt="Gioca (non è tra gli inattivi)", nuovo=False)
+                x.update(stato="ATTIVO", statoIt="Gioca (non è tra gli inattivi ufficiali)", nuovo=False)
         sigla = sc[lato]
-        for n0, ruolo, _c in lista_in:
-            n = C.norm(n0)
-            q = (quote_nome or {}).get((sigla, n), 0.0)
+        for n0, ruolo in elenco:
+            n = IU.chiave_nome(n0)
+            q = (quote_nome or {}).get((sigla, C.norm(n0)), 0.0)
             if n in visti or q <= 0:
                 continue
-            a.setdefault("giocatori", []).append({"nome": n0, "stato": "INATTIVO", "statoIt": "Inattivo (non era nel rapporto)",
-                                                  "ruolo": ruolo, "nuovo": True, "valutazione": None,
-                                                  "peso": round(q * 10, 1), "data": lista.get("ora", "")[:10]})
+            nota = ("Inattivo (elenco ufficiale, non era nel rapporto)" if fonte == "ufficiale"
+                    else "Inattivo secondo ESPN (non confermato, non era nel rapporto)")
+            a.setdefault("giocatori", []).append({"nome": n0, "stato": "INATTIVO", "statoIt": nota,
+                "ruolo": ruolo, "nuovo": True, "valutazione": None,
+                "peso": round(q * 10, 1), "data": (lista.get("ora") or "")[:10]})
             a["impatto"] = round((a.get("impatto") or 0) + q * 10, 1)
             a["n"] = (a.get("n") or 0) + 1
         a["giocatori"].sort(key=lambda g: (g.get("stato") == "ATTIVO", -(g.get("peso") or 0)))
-        a["listaDelGiorno"] = lista.get("ora")
+        a["listaDelGiorno"] = (uff.get(lato) or {}).get("ora") or lista.get("ora")
+        a["fonteInattivi"] = fonte
+        a["elencoCompleto"] = completo
         sc[chiave] = a
 
 
@@ -912,8 +921,15 @@ def aggiorna_contesto(campionato: str, lega: str, schede: list, stagione: int, s
     if lega == "nfl":
         try:
             n_in = MK.inattivi(campionato, schede)
+            try:
+                import inattivi_ufficiali as IU
+                n_uff = IU.ufficiali(schede, lambda pid: info_espn(pid)[0])
+                if n_in:
+                    print(f"NFL: elenchi ufficiali degli inattivi letti dai siti delle squadre: {n_uff}.")
+            except Exception as e:     # noqa: BLE001 - resta ESPN come riserva non confermata
+                print(f"NFL: elenchi ufficiali degli inattivi non letti ({e}): resta ESPN, non confermato.")
             for sc in schede:
-                if sc.get("inattivi"):
+                if sc.get("inattivi") or sc.get("inattiviUfficiali"):
                     applica_inattivi(sc, quote.get("__per_nome__", {}))
                     sc["giudizio"] = giudizio(campionato, sc)
             if n_in:

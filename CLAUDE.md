@@ -106,10 +106,16 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   tentativi, con l'apertura; id ESPN → gsis da players.csv di nflverse. Principale = la linea presente due volte
   (over e under); con le quote (ESPN BET 2023-25) quella più vicina alla parità. Se i campi bet365 sono vuoti
   Charlie Quote usa questa al 50% (affidabilità B). Niente prop dei difensori su ESPN. Lo storico 2025 ha anche le quote.
-- Inattivi (dal 16/11/2026): `mercato.inattivi` legge la lista del giorno ESPN (competitors/<squadra>/roster,
-  didNotPlay) entro 2 ore e mezza dal via, 2 richieste per partita, gratis; ESPN lì scrive solo il cognome: nome e
-  ruolo dall'id ESPN con players.csv nflverse. `fetch_duelli.applica_inattivi`: in dubbio non inattivo → ATTIVO
-  («gioca», ✅), inattivo → INATTIVO (assenza confermata, ⛔); inattivi fuori dal rapporto solo se producono.
+- Inattivi (dal 01/12/2026, strada C scelta da Valerio: mai «gioca» dedotto, niente informazioni false al pubblico,
+  a Charlie Quote e al bot): `mercato.inattivi` legge la lista della partita ESPN (competitors/<squadra>/roster,
+  `rosa_squadra`) solo da 90 minuti prima del via a 30 dopo, a ogni giro (letture più anticipate si buttano);
+  `inattivi_ufficiali.ufficiali` cerca nell'RSS del sito ufficiale di ogni squadra l'articolo «inactives» delle
+  ultime 5 ore (robots.txt rispettato) e legge le righe «ruolo Nome», riconosciute sul nome completo nella rosa ESPN
+  della partita (sc["inattiviUfficiali"]; gli elenchi solo in immagine qui non si leggono). `applica_inattivi`:
+  nell'elenco ufficiale → INATTIVO; elenco ufficiale completo (≥ 5 nomi) → chi era in dubbio/fuori e non c'è diventa
+  ATTIVO «Gioca (non è tra gli inattivi ufficiali)»; senza elenco ufficiale ESPN vale solo come riserva per chi è
+  segnato, «Inattivo secondo ESPN (non confermato)», e non rende mai ATTIVO nessuno; mai confronto sul solo cognome.
+  duelli.html scrive la fonte per squadra (`inattiviNota`). Il bot Radar Assenze 5.9.11 fa lo stesso.
 - «Il tuo giudizio» (dal 16/11/2026): comando da −10 a +10 punti di probabilità con il motivo, in tutte le
   modalità; la carta mostra Charlie Quote e Charlie Quote con giudizio; il codice per il bot finisce con
   `_g<p|m><punti><motivo>` (o linea offensiva, a assenze, m meteo, v motivazioni, x altro).
@@ -666,6 +672,11 @@ davvero che si veda quello che deve vedersi.
   volte: il risultato della prima finiva sulla seconda, futura, e la Giornata prendeva la week più alta con un risultato.
   Da allora la chiave ha anche la data, nessun risultato copiato su una partita futura, e `college_indici.calcola` sceglie
   l'ultima week con almeno metà delle partite giocate.
+
+- 30/11/2026: TB-CAR, SirVocea Dennis (inattivo) dato «in campo» dal bot e da Charlie Quote. La lista ESPN della
+  partita si leggeva fino a 2 ore e mezza prima del via, quando ESPN segna solo gli esclusi in settimana, e chi non
+  era segnato diventava «gioca» (in più si confrontava il solo cognome). Corretto il 01/12 con la strada C (vedi
+  Charlie Quote, «Inattivi»): fonte ufficiale della squadra, ESPN solo riserva non confermata, mai «gioca» dedotto.
 
 ## Stato attuale
 

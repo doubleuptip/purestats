@@ -256,28 +256,45 @@ def lista_del_giorno(lega: str, espn_id: str, id_squadra: str) -> dict | None:
     return {"inattivi": inattivi, "attivi": attivi}
 
 
+def rosa_squadra(lega: str, espn_id: str, id_squadra: str) -> dict | None:
+    """Come lista_del_giorno, ma anche quando ESPN non ha ancora segnato nessun inattivo: la rosa completa della
+    partita serve a riconoscere i nomi dell'elenco ufficiale della squadra (inattivi_ufficiali.py)."""
+    d = _json(f"{CORE[lega]}/events/{espn_id}/competitions/{espn_id}/competitors/{id_squadra}/roster")
+    inattivi, attivi = [], []
+    for v in d.get("entries") or []:
+        nome, pid = v.get("displayName") or "", str(v.get("playerId") or "")
+        if nome or pid:
+            (inattivi if v.get("didNotPlay") else attivi).append([nome, pid])
+    return {"inattivi": inattivi, "attivi": attivi} if (inattivi or attivi) else None
+
+
 def inattivi(lega: str, schede: list) -> int:
-    """Per le partite NFL che iniziano entro 2 ore e mezza (o iniziate da meno di mezz'ora) legge la lista del
-    giorno delle due squadre: 2 richieste per partita, gratis. Scrive sc["inattivi"] = {ora, casa, ospite}
-    (casa/ospite come lista_del_giorno). Una volta letta non si richiede più. Restituisce le partite lette."""
+    """Lista della partita ESPN per le partite NFL tra 90 minuti prima del via e 30 minuti dopo: 2 richieste per
+    partita, gratis, rilette a ogni giro (vale l'ultima lettura). Scrive sc["inattivi"] = {ora, fonte, casa,
+    ospite} (casa/ospite come lista_del_giorno). Restituisce le partite lette.
+    01/12/2026 (strada C, scelta di Valerio): prima si leggeva da 2 ore e mezza prima e una volta sola. A quell'ora
+    ESPN segna solo chi era già escluso in settimana, e chi non era segnato passava per «gioca» (TB-CAR del 30/11:
+    Dennis, inattivo, dato in campo). Gli inattivi ufficiali escono 90 minuti prima del via; ESPN resta una
+    riserva «non confermata» e non dice mai chi gioca (fetch_duelli.applica_inattivi)."""
     adesso = datetime.now(timezone.utc)
     lette = 0
     for sc in schede:
         mk = sc.get("mercato") or {}
-        if (sc.get("inattivi") or {}).get("casa") and (sc.get("inattivi") or {}).get("ospite"):
-            continue
         if not (sc.get("inizioUtc") and mk.get("espnId") and mk.get("idCasa") and mk.get("idOspite")):
             continue
         manca = datetime.fromisoformat(sc["inizioUtc"]) - adesso
-        if not timedelta(minutes=-30) < manca < timedelta(minutes=150):
+        if manca > timedelta(minutes=90):
+            sc.pop("inattivi", None)          # letture troppo anticipate di giri vecchi: non valgono
+            continue
+        if manca < timedelta(minutes=-30):
             continue
         try:
-            casa = lista_del_giorno(lega, mk["espnId"], mk["idCasa"])
-            osp = lista_del_giorno(lega, mk["espnId"], mk["idOspite"])
+            casa = rosa_squadra(lega, mk["espnId"], mk["idCasa"])
+            osp = rosa_squadra(lega, mk["espnId"], mk["idOspite"])
         except Exception as e:     # noqa: BLE001 - una partita che non risponde non ferma le altre
             print(f"{lega}: lista del giorno non letta per {sc.get('ospite')} @ {sc.get('casa')} ({e})")
             continue
         if casa or osp:
-            sc["inattivi"] = {"ora": adesso.isoformat(timespec="minutes"), "casa": casa, "ospite": osp}
+            sc["inattivi"] = {"ora": adesso.isoformat(timespec="minutes"), "fonte": "espn", "casa": casa, "ospite": osp}
             lette += 1
     return lette

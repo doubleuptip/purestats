@@ -482,6 +482,19 @@ function sommario(g, T){
 }
 function bloccoAssenze(g, T){
   if (!g.assenzeCasa && !g.assenzeOspite) return "";
+  // Inattivi (01/12/2026, strada C): ⛔ dall'elenco ufficiale della squadra; ✅ solo se quell'elenco è completo;
+  // ESPN solo come riserva «non confermato», mai per dire chi gioca
+  const inattiviNota = g => {
+    const parti = [];
+    for (const [sq, a] of [[g.ospite, g.assenzeOspite], [g.casa, g.assenzeCasa]]) {
+      if (!a || !a.fonteInattivi) continue;
+      const ora = a.listaDelGiorno ? ` delle ${esc(String(a.listaDelGiorno).slice(11, 16))} UTC` : "";
+      parti.push(a.fonteInattivi === "ufficiale"
+        ? `${esc(sq)}: ⛔ elenco ufficiale della squadra${ora}${a.elencoCompleto ? " · ✅ = non è tra gli inattivi" : " · elenco forse incompleto, nessuna conferma su chi gioca"}`
+        : `${esc(sq)}: ⛔ secondo ESPN${ora}, non confermato · nessuna conferma su chi gioca`);
+    }
+    return parti.map(p => `<span>${p}</span>`).join("");
+  };
   const lato = (sq, a) => {
     if (!a) return `<div><div class="blocco">${stemma(T[sq], "s")}${esc(T[sq].nome)}</div><div class="sotto">nessun dato</div></div>`;
     const testa = a.rango ? `${a.n || 0} in lista · peso ${a.rango}ª su 138` : `${a.n || 0} in lista${a.impatto ? ` · circa ${Math.round(a.impatto * 10)}% della produzione` : ""}`;
@@ -493,7 +506,7 @@ function bloccoAssenze(g, T){
     return `<div><div class="blocco">${stemma(T[sq], "s")}${esc(T[sq].nome)} <span class="sotto">${testa}</span></div><ul class="ass">${righe || "<li class='sotto'>nessun assente</li>"}</ul>${a.altri ? `<div class="sotto">e altri ${a.altri}</div>` : ""}</div>`;
   };
   return `<div class="titolo">Assenze</div><div class="giocatori">${lato(g.ospite, g.assenzeOspite)}${lato(g.casa, g.assenzeCasa)}</div>
-    <div class="legenda"><span>${g.campionato === "College" ? "fonte CFBDepth (rapporti ufficiali e notizie); peso = quanto conta l'assenza" : "fonte rapporto infortuni ESPN (riserva nflverse); % = quota delle yard o dei lanci della squadra"}</span>${g.contestoAggiornato ? `<span>aggiornato ${esc(g.contestoAggiornato.slice(11, 16))} UTC</span>` : ""}${(g.inattivi || {}).ora ? `<span>✅ gioca / ⛔ inattivo: lista del giorno ESPN delle ${esc(g.inattivi.ora.slice(11, 16))} UTC</span>` : ""}</div>`;
+    <div class="legenda"><span>${g.campionato === "College" ? "fonte CFBDepth (rapporti ufficiali e notizie); peso = quanto conta l'assenza" : "fonte rapporto infortuni ESPN (riserva nflverse); % = quota delle yard o dei lanci della squadra"}</span>${g.contestoAggiornato ? `<span>aggiornato ${esc(g.contestoAggiornato.slice(11, 16))} UTC</span>` : ""}${inattiviNota(g)}</div>`;
 }
 function bloccoMeteo(g){
   const m = g.meteo;
