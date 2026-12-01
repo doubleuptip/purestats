@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-01T05:34:29.217828+00:00",
+  "aggiornato": "2026-12-01T08:03:05.673142+00:00",
   "campionato": "NFL",
   "fonte": "nflverse (CC BY 4.0)",
   "stagioni": [
@@ -145678,6 +145678,81 @@
         "scartoLinea": 21.5,
         "stadio": "Raymond James Stadium",
         "highlights": "https://www.youtube.com/results?search_query=Carolina+Panthers+vs.+Tampa+Bay+Buccaneers+highlights+November+30%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "2",
+            "tempo": "13:09",
+            "squadra": "CAR",
+            "descrizione": "30-C.Hubbard right guard to TB 3 for 48 yards (22-K.Scott).",
+            "testo": "Hubbard corre a destra, in mezzo, 48 yard",
+            "chi": [
+              "Hubbard"
+            ],
+            "yard": 48.0,
+            "touchdown": false,
+            "casaPrima": 47,
+            "casaDopo": 35
+          },
+          {
+            "quarto": "3",
+            "tempo": "13:33",
+            "squadra": "CAR",
+            "descrizione": "9-B.Young pass deep right to 18-J.Coker to TB 24 for 45 yards (27-Z.McCollum).",
+            "testo": "Young lancia lungo a destra per Coker, 45 yard",
+            "chi": [
+              "Young",
+              "Coker"
+            ],
+            "yard": 45.0,
+            "touchdown": false,
+            "casaPrima": 47,
+            "casaDopo": 35
+          },
+          {
+            "quarto": "3",
+            "tempo": "06:38",
+            "squadra": "TB",
+            "descrizione": "6-B.Mayfield pass deep left intended for 14-C.Godwin INTERCEPTED by 20-Z.Wheatley at CAR 39. 20-Z.Wheatley to TB 33 for 28 yards (17-T.Hurst). PENALTY on CAR-5-J.Phillips, Illegal Blindside Block, 15 yards, enforced at T",
+            "testo": "Mayfield intercettato da Wheatley",
+            "chi": [
+              "Mayfield",
+              "Wheatley"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 27,
+            "casaDopo": 18
+          },
+          {
+            "quarto": "4",
+            "tempo": "14:54",
+            "squadra": "CAR",
+            "descrizione": "30-C.Hubbard right tackle to TB 10 for 71 yards (25-J.Parrish).",
+            "testo": "Hubbard corre a destra, 71 yard",
+            "chi": [
+              "Hubbard"
+            ],
+            "yard": 71.0,
+            "touchdown": false,
+            "casaPrima": 15,
+            "casaDopo": 6
+          },
+          {
+            "quarto": "4",
+            "tempo": "08:39",
+            "squadra": "TB",
+            "descrizione": "6-B.Mayfield pass short middle intended for 14-C.Godwin INTERCEPTED by 33-T.Dodson at CAR 1. 33-T.Dodson to CAR 21 for 20 yards (6-B.Mayfield).",
+            "testo": "Mayfield intercettato da Dodson",
+            "chi": [
+              "Mayfield",
+              "Dodson"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 7,
+            "casaDopo": 1
+          }
+        ],
         "video": {
           "id": "xKogXztzgqM",
           "titolo": "Carolina Panthers vs Tampa Bay Buccaneers Game Highlights | 2026 NFL Season Week 12"
@@ -146198,12 +146273,23 @@
     "squadreSettimana": {
       "attacchi": [
         {
+          "squadra": "CAR",
+          "nome": "Carolina Panthers",
+          "avversario": "TB",
+          "attacco": 0.314,
+          "difesa": -0.04,
+          "netto": 0.274,
+          "epaAzione": 0.309,
+          "epaConcesso": 0.027,
+          "partita": "2026_12_CAR_TB"
+        },
+        {
           "squadra": "NE",
           "nome": "New England Patriots",
           "avversario": "LAC",
           "attacco": 0.172,
-          "difesa": 0.182,
-          "netto": 0.354,
+          "difesa": 0.183,
+          "netto": 0.355,
           "epaAzione": 0.193,
           "epaConcesso": -0.221,
           "partita": "2026_12_NE_LAC"
@@ -146213,8 +146299,8 @@
           "nome": "Chicago Bears",
           "avversario": "DET",
           "attacco": 0.159,
-          "difesa": -0.091,
-          "netto": 0.068,
+          "difesa": -0.09,
+          "netto": 0.069,
           "epaAzione": 0.196,
           "epaConcesso": 0.163,
           "partita": "2026_12_CHI_DET"
@@ -146223,8 +146309,8 @@
           "squadra": "DET",
           "nome": "Detroit Lions",
           "avversario": "CHI",
-          "attacco": 0.156,
-          "difesa": -0.157,
+          "attacco": 0.155,
+          "difesa": -0.156,
           "netto": -0.001,
           "epaAzione": 0.163,
           "epaConcesso": 0.196,
@@ -146235,22 +146321,11 @@
           "nome": "Dallas Cowboys",
           "avversario": "PHI",
           "attacco": 0.125,
-          "difesa": -0.129,
-          "netto": -0.004,
+          "difesa": -0.128,
+          "netto": -0.003,
           "epaAzione": 0.143,
           "epaConcesso": 0.109,
           "partita": "2026_12_PHI_DAL"
-        },
-        {
-          "squadra": "JAX",
-          "nome": "Jacksonville Jaguars",
-          "avversario": "TEN",
-          "attacco": 0.096,
-          "difesa": -0.015,
-          "netto": 0.08,
-          "epaAzione": 0.171,
-          "epaConcesso": -0.007,
-          "partita": "2026_12_TEN_JAX"
         }
       ],
       "difese": [
@@ -146259,8 +146334,8 @@
           "nome": "Pittsburgh Steelers",
           "avversario": "DEN",
           "attacco": -0.138,
-          "difesa": 0.338,
-          "netto": 0.199,
+          "difesa": 0.339,
+          "netto": 0.2,
           "epaAzione": -0.147,
           "epaConcesso": -0.328,
           "partita": "2026_12_DEN_PIT"
@@ -146270,7 +146345,7 @@
           "nome": "Washington Commanders",
           "avversario": "ARI",
           "attacco": -0.12,
-          "difesa": 0.197,
+          "difesa": 0.198,
           "netto": 0.077,
           "epaAzione": -0.055,
           "epaConcesso": -0.215,
@@ -146280,8 +146355,8 @@
           "squadra": "KC",
           "nome": "Kansas City Chiefs",
           "avversario": "BUF",
-          "attacco": -0.064,
-          "difesa": 0.194,
+          "attacco": -0.065,
+          "difesa": 0.195,
           "netto": 0.131,
           "epaAzione": -0.07,
           "epaConcesso": -0.132,
@@ -146291,7 +146366,7 @@
           "squadra": "LA",
           "nome": "Los Angeles Rams",
           "avversario": "GB",
-          "attacco": 0.024,
+          "attacco": 0.023,
           "difesa": 0.183,
           "netto": 0.207,
           "epaAzione": 0.031,
@@ -146303,8 +146378,8 @@
           "nome": "New England Patriots",
           "avversario": "LAC",
           "attacco": 0.172,
-          "difesa": 0.182,
-          "netto": 0.354,
+          "difesa": 0.183,
+          "netto": 0.355,
           "epaAzione": 0.193,
           "epaConcesso": -0.221,
           "partita": "2026_12_NE_LAC"
@@ -146316,33 +146391,33 @@
           "nome": "New England Patriots",
           "avversario": "LAC",
           "attacco": 0.172,
-          "difesa": 0.182,
-          "netto": 0.354,
+          "difesa": 0.183,
+          "netto": 0.355,
           "epaAzione": 0.193,
           "epaConcesso": -0.221,
           "partita": "2026_12_NE_LAC"
         },
         {
+          "squadra": "CAR",
+          "nome": "Carolina Panthers",
+          "avversario": "TB",
+          "attacco": 0.314,
+          "difesa": -0.04,
+          "netto": 0.274,
+          "epaAzione": 0.309,
+          "epaConcesso": 0.027,
+          "partita": "2026_12_CAR_TB"
+        },
+        {
           "squadra": "LA",
           "nome": "Los Angeles Rams",
           "avversario": "GB",
-          "attacco": 0.024,
+          "attacco": 0.023,
           "difesa": 0.183,
           "netto": 0.207,
           "epaAzione": 0.031,
           "epaConcesso": -0.138,
           "partita": "2026_12_GB_LA"
-        },
-        {
-          "squadra": "PIT",
-          "nome": "Pittsburgh Steelers",
-          "avversario": "DEN",
-          "attacco": -0.138,
-          "difesa": 0.338,
-          "netto": 0.199,
-          "epaAzione": -0.147,
-          "epaConcesso": -0.328,
-          "partita": "2026_12_DEN_PIT"
         }
       ],
       "nota": "EPA per azione corretto per la forza dell'avversario (stesse stime degli indici): +0,10 vuol dire circa 6 punti in più di una squadra media contro lo stesso avversario."
@@ -146515,6 +146590,17 @@
           "netto": 0.08
         },
         {
+          "squadra": "TB",
+          "nome": "Tampa Bay Buccaneers",
+          "partite": 11,
+          "fatti1": 3.09,
+          "fatti2": 0.91,
+          "subiti1": 2.0,
+          "subiti2": 1.73,
+          "quota": 18.1,
+          "netto": 0.27
+        },
+        {
           "squadra": "KC",
           "nome": "Kansas City Chiefs",
           "partite": 11,
@@ -146524,6 +146610,17 @@
           "subiti2": 1.64,
           "quota": 15.3,
           "netto": 0.09
+        },
+        {
+          "squadra": "CAR",
+          "nome": "Carolina Panthers",
+          "partite": 11,
+          "fatti1": 2.45,
+          "fatti2": 1.18,
+          "subiti1": 4.0,
+          "subiti2": 1.0,
+          "quota": 13.7,
+          "netto": -1.36
         },
         {
           "squadra": "BAL",
@@ -146559,17 +146656,6 @@
           "netto": -0.18
         },
         {
-          "squadra": "TB",
-          "nome": "Tampa Bay Buccaneers",
-          "partite": 11,
-          "fatti1": 2.45,
-          "fatti2": 0.91,
-          "subiti1": 1.36,
-          "subiti2": 1.73,
-          "quota": 15.2,
-          "netto": 0.27
-        },
-        {
           "squadra": "PHI",
           "nome": "Philadelphia Eagles",
           "partite": 11,
@@ -146590,17 +146676,6 @@
           "subiti2": 2.18,
           "quota": 15.7,
           "netto": -2.64
-        },
-        {
-          "squadra": "CAR",
-          "nome": "Carolina Panthers",
-          "partite": 11,
-          "fatti1": 1.82,
-          "fatti2": 1.18,
-          "subiti1": 3.36,
-          "subiti2": 1.0,
-          "quota": 11.3,
-          "netto": -1.36
         },
         {
           "squadra": "IND",
@@ -146703,7 +146778,7 @@
         }
       ],
       "media": {
-        "fatti1": 2.41,
+        "fatti1": 2.45,
         "fatti2": 1.4
       },
       "nota": "Punti a partita segnati e subiti dopo il two-minute warning (ultimi 2 minuti) del primo e del secondo tempo; quota = parte dei punti della squadra fatta in quei minuti. Sono pochi minuti a partita: come segnale per giocare va ancora misurata."
@@ -146713,18 +146788,18 @@
         {
           "squadra": "CAR",
           "nome": "Carolina Panthers",
-          "partite": 10,
-          "flag": 8.9,
-          "yard": 80.1,
-          "subite": 7.7,
+          "partite": 11,
+          "flag": 8.82,
+          "yard": 78.2,
+          "subite": 7.82,
           "tipi": [
             [
-              "holding in attacco",
-              14
+              "falsa partenza",
+              16
             ],
             [
-              "falsa partenza",
-              14
+              "holding in attacco",
+              15
             ],
             [
               "interferenza in difesa",
@@ -146997,6 +147072,28 @@
           ]
         },
         {
+          "squadra": "TB",
+          "nome": "Tampa Bay Buccaneers",
+          "partite": 11,
+          "flag": 7.18,
+          "yard": 50.2,
+          "subite": 6.82,
+          "tipi": [
+            [
+              "falsa partenza",
+              23
+            ],
+            [
+              "holding in attacco",
+              18
+            ],
+            [
+              "ritardo di gioco",
+              8
+            ]
+          ]
+        },
+        {
           "squadra": "CHI",
           "nome": "Chicago Bears",
           "partite": 11,
@@ -147015,28 +147112,6 @@
             [
               "ritardo di gioco",
               6
-            ]
-          ]
-        },
-        {
-          "squadra": "TB",
-          "nome": "Tampa Bay Buccaneers",
-          "partite": 10,
-          "flag": 7.0,
-          "yard": 50.2,
-          "subite": 6.7,
-          "tipi": [
-            [
-              "falsa partenza",
-              20
-            ],
-            [
-              "holding in attacco",
-              18
-            ],
-            [
-              "ritardo di gioco",
-              8
             ]
           ]
         },
@@ -147415,7 +147490,7 @@
           ]
         }
       ],
-      "media": 6.88,
+      "media": 6.89,
       "nota": "Penalità accettate a partita (le rifiutate non contano). Se in un'azione ci sono più flag, nflverse ne registra una sola.",
       "arbitri": [
         {
