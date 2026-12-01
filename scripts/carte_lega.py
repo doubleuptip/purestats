@@ -41,6 +41,9 @@ TEMI = {
     "Nuova Kemet Monoliths": {"b1": "#E8D3A0", "b2": "#8E7646", "b3": "#F3E4BC", "b4": "#6E5A32", "linea": "#C9AE72",
                               "acc": "#E3C98F", "f1": "#34303E", "f2": "#1C1B22", "f3": "#0D0C11",
                               "sotto": "#D8CBA8", "luce": "#F2D27A", "chip": "#2A2730", "chipt": "#EADDB8"},
+    "Nordhal Aurochs": {"b1": "#EFE6D0", "b2": "#8E8470", "b3": "#F8F1E0", "b4": "#6A604E", "linea": "#D8CBAA",
+                        "acc": "#E8D9B8", "f1": "#5A1E1E", "f2": "#3A1212", "f3": "#1E0909",
+                        "sotto": "#E2C9B8", "luce": "#F0D7A8", "chip": "#4A1818", "chipt": "#F1E4CC"},
 }
 
 
