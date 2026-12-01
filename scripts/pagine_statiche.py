@@ -279,7 +279,7 @@ def pagina(base, percorso, titolo, desc, corpo, ld=None, immagine=None, tipo_og=
 <main>
 {corpo}
 </main>
-<footer>PureStats · statistiche NFL e college football · <a href="{r}">pagina principale</a> · <a href="{r}nfl/calendario.html">calendario NFL</a> · <a href="{r}nfl/classifica.html">classifica NFL</a> · <a href="{r}archivio.html">archivio</a> · <a href="{r}chi-siamo.html">chi siamo</a> · <a href="{r}privacy.html">privacy</a>{piede_fonti}{modificato}</footer>
+<footer>PureStats · statistiche NFL e college football · <a href="{r or './'}">pagina principale</a> · <a href="{r}nfl/calendario.html">calendario NFL</a> · <a href="{r}nfl/classifica.html">classifica NFL</a> · <a href="{r}archivio.html">archivio</a> · <a href="{r}chi-siamo.html">chi siamo</a> · <a href="{r}privacy.html">privacy</a>{piede_fonti}{modificato}</footer>
 </body>
 </html>
 """
@@ -388,7 +388,7 @@ def pagina_404(base):
 <body>{testata(radice, "")}
 <main><article><div class="corpo"><p class="occhiello">Errore 404</p><h1>Questa pagina non esiste</h1>
 <p>L'indirizzo potrebbe essere sbagliato o la pagina è stata spostata.</p>
-<a class="bottone" href="{radice}">Torna a PureStats</a> <a href="{radice}archivio.html">Archivio</a> · <a href="{radice}privacy.html">Privacy</a></div></article></main></body></html>
+<a class="bottone" href="{radice or './'}">Torna a PureStats</a> <a href="{radice}archivio.html">Archivio</a> · <a href="{radice}privacy.html">Privacy</a></div></article></main></body></html>
 """
 
 
