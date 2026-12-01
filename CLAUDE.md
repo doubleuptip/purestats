@@ -170,7 +170,17 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   GitHub, proposta su Telegram con i bottoni come gli altri post).
 - Sul sito (29/11/2026, scelta di Valerio): pagina statica `docs/charlie.html` (pagine_statiche.pagina_charlie: foto,
   «Trasparenza», storia dichiarata immaginaria, cosa fa, valori, perché un conduttore virtuale, ultimi reel, social), riquadro
-  «Il reel della week · con Charlie» nella Home NFL e College (`charlieH`, prima di «Segui PureStats»), paragrafo in Chi siamo.
+  «Contenuti originali · con Charlie» nella Home NFL e College (`charlieH`, prima di «Segui PureStats»; dal 01/12/2026, scelta di
+  Valerio: carosello, l'ultimo contenuto in primo piano e gli altri in una fila scorrevole `.ch-lista` con frecce su PC,
+  `chScorri`), paragrafo in Chi siamo. Campo «tipo» in charlie.json: «Il video della week» (lunedì riepilogo, giovedì
+  presentazione), «Play of the Week» (martedì), «Reel».
+- Play of the Week (dal 01/12/2026, scelta di Valerio): ogni martedì mattina la giocata più bella della week NFL rifatta da
+  noi su una lavagna animata (mai immagini TV: la NFL rivendica anche pochi secondi). Intro di Charlie in studio con la
+  lavagna (Hedra, circa 14 s), sigla corta con taglio netto, lavagna sincronizzata sulla voce, chiusura solo voce
+  «Alla prossima settimana. Ci vediamo su PureStats.» e dissolvenza. Valerio sceglie la giocata e manda gli screenshot
+  (schieramento, snap, traccia, presa); dati da play-by-play nflverse, FTN solo come indizio (sulla W12 sbagliava palla
+  contesa e uscita dalla tasca), analisi video scritte quando ci sono. Script fuori dal repository, sul PC di Valerio
+  (Charlie\strumenti\lavagna.py e potw_monta.py); procedura nel progetto claude.ai (claude/play_of_the_week.md).
   Dati in `docs/charlie/charlie.json` (reel dal più recente: id, data, occhiello, titolo, copertina in charlie/reel/, url del
   post Instagram); foto in docs/charlie/ (ritratto 4:5, quadrato, campo, anteprima dei link 1200×630). Un reel nuovo = una
   voce in charlie.json + la copertina: pagine-statiche.yml rifà la pagina da solo.
