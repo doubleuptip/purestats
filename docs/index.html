@@ -1157,9 +1157,10 @@
   .segui-btn .tondo{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sc);color:#fff}
   .segui-btn b{display:block;font:700 15px var(--f-testo)}.segui-btn small{display:block;font:500 12px/1.3 var(--f-testo);color:var(--fb-muted);margin-top:2px}
   /* Charlie Ardenzi, conduttore virtuale dei reel (29/11/2026) */
-  /* «Contenuti originali con Charlie» (01/12/2026, Valerio): ultimo contenuto in primo piano + carosello degli altri */
-  .chb{margin:22px 0 6px;padding:14px;border-radius:16px;background:var(--fb-card);border:1px solid var(--fb-border)}
-  .chb .ch-primo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+  /* «Contenuti originali con Charlie» (01/12/2026, Valerio, proposta A): ultimo contenuto in primo piano, gli altri
+     (al massimo 3) in una colonna a destra su PC e in righe sotto su telefono; con più di 4 «Tutti i video →» */
+  .chb{margin:22px 0 6px;padding:14px;border-radius:16px;background:var(--fb-card);border:1px solid var(--fb-border);display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+  .chb.con-altri{grid-template-columns:150px minmax(0,1fr) 300px}
   .chb .cop{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:9/16;background:#05070d}
   .chb .cop img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   .chb a:hover .cop img,.chb a.cop:hover img{transform:scale(1.04)}
@@ -1173,20 +1174,16 @@
   .chb .az a.pieno{background:var(--fb-acc);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font:700 14px var(--f-testo);box-shadow:0 6px 16px rgba(239,68,68,.3)}
   .chb .az a.testo{color:var(--fb-text);font:600 14px var(--f-testo);text-decoration:none}
   .chb .ai{display:inline-block;margin-top:12px;font:600 11px var(--f-testo);color:var(--fb-muted);border:1px solid var(--fb-border);padding:3px 8px;border-radius:999px}
-  .chb .ch-altri{margin-top:16px;padding-top:14px;border-top:1px solid var(--fb-border)}
-  .chb .ch-testa{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-  .chb .ch-testa h4{margin:0;font:800 18px var(--f-tit);text-transform:uppercase;letter-spacing:.02em}
-  .chb .ch-frecce{display:flex;gap:8px}
-  .chb .ch-frecce button{width:34px;height:34px;border-radius:50%;border:0;background:var(--fb-pill);color:var(--fb-text);font:700 20px/1 var(--f-testo);cursor:pointer}
-  .chb .ch-frecce button:hover{background:var(--fb-acc);color:#fff}
-  .chb .ch-lista{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-  .chb .ch-lista::-webkit-scrollbar{display:none}
-  .chb .ch-el{flex:0 0 132px;scroll-snap-align:start;text-decoration:none;color:var(--fb-text)}
-  .chb .ch-el .cop span{place-items:start end;padding:8px}
-  .chb .ch-el .cop span i{width:30px;height:30px;font-size:12px}
-  .chb .ch-el small{display:block;margin-top:8px;font:700 10px var(--f-testo);letter-spacing:.1em;text-transform:uppercase;color:var(--fb-acc)}
-  .chb .ch-el b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font:700 13px/1.3 var(--f-testo)}
-  @media (max-width:900px){.chb .ch-primo{grid-template-columns:112px minmax(0,1fr);gap:14px}.chb h3{font-size:24px}.chb p{font-size:13px;margin-bottom:12px}.chb .ch-frecce{display:none}.chb .ch-el{flex-basis:118px}}
+  .chb .ch-lato{align-self:stretch;border-left:1px solid var(--fb-border);padding-left:18px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .chb .ch-lato h4{margin:0;font:800 18px var(--f-tit);text-transform:uppercase;letter-spacing:.02em}
+  .chb .ch-riga{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;color:var(--fb-text);padding:6px;border-radius:10px;background:var(--fb-pill)}
+  .chb .ch-riga .cop{border-radius:8px}
+  .chb .ch-riga small{display:block;font:700 10px var(--f-testo);letter-spacing:.1em;text-transform:uppercase;color:var(--fb-acc)}
+  .chb .ch-riga b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font:700 14px/1.3 var(--f-testo)}
+  .chb .ch-riga em{display:block;margin-top:4px;font:500 12px var(--f-testo);font-style:normal;color:var(--fb-muted)}
+  .chb .ch-tutti{color:var(--fb-text);font:600 14px var(--f-testo);text-decoration:none}
+  @media (max-width:1100px){.chb.con-altri{grid-template-columns:150px minmax(0,1fr)}.chb .ch-lato{grid-column:1/-1;border-left:0;border-top:1px solid var(--fb-border);padding:14px 0 0}}
+  @media (max-width:900px){.chb,.chb.con-altri{grid-template-columns:112px minmax(0,1fr);gap:14px}.chb h3{font-size:24px}.chb p{font-size:13px;margin-bottom:12px}}
   @media (max-width:900px){.segui{grid-template-columns:1fr;gap:12px;padding:16px}.segui h3{font-size:22px}.segui p{font-size:13px}
     .segui-btn{gap:8px}.segui-btn a{flex-direction:column;gap:8px;padding:12px 4px;text-align:center}.segui-btn small{display:none}
     .segui-btn b{font-size:13px}.segui-btn .tondo{width:40px;height:40px}}
@@ -3826,20 +3823,19 @@ const SOC_ICO={ig:`<svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="
    30/11/2026 (Valerio): il riquadro si chiama «Il video della week» (lunedì riepilogo, giovedì presentazione) */
 function charlieH(){
   const lista=((CHARLIE_D||{}).reel||[]).filter(r=>r&&r.url&&r.titolo); if(!lista.length) return "";
-  const r=lista[0], altri=lista.slice(1);
-  const scheda=x=>`<a class="ch-el" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.titolo)}, su Instagram">
-    <span class="cop"><img src="${esc(x.copertina||"charlie/quadrato.jpg")}" alt="" loading="lazy"><span><i>▶</i></span></span>
-    <small>${esc(x.tipo||"Reel")}</small><b>${esc(x.titolo)}</b></a>`;
-  return `<section class="chb" aria-label="Contenuti originali con Charlie"><div class="ch-primo"><a class="cop" href="${esc(r.url)}" target="_blank" rel="noopener"
+  const r=lista[0], altri=lista.slice(1,4);
+  const giorno=d=>{ try{ return d?new Date(d+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long"}):""; }catch(e){ return ""; } };
+  const riga=x=>`<a class="ch-riga" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.titolo)}, su Instagram">
+    <span class="cop"><img src="${esc(x.copertina||"charlie/quadrato.jpg")}" alt="" loading="lazy"></span>
+    <span><small>${esc(x.tipo||"Reel")}</small><b>${esc(x.titolo)}</b>${x.data?`<em>${esc(giorno(x.data))}</em>`:""}</span></a>`;
+  return `<section class="chb${altri.length?" con-altri":""}" aria-label="Contenuti originali con Charlie"><a class="cop" href="${esc(r.url)}" target="_blank" rel="noopener"
     aria-label="Guarda su Instagram"><img src="${esc(r.copertina||"charlie/quadrato.jpg")}" alt="" loading="lazy"><span><i>▶</i></span></a>
     <div><div class="occ">Contenuti originali · con Charlie</div><span class="ch-tipo">${esc(r.tipo||"Reel")}${r.occhiello&&r.occhiello!==r.tipo?" · "+esc(r.occhiello.replace((r.tipo||"")+" · ","")):""}</span><h3>${esc(r.titolo)}</h3>
     <p>Il lunedì il riepilogo della week, il martedì la Play of the Week, il giovedì la presentazione della prossima.</p>
     <div class="az"><a class="pieno" href="${esc(r.url)}" target="_blank" rel="noopener">▶ Guarda su Instagram</a><a class="testo" href="charlie.html">Chi è Charlie →</a></div>
-    <span class="ai">Conduttore virtuale · creato con AI</span></div></div>
-    ${altri.length?`<div class="ch-altri"><div class="ch-testa"><h4>Gli altri contenuti</h4><div class="ch-frecce"><button type="button" aria-label="Indietro" onclick="chScorri(this,-1)">‹</button><button type="button" aria-label="Avanti" onclick="chScorri(this,1)">›</button></div></div>
-    <div class="ch-lista">${altri.map(scheda).join("")}</div></div>`:""}</section>`;
+    <span class="ai">Conduttore virtuale · creato con AI</span></div>
+    ${altri.length?`<div class="ch-lato"><h4>Gli altri contenuti</h4>${altri.map(riga).join("")}${lista.length>4?`<a class="ch-tutti" href="charlie.html">Tutti i video →</a>`:""}</div>`:""}</section>`;
 }
-function chScorri(b,dir){ const t=b.closest(".chb").querySelector(".ch-lista"); if(t) t.scrollBy({left:dir*Math.max(160,t.clientWidth*0.8),behavior:"smooth"}); }
 function seguiH(){
   return `<section class="segui" aria-label="Segui PureStats"><div><h3>Segui PureStats</h3><p>La guida TV ogni mattina, le carte 2187,
     anteprime e cronache: dove preferisci.</p></div><div class="segui-btn">${SOCIAL.map(([k,n,u,d])=>`<a class="soc-${k}" href="${u}"

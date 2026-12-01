@@ -171,8 +171,9 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
 - Sul sito (29/11/2026, scelta di Valerio): pagina statica `docs/charlie.html` (pagine_statiche.pagina_charlie: foto,
   «Trasparenza», storia dichiarata immaginaria, cosa fa, valori, perché un conduttore virtuale, ultimi reel, social), riquadro
   «Contenuti originali · con Charlie» nella Home NFL e College (`charlieH`, prima di «Segui PureStats»; dal 01/12/2026, scelta di
-  Valerio: carosello, l'ultimo contenuto in primo piano e gli altri in una fila scorrevole `.ch-lista` con frecce su PC,
-  `chScorri`), paragrafo in Chi siamo. Campo «tipo» in charlie.json: «Il video della week» (lunedì riepilogo, giovedì
+  Valerio, proposta A: l'ultimo contenuto in primo piano e gli altri, al massimo 3, in righe `.ch-riga` nella colonna
+  `.ch-lato` a destra su PC, sotto da 1100 px in giù; con più di 4 contenuti «Tutti i video →» verso charlie.html; il
+  carosello scorrevole è stato scartato perché con pochi video su PC restava vuoto), paragrafo in Chi siamo. Campo «tipo» in charlie.json: «Il video della week» (lunedì riepilogo, giovedì
   presentazione), «Play of the Week» (martedì), «Reel».
 - Play of the Week (dal 01/12/2026, scelta di Valerio): ogni martedì mattina la giocata più bella della week NFL rifatta da
   noi su una lavagna animata (mai immagini TV: la NFL rivendica anche pochi secondi). Intro di Charlie in studio con la
