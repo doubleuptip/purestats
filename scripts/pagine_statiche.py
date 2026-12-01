@@ -159,9 +159,12 @@ SOCIAL_TESTATA = '<span class="t-socs">' + "".join(
 
 def testata(radice, apri=None, sezione=None, extra=""):
     """Testata comune: logo (torna alla pagina principale), sezione facoltativa, «Apri il sito →», tema."""
-    link = f'<a class="t-apri" href="{radice}{e(apri or "")}">Apri il sito →</a>' if apri is not None else ""
+    # 01/12/2026: per le pagine nella cartella principale «radice» è vuota: senza «./» il collegamento ricaricava la
+    # pagina stessa (charlie.html, chi-siamo.html) o restava nella pagina (archivio.html#vista=articoli)
+    base = radice or "./"
+    link = f'<a class="t-apri" href="{base}{e(apri or "")}">Apri il sito →</a>' if apri is not None else ""
     sez = f'<span class="t-sezione" aria-current="page">{e(sezione)}</span>' if sezione else ""
-    return (f'<header class="testata"><div class="t-barra"><a class="t-logo" href="{radice}" aria-label="PureStats, pagina principale">'
+    return (f'<header class="testata"><div class="t-barra"><a class="t-logo" href="{base}" aria-label="PureStats, pagina principale">'
             f'{TESTATA_SIMBOLO}<span>PURE<b>STATS</b></span></a>{sez}<div class="t-destra">{SOCIAL_TESTATA}{link}{extra}{TEMA_BOTTONE}</div></div></header>')
 
 STILE = """

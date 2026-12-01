@@ -854,7 +854,11 @@
   .tv{display:inline-flex;align-items:center;font:800 10.5px var(--f-testo);letter-spacing:.04em;padding:2px 6px;border-radius:4px;line-height:1.4;vertical-align:1px}
   .tv.dazn{background:#0C161C;color:#F8FC00;border:1px solid #2A3A42}
   .tv.incl{background:#F8FC00;color:#0C161C;margin-left:5px}
-  .tv.incl.mini{margin-left:2px;font-size:9px;padding:1px 4px}
+  .tv.incl.mini{margin-left:2px;font-size:10px;padding:1px 5px}
+  /* barra delle partite (01/12/2026, Valerio): bollino DAZN leggibile (scritta scura sul giallo) e icone meteo/stadio più grandi */
+  .h-tk .tv{font-style:normal}
+  .h-tk .tv.incl{color:#0C161C}
+  .h-tk .tk-ic{font-style:normal;font-size:16px;line-height:1;display:inline-block;vertical-align:-2px}
   .tv-nota{font-size:12px;color:var(--fb-muted);margin-left:6px}
   .gara-tv{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:12.5px;color:var(--fb-muted);margin-top:6px}
   /* In TV in Italia come guida TV (27/11/2026, Valerio: «assomiglia alla barra dei risultati»): righe per giorno,
@@ -3529,7 +3533,7 @@ function strisciaH(wk){
   const celle=P.slice(0,24).map(p=>{
     const fin=finitaP(p), m=meteoDi(p), ic=fin?"":iconaMeteo(m);
     const w=fin?(p.pc>p.po?"c":p.po>p.pc?"o":""):"";
-    return `<div class="h-tk${fin?" fin":""}"><small>${fin?"FINALE":esc(quandoBreve(p)).toUpperCase()}${ic?" "+ic:""}${!fin&&tvInclusa(p)?` <span class="tv incl mini" title="Inclusa negli abbonamenti DAZN">DAZN</span>`:""}</small>
+    return `<div class="h-tk${fin?" fin":""}"><small>${fin?"FINALE":esc(quandoBreve(p)).toUpperCase()}${ic?` <i class="tk-ic" aria-hidden="true">${ic}</i>`:""}${!fin&&tvInclusa(p)?` <i class="tv incl mini" title="Inclusa negli abbonamenti DAZN">DAZN</i>`:""}</small>
       <span class="${w==="o"?"vince":""}">${stemma(p.ospite,true)}${esc(breve(p.ospite))}<b>${fin?p.po:""}</b></span>
       <span class="${w==="c"?"vince":""}">${stemma(p.casa,true)}${esc(breve(p.casa))}<b>${fin?p.pc:""}</b></span></div>`;
   }).join("");
