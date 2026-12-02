@@ -184,7 +184,9 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   (Charlie\strumenti\lavagna.py e potw_monta.py); procedura nel progetto claude.ai (claude/play_of_the_week.md).
   Dati in `docs/charlie/charlie.json` (reel dal più recente: id, data, occhiello, titolo, copertina in charlie/reel/, url del
   post Instagram); foto in docs/charlie/ (ritratto 4:5, quadrato, campo, anteprima dei link 1200×630). Un reel nuovo = una
-  voce in charlie.json + la copertina: pagine-statiche.yml rifà la pagina da solo.
+  voce in charlie.json (con «articolo» OBBLIGATORIO dal 02/12/2026, Valerio: dove continua sul sito, {testo, leggenda|articolo|pagina};
+  nel riquadro della Home è il bottone principale, Instagram secondario; nelle righe il titolo porta lì e il ▶ rosso a Instagram;
+  in charlie.html il collegamento sotto ogni reel) + la copertina: pagine-statiche.yml rifà la pagina da solo.
 - Filtri delle pagine pubbliche (29/11/2026): «Charlie» da solo è permesso (è il conduttore pubblico, e ci sono giocatori
   veri che si chiamano Charlie); VIETATE e VIETATE_NUOVE fermano solo i nomi dello strumento privato («Charlie Quote»,
   charlie_bot e simili, td_charlie, difesa_charlie).

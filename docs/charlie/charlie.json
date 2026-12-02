@@ -1,5 +1,5 @@
 {
-  "nota": "Charlie Ardenzi, conduttore virtuale di PureStats (personaggio creato con AI). Contenuti dal più recente (campo «tipo»: Play of the Week, Il video della week, Leggende, Reel): copertina in charlie/reel/, url = post su Instagram. Letto da index.html (riquadro della Home) e da pagine_statiche.py (charlie.html).",
+  "nota": "Charlie Ardenzi, conduttore virtuale di PureStats (personaggio creato con AI). Contenuti dal più recente (campo «tipo»: Play of the Week, Il video della week, Leggende, Reel): copertina in charlie/reel/, url = post su Instagram. Letto da index.html (riquadro della Home) e da pagine_statiche.py (charlie.html). Ogni contenuto ha «articolo» = dove continua sul sito (testo + leggenda <id> | articolo <id> | pagina <percorso>): sempre presente.",
   "instagram": "https://www.instagram.com/purestats1/",
   "reel": [
     {
@@ -9,7 +9,11 @@
       "occhiello": "Leggende · il racconto del mercoledì",
       "titolo": "Brady e Belichick, vent'anni di dinastia a New England",
       "copertina": "charlie/reel/2026-leggende-brady.jpg",
-      "url": "https://www.instagram.com/reel/DgcKz0dAgDj/"
+      "url": "https://www.instagram.com/reel/DgcKz0dAgDj/",
+      "articolo": {
+        "testo": "Leggi il racconto",
+        "leggenda": "brady-belichick"
+      }
     },
     {
       "id": "2026-w12-potw",
@@ -18,7 +22,11 @@
       "occhiello": "Play of the Week · Week 12",
       "titolo": "Milton per Lemon, il touchdown del Ringraziamento",
       "copertina": "charlie/reel/2026-w12-potw.jpg",
-      "url": "https://www.instagram.com/reel/DgZp0jnAo3x/"
+      "url": "https://www.instagram.com/reel/DgZp0jnAo3x/",
+      "articolo": {
+        "testo": "I risultati della Week 12",
+        "pagina": "nfl/week/2026-12.html"
+      }
     },
     {
       "id": "2026-w12-video",
@@ -27,7 +35,11 @@
       "titolo": "Tre partite decise negli ultimi secondi",
       "copertina": "charlie/reel/2026-w12-video.jpg",
       "url": "https://www.instagram.com/reel/DgXaZz3u1E6/",
-      "tipo": "Il video della week"
+      "tipo": "Il video della week",
+      "articolo": {
+        "testo": "I risultati della Week 12",
+        "pagina": "nfl/week/2026-12.html"
+      }
     },
     {
       "id": "2026-w12",
@@ -36,7 +48,11 @@
       "titolo": "39 punti in trasferta. Due volte. Nello stesso giorno.",
       "copertina": "charlie/reel/2026-w12.jpg",
       "url": "https://www.instagram.com/reel/DgViv80OJvE/",
-      "tipo": "Reel"
+      "tipo": "Reel",
+      "articolo": {
+        "testo": "I risultati della Week 12",
+        "pagina": "nfl/week/2026-12.html"
+      }
     }
   ]
 }

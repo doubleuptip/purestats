@@ -953,6 +953,7 @@ CHARLIE_STILE = """<style>
 .reel small{display:block;color:var(--tenue);font-size:13px}
 .reel b{display:block;font-size:16px;line-height:1.3}
 .reel i{font-style:normal;color:var(--acc);font-weight:700;font-size:14px}
+.reel-art{display:inline-block;margin:-2px 0 16px 4px;font-weight:700;font-size:15px;color:var(--testo);text-decoration:none}
 .dove{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 .dove a{flex:1;min-width:100px;text-align:center;padding:12px;border-radius:10px;background:var(--carta);border:1px solid var(--bordo);color:var(--testo);text-decoration:none;font-weight:700}
 .dove a:hover{border-color:var(--acc)}
@@ -970,6 +971,15 @@ def pagina_charlie(base):
         dati = {}
     reel = [r for r in (dati.get("reel") or []) if r.get("titolo") and r.get("url")][:6]
 
+    def link_articolo(r):
+        """Dove continua sul sito (02/12/2026, Valerio): pagina statica del racconto o dell'articolo, o una pagina del sito."""
+        a = r.get("articolo") or {}
+        if a.get("leggenda"):
+            return f"l/{a['leggenda']}.html"
+        if a.get("articolo"):
+            return f"a/{a['articolo']}.html"
+        return a.get("pagina") or ""
+
     def data_r(r):
         d = r.get("data") or ""
         return data_lunga(d) if re.match(r"\d{4}-\d\d-\d\d$", d) else ""
@@ -978,6 +988,8 @@ def pagina_charlie(base):
         f'<a class="reel" href="{e(r["url"])}" rel="noopener"><img src="{e(r.get("copertina") or "charlie/quadrato.jpg")}" '
         f'alt="Copertina del reel: {e(r["titolo"])}" loading="lazy"><span><small>{e(r.get("occhiello") or "Reel")}'
         f'{(" · " + e(data_r(r))) if data_r(r) else ""}</small><b>{e(r["titolo"])}</b><i>▶ Guarda su Instagram</i></span></a>'
+        + (f'<a class="reel-art" href="{e(link_articolo(r))}">{e((r.get("articolo") or {}).get("testo") or "Leggi su PureStats")} →</a>'
+           if link_articolo(r) else "")
         for r in reel)
     titolo = "Charlie Ardenzi, il conduttore virtuale di PureStats"
     desc = ("Chi è Charlie Ardenzi, il conduttore virtuale che racconta nei reel di PureStats i numeri della NFL e del "
