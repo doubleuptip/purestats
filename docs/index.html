@@ -1674,6 +1674,16 @@ function caricaLega(id){
     .then(d=>{ cache[id]=d; return d; });
 }
 
+/* Bottoni NFL | College (02/12/2026, Valerio): dalle Leggende portano alla Home del campionato scelto, anche quando
+   è già quello attivo (prima, con un racconto aperto, il bottone del campionato in corso non faceva nulla). */
+function premiLega(id){
+  const L=LEGHE.find(l=>l.id===id);
+  if(L && L.football && vista==="leggende"){
+    LEG_APERTO=null; LEG_SEGUI=false; legSez="racconti"; vista="home"; arbitroAperto=null; squadraAperta=null;
+    if(id===legaAttiva){ window.scrollTo(0,0); render(); return; }
+  }
+  vaiLega(id);
+}
 function vaiLega(id){
   if(id===legaAttiva) return;
   const lega = LEGHE.find(l=>l.id===id);
@@ -2094,7 +2104,7 @@ function disegnaMenu(){
   const etichettaLega = e => e === "COLLEGE FB" ? "College" : e;
   document.getElementById("scelta-lega").innerHTML = voci.map(v =>
     `<button type="button" id="lg-${v.leghe[0].id}" class="${v.etichetta===gruppoAttivo?"on":""}"${v.leghe.some(l=>l.football)?"":" data-calcio=\"1\""}
-       aria-pressed="${v.etichetta===gruppoAttivo}" onclick="vaiLega('${v.leghe[0].id}')">${etichettaLega(v.etichetta)}</button>`
+       aria-pressed="${v.etichetta===gruppoAttivo}" onclick="premiLega('${v.leghe[0].id}')">${etichettaLega(v.etichetta)}</button>`
   ).join("") + (calcio.length ? `<span class="lega-piu-box"><button type="button" id="lega-piu" class="${vCalcioAttiva?"on":""}"
        aria-haspopup="true" aria-expanded="false" onclick="apriTendinaLega(event)">${vCalcioAttiva?esc(vCalcioAttiva.etichetta):"Calcio"} ▾</button>
      <span class="lega-tendina" id="lega-tendina" hidden>${calcio.map(v=>`<button type="button" class="${v===vCalcioAttiva?"on":""}"
@@ -3227,8 +3237,17 @@ function legGrafico(r){
 }
 
 function legRacDiLega(){ return (LEG_RAC||[]).filter(r=>(r.lega||"nfl")===legaAttiva); }
+/* Ordine d'uscita (02/12/2026, Valerio): il più recente in evidenza, gli altri dal più nuovo. Prima i racconti con
+   «pubblicato» (data decrescente), poi quelli più vecchi senza data, dall'ultimo aggiunto. */
+function legRacPerUscita(){
+  return legRacDiLega().map((r,i)=>[r,i]).sort((a,b)=>{
+    const pa=a[0].pubblicato||"", pb=b[0].pubblicato||"";
+    if(pa!==pb) return pa<pb?1:-1;
+    return b[1]-a[1];
+  }).map(x=>x[0]);
+}
 function legRacconti(){
-  const L=legRacDiLega();
+  const L=legRacPerUscita().slice(1);
   if(!L.length) return `<p class="fb-note">I racconti arrivano a breve.</p>`;
   return `<div class="leg-rac-lista">${L.map(r=>`<a class="leg-rac" href="#leggenda=${esc(r.id)}" onclick="apriLeggenda('${esc(r.id)}');return false">
       ${legCopertina(r,"card",`<small>${esc(r.occhiello)}</small><b>${esc(r.titolo)}</b><em>${esc(r.anni)}</em>`)}</a>`).join("")}</div>`;
@@ -3296,11 +3315,10 @@ function vLeggende(){
     if(!LEG) return testa+`<div class="loading">Caricamento…</div>`;
     if(LEG.errore) return testa+`<p class="fb-note">Le Leggende non sono disponibili in questo momento.</p>`;
   } else if(LEG_RAC===false||LEG_RAC===null) return testa+`<div class="loading">Caricamento…</div>`;
-  // in evidenza: un racconto diverso ogni giorno
-  const RL=legRacDiLega();
-  const evid=RL.length ? RL[Math.floor(Date.now()/86400000) % RL.length] : null;
+  // in evidenza: l'ultimo uscito (02/12/2026, Valerio; prima cambiava ogni giorno)
+  const evid=legRacPerUscita()[0]||null;
   return testa+(evid?`<a class="leg-evid" href="#leggenda=${esc(evid.id)}" onclick="apriLeggenda('${esc(evid.id)}');return false">
-      ${legCopertina(evid,"ev",`<small>In evidenza · ${esc(evid.occhiello)}</small><b>${esc(evid.titolo)}</b>
+      ${legCopertina(evid,"ev",`<small>Ultimo racconto · ${esc(evid.occhiello)}</small><b>${esc(evid.titolo)}</b>
       <span>${esc(evid.paragrafi[0].slice(0,190))}…</span><em class="vai">Leggi il racconto →</em>`)}</a>`:"")+`<div id="leg-corpo">${legCorpo()}</div>
     ${legaAttiva!=="college"&&LEG?`<p class="leg-fonte">${esc(LEG.licenze||"")}</p>`:""}`;
 }

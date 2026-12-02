@@ -505,7 +505,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   ricostruite azione per azione differiscono di poco da quelle ufficiali). Una differenza più grande finisce nel
   registro come «ATTENZIONE ... da controllare». Se una voce cambia struttura lo script si ferma e il file resta com'era.
 - Racconti (21/11/2026): `docs/leggende/racconti.json` scritto a mano (id, titolo, occhiello, grande = numero di maglia
-  o cifra simbolo, colori della squadra dell'epoca, numeri, paragrafi, fonti). «In evidenza» in cima alla pagina cambia ogni giorno; indirizzo diretto `#leggenda=<id>`. Ogni fatto si verifica sulla voce Wikipedia citata (scaricata
+  o cifra simbolo, colori della squadra dell'epoca, numeri, paragrafi, fonti). In cima alla pagina «Ultimo racconto», il più recente per «pubblicato»; sotto gli altri dal più nuovo (`legRacPerUscita`, 02/12/2026, Valerio; prima l'evidenza cambiava ogni giorno). Dalle Leggende i bottoni NFL | College portano alla Home del campionato, anche quello già attivo (`premiLega`); indirizzo diretto `#leggenda=<id>`. Ogni fatto si verifica sulla voce Wikipedia citata (scaricata
   dal ramo bozze, workflow bozze.yml) prima di pubblicare; testo nostro, niente frasi copiate. Fatti: Kurt Warner,
   Joe Montana, Dolphins 1972, rimonta 28-3 (Super Bowl LI), presa di Tyree (Super Bowl XLII), Barry Sanders, Dan Marino e il 1984, Brady e Belichick a New England.
 - Data di pubblicazione dei racconti (25/11/2026, Valerio): campo «pubblicato» (2026-11-25T09:26+01:00, come gli articoli);
