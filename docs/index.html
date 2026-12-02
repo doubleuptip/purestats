@@ -3870,7 +3870,7 @@ function charlieH(){
   return `<section class="chb${altri.length?" con-altri":""}" aria-label="Contenuti originali con Charlie"><a class="cop" href="${esc(r.url)}" target="_blank" rel="noopener"
     aria-label="Guarda su Instagram"><img src="${esc(r.copertina||"charlie/quadrato.jpg")}" alt="" loading="lazy"><span><i>▶</i></span></a>
     <div><div class="occ">Contenuti originali · con Charlie</div><span class="ch-tipo">${esc(r.tipo||"Reel")}${r.occhiello&&r.occhiello!==r.tipo?" · "+esc(r.occhiello.replace((r.tipo||"")+" · ","")):""}</span><h3>${esc(r.titolo)}</h3>
-    <p>Il lunedì il riepilogo della week, il martedì la Play of the Week, il giovedì la presentazione della prossima.</p>
+    <p>Il lunedì il riepilogo della week, il martedì la Play of the Week, il mercoledì le Leggende, il giovedì la presentazione della prossima.</p>
     <div class="az">${ar0?`<a class="pieno" href="${ar0.href}"${ar0.on?` onclick="${ar0.on}"`:""}>${ar0.t} →</a><a class="sec" href="${esc(r.url)}" target="_blank" rel="noopener">▶ Guarda su Instagram</a>`
       :`<a class="pieno" href="${esc(r.url)}" target="_blank" rel="noopener">▶ Guarda su Instagram</a>`}<a class="testo" href="charlie.html">Chi è Charlie →</a></div>
     <span class="ai">Conduttore virtuale · creato con AI</span></div>
