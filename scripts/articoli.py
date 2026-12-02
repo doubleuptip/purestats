@@ -620,9 +620,10 @@ def scegli_nfl(stagione: int, settimana: int, quante: int = 3, dopo_utc: dt.date
         out.append({"id": x["game_id"], "partita": f"{x['away_team']} @ {x['home_team']}", "punteggio": round(punti, 1),
                     "bilanci": f"{'-'.join(map(str, bil[x['away_team']]))} / {'-'.join(map(str, bil[x['home_team']]))}",
                     "linea": sp, "division": x["div_game"] == "1", "primaSerata": sera, "fissa": fissa})
-    migliori = sorted(out, key=lambda g: -g["punteggio"])[:quante]
-    # le fisse già tra le migliori non si ripetono
-    return migliori + [g for g in out if g["fissa"] and g not in migliori]
+    # 02/12/2026 (scelta di Valerio): le «quante» migliori si scelgono tra le partite NON serali fisse, così ogni week
+    # ha sempre 3 migliori + Thursday, Sunday e Monday Night, tutte distinte (prima una serale poteva contare come migliore)
+    migliori = sorted([g for g in out if not g["fissa"]], key=lambda g: -g["punteggio"])[:quante]
+    return migliori + [g for g in out if g["fissa"]]
 
 
 def _college_righe() -> list[dict]:

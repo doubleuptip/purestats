@@ -448,7 +448,8 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   dateModified e lastmod della sitemap = aggiornato. Regole in ARTICOLI_GUIDA, «Aggiornamenti delle anteprime».
 - Prima serata sempre (26/11/2026, scelta di Valerio, dalla week 13): oltre alle 3 migliori, `scegli_nfl` aggiunge le
   partite del giovedì sera, della domenica sera e del lunedì (ora della costa est; campo «fissa»: Thursday Night, Sunday
-  Night, Monday Night); se una è già tra le 3 migliori non si ripete. Le scelte già salvate (fino alla week 12) restano.
+  Night, Monday Night). Dal 02/12/2026 (Valerio) le 3 migliori si scelgono tra le partite non serali: ogni week 6 articoli
+  distinti (3 migliori + le tre serali). Week 13: video di Charlie il giovedì prima, anteprime pubblicate subito dopo. Le scelte già salvate (fino alla week 12) restano.
 - Momenti decisivi (21/11/2026): probabilità di vittoria dal mercato (vegas_home_wp/vegas_home_wpa), sotto 3 punti solo
   azioni chiave, peso pieno verso il risultato finale, al massimo 2 per quarto (nfl_indici, costanti MOMENTI_*).
 - Foto degli stadi (21/11/2026): `docs/articoli/stadi/<Stadio>.jpg` per l'NFL (vale anche in campo neutro),
