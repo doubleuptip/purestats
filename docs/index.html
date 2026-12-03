@@ -810,6 +810,24 @@
   .h-cover{border-radius:16px;min-height:380px;background-size:cover;background-position:center;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none}
   .h-cover b{font:800 36px/1.08 var(--fb-head);max-width:720px}.h-cover small{font-size:14px;opacity:.9;margin-top:10px}
   .h-cover.vuota{background:var(--fb-card);border:1px solid var(--fb-border);color:var(--fb-muted)}
+  /* 03/12/2026 (Valerio): riquadro grande scorrevole con gli ultimi 8 tra articoli e racconti (solo NFL) */
+  .h-car{position:relative;min-width:0;display:flex;flex-direction:column;gap:10px}
+  .h-car-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:16px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .h-car-tr::-webkit-scrollbar{display:none}
+  .h-car-tr>.h-cover{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:0;position:relative;overflow:hidden}
+  .h-cover.h-leg{background:linear-gradient(135deg,var(--c1),color-mix(in srgb,var(--c1) 35%,#05070D) 70%)}
+  .h-cover .h-leg-gr{position:absolute;right:-10px;top:-30px;font:800 300px/1 var(--fb-head);color:transparent;-webkit-text-stroke:3px color-mix(in srgb,var(--c2) 70%,transparent);opacity:.55;pointer-events:none}
+  .h-cover>*{position:relative}
+  .h-car-fr{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(6,10,20,.55);color:#fff;font:700 22px/44px var(--f-testo);cursor:pointer;opacity:0;transition:opacity .2s,background .2s;z-index:2;backdrop-filter:blur(6px)}
+  .h-car-fr:hover{background:var(--fb-acc)} .h-car-fr.sx{left:12px} .h-car-fr.dx{right:12px}
+  .h-car:hover .h-car-fr,.h-car-fr:focus-visible{opacity:1}
+  .h-car-piede{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .h-car-pal{display:flex;gap:6px}
+  .h-car-pal button{width:8px;height:8px;border-radius:5px;border:0;padding:0;background:var(--fb-border);cursor:pointer;transition:width .3s,background .3s}
+  .h-car-pal button.on{width:26px;background:var(--fb-acc)}
+  .h-car-piede a{font:600 14px var(--f-testo);color:var(--fb-acc);text-decoration:none;white-space:nowrap}
+  @media (hover:none){.h-car-fr{display:none}}
+  @media (prefers-reduced-motion:reduce){.h-car-tr{scroll-behavior:auto}.h-car-pal button{transition:none}}
   .h-ris{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px}
   .h-ris>span{display:flex;flex-direction:column;align-items:center;gap:5px;width:76px}.h-ris em{font-style:normal;font-weight:700;font-size:14px}
   .h-ris b{font:800 50px/1 var(--fb-head);color:var(--fb-text);white-space:nowrap}.h-ris b .perde{color:var(--fb-muted)}.h-ris i{font-style:normal;color:var(--fb-muted);margin:0 6px}
@@ -3577,17 +3595,66 @@ function creditoFoto(c, conLink){
   const L=(u,t)=>conLink&&/^https:\/\//.test(u||"")?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
   return `Foto: ${L(c.pagina, c.autore)} · ${L(c.licenzaUrl, c.licenza)} · ${L(c.pagina,"Wikimedia Commons")}`;
 }
-function copertinaH(a, lega){
+function copertinaH(a, lega, nelCarosello){
   if(!a) return `<div class="h-cover vuota"><b>Gli articoli della settimana arrivano qui</b></div>`;
   const pieno=articoloPieno(a.id)||{};
   const col=(pieno.colori||[]);
   const sfondo=pieno.foto?`background-image:linear-gradient(180deg,rgba(6,10,20,0) 30%,rgba(6,10,20,.92)),url(${esc(pieno.foto)})`
     :`background:linear-gradient(135deg,${esc(col[0]||"#1F2937")},${esc(col[1]||"#0B0F1A")})`;
   return `<a class="h-cover" style="${sfondo}" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false">
-    <span class="h-tag luce">${a.tipo==="cronaca"?"LA CRONACA":"LA PARTITA DELLA SETTIMANA · ANTEPRIMA"}</span>
+    <span class="h-tag luce">${nelCarosello?`${a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · WEEK ${esc(a.settimana)}`:(a.tipo==="cronaca"?"LA CRONACA":"LA PARTITA DELLA SETTIMANA · ANTEPRIMA")}</span>
     <b>${esc(a.titolo)}</b>
     <small>${esc(breve(a.ospite))}–${esc(breve(a.casa))} · ${esc(quandoBreve(a))}${pieno.stadio?" · "+esc(pieno.stadio):""}</small>
     ${pieno.foto&&pieno.fotoCrediti?`<span class="h-cred">${creditoFoto(pieno.fotoCrediti,false)}</span>`:""}</a>`;
+}
+/* Riquadro scorrevole (03/12/2026, Valerio): ultimi 8 tra articoli e racconti delle Leggende, dal più recente.
+   Dito o rotella sul telefono, frecce sul PC, pallini, avanzamento ogni 7 s fermo sotto il mouse o al tocco. */
+let CAR_I=0, CAR_FERMO=false, CAR_TIMER=null;
+function caroselloVoci(lega){
+  const A=articoliLega(lega).map(a=>({t:"a",x:a,d:String(a.pubblicato||"")}));
+  const R=(LEG_RAC||[]).filter(r=>(r.lega||"nfl")===lega).map(r=>({t:"r",x:r,d:String(r.pubblicato||"")}));
+  return A.concat(R).sort((p,q)=>q.d.localeCompare(p.d)).slice(0,8);
+}
+function slideLeggenda(r){
+  const c1=(r.colori||[])[0]||"#1F2937", c2=(r.colori||[])[1]||"#64748B";
+  return `<a class="h-cover h-leg" style="--c1:${esc(c1)};--c2:${esc(c2)}" href="#leggenda=${esc(r.id)}" onclick="apriLeggenda('${esc(r.id)}');return false">
+    <span class="h-leg-gr" aria-hidden="true">${esc(r.grande||"")}</span>
+    <span class="h-tag luce">LEGGENDE · RACCONTO${r.anni?" · "+esc(r.anni):""}</span>
+    <b>${esc(r.titolo)}</b>${r.occhiello?`<small>${esc(r.occhiello)}</small>`:""}</a>`;
+}
+function caroselloH(lega){
+  const V=caroselloVoci(lega);
+  if(!V.length) return copertinaH(null,lega);
+  if(CAR_I>=V.length) CAR_I=0;
+  const sl=V.map(v=>v.t==="a"?copertinaH(v.x,lega,true):slideLeggenda(v.x)).join("");
+  const pal=V.length>1?V.map((_,i)=>`<button type="button" aria-label="Contenuto ${i+1} di ${V.length}" class="${i===CAR_I?"on":""}" onclick="carVai(${i})"></button>`).join(""):"";
+  requestAnimationFrame(carAttiva);
+  return `<div class="h-car" id="hCar" onmouseenter="CAR_FERMO=true" onmouseleave="CAR_FERMO=false">
+    <div class="h-car-tr" id="hCarTr" aria-roledescription="carosello">${sl}</div>
+    ${V.length>1?`<button type="button" class="h-car-fr sx" aria-label="Precedente" onclick="carVai(CAR_I-1)">‹</button>
+    <button type="button" class="h-car-fr dx" aria-label="Successivo" onclick="carVai(CAR_I+1)">›</button>`:""}
+    <div class="h-car-piede"><div class="h-car-pal">${pal}</div>${linkH("Tutti gli articoli","ART_APERTO=null;vai('articoli')")}</div></div>`;
+}
+function carVai(i, liscio){
+  const tr=document.getElementById("hCarTr"); if(!tr) return;
+  const n=tr.children.length; if(!n) return;
+  CAR_I=((i%n)+n)%n;
+  tr.scrollTo({left:CAR_I*tr.clientWidth, behavior:liscio===false?"auto":"smooth"});
+  carPallini();
+}
+function carPallini(){ document.querySelectorAll("#hCar .h-car-pal button").forEach((b,k)=>b.classList.toggle("on",k===CAR_I)); }
+function carAttiva(){
+  const tr=document.getElementById("hCarTr"); if(!tr||tr.dataset.ok) return;
+  tr.dataset.ok="1";
+  tr.style.scrollBehavior="auto"; tr.scrollLeft=CAR_I*tr.clientWidth; tr.style.scrollBehavior="";
+  let t=null;
+  tr.addEventListener("scroll",()=>{ clearTimeout(t); t=setTimeout(()=>{ const k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth)); if(k!==CAR_I){ CAR_I=k; carPallini(); } },80); },{passive:true});
+  tr.addEventListener("touchstart",()=>{ CAR_FERMO=true; },{passive:true});
+  tr.addEventListener("touchend",()=>{ setTimeout(()=>{ CAR_FERMO=false; },4000); },{passive:true});
+  if(!CAR_TIMER){
+    const ridotto=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!ridotto) CAR_TIMER=setInterval(()=>{ if(!CAR_FERMO&&!document.hidden&&document.getElementById("hCarTr")) carVai(CAR_I+1); },7000);
+  }
 }
 function ultimaPartitaH(DD){
   const G=DD.giornata||{}, quando=p=>(p.dataIt||p.data||"")+"T"+(p.oraIt||"");
@@ -3891,8 +3958,8 @@ function vHome(){
       ${charlieH()}${seguiH()}${leggereH(lega)}${collegeCorsaH(H)}${meglioCollegeH()}${altroH(lega)}</div>`;
   }
   return `<div class="h">${strisciaH(wk)}
-    <div class="h-hero">${copertinaH(art,lega)}${ultimaPartitaH(D)}</div>
-    ${charlieH()}${seguiH()}${tvH(wk)}${meglioH(H)}${corsaH(H)}${stradaH(H,wk)}${leggereH(lega)}${altroH(lega)}${legaH()}${storiaH(H)}</div>`;
+    <div class="h-hero">${caroselloH(lega)}${ultimaPartitaH(D)}</div>
+    ${charlieH()}${seguiH()}${tvH(wk)}${meglioH(H)}${corsaH(H)}${stradaH(H,wk)}${altroH(lega)}${legaH()}${storiaH(H)}</div>`;
 }
 /* college: il meglio della week dalla Giornata (giocata ESPN, miglior passatore e squadra) */
 function meglioCollegeH(){

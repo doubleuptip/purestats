@@ -536,7 +536,9 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
 
 ## Home (dal 21/11/2026, scelta di Valerio: opzione C «più professionale»)
 
-- HOME è la prima voce del menu e la pagina d'apertura di NFL e College (`vHome`, funzioni `...H`). NFL: striscia della
+- HOME è la prima voce del menu e la pagina d'apertura di NFL e College (`vHome`, funzioni `...H`). Dal 03/12/2026 (Valerio) nella Home NFL il riquadro grande è scorrevole (`caroselloH`): ultimi 8 tra articoli e racconti
+  delle Leggende, dal più recente (dito, frecce su PC, pallini, avanti ogni 7 s fermo sotto il mouse/al tocco, indice in `CAR_I`);
+  «Da leggere» tolta dalla Home NFL, resta nel College; le carte 2187 restano a parte. NFL: striscia della
   week con conto alla rovescia (ora italiana con `istanteRoma`), partita della settimana (articolo più recente) e ultima
   partita, poi Contenuti originali con Charlie e Segui PureStats; sotto (ordine scelto da Valerio il 01/12/2026) In TV in
   Italia, il meglio della week, la corsa (playoff AFC/NFC + ranking), la strada verso i playoff (partite decisive + meteo),
