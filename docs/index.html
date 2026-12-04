@@ -3919,6 +3919,8 @@ function strisciaCollege(wk, H){
   // college: troppe partite per una striscia: solo quelle con squadre in classifica
   const top=new Set(((H.classifica||{}).squadre||[]).map(s=>s.nome));
   const P=wk.partite.filter(p=>top.has(p.casa)||top.has(p.ospite));
+  // 04/12/2026 (Valerio): con poche partite (finali di conference, bowl) si vedono tutte
+  if(wk.partite.length<=16) return strisciaH(wk);
   return strisciaH({...wk, partite:P.length?P:wk.partite.slice(0,16)});
 }
 function cfpOggiH(H){
