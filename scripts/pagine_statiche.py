@@ -243,7 +243,7 @@ def radice_di(percorso):
 
 
 def pagina(base, percorso, titolo, desc, corpo, ld=None, immagine=None, tipo_og="article", apri=None,
-           fonti=None, largo=False, articolo=None):
+           fonti=None, largo=False, articolo=None, racconto=None):
     """Pagina completa. «apri» = indirizzo nel sito (relativo alla radice, es. «#vista=partite»);
     «fonti» = riga delle fonti nel piede; largo = colonna più ampia (tabelle)."""
     url = base + percorso
@@ -272,10 +272,10 @@ def pagina(base, percorso, titolo, desc, corpo, ld=None, immagine=None, tipo_og=
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{r}icona.svg" type="image/svg+xml">
 <link href="{r}font/font.css" rel="stylesheet">
-{TEMA_TESTA}<style>{STILE}{TESTATA_STILE}{ARTICOLO_STILE if articolo else ""}:root{{--ts-sfondo:var(--fondo)}}</style>
+{TEMA_TESTA}<style>{STILE}{TESTATA_STILE}{ARTICOLO_STILE if articolo or racconto else ""}{RACCONTO_STILE if racconto else ""}:root{{--ts-sfondo:var(--fondo)}}</style>
 {ld_txt}</head>
-<body{' class="largo"' if largo else ' class="articolo"' if articolo else ''}>
-{testata(r, apri or "", menu=_menu_sito(r, articolo) if articolo else "")}
+<body{' class="largo"' if largo else ' class="articolo"' if articolo or racconto else ''}>
+{testata(r, apri or "", menu=_menu_sito(r, articolo) if articolo else _menu_sito(r, racconto, "Leggende") if racconto else "")}
 <main>
 {corpo}
 </main>
@@ -348,16 +348,47 @@ article.ar{margin-top:18px;background:none;border:0;border-radius:0;overflow:vis
 .ar-lato>div:first-child{margin-top:0}
 }
 """
+RACCONTO_STILE = """
+.leg-cop{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:20px;color:#fff;isolation:isolate;padding:16px;text-align:left;
+background:radial-gradient(120% 90% at 0% 0%,var(--c1) 0,transparent 62%),radial-gradient(90% 80% at 100% 100%,var(--c2) 0,transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--c1) 70%,#000),#0b0f1a)}
+.leg-cop::before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 10%)}
+.leg-cop-gr{position:absolute;z-index:-1;right:-3%;top:-4%;font:800 230px/.85 'Barlow Condensed',sans-serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
+.leg-cop-gr.lungo{font-size:150px;top:8%}
+.leg-cop-n{position:absolute;top:16px;left:18px;font:700 11px var(--f-testo);letter-spacing:.16em;z-index:1}
+.leg-cop-anni{position:absolute;top:12px;right:14px;z-index:1;font:600 11.5px var(--f-testo);padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2)}
+.leg-cop-vetro{display:block;padding:14px 16px;border-radius:16px;background:rgba(10,14,26,.45);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.14)}
+.leg-cop-vetro small{display:block;font:600 11px var(--f-testo);letter-spacing:.08em;text-transform:uppercase;opacity:.88;line-height:1.4}
+.leg-cop-vetro b,.leg-cop-vetro .leg-cop-h1{display:block;font:800 23px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:6px 0 0;letter-spacing:.005em;color:#fff}
+.leg-cop-vetro span{display:block;margin-top:10px;font-size:14.5px;line-height:1.5;opacity:.9}
+.leg-cop-vetro em{display:block;margin-top:6px;font:600 12.5px var(--f-testo);font-style:normal;opacity:.85}
+.leg-cop-vetro em.vai{margin-top:12px;font-size:14px;opacity:1;color:#fff}
+.leg-cop.testa{min-height:420px;padding:28px;margin-bottom:16px}.leg-cop.testa .leg-cop-gr{font-size:460px}.leg-cop.testa .leg-cop-gr.lungo{font-size:300px}
+.leg-cop.testa .leg-cop-vetro{max-width:780px;padding:20px 22px}.leg-cop.testa .leg-cop-h1{font-size:54px}
+.leg-fonte{font-size:12.5px;color:var(--fb-muted);margin:12px 0 0}
+.leg-fonte a{color:inherit}
+.leg-art{max-width:760px}
+.leg-art-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 20px}
+.leg-art-num div{background:var(--fb-card);border:1px solid var(--fb-border);border-radius:10px;padding:12px}
+.leg-art-num b{display:block;font:800 30px var(--f-tit);color:var(--fb-text)}
+.leg-art-num small{font-size:13px;color:var(--fb-muted);line-height:1.35;display:block;margin-top:2px}
+.leg-art-testo p{font-size:18px;line-height:1.7;color:var(--fb-text);margin:0 0 18px}
+.leg-video{display:flex;gap:14px;align-items:center;margin:4px 0 22px;padding:14px 16px;border-radius:12px;text-decoration:none;
+background:var(--fb-card);border:1px solid var(--fb-border);border-left:6px solid var(--c1);color:var(--fb-text)}
+.leg-video-play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fb-acc);color:#fff;display:grid;place-items:center;font-size:18px}
+.leg-video b{display:block;font-size:16px} .leg-video small{display:block;color:var(--fb-muted);font-size:13px;margin-top:2px}
+@media (max-width:760px){.leg-cop.testa{min-height:400px;padding:18px}.leg-cop.testa .leg-cop-gr{font-size:280px}.leg-cop.testa .leg-cop-gr.lungo{font-size:170px;top:10%}.leg-cop.testa .leg-cop-h1{font-size:32px}.leg-art-testo p{font-size:17px}}
+article.leg-art{margin:18px auto 0;background:none;border:0;border-radius:0;overflow:visible}
+"""
 GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
 
 
-def _menu_sito(r, lega):
+def _menu_sito(r, lega, attiva="Articoli"):
     """Le voci principali del sito, come nella pagina principale (Articoli in evidenza)."""
     q = "&lega=college" if lega == "college" else ""
     casa = f"{r or './'}#lega=college" if lega == "college" else (r or "./")
     voci = [("Home", casa, False), ("Calendario", f"{r}#vista=partite{q}", False),
-            ("Articoli", f"{r}#vista=articoli{q}", True), ("Statistiche", f"{r}#vista=statistiche{q}", False),
-            ("Leggende", f"{r}#vista=leggende{q}", False)]
+            ("Articoli", f"{r}#vista=articoli{q}", attiva == "Articoli"), ("Statistiche", f"{r}#vista=statistiche{q}", False),
+            ("Leggende", f"{r}#vista=leggende{q}", attiva == "Leggende")]
     attivo = ' class="on" aria-current="page"'
     return '<nav class="t-menu" aria-label="Menu del sito">' + "".join(
         f'<a href="{e(u)}"{attivo if on else ""}>{t}</a>' for t, u, on in voci) + "</nav>"
@@ -471,34 +502,38 @@ def pagina_articolo(base, a, nomi, stemmi=None):
                   apri=f"#articolo={a['id']}", articolo=lega)
 
 
-def pagina_racconto(base, r):
-    col = r.get("colori") or ["#0B1428", "#C8102E"]
-    numeri = "".join(f"<li><b>{e(n[0])}</b>{e(n[1])}</li>" for n in r.get("numeri") or [] if len(n) >= 2)
-    paragrafi = [f"<p>{e(x)}</p>" for x in r.get("paragrafi") or []]
+def pagina_racconto(base, r, numero=1):
+    """Racconto delle Leggende con la stessa impaginazione del sito (04/12/2026, Valerio): copertina con il numero
+    grande nei colori della squadra, numeri, testo con il video a metà, fonti; menu del sito in testata."""
+    col = r.get("colori") or ["#1F2937", "#64748B"]
+    c1, c2 = col[0], (col[1] if len(col) > 1 else "#64748B")
+    g = str(r.get("grande") or "")
+    numeri = "".join(f"<div><b>{e(n[0])}</b><small>{e(n[1])}</small></div>" for n in r.get("numeri") or [] if len(n) >= 2)
     v = r.get("video") or {}
-    if v.get("url"):
-        bott = f'<a class="bottone" href="{e(v["url"])}" rel="noopener">▶ Guarda il video · {e(v.get("fonte") or "")}</a>'
-        paragrafi.insert(len(paragrafi) // 2, bott)
-    fonti = " · ".join(f'<a href="{e(f.get("url"))}" rel="noopener">{e(f.get("titolo"))}</a>' for f in r.get("fonti") or [])
-    campionato = "College football" if r.get("lega") == "college" else "NFL"
-    corpo = f"""<article>
-<div class="copertina" style="height:14px;background:linear-gradient(90deg,{e(col[0])},{e(col[-1])})"></div>
-<div class="corpo">
-<p class="occhiello">Leggende · {campionato}{(" · " + e(r["anni"])) if r.get("anni") else ""}</p>
-<h1>{e(r.get("titolo"))}</h1>
-<p class="info">{e(r.get("occhiello"))}{(" · " + e(r["sottoGrande"])) if r.get("sottoGrande") else ""}</p>
-{f'<ul class="numeri">{numeri}</ul>' if numeri else ""}
-{chr(10).join(paragrafi)}
-<a class="bottone" href="../#leggenda={e(r["id"])}">Leggi su PureStats con il grafico</a>
-<div class="piede">Fonti: {fonti or "—"}. Testo di PureStats; le voci Wikipedia sono CC BY-SA.</div>
-</div>
+    video = (f'<a class="leg-video" href="{e(v["url"])}" target="_blank" rel="noopener" style="--c1:{e(c1)}">'
+             f'<span class="leg-video-play">▶</span><span><b>Guarda il video</b><small>{e(v.get("titolo") or "")} · '
+             f'{e(v.get("fonte") or "")} ↗</small></span></a>') if v.get("url") else ""
+    P = r.get("paragrafi") or []
+    testo = "".join(f"<p>{e(x)}</p>" + (video if i == (len(P) - 1) // 2 else "") for i, x in enumerate(P))
+    fonti = " · ".join(f'<a href="{e(f.get("url"))}" target="_blank" rel="noopener">{e(f.get("titolo"))}</a>' for f in r.get("fonti") or [])
+    corpo = f"""<a class="ar-torna" href="../archivio.html" style="display:inline-block;margin-top:18px">← Tutti gli articoli e i racconti</a>
+<article class="leg-art">
+<div class="leg-cop testa" style="--c1:{e(c1)};--c2:{e(c2)}">
+<span class="leg-cop-gr{" lungo" if len(g) > 2 else ""}" aria-hidden="true">{e(g)}</span>
+<span class="leg-cop-n">LEGGENDE · Nº {numero:02d}</span>
+<span class="leg-cop-anni">{e(r.get("anni") or "")}</span>
+<span class="leg-cop-vetro"><small>{e(r.get("occhiello") or "")}</small><h1 class="leg-cop-h1">{e(r.get("titolo"))}</h1></span></div>
+{f'<div class="leg-art-num">{numeri}</div>' if numeri else ""}
+<div class="leg-art-testo">{testo}</div>
+<p class="leg-fonte">Fonti: {fonti or "—"} (CC BY-SA 4.0). Testo scritto da PureStats. Il grafico del racconto è sul sito.</p>
 </article>"""
     desc = descrizione(r.get("paragrafi"))
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": (r.get("titolo") or "")[:110],
           "description": desc, "inLanguage": "it",
           "author": {"@type": "Organization", "name": "PureStats"},
           "mainEntityOfPage": base + f"l/{r['id']}.html"}
-    return pagina(base, f"l/{r['id']}.html", r.get("titolo") or r["id"], desc, corpo, ld)
+    return pagina(base, f"l/{r['id']}.html", r.get("titolo") or r["id"], desc, corpo, ld,
+                  apri=f"#leggenda={r['id']}", racconto=r.get("lega") or "nfl")
 
 
 def pagina_404(base):
@@ -1244,7 +1279,8 @@ def main():
         for r in racconti:
             controlla(" ".join([r.get("titolo") or ""] + (r.get("paragrafi") or [])), f"racconto {r['id']}")
             with open(os.path.join(tmp, "l", r["id"] + ".html"), "w", encoding="utf-8") as f:
-                f.write(pagina_racconto(base, r))
+                stessa = [x["id"] for x in racconti if (x.get("lega") or "nfl") == (r.get("lega") or "nfl")]
+                f.write(pagina_racconto(base, r, stessa.index(r["id"]) + 1))
             url_sitemap.append((base + f"l/{r['id']}.html", (r.get("pubblicato") or "")[:10] or None))
 
         # pagine nuove (25/11/2026): la data cambia solo se il contenuto è cambiato

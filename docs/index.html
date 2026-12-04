@@ -810,6 +810,7 @@
   .h-hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px}
   .h-cover{border-radius:16px;min-height:380px;background-size:cover;background-position:center;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none}
   .h-cover b{font:800 36px/1.08 var(--fb-head);max-width:720px}.h-cover small{font-size:14px;opacity:.9;margin-top:10px}
+  .gara-evento{font:700 12px var(--f-testo);letter-spacing:.06em;text-transform:uppercase;color:var(--fb-acc,#B91C1C);margin:6px 0 0}
   .h-cover.h-spec{background-position:center top;background-color:#060A14}
   @media (max-width:900px){.h-cover.h-spec{background-size:100% 100%,100% auto}}
   .h-cover.vuota{background:var(--fb-card);border:1px solid var(--fb-border);color:var(--fb-muted)}
@@ -1817,7 +1818,7 @@ function aggiornaMenu(soloFootball){
   if(a){ a.style.display = altri ? "" : "none"; a.className = altroAttivo ? "on" : ""; }
   // week della striscia in alto (solo telefono)
   const w = document.getElementById("t-week");
-  if(w){ let t = ""; try{ if(soloFootball){ const wk = weekCorrente(D); if(wk && wk.settimana) t = "Week " + wk.settimana; } }catch(e){} w.textContent = t; }
+  if(w){ let t = ""; try{ if(soloFootball){ const wk = weekCorrente(D); if(wk && wk.settimana) t = wk.bowl ? "Bowl Game" : "Week " + wk.settimana; } }catch(e){} w.textContent = t; }
   adattaMenu();
 }
 /* PC: se le voci non stanno nella barra, le ultime passano in «Altro ▾» (mai sovrapposte a Matchup/Esci/social).
@@ -2676,20 +2677,22 @@ function vFootballPartite(){
 
   const gruppi=[];
   sue.forEach(p=>{
-    const k = `${p.stagione}|${p.settimana||"?"}`;
+    const k = p.tipo==="postseason" ? `${p.stagione}|bowl` : `${p.stagione}|${p.settimana||"?"}`;
     const ultimo = gruppi[gruppi.length-1];
     if(ultimo && ultimo.chiave===k) ultimo.gare.push(p);
     else gruppi.push({chiave:k, stagione:p.stagione, settimana:p.settimana,
                       tipo:p.tipo, gare:[p]});
   });
 
+  /* 04/12/2026 (Valerio): i bowl in una riga «Bowl Game», prima in lista */
+  gruppi.sort((a,b)=>(b.tipo==="postseason")-(a.tipo==="postseason"));
   h += `<div class="titolo"><i></i><span>WEEK</span></div>
         <div class="titolo-sub">${gruppi.length} week · tocca per vedere le partite</div>`;
 
   gruppi.forEach(g=>{
     const aperto = settimaneAperte.has(g.chiave);
     // 'Week' è il termine con cui si indica il turno nel football
-    const titolo = g.settimana && g.settimana!=="?"
+    const titolo = g.tipo==="postseason" ? `BOWL GAME${annoFootball==="tutte"?"":""}` : g.settimana && g.settimana!=="?"
       ? `WEEK ${esc(g.settimana)}` : "PARTITE";
     const disputate = g.gare.filter(x=>x.pc!==null&&x.pc!==undefined).length;
 
@@ -2730,6 +2733,7 @@ function vFootballPartite(){
           <div class="fb-team${disputata&&p.po>p.pc?" w":""}">${stemma(p.ospite,true)}<span class="n">${esc(breve(p.ospite))}</span><span class="s">${disputata?p.po:""}</span></div>
           <div class="fb-team${disputata&&p.pc>p.po?" w":""}">${stemma(p.casa,true)}<span class="n">${esc(breve(p.casa))}</span><span class="s">${disputata?p.pc:""}</span></div>
         </div>
+        ${p.evento?`<div class="gara-evento">${esc(p.evento)}</div>`:""}
         <div class="gara-arb">${disputata?"":"da giocare · "}${esc(dataBreve(p.dataIt||p.data))}${p.oraIt?" · ore "+esc(p.oraIt):(disputata?"":" · orario da definire")}${p.stadio?" · "+esc(p.stadio):""}</div>
         ${disputata?"":meteoPartita(p)}${tvRiga(p)}
         ${linkArticolo(p, p.stagione, p.settimana)?`<div class="ar-link-riga">${linkArticolo(p, p.stagione, p.settimana)}</div>`:""}
@@ -3504,7 +3508,8 @@ function istanteRoma(dataIt, oraIt){
 function finitaP(p){ return p.pc!==null && p.pc!==undefined; }
 /* Week in corso: la prima della stagione più recente con partite da giocare (altrimenti l'ultima) */
 function weekCorrente(DD){
-  const P=(DD.ultimePartite||[]).filter(p=>p.settimana);
+  /* 04/12/2026: i bowl (tipo «postseason», ESPN li mette in «week 1») stanno fuori dalle week della stagione */
+  const tutte=(DD.ultimePartite||[]).filter(p=>p.settimana), P=tutte.filter(p=>p.tipo!=="postseason");
   if(!P.length) return {stagione:null, settimana:null, partite:[]};
   const st=P.reduce((m,p)=>String(p.stagione)>String(m)?p.stagione:m, P[0].stagione);
   const S=P.filter(p=>String(p.stagione)===String(st));
@@ -3512,8 +3517,12 @@ function weekCorrente(DD){
      contano solo le partite da giocare con data da 4 giorni fa in poi */
   const lim=new Date(Date.now()-4*864e5).toISOString().slice(0,10);
   const da=S.filter(p=>!finitaP(p)&&String(p.dataIt||p.data||"9999").slice(0,10)>=lim);
-  const w=da.length ? Math.min(...da.map(p=>Number(p.settimana))) : Math.max(...S.map(p=>Number(p.settimana)));
   const quando=p=>(p.dataIt||p.data||"")+"T"+(p.oraIt||"99");
+  if(!da.length){   // stagione regolare finita: la striscia passa ai bowl ancora da giocare
+    const B=tutte.filter(p=>p.tipo==="postseason"&&String(p.stagione)===String(st)&&!finitaP(p));
+    if(B.length) return {stagione:st, settimana:"Bowl", bowl:true, partite:B.sort((a,b)=>quando(a).localeCompare(quando(b)))};
+  }
+  const w=da.length ? Math.min(...da.map(p=>Number(p.settimana))) : Math.max(...S.map(p=>Number(p.settimana)));
   return {stagione:st, settimana:w, partite:S.filter(p=>Number(p.settimana)===w).sort((a,b)=>quando(a).localeCompare(quando(b)))};
 }
 /* TV in Italia (solo NFL): tutte con NFL Game Pass su DAZN; cinque a settimana anche negli abbonamenti DAZN */
@@ -3582,7 +3591,7 @@ function strisciaH(wk){
       <span class="${w==="o"?"vince":""}">${stemma(p.ospite,true)}${esc(breve(p.ospite))}<b>${fin?p.po:""}</b></span>
       <span class="${w==="c"?"vince":""}">${stemma(p.casa,true)}${esc(breve(p.casa))}<b>${fin?p.pc:""}</b></span></div>`;
   }).join("");
-  return `<div class="h-ticker"><div class="h-tk-tit">WEEK ${esc(wk.settimana)}</div>${cd}${celle}</div>`;
+  return `<div class="h-ticker"><div class="h-tk-tit">${wk.bowl?"BOWL GAME":"WEEK "+esc(wk.settimana)}</div>${cd}${celle}</div>`;
 }
 
 /* ---------- apertura: la partita della settimana (articolo più recente) e l'ultima partita ---------- */

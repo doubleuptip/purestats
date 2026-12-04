@@ -115,28 +115,103 @@ header.testata{position:relative;background:var(--ts-sfondo,var(--ts-bg));border
 .t-destra{gap:10px}.t-soc{width:30px;height:30px}.t-soc svg{width:16px;height:16px}
 }
 @media (max-width:520px){.t-apri{display:none}}
+
+:root{--fb-text:var(--testo);--fb-muted:var(--tenue);--fb-border:var(--bordo);--fb-acc:var(--acc);--fb-card:var(--carta);--fb-pill:color-mix(in srgb,var(--tenue) 14%,transparent);--f-testo:Inter,system-ui,sans-serif;--f-tit:"Barlow Condensed",Inter,sans-serif}
+html[data-tema="chiaro"]{--f-tit:Archivo,Inter,sans-serif}
+body.articolo main{max-width:1152px}
+.t-menu{display:flex;gap:18px;height:60px;align-items:stretch}
+.t-menu a{display:flex;align-items:center;font:600 14px/1 Inter,sans-serif;color:var(--ts-testo);text-decoration:none;white-space:nowrap}
+.t-menu a:hover{color:var(--ts-acc)}.t-menu a.on{box-shadow:inset 0 -3px 0 var(--ts-acc)}
+@media (max-width:899.98px){.t-menu{position:static;height:auto;gap:4px;overflow-x:auto;padding:8px 16px;max-width:none;border-top:1px solid var(--ts-bordo)}.t-menu a{padding:7px 12px;border-radius:10px;background:var(--ts-pill)}.t-menu a.on{background:var(--ts-acc);color:#fff;box-shadow:none}.t-menu{order:3;width:100%;margin:0 -16px}.testata .t-barra{flex-wrap:wrap;height:auto;min-height:56px}}
+article.ar{margin-top:18px;background:none;border:0;border-radius:0;overflow:visible}
+.ar-torna{display:inline-block;margin-bottom:12px;font:600 14px var(--f-testo);color:var(--fb-muted);text-decoration:none}
+.ar-cop{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#0B1428 center/cover no-repeat;color:#fff}
+.ar-sfuma{position:absolute;inset:0}
+.ar-cop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.7) 100%)}
+.ar-cop-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px}
+.ar-cop-alto{display:flex;justify-content:space-between;font:700 12px var(--f-testo);letter-spacing:.08em;text-transform:uppercase}
+.ar-cop-alto b{background:rgba(255,255,255,.18);padding:4px 8px;border-radius:6px}
+.ar-cop-mezzo{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,44px)}
+.ar-sq{display:flex;flex-direction:column;align-items:center;gap:6px;font:800 clamp(14px,2.6vw,20px) var(--f-tit);text-transform:uppercase;text-align:center}
+.ar-sq small{font:600 12px var(--f-testo);opacity:.85}
+.ar-sq .st{width:clamp(56px,13vw,104px);height:clamp(56px,13vw,104px);filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.ar-punti{font:800 clamp(40px,10vw,84px)/1 var(--f-tit);display:flex;gap:.25em;align-items:center;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.ar-punti .perde{opacity:.6}.ar-punti i{font-style:normal;opacity:.6;font-size:.6em}
+.ar-ora{display:flex;flex-direction:column;align-items:center;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.ar-ora b{font:800 clamp(34px,8vw,64px)/1 var(--f-tit)}.ar-ora small{font:600 12px var(--f-testo);margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.ar-cop-basso{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font:600 12px var(--f-testo)}
+.ar-cop-basso small{font-weight:400;font-size:10px;opacity:.75;text-align:right;max-width:50%}
+.ar-cop-basso small a,.ar-crediti a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ar-occhiello{margin:18px 0 6px;font:700 13px var(--f-testo);letter-spacing:.06em;text-transform:uppercase;color:var(--fb-acc)}
+.ar h1{margin:0 0 10px;font:800 clamp(28px,5vw,40px)/1.08 var(--f-tit)}
+.ar-firma{font-size:13px;color:var(--fb-muted);margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--fb-border)}
+.ar-agg-firma{color:var(--fb-acc);font-weight:700}
+.ar-agg{border-left:3px solid var(--fb-acc);background:var(--fb-pill);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 16px;font-size:15px;line-height:1.5}
+.ar-agg b{display:block;font:700 12px var(--f-testo);letter-spacing:1px;text-transform:uppercase;color:var(--fb-acc);margin-bottom:4px}
+.ar-testo p{font-size:18px;line-height:1.65;margin:0 0 16px}
+.ar-inter{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:28px 0 12px}
+.ar-nw{white-space:nowrap}
+.ar-video{display:inline-block;margin:6px 0 22px;padding:10px 16px;border-radius:10px;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:600}
+.ar-scheda{background:var(--fb-card);border:1px solid var(--fb-border);border-radius:12px;padding:14px 16px;margin:20px 0;font-size:15px}
+.ar-scheda h2{margin:0 0 8px;font:800 18px var(--f-tit);text-transform:uppercase}
+.ar-scheda div{padding:6px 0;border-top:1px solid var(--fb-border)}.ar-scheda div:first-of-type{border-top:0}.ar-scheda span{color:var(--fb-muted);display:block;font-size:13px}
+.ar-crediti{font-size:12px;color:var(--fb-muted);margin-top:16px}
+@media (max-width:899px){.ar-pc{display:none}}
+@media (min-width:900px){
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:44px;align-items:start}
+.ar-torna{grid-column:1/-1;justify-self:start}
+.ar-cop{grid-column:1/-1;aspect-ratio:auto;height:300px}
+.ar-spec .ar-cop{height:420px}
+.ar-titolo,.ar-testo{grid-column:1}.ar-testo p{font-size:19px}
+.ar-lato{grid-column:2;grid-row:3/span 2;position:sticky;top:80px;margin-top:18px}
+.ar-lato>div:first-child{margin-top:0}
+}
+
+.leg-cop{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:20px;color:#fff;isolation:isolate;padding:16px;text-align:left;
+background:radial-gradient(120% 90% at 0% 0%,var(--c1) 0,transparent 62%),radial-gradient(90% 80% at 100% 100%,var(--c2) 0,transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--c1) 70%,#000),#0b0f1a)}
+.leg-cop::before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 10%)}
+.leg-cop-gr{position:absolute;z-index:-1;right:-3%;top:-4%;font:800 230px/.85 'Barlow Condensed',sans-serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.55);letter-spacing:-.03em;white-space:nowrap;pointer-events:none}
+.leg-cop-gr.lungo{font-size:150px;top:8%}
+.leg-cop-n{position:absolute;top:16px;left:18px;font:700 11px var(--f-testo);letter-spacing:.16em;z-index:1}
+.leg-cop-anni{position:absolute;top:12px;right:14px;z-index:1;font:600 11.5px var(--f-testo);padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2)}
+.leg-cop-vetro{display:block;padding:14px 16px;border-radius:16px;background:rgba(10,14,26,.45);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.14)}
+.leg-cop-vetro small{display:block;font:600 11px var(--f-testo);letter-spacing:.08em;text-transform:uppercase;opacity:.88;line-height:1.4}
+.leg-cop-vetro b,.leg-cop-vetro .leg-cop-h1{display:block;font:800 23px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:6px 0 0;letter-spacing:.005em;color:#fff}
+.leg-cop-vetro span{display:block;margin-top:10px;font-size:14.5px;line-height:1.5;opacity:.9}
+.leg-cop-vetro em{display:block;margin-top:6px;font:600 12.5px var(--f-testo);font-style:normal;opacity:.85}
+.leg-cop-vetro em.vai{margin-top:12px;font-size:14px;opacity:1;color:#fff}
+.leg-cop.testa{min-height:420px;padding:28px;margin-bottom:16px}.leg-cop.testa .leg-cop-gr{font-size:460px}.leg-cop.testa .leg-cop-gr.lungo{font-size:300px}
+.leg-cop.testa .leg-cop-vetro{max-width:780px;padding:20px 22px}.leg-cop.testa .leg-cop-h1{font-size:54px}
+.leg-fonte{font-size:12.5px;color:var(--fb-muted);margin:12px 0 0}
+.leg-fonte a{color:inherit}
+.leg-art{max-width:760px}
+.leg-art-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 20px}
+.leg-art-num div{background:var(--fb-card);border:1px solid var(--fb-border);border-radius:10px;padding:12px}
+.leg-art-num b{display:block;font:800 30px var(--f-tit);color:var(--fb-text)}
+.leg-art-num small{font-size:13px;color:var(--fb-muted);line-height:1.35;display:block;margin-top:2px}
+.leg-art-testo p{font-size:18px;line-height:1.7;color:var(--fb-text);margin:0 0 18px}
+.leg-video{display:flex;gap:14px;align-items:center;margin:4px 0 22px;padding:14px 16px;border-radius:12px;text-decoration:none;
+background:var(--fb-card);border:1px solid var(--fb-border);border-left:6px solid var(--c1);color:var(--fb-text)}
+.leg-video-play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--fb-acc);color:#fff;display:grid;place-items:center;font-size:18px}
+.leg-video b{display:block;font-size:16px} .leg-video small{display:block;color:var(--fb-muted);font-size:13px;margin-top:2px}
+@media (max-width:760px){.leg-cop.testa{min-height:400px;padding:18px}.leg-cop.testa .leg-cop-gr{font-size:280px}.leg-cop.testa .leg-cop-gr.lungo{font-size:170px;top:10%}.leg-cop.testa .leg-cop-h1{font-size:32px}.leg-art-testo p{font-size:17px}}
+article.leg-art{margin:18px auto 0;background:none;border:0;border-radius:0;overflow:visible}
 :root{--ts-sfondo:var(--fondo)}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Miami 1972, la stagione perfetta", "description": "Nel 1972 i Miami Dolphins di Don Shula, al terzo anno sulla panchina della Florida, fanno qualcosa che nella NFL non è riuscito né prima né dopo: vincere…", "inLanguage": "it", "author": {"@type": "Organization", "name": "PureStats"}, "mainEntityOfPage": "https://purestats.it/l/dolphins-1972.html"}</script>
 </head>
-<body>
-<header class="testata"><div class="t-barra"><a class="t-logo" href="../" aria-label="PureStats, pagina principale"><svg class="t-simbolo" viewBox="84 96 350 272" aria-hidden="true"><g class="lt"><rect x="110" y="285" width="44" height="51" rx="5"/><rect x="174" y="248" width="44" height="88" rx="5"/><rect x="302" y="164" width="44" height="172" rx="5"/><rect x="90" y="344" width="337" height="16" rx="5"/></g><g class="lr"><rect x="238" y="208" width="44" height="128" rx="5"/><rect x="366" y="104" width="44" height="232" rx="5"/><polyline points="95,172 133,172 150,147 170,190 190,116 210,186 228,162 258,162" fill="none" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="262" cy="163" r="13"/></g></svg><span>PURE<b>STATS</b></span></a><div class="t-destra"><span class="t-socs"><a class="t-soc soc-ig" href="https://www.instagram.com/purestats1/" target="_blank" rel="noopener" title="PureStats su Instagram" aria-label="PureStats su Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a class="t-soc soc-fb" href="https://www.facebook.com/purestats" target="_blank" rel="noopener" title="PureStats su Facebook" aria-label="PureStats su Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/></svg></a><a class="t-soc soc-tg" href="https://t.me/purestats1" target="_blank" rel="noopener" title="PureStats su Telegram" aria-label="PureStats su Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/></svg></a></span><a class="t-apri" href="../">Apri il sito →</a><button type="button" class="tema-btn" onclick="cambiaTema()" aria-label="Passa dal tema scuro al chiaro e viceversa" title="Tema chiaro / scuro"><svg class="t-sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="t-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button></div></div></header>
+<body class="articolo">
+<header class="testata"><div class="t-barra"><a class="t-logo" href="../" aria-label="PureStats, pagina principale"><svg class="t-simbolo" viewBox="84 96 350 272" aria-hidden="true"><g class="lt"><rect x="110" y="285" width="44" height="51" rx="5"/><rect x="174" y="248" width="44" height="88" rx="5"/><rect x="302" y="164" width="44" height="172" rx="5"/><rect x="90" y="344" width="337" height="16" rx="5"/></g><g class="lr"><rect x="238" y="208" width="44" height="128" rx="5"/><rect x="366" y="104" width="44" height="232" rx="5"/><polyline points="95,172 133,172 150,147 170,190 190,116 210,186 228,162 258,162" fill="none" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="262" cy="163" r="13"/></g></svg><span>PURE<b>STATS</b></span></a><nav class="t-menu" aria-label="Menu del sito"><a href="../">Home</a><a href="../#vista=partite">Calendario</a><a href="../#vista=articoli">Articoli</a><a href="../#vista=statistiche">Statistiche</a><a href="../#vista=leggende" class="on" aria-current="page">Leggende</a></nav><div class="t-destra"><span class="t-socs"><a class="t-soc soc-ig" href="https://www.instagram.com/purestats1/" target="_blank" rel="noopener" title="PureStats su Instagram" aria-label="PureStats su Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a class="t-soc soc-fb" href="https://www.facebook.com/purestats" target="_blank" rel="noopener" title="PureStats su Facebook" aria-label="PureStats su Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/></svg></a><a class="t-soc soc-tg" href="https://t.me/purestats1" target="_blank" rel="noopener" title="PureStats su Telegram" aria-label="PureStats su Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/></svg></a></span><a class="t-apri" href="../#leggenda=dolphins-1972">Apri il sito →</a><button type="button" class="tema-btn" onclick="cambiaTema()" aria-label="Passa dal tema scuro al chiaro e viceversa" title="Tema chiaro / scuro"><svg class="t-sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="t-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button></div></div></header>
 <main>
-<article>
-<div class="copertina" style="height:14px;background:linear-gradient(90deg,#008E97,#FC4C02)"></div>
-<div class="corpo">
-<p class="occhiello">Leggende · NFL · 1972</p>
-<h1>Miami 1972, la stagione perfetta</h1>
-<p class="info">17 partite, 17 vittorie: l&#x27;impresa che nessuno ha più ripetuto · Miami Dolphins · stagione 1972</p>
-<ul class="numeri"><li><b>14-0</b>in stagione regolare</li><li><b>3-0</b>nei playoff, Super Bowl VII compreso</li><li><b>2</b>running back oltre le 1.000 yard di corsa</li><li><b>9</b>giocatori convocati al Pro Bowl</li></ul>
-<p>Nel 1972 i Miami Dolphins di Don Shula, al terzo anno sulla panchina della Florida, fanno qualcosa che nella NFL non è riuscito né prima né dopo: vincere tutte le partite, dalla prima giornata al Super Bowl. Quattordici vittorie in stagione regolare, tre nei playoff, nessuna sconfitta e nessun pareggio.</p>
-<p>La stagione rischia di finire presto. Alla quinta giornata il quarterback titolare Bob Griese si rompe una caviglia e al suo posto entra Earl Morrall, 38 anni, che ha passato buona parte della carriera a fare il secondo a campioni come Johnny Unitas. Morrall guida la squadra per il resto della stagione regolare e chiude con il titolo di All-Pro. Griese torna nel secondo tempo della finale della AFC e gioca da titolare il Super Bowl.</p>
-<a class="bottone" href="https://www.nfl.com/videos/a-football-life-72-dolphins-complete-perfect-season-with-super-bowl-vii-win" rel="noopener">▶ Guarda il video · A Football Life · NFL.com</a>
-<p>La forza di Miami è il gioco di corsa: Larry Csonka e Mercury Morris sono i primi compagni di squadra a superare entrambi le 1.000 yard nella stessa stagione. In difesa gioca un gruppo che Tom Landry, l&#x27;allenatore dei Dallas Cowboys, aveva chiamato «No-Name Defense», la difesa senza nomi, perché fatta di giocatori poco famosi. Quei giocatori senza nome chiudono l&#x27;anno con la difesa migliore del campionato.</p>
-<p>Miami è infatti prima sia nei punti segnati sia in quelli subiti, e anche nelle yard guadagnate e concesse: nessun&#x27;altra squadra ci è mai riuscita. Nove giocatori vengono convocati al Pro Bowl.</p>
-<p>Il 14 gennaio 1973 i Dolphins battono Washington 14-7 nel Super Bowl VII e chiudono 17-0. Altre squadre sono arrivate imbattute alla finale, i Chicago Bears del 1934 e del 1942 e i New England Patriots del 2007, ma tutte l&#x27;hanno persa. La stagione perfetta resta solo di Miami.</p>
-<a class="bottone" href="../#leggenda=dolphins-1972">Leggi su PureStats con il grafico</a>
-<div class="piede">Fonti: <a href="https://en.wikipedia.org/wiki/1972_Miami_Dolphins_season" rel="noopener">Wikipedia, 1972 Miami Dolphins season</a> · <a href="https://en.wikipedia.org/wiki/List_of_Super_Bowl_champions" rel="noopener">Wikipedia, List of Super Bowl champions</a>. Testo di PureStats; le voci Wikipedia sono CC BY-SA.</div>
-</div>
+<a class="ar-torna" href="../archivio.html" style="display:inline-block;margin-top:18px">← Tutti gli articoli e i racconti</a>
+<article class="leg-art">
+<div class="leg-cop testa" style="--c1:#008E97;--c2:#FC4C02">
+<span class="leg-cop-gr lungo" aria-hidden="true">17-0</span>
+<span class="leg-cop-n">LEGGENDE · Nº 03</span>
+<span class="leg-cop-anni">1972</span>
+<span class="leg-cop-vetro"><small>17 partite, 17 vittorie: l&#x27;impresa che nessuno ha più ripetuto</small><h1 class="leg-cop-h1">Miami 1972, la stagione perfetta</h1></span></div>
+<div class="leg-art-num"><div><b>14-0</b><small>in stagione regolare</small></div><div><b>3-0</b><small>nei playoff, Super Bowl VII compreso</small></div><div><b>2</b><small>running back oltre le 1.000 yard di corsa</small></div><div><b>9</b><small>giocatori convocati al Pro Bowl</small></div></div>
+<div class="leg-art-testo"><p>Nel 1972 i Miami Dolphins di Don Shula, al terzo anno sulla panchina della Florida, fanno qualcosa che nella NFL non è riuscito né prima né dopo: vincere tutte le partite, dalla prima giornata al Super Bowl. Quattordici vittorie in stagione regolare, tre nei playoff, nessuna sconfitta e nessun pareggio.</p><p>La stagione rischia di finire presto. Alla quinta giornata il quarterback titolare Bob Griese si rompe una caviglia e al suo posto entra Earl Morrall, 38 anni, che ha passato buona parte della carriera a fare il secondo a campioni come Johnny Unitas. Morrall guida la squadra per il resto della stagione regolare e chiude con il titolo di All-Pro. Griese torna nel secondo tempo della finale della AFC e gioca da titolare il Super Bowl.</p><p>La forza di Miami è il gioco di corsa: Larry Csonka e Mercury Morris sono i primi compagni di squadra a superare entrambi le 1.000 yard nella stessa stagione. In difesa gioca un gruppo che Tom Landry, l&#x27;allenatore dei Dallas Cowboys, aveva chiamato «No-Name Defense», la difesa senza nomi, perché fatta di giocatori poco famosi. Quei giocatori senza nome chiudono l&#x27;anno con la difesa migliore del campionato.</p><a class="leg-video" href="https://www.nfl.com/videos/a-football-life-72-dolphins-complete-perfect-season-with-super-bowl-vii-win" target="_blank" rel="noopener" style="--c1:#008E97"><span class="leg-video-play">▶</span><span><b>Guarda il video</b><small>&#x27;72 Dolphins complete perfect season with Super Bowl VII win · A Football Life · NFL.com ↗</small></span></a><p>Miami è infatti prima sia nei punti segnati sia in quelli subiti, e anche nelle yard guadagnate e concesse: nessun&#x27;altra squadra ci è mai riuscita. Nove giocatori vengono convocati al Pro Bowl.</p><p>Il 14 gennaio 1973 i Dolphins battono Washington 14-7 nel Super Bowl VII e chiudono 17-0. Altre squadre sono arrivate imbattute alla finale, i Chicago Bears del 1934 e del 1942 e i New England Patriots del 2007, ma tutte l&#x27;hanno persa. La stagione perfetta resta solo di Miami.</p></div>
+<p class="leg-fonte">Fonti: <a href="https://en.wikipedia.org/wiki/1972_Miami_Dolphins_season" target="_blank" rel="noopener">Wikipedia, 1972 Miami Dolphins season</a> · <a href="https://en.wikipedia.org/wiki/List_of_Super_Bowl_champions" target="_blank" rel="noopener">Wikipedia, List of Super Bowl champions</a> (CC BY-SA 4.0). Testo scritto da PureStats. Il grafico del racconto è sul sito.</p>
 </article>
 </main>
 <footer>PureStats · statistiche NFL e college football · <a href="../">pagina principale</a> · <a href="../nfl/calendario.html">calendario NFL</a> · <a href="../nfl/classifica.html">classifica NFL</a> · <a href="../archivio.html">archivio</a> · <a href="../chi-siamo.html">chi siamo</a> · <a href="../privacy.html">privacy</a></footer>

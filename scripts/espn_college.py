@@ -126,6 +126,8 @@ def partite_settimana(stagione: int, settimana: int, tipo: str = "regular") -> l
             "CampoNeutro": "1" if c.get("neutralSite") else "",
             "Stadio": ((c.get("venue") or {}).get("fullName") or "").strip(),
             "Spettatori": str(pubblico) if finita and pubblico else "",
+            # nome del bowl o del turno di playoff (solo postseason), non va nell'archivio CSV
+            "Evento": ((c.get("notes") or [{}])[0].get("headline") or "").strip() if tipo != "regular" else "",
         })
     motivo = risposta_plausibile(stagione, out)
     if motivo:

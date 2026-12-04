@@ -471,7 +471,7 @@ def orario_italiano(inizio: str) -> dict:
     return {"dataIt": t.strftime("%Y-%m-%d"), "oraIt": t.strftime("%H:%M"), "inizio": inizio}
 
 
-def calcola_statistiche(righe, giocatori=None, orari=None):
+def calcola_statistiche(righe, giocatori=None, orari=None, eventi=None):
     squadre = defaultdict(lambda: defaultdict(lambda: {
         "partite": 0, "vittorie": 0, "sconfitte": 0, "pareggi": 0,
         "puntiFatti": 0, "puntiSubiti": 0,
@@ -561,6 +561,8 @@ def calcola_statistiche(righe, giocatori=None, orari=None):
             settimana = int(r.get("Settimana") or 0)
         except ValueError:
             settimana = 0
+        if r.get("Tipo") == "postseason":   # 04/12/2026: i bowl ESPN hanno «settimana 1»: vanno dopo la stagione
+            settimana = 100
         # dentro la settimana per orario d'inizio (solo le stagioni lette da ESPN in questo giro hanno l'ora)
         return (r.get("Stagione") or "", settimana, r.get("Data") or "",
                 orari.get((r.get("Stagione"), r.get("Casa"), r.get("Ospite")), "Z"))
@@ -576,17 +578,22 @@ def calcola_statistiche(righe, giocatori=None, orari=None):
         return ((giocatori.get(str(stagione), {}) or {})
                 .get(str(settimana), {}) or {}).get(squadra, [])[:5]
 
+    eventi = eventi or {}
     ultime = []
     for r in recenti:
-        ultime.append({
+        post = r.get("Tipo") == "postseason"
+        # postseason (04/12/2026): «tipo» ed «evento» (nome del bowl) per la pagina, che la mette nella riga «Bowl
+        # Game» e non nella week 1; i giocatori della week 1 non valgono per il bowl
+        extra = {"tipo": "postseason", "evento": eventi.get((r["Stagione"], r["Casa"], r["Ospite"])) or None} if post else {}
+        ultime.append({**extra,
             "stagione": r["Stagione"], "settimana": r["Settimana"],
             "data": r["Data"], "casa": r["Casa"], "ospite": r["Ospite"],
             **orario_italiano(orari.get((r["Stagione"], r["Casa"], r["Ospite"]), "")),
             "pc": num(r["PuntiCasa"]), "po": num(r["PuntiOspite"]),
             "conferenzaCasa": r.get("ConferenzaCasa") or None,
             "stadio": r.get("Stadio") or None,
-            "giocatoriCasa": prestazioni(r["Casa"], r["Stagione"], r["Settimana"]),
-            "giocatoriOspite": prestazioni(r["Ospite"], r["Stagione"], r["Settimana"]),
+            "giocatoriCasa": [] if post else prestazioni(r["Casa"], r["Stagione"], r["Settimana"]),
+            "giocatoriOspite": [] if post else prestazioni(r["Ospite"], r["Stagione"], r["Settimana"]),
         })
 
     return {
@@ -715,7 +722,9 @@ def main():
     # orario non ancora fissato: resta solo la data (della costa est), la pagina scrive «orario da definire»
     orari = {(r["Stagione"], r["Casa"], r["Ospite"]): (r["inizio"] if r.get("orarioValido", True) else r["inizio"][:10])
              for pp in partite_espn.values() for r in pp if r.get("inizio")}
-    stats = calcola_statistiche(righe, giocatori, orari)
+    eventi = {(r["Stagione"], r["Casa"], r["Ospite"]): r["Evento"]
+              for pp in partite_espn.values() for r in pp if r.get("Evento")}
+    stats = calcola_statistiche(righe, giocatori, orari, eventi)
 
     # Giornata, prossimo turno e indici: 3 chiamate (più 1 a stagione per i loghi).
     # Blocchi aggiuntivi: se non riescono, l'archivio si aggiorna lo stesso.
