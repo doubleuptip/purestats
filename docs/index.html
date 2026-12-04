@@ -810,6 +810,8 @@
   .h-hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px}
   .h-cover{border-radius:16px;min-height:380px;background-size:cover;background-position:center;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none}
   .h-cover b{font:800 36px/1.08 var(--fb-head);max-width:720px}.h-cover small{font-size:14px;opacity:.9;margin-top:10px}
+  .h-cover.h-spec{background-position:center top;background-color:#060A14}
+  @media (max-width:900px){.h-cover.h-spec{background-size:100% 100%,100% auto}}
   .h-cover.vuota{background:var(--fb-card);border:1px solid var(--fb-border);color:var(--fb-muted)}
   /* 03/12/2026 (Valerio): riquadro grande scorrevole con gli ultimi 8 tra articoli e racconti (solo NFL) */
   .h-car{position:relative;min-width:0;display:flex;flex-direction:column;gap:10px}
@@ -3506,7 +3508,10 @@ function weekCorrente(DD){
   if(!P.length) return {stagione:null, settimana:null, partite:[]};
   const st=P.reduce((m,p)=>String(p.stagione)>String(m)?p.stagione:m, P[0].stagione);
   const S=P.filter(p=>String(p.stagione)===String(st));
-  const da=S.filter(p=>!finitaP(p));
+  /* 04/12/2026: una partita vecchia rimasta senza risultato (college, week 1) riportava la striscia alla week 1:
+     contano solo le partite da giocare con data da 4 giorni fa in poi */
+  const lim=new Date(Date.now()-4*864e5).toISOString().slice(0,10);
+  const da=S.filter(p=>!finitaP(p)&&String(p.dataIt||p.data||"9999").slice(0,10)>=lim);
   const w=da.length ? Math.min(...da.map(p=>Number(p.settimana))) : Math.max(...S.map(p=>Number(p.settimana)));
   const quando=p=>(p.dataIt||p.data||"")+"T"+(p.oraIt||"99");
   return {stagione:st, settimana:w, partite:S.filter(p=>Number(p.settimana)===w).sort((a,b)=>quando(a).localeCompare(quando(b)))};
@@ -3600,7 +3605,7 @@ function copertinaH(a, lega, nelCarosello){
   if(!a) return `<div class="h-cover vuota"><b>Gli articoli della settimana arrivano qui</b></div>`;
   if(a.tipo==="speciale"){ /* 04/12/2026: articolo speciale su più partite (Championship Weekend), immagine propria */
     const pi=articoloPieno(a.id)||{};
-    return `<a class="h-cover" style="background-image:linear-gradient(180deg,rgba(6,10,20,0) 40%,rgba(6,10,20,.92)),url(${esc(pi.foto||"")})" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false">
+    return `<a class="h-cover h-spec" style="background-image:linear-gradient(180deg,rgba(6,10,20,0) 40%,rgba(6,10,20,.92)),url(${esc(pi.foto||"")})" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false">
     <span class="h-tag luce">SPECIALE · ${a.lega==="college"?"COLLEGE":"NFL"}</span><b>${esc(a.titolo)}</b><small>${esc(a.occhiello||"")}</small>
     <span class="h-cred">Immagine creata con AI</span></a>`;
   }
@@ -3618,7 +3623,8 @@ function copertinaH(a, lega, nelCarosello){
    Dito o rotella sul telefono, frecce sul PC, pallini, avanzamento ogni 7 s fermo sotto il mouse o al tocco. */
 let CAR_I=0, CAR_FERMO=false, CAR_TIMER=null;
 function caroselloVoci(lega){
-  const A=articoliLega(lega).map(a=>({t:"a",x:a,d:String(a.pubblicato||"")}));
+  /* gli speciali (più partite) compaiono nel carosello di entrambi i campionati */
+  const A=(ART||[]).filter(a=>a.lega===lega||a.tipo==="speciale").map(a=>({t:"a",x:a,d:String(a.pubblicato||"")}));
   const R=(LEG_RAC||[]).filter(r=>(r.lega||"nfl")===lega).map(r=>({t:"r",x:r,d:String(r.pubblicato||"")}));
   return A.concat(R).sort((p,q)=>q.d.localeCompare(p.d)).slice(0,8);
 }
