@@ -16,9 +16,9 @@
  "coperto": true,
  "sfidaDiDivision": false,
  "mercato": {
-  "favorita": "Kansas City Chiefs",
+  "favorita": "Los Angeles Rams",
   "vantaggio": 1.5,
-  "totale": 42.5,
+  "totale": 43.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -451,5 +451,336 @@
  "colori": {
   "ospite": "#E31837",
   "casa": "#003594"
+ },
+ "partitaGiocata": {
+  "risultato": "Kansas City Chiefs 17 - Los Angeles Rams 10",
+  "puntiOspite": 17,
+  "puntiCasa": 10,
+  "vincitore": "Kansas City Chiefs",
+  "scarto": 7,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 0,
+    "casa": 0
+   },
+   {
+    "quarto": "2°",
+    "ospite": 9,
+    "casa": 7
+   },
+   {
+    "quarto": "3°",
+    "ospite": 0,
+    "casa": 3
+   },
+   {
+    "quarto": "4°",
+    "ospite": 8,
+    "casa": 0
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "2",
+    "tempo": "12:41",
+    "squadra": "Kansas City Chiefs",
+    "tipo": "field goal",
+    "azione": "Tucker: field goal da 49 yard riuscito",
+    "chi": [
+     "Tucker"
+    ],
+    "giocatori": [
+     "Justin Tucker"
+    ],
+    "punteggioDopo": "Kansas City Chiefs 3 - Los Angeles Rams 0"
+   },
+   {
+    "quarto": "2",
+    "tempo": "08:45",
+    "squadra": "Los Angeles Rams",
+    "tipo": "touchdown",
+    "azione": "Stafford lancia corto a destra per Klare, 16 yard: touchdown",
+    "chi": [
+     "Stafford",
+     "Klare"
+    ],
+    "giocatori": [
+     "Matthew Stafford",
+     "Max Klare"
+    ],
+    "punteggioDopo": "Kansas City Chiefs 3 - Los Angeles Rams 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "03:50",
+    "squadra": "Kansas City Chiefs",
+    "tipo": "field goal",
+    "azione": "Tucker: field goal da 34 yard riuscito",
+    "chi": [
+     "Tucker"
+    ],
+    "giocatori": [
+     "Justin Tucker"
+    ],
+    "punteggioDopo": "Kansas City Chiefs 6 - Los Angeles Rams 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:08",
+    "squadra": "Kansas City Chiefs",
+    "tipo": "field goal",
+    "azione": "Tucker: field goal da 32 yard riuscito",
+    "chi": [
+     "Tucker"
+    ],
+    "giocatori": [
+     "Justin Tucker"
+    ],
+    "punteggioDopo": "Kansas City Chiefs 9 - Los Angeles Rams 7"
+   },
+   {
+    "quarto": "3",
+    "tempo": "10:06",
+    "squadra": "Los Angeles Rams",
+    "tipo": "field goal",
+    "azione": "McManus: field goal da 22 yard riuscito",
+    "chi": [
+     "McManus"
+    ],
+    "giocatori": [
+     "Brandon McManus"
+    ],
+    "punteggioDopo": "Kansas City Chiefs 9 - Los Angeles Rams 10"
+   },
+   {
+    "quarto": "4",
+    "tempo": "11:00",
+    "squadra": "Kansas City Chiefs",
+    "tipo": "touchdown",
+    "azione": "Walker corre sull'esterno sinistro, 5 yard: touchdown",
+    "chi": [
+     "Walker"
+    ],
+    "giocatori": [
+     "Kenneth Walker III"
+    ],
+    "punteggioDopo": "Kansas City Chiefs 17 - Los Angeles Rams 10"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "00:58",
+    "squadra": "Los Angeles Rams",
+    "azione": "McManus: field goal da 43 yard sbagliato",
+    "chi": [
+     "McManus"
+    ],
+    "giocatori": [
+     "Brandon McManus"
+    ],
+    "probabilitaVittoria": "Los Angeles Rams da 59% a 50%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "06:25",
+    "squadra": "Kansas City Chiefs",
+    "azione": "Mahomes intercettato da Lake",
+    "chi": [
+     "Mahomes",
+     "Lake"
+    ],
+    "giocatori": [
+     "Patrick Mahomes",
+     "Rashee Rice",
+     "Quentin Lake"
+    ],
+    "probabilitaVittoria": "Los Angeles Rams da 44% a 57%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "00:19",
+    "squadra": "Kansas City Chiefs",
+    "azione": "Mahomes lancia lungo a destra per Worthy, 38 yard",
+    "chi": [
+     "Mahomes",
+     "Worthy"
+    ],
+    "giocatori": [
+     "Patrick Mahomes",
+     "Xavier Worthy"
+    ],
+    "probabilitaVittoria": "Los Angeles Rams da 53% a 44%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "12:14",
+    "squadra": "Kansas City Chiefs",
+    "azione": "Mahomes lancia corto al centro per Kelce, 8 yard",
+    "chi": [
+     "Mahomes",
+     "Kelce"
+    ],
+    "giocatori": [
+     "Patrick Mahomes",
+     "Travis Kelce"
+    ],
+    "probabilitaVittoria": "Los Angeles Rams da 45% a 36%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "04:32",
+    "squadra": "Los Angeles Rams",
+    "azione": "Stafford subisce un sack, -9 yard (perdita)",
+    "chi": [
+     "Stafford"
+    ],
+    "giocatori": [
+     "Matthew Stafford",
+     "Chris Jones"
+    ],
+    "probabilitaVittoria": "Los Angeles Rams da 23% a 11%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 403,
+    "yardLancio": 315,
+    "yardCorsa": 86,
+    "azioni": 67,
+    "primiDown": 23,
+    "terziDown": "9/16",
+    "quartiDown": "1/1",
+    "palle perse": 2,
+    "sackSubiti": 0,
+    "penalita": 7,
+    "possesso": "32:04"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 239,
+    "yardLancio": 126,
+    "yardCorsa": 137,
+    "azioni": 51,
+    "primiDown": 15,
+    "terziDown": "5/12",
+    "quartiDown": "0/1",
+    "palle perse": 0,
+    "sackSubiti": 3,
+    "penalita": 5,
+    "possesso": "27:56"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Patrick Mahomes",
+     "completiTentati": "28/43",
+     "yardLanciate": 315,
+     "tdLancio": 0,
+     "intercettiSubiti": 2,
+     "sackSubiti": 0,
+     "yardCorsa": 26
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Kenneth Walker III",
+     "posizione": "RB",
+     "corse": 20,
+     "yardCorsa": 60,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Josh Downs",
+     "posizione": "WR",
+     "ricezioni": 8,
+     "bersagli": 10,
+     "yardRicevute": 86,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Xavier Worthy",
+     "posizione": "WR",
+     "ricezioni": 3,
+     "bersagli": 4,
+     "yardRicevute": 55,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Chris Jones",
+     "posizione": "DE",
+     "placcaggi": 3,
+     "sack": 2.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Matthew Stafford",
+     "completiTentati": "14/22",
+     "yardLanciate": 126,
+     "tdLancio": 1,
+     "intercettiSubiti": 0,
+     "sackSubiti": 3,
+     "yardCorsa": 12
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Blake Corum",
+     "posizione": "RB",
+     "corse": 19,
+     "yardCorsa": 107,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Tyler Higbee",
+     "posizione": "TE",
+     "ricezioni": 2,
+     "bersagli": 3,
+     "yardRicevute": 33,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Konata Mumpfield",
+     "posizione": "WR",
+     "ricezioni": 3,
+     "bersagli": 4,
+     "yardRicevute": 33,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Quentin Lake",
+     "posizione": "SAF",
+     "placcaggi": 12,
+     "sack": 0.0,
+     "intercetti": 1,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Los Angeles Rams favoriti di 1,5: hanno perso",
+   "totale": "27 punti in tutto contro un totale di 43,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "9-3",
+   "padroniDiCasa": "7-5"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": ""
+  },
+  "video": "Aqp5ymHFC0o"
  }
 }
