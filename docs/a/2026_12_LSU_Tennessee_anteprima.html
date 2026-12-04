@@ -115,29 +115,78 @@ header.testata{position:relative;background:var(--ts-sfondo,var(--ts-bg));border
 .t-destra{gap:10px}.t-soc{width:30px;height:30px}.t-soc svg{width:16px;height:16px}
 }
 @media (max-width:520px){.t-apri{display:none}}
+
+:root{--fb-text:var(--testo);--fb-muted:var(--tenue);--fb-border:var(--bordo);--fb-acc:var(--acc);--fb-card:var(--carta);--fb-pill:color-mix(in srgb,var(--tenue) 14%,transparent);--f-testo:Inter,system-ui,sans-serif;--f-tit:"Barlow Condensed",Inter,sans-serif}
+html[data-tema="chiaro"]{--f-tit:Archivo,Inter,sans-serif}
+body.articolo main{max-width:1152px}
+.t-menu{display:flex;gap:18px;height:60px;align-items:stretch}
+.t-menu a{display:flex;align-items:center;font:600 14px/1 Inter,sans-serif;color:var(--ts-testo);text-decoration:none;white-space:nowrap}
+.t-menu a:hover{color:var(--ts-acc)}.t-menu a.on{box-shadow:inset 0 -3px 0 var(--ts-acc)}
+@media (max-width:899.98px){.t-menu{position:static;height:auto;gap:4px;overflow-x:auto;padding:8px 16px;max-width:none;border-top:1px solid var(--ts-bordo)}.t-menu a{padding:7px 12px;border-radius:10px;background:var(--ts-pill)}.t-menu a.on{background:var(--ts-acc);color:#fff;box-shadow:none}.t-menu{order:3;width:100%;margin:0 -16px}.testata .t-barra{flex-wrap:wrap;height:auto;min-height:56px}}
+article.ar{margin-top:18px;background:none;border:0;border-radius:0;overflow:visible}
+.ar-torna{display:inline-block;margin-bottom:12px;font:600 14px var(--f-testo);color:var(--fb-muted);text-decoration:none}
+.ar-cop{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#0B1428 center/cover no-repeat;color:#fff}
+.ar-sfuma{position:absolute;inset:0}
+.ar-cop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.7) 100%)}
+.ar-cop-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px}
+.ar-cop-alto{display:flex;justify-content:space-between;font:700 12px var(--f-testo);letter-spacing:.08em;text-transform:uppercase}
+.ar-cop-alto b{background:rgba(255,255,255,.18);padding:4px 8px;border-radius:6px}
+.ar-cop-mezzo{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,44px)}
+.ar-sq{display:flex;flex-direction:column;align-items:center;gap:6px;font:800 clamp(14px,2.6vw,20px) var(--f-tit);text-transform:uppercase;text-align:center}
+.ar-sq small{font:600 12px var(--f-testo);opacity:.85}
+.ar-sq .st{width:clamp(56px,13vw,104px);height:clamp(56px,13vw,104px);filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.ar-punti{font:800 clamp(40px,10vw,84px)/1 var(--f-tit);display:flex;gap:.25em;align-items:center;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.ar-punti .perde{opacity:.6}.ar-punti i{font-style:normal;opacity:.6;font-size:.6em}
+.ar-ora{display:flex;flex-direction:column;align-items:center;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.ar-ora b{font:800 clamp(34px,8vw,64px)/1 var(--f-tit)}.ar-ora small{font:600 12px var(--f-testo);margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.ar-cop-basso{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font:600 12px var(--f-testo)}
+.ar-cop-basso small{font-weight:400;font-size:10px;opacity:.75;text-align:right;max-width:50%}
+.ar-cop-basso small a,.ar-crediti a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ar-occhiello{margin:18px 0 6px;font:700 13px var(--f-testo);letter-spacing:.06em;text-transform:uppercase;color:var(--fb-acc)}
+.ar h1{margin:0 0 10px;font:800 clamp(28px,5vw,40px)/1.08 var(--f-tit)}
+.ar-firma{font-size:13px;color:var(--fb-muted);margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--fb-border)}
+.ar-agg-firma{color:var(--fb-acc);font-weight:700}
+.ar-agg{border-left:3px solid var(--fb-acc);background:var(--fb-pill);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 16px;font-size:15px;line-height:1.5}
+.ar-agg b{display:block;font:700 12px var(--f-testo);letter-spacing:1px;text-transform:uppercase;color:var(--fb-acc);margin-bottom:4px}
+.ar-testo p{font-size:18px;line-height:1.65;margin:0 0 16px}
+.ar-inter{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:28px 0 12px}
+.ar-nw{white-space:nowrap}
+.ar-video{display:inline-block;margin:6px 0 22px;padding:10px 16px;border-radius:10px;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:600}
+.ar-scheda{background:var(--fb-card);border:1px solid var(--fb-border);border-radius:12px;padding:14px 16px;margin:20px 0;font-size:15px}
+.ar-scheda h2{margin:0 0 8px;font:800 18px var(--f-tit);text-transform:uppercase}
+.ar-scheda div{padding:6px 0;border-top:1px solid var(--fb-border)}.ar-scheda div:first-of-type{border-top:0}.ar-scheda span{color:var(--fb-muted);display:block;font-size:13px}
+.ar-crediti{font-size:12px;color:var(--fb-muted);margin-top:16px}
+@media (max-width:899px){.ar-pc{display:none}}
+@media (min-width:900px){
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:44px;align-items:start}
+.ar-torna{grid-column:1/-1;justify-self:start}
+.ar-cop{grid-column:1/-1;aspect-ratio:auto;height:300px}
+.ar-spec .ar-cop{height:420px}
+.ar-titolo,.ar-testo{grid-column:1}.ar-testo p{font-size:19px}
+.ar-lato{grid-column:2;grid-row:3/span 2;position:sticky;top:80px;margin-top:18px}
+.ar-lato>div:first-child{margin-top:0}
+}
 :root{--ts-sfondo:var(--fondo)}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "LSU cerca di fermare la caduta contro la difesa di Tennessee", "description": "Sabato 21 novembre, alle 21:30 italiane, il Neyland Stadium ospita una sfida di SEC tra due squadre che arrivano in condizioni opposte. Tennessee è 8-2 e…", "inLanguage": "it", "datePublished": "2026-11-21T06:54+01:00", "dateModified": "2026-11-21T06:54+01:00", "author": {"@type": "Organization", "name": "PureStats"}, "publisher": {"@type": "Organization", "name": "PureStats"}, "mainEntityOfPage": "https://purestats.it/a/2026_12_LSU_Tennessee_anteprima.html", "image": ["https://purestats.it/articoli/stadi/Neyland_Stadium__Tennessee.jpg"]}</script>
 </head>
-<body>
-<header class="testata"><div class="t-barra"><a class="t-logo" href="../" aria-label="PureStats, pagina principale"><svg class="t-simbolo" viewBox="84 96 350 272" aria-hidden="true"><g class="lt"><rect x="110" y="285" width="44" height="51" rx="5"/><rect x="174" y="248" width="44" height="88" rx="5"/><rect x="302" y="164" width="44" height="172" rx="5"/><rect x="90" y="344" width="337" height="16" rx="5"/></g><g class="lr"><rect x="238" y="208" width="44" height="128" rx="5"/><rect x="366" y="104" width="44" height="232" rx="5"/><polyline points="95,172 133,172 150,147 170,190 190,116 210,186 228,162 258,162" fill="none" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="262" cy="163" r="13"/></g></svg><span>PURE<b>STATS</b></span></a><div class="t-destra"><span class="t-socs"><a class="t-soc soc-ig" href="https://www.instagram.com/purestats1/" target="_blank" rel="noopener" title="PureStats su Instagram" aria-label="PureStats su Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a class="t-soc soc-fb" href="https://www.facebook.com/purestats" target="_blank" rel="noopener" title="PureStats su Facebook" aria-label="PureStats su Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/></svg></a><a class="t-soc soc-tg" href="https://t.me/purestats1" target="_blank" rel="noopener" title="PureStats su Telegram" aria-label="PureStats su Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/></svg></a></span><a class="t-apri" href="../">Apri il sito →</a><button type="button" class="tema-btn" onclick="cambiaTema()" aria-label="Passa dal tema scuro al chiaro e viceversa" title="Tema chiaro / scuro"><svg class="t-sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="t-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button></div></div></header>
+<body class="articolo">
+<header class="testata"><div class="t-barra"><a class="t-logo" href="../" aria-label="PureStats, pagina principale"><svg class="t-simbolo" viewBox="84 96 350 272" aria-hidden="true"><g class="lt"><rect x="110" y="285" width="44" height="51" rx="5"/><rect x="174" y="248" width="44" height="88" rx="5"/><rect x="302" y="164" width="44" height="172" rx="5"/><rect x="90" y="344" width="337" height="16" rx="5"/></g><g class="lr"><rect x="238" y="208" width="44" height="128" rx="5"/><rect x="366" y="104" width="44" height="232" rx="5"/><polyline points="95,172 133,172 150,147 170,190 190,116 210,186 228,162 258,162" fill="none" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="262" cy="163" r="13"/></g></svg><span>PURE<b>STATS</b></span></a><nav class="t-menu" aria-label="Menu del sito"><a href="../#lega=college">Home</a><a href="../#vista=partite&amp;lega=college">Calendario</a><a href="../#vista=articoli&amp;lega=college" class="on" aria-current="page">Articoli</a><a href="../#vista=statistiche&amp;lega=college">Statistiche</a><a href="../#vista=leggende&amp;lega=college">Leggende</a></nav><div class="t-destra"><span class="t-socs"><a class="t-soc soc-ig" href="https://www.instagram.com/purestats1/" target="_blank" rel="noopener" title="PureStats su Instagram" aria-label="PureStats su Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a class="t-soc soc-fb" href="https://www.facebook.com/purestats" target="_blank" rel="noopener" title="PureStats su Facebook" aria-label="PureStats su Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/></svg></a><a class="t-soc soc-tg" href="https://t.me/purestats1" target="_blank" rel="noopener" title="PureStats su Telegram" aria-label="PureStats su Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/></svg></a></span><a class="t-apri" href="../#articolo=2026_12_LSU_Tennessee_anteprima">Apri il sito →</a><button type="button" class="tema-btn" onclick="cambiaTema()" aria-label="Passa dal tema scuro al chiaro e viceversa" title="Tema chiaro / scuro"><svg class="t-sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="t-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button></div></div></header>
 <main>
-<article>
-<div class="copertina" style="background:linear-gradient(90deg,#461d7c 50%,#ff8200 50%)"></div><img class="foto" src="../articoli/stadi/Neyland_Stadium__Tennessee.jpg" alt="Neyland Stadium" loading="lazy">
-<div class="corpo">
-<p class="occhiello">Anteprima · College football · Week 12</p>
+<article class="ar">
+<a class="ar-torna" href="../archivio.html">← Tutti gli articoli</a>
+<div class="ar-cop" style="background-image:url(../articoli/stadi/Neyland_Stadium__Tennessee.jpg)"><div class="ar-sfuma" style="background:linear-gradient(90deg,rgba(70,29,124,0.86) 0%,rgba(11,20,40,.45) 50%,rgba(255,130,0,0.86) 100%)"></div><div class="ar-cop-in">
+<div class="ar-cop-alto"><b>Anteprima</b><span>College · Week 12</span></div>
+<div class="ar-cop-mezzo"><div class="ar-sq"><span class="st"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="st1"><circle cx="50" cy="50" r="46"/></clipPath></defs><g clip-path="url(#st1)"><rect width="100" height="100" fill="#461D76"/><path d="M100 58 L100 100 L30 100 Z" fill="#FDD023"/></g><circle cx="50" cy="50" r="46" fill="none" stroke="#FDD023" stroke-width="4"/><text x="50" y="63" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="38" fill="#FFFFFF" letter-spacing="-1">LSU</text></svg></span><span>LSU</span><small>6-4</small></div><div class="ar-ora"><b>21:30</b><small>sab 21 nov<span class="ar-pc"> · ora italiana</span></small></div><div class="ar-sq"><span class="st"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="st2"><circle cx="50" cy="50" r="46"/></clipPath></defs><g clip-path="url(#st2)"><rect width="100" height="100" fill="#FF8200"/><path d="M100 58 L100 100 L30 100 Z" fill="#FFFFFF"/></g><circle cx="50" cy="50" r="46" fill="none" stroke="#FFFFFF" stroke-width="4"/><text x="50" y="61" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="30" fill="#FFFFFF" letter-spacing="-1">TENN</text></svg></span><span>Tennessee</span><small>8-2</small></div></div>
+<div class="ar-cop-basso"><span>Neyland Stadium</span><small>Foto dello stadio: Neomrbungle · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Neyland_aerial_view_of_checkerboard.jpg" rel="noopener">Wikimedia Commons</a></small></div>
+</div></div>
+<div class="ar-titolo"><div class="ar-occhiello">Anteprima · LSU–Tennessee</div>
 <h1>LSU cerca di fermare la caduta contro la difesa di Tennessee</h1>
-<p class="info">LSU @ Tennessee · 21/11/2026, ore 21:30 italiane · Neyland Stadium</p>
-<p class="info">Pubblicato 21 novembre 2026, 06:54</p>
-
-<p>Sabato 21 novembre, alle 21:30 italiane, il Neyland Stadium ospita una sfida di SEC tra due squadre che arrivano in condizioni opposte. Tennessee è 8-2 e viene da due vittorie di fila; LSU è 6-4 ed esce da due sconfitte consecutive, contro Alabama e Texas.</p>
+<div class="ar-firma">PureStats · Pubblicato 21 novembre 2026, 06:54 · lettura 1 minuto</div></div>
+<div class="ar-testo"><p>Sabato 21 novembre, alle 21:30 italiane, il Neyland Stadium ospita una sfida di SEC tra due squadre che arrivano in condizioni opposte. Tennessee è <span class="ar-nw">8-2</span> e viene da due vittorie di fila; LSU è <span class="ar-nw">6-4</span> ed esce da due sconfitte consecutive, contro Alabama e Texas.</p>
 <p>La stagione di Lane Kiffin doveva girare attorno a Sam Leavitt, il trasferimento più atteso dell&#x27;anno, e i numeri dell&#x27;attacco in effetti ci sono: Leavitt lancia molto, è in un buon momento e ha in Jackson Harris un ricevitore in crescita. Il problema sono gli errori. Contro Texas sono arrivati tre intercetti e una sconfitta di un punto, la seconda della stagione dopo quella a Kentucky: LSU fatica a chiudere le partite in equilibrio.</p>
-<p>Tennessee vince in un altro modo. Con George MacIntyre il gioco aereo resta corto e prudente, e tutto passa da DeSean Bishop, che corre oltre cento yard a partita e ha già segnato tredici touchdown. La differenza la fa la difesa di Jim Knowles, tra le migliori del paese: ha battuto Alabama e nelle ultime uscite ha concesso pochissimo, dal 34-6 su Kentucky al 22-7 a Texas A&amp;M.</p>
-<p>L&#x27;ultima sfida, nel 2022, finì 40-13 per Tennessee, e LSU cerca contro i Volunteers una vittoria che le manca da quasi dieci anni. La partita parte quasi alla pari, con LSU appena favorita: molto dipenderà da Leavitt e dalla sua capacità di non regalare palloni a una delle difese più solide della SEC.</p>
-
-<a class="bottone" href="../#articolo=2026_12_LSU_Tennessee_anteprima">Leggi su PureStats con meteo e numeri</a>
-<div class="piede">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ESPN e SP+ (CollegeFootballData), verificati prima della pubblicazione.
-Foto dello stadio: Neomrbungle · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Neyland_aerial_view_of_checkerboard.jpg" rel="noopener">Wikimedia Commons</a></div>
-</div>
+<p>Tennessee vince in un altro modo. Con George MacIntyre il gioco aereo resta corto e prudente, e tutto passa da DeSean Bishop, che corre oltre cento yard a partita e ha già segnato tredici touchdown. La differenza la fa la difesa di Jim Knowles, tra le migliori del paese: ha battuto Alabama e nelle ultime uscite ha concesso pochissimo, dal <span class="ar-nw">34-6</span> su Kentucky al <span class="ar-nw">22-7</span> a Texas A&amp;M.</p>
+<p>L&#x27;ultima sfida, nel 2022, finì <span class="ar-nw">40-13</span> per Tennessee, e LSU cerca contro i Volunteers una vittoria che le manca da quasi dieci anni. La partita parte quasi alla pari, con LSU appena favorita: molto dipenderà da Leavitt e dalla sua capacità di non regalare palloni a una delle difese più solide della SEC.</p></div>
+<aside class="ar-lato"><div class="ar-scheda"><h2>La partita</h2><div><span>Squadre</span>LSU @ Tennessee</div><div><span>Quando</span>sabato 21 novembre 2026, ore 21:30 italiane</div><div><span>Dove</span>Neyland Stadium</div></div><div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ESPN e SP+ (CollegeFootballData), verificati prima della pubblicazione.</div></aside>
 </article>
 </main>
 <footer>PureStats · statistiche NFL e college football · <a href="../">pagina principale</a> · <a href="../nfl/calendario.html">calendario NFL</a> · <a href="../nfl/classifica.html">classifica NFL</a> · <a href="../archivio.html">archivio</a> · <a href="../chi-siamo.html">chi siamo</a> · <a href="../privacy.html">privacy</a></footer>

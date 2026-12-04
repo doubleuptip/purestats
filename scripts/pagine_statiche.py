@@ -157,7 +157,7 @@ SOCIAL_TESTATA = '<span class="t-socs">' + "".join(
     for k, n, u, d in SOCIAL) + '</span>'
 
 
-def testata(radice, apri=None, sezione=None, extra=""):
+def testata(radice, apri=None, sezione=None, extra="", menu=""):
     """Testata comune: logo (torna alla pagina principale), sezione facoltativa, «Apri il sito →», tema."""
     # 01/12/2026: per le pagine nella cartella principale «radice» è vuota: senza «./» il collegamento ricaricava la
     # pagina stessa (charlie.html, chi-siamo.html) o restava nella pagina (archivio.html#vista=articoli)
@@ -165,7 +165,7 @@ def testata(radice, apri=None, sezione=None, extra=""):
     link = f'<a class="t-apri" href="{base}{e(apri or "")}">Apri il sito →</a>' if apri is not None else ""
     sez = f'<span class="t-sezione" aria-current="page">{e(sezione)}</span>' if sezione else ""
     return (f'<header class="testata"><div class="t-barra"><a class="t-logo" href="{base}" aria-label="PureStats, pagina principale">'
-            f'{TESTATA_SIMBOLO}<span>PURE<b>STATS</b></span></a>{sez}<div class="t-destra">{SOCIAL_TESTATA}{link}{extra}{TEMA_BOTTONE}</div></div></header>')
+            f'{TESTATA_SIMBOLO}<span>PURE<b>STATS</b></span></a>{sez}{menu}<div class="t-destra">{SOCIAL_TESTATA}{link}{extra}{TEMA_BOTTONE}</div></div></header>')
 
 STILE = """
 :root{--fondo:#E9EDF2;--carta:#fff;--testo:#0B1428;--tenue:#5B6476;--acc:#C8102E;--bordo:#D5DBE3}
@@ -243,7 +243,7 @@ def radice_di(percorso):
 
 
 def pagina(base, percorso, titolo, desc, corpo, ld=None, immagine=None, tipo_og="article", apri=None,
-           fonti=None, largo=False):
+           fonti=None, largo=False, articolo=None):
     """Pagina completa. «apri» = indirizzo nel sito (relativo alla radice, es. «#vista=partite»);
     «fonti» = riga delle fonti nel piede; largo = colonna più ampia (tabelle)."""
     url = base + percorso
@@ -272,10 +272,10 @@ def pagina(base, percorso, titolo, desc, corpo, ld=None, immagine=None, tipo_og=
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{r}icona.svg" type="image/svg+xml">
 <link href="{r}font/font.css" rel="stylesheet">
-{TEMA_TESTA}<style>{STILE}{TESTATA_STILE}:root{{--ts-sfondo:var(--fondo)}}</style>
+{TEMA_TESTA}<style>{STILE}{TESTATA_STILE}{ARTICOLO_STILE if articolo else ""}:root{{--ts-sfondo:var(--fondo)}}</style>
 {ld_txt}</head>
-<body{' class="largo"' if largo else ''}>
-{testata(r, apri or "")}
+<body{' class="largo"' if largo else ' class="articolo"' if articolo else ''}>
+{testata(r, apri or "", menu=_menu_sito(r, articolo) if articolo else "")}
 <main>
 {corpo}
 </main>
@@ -293,59 +293,171 @@ def _par_speciale(x):
     return f"<p><b>{e(m.group(1))}</b> {e(m.group(2))}</p>" if m else f"<p>{e(x)}</p>"
 
 
-def pagina_articolo(base, a, nomi):
+# Articolo statico (04/12/2026, scelta di Valerio): stessa impaginazione dell'articolo dentro il sito (copertina con
+# stemmi e ora o punteggio, titolo, firma, testo a sinistra e colonna a destra su PC) e il menu del sito in testata al
+# posto del bottone «Leggi su PureStats». La pagina resta perché Google e le anteprime dei link leggono solo questa.
+ARTICOLO_STILE = """
+:root{--fb-text:var(--testo);--fb-muted:var(--tenue);--fb-border:var(--bordo);--fb-acc:var(--acc);--fb-card:var(--carta);--fb-pill:color-mix(in srgb,var(--tenue) 14%,transparent);--f-testo:Inter,system-ui,sans-serif;--f-tit:"Barlow Condensed",Inter,sans-serif}
+html[data-tema="chiaro"]{--f-tit:Archivo,Inter,sans-serif}
+body.articolo main{max-width:1152px}
+.t-menu{display:flex;gap:18px;height:60px;align-items:stretch}
+.t-menu a{display:flex;align-items:center;font:600 14px/1 Inter,sans-serif;color:var(--ts-testo);text-decoration:none;white-space:nowrap}
+.t-menu a:hover{color:var(--ts-acc)}.t-menu a.on{box-shadow:inset 0 -3px 0 var(--ts-acc)}
+@media (max-width:899.98px){.t-menu{position:static;height:auto;gap:4px;overflow-x:auto;padding:8px 16px;max-width:none;border-top:1px solid var(--ts-bordo)}.t-menu a{padding:7px 12px;border-radius:10px;background:var(--ts-pill)}.t-menu a.on{background:var(--ts-acc);color:#fff;box-shadow:none}.t-menu{order:3;width:100%;margin:0 -16px}.testata .t-barra{flex-wrap:wrap;height:auto;min-height:56px}}
+article.ar{margin-top:18px;background:none;border:0;border-radius:0;overflow:visible}
+.ar-torna{display:inline-block;margin-bottom:12px;font:600 14px var(--f-testo);color:var(--fb-muted);text-decoration:none}
+.ar-cop{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#0B1428 center/cover no-repeat;color:#fff}
+.ar-sfuma{position:absolute;inset:0}
+.ar-cop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.7) 100%)}
+.ar-cop-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px}
+.ar-cop-alto{display:flex;justify-content:space-between;font:700 12px var(--f-testo);letter-spacing:.08em;text-transform:uppercase}
+.ar-cop-alto b{background:rgba(255,255,255,.18);padding:4px 8px;border-radius:6px}
+.ar-cop-mezzo{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,44px)}
+.ar-sq{display:flex;flex-direction:column;align-items:center;gap:6px;font:800 clamp(14px,2.6vw,20px) var(--f-tit);text-transform:uppercase;text-align:center}
+.ar-sq small{font:600 12px var(--f-testo);opacity:.85}
+.ar-sq .st{width:clamp(56px,13vw,104px);height:clamp(56px,13vw,104px);filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.ar-punti{font:800 clamp(40px,10vw,84px)/1 var(--f-tit);display:flex;gap:.25em;align-items:center;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.ar-punti .perde{opacity:.6}.ar-punti i{font-style:normal;opacity:.6;font-size:.6em}
+.ar-ora{display:flex;flex-direction:column;align-items:center;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.ar-ora b{font:800 clamp(34px,8vw,64px)/1 var(--f-tit)}.ar-ora small{font:600 12px var(--f-testo);margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.ar-cop-basso{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font:600 12px var(--f-testo)}
+.ar-cop-basso small{font-weight:400;font-size:10px;opacity:.75;text-align:right;max-width:50%}
+.ar-cop-basso small a,.ar-crediti a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ar-occhiello{margin:18px 0 6px;font:700 13px var(--f-testo);letter-spacing:.06em;text-transform:uppercase;color:var(--fb-acc)}
+.ar h1{margin:0 0 10px;font:800 clamp(28px,5vw,40px)/1.08 var(--f-tit)}
+.ar-firma{font-size:13px;color:var(--fb-muted);margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--fb-border)}
+.ar-agg-firma{color:var(--fb-acc);font-weight:700}
+.ar-agg{border-left:3px solid var(--fb-acc);background:var(--fb-pill);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 16px;font-size:15px;line-height:1.5}
+.ar-agg b{display:block;font:700 12px var(--f-testo);letter-spacing:1px;text-transform:uppercase;color:var(--fb-acc);margin-bottom:4px}
+.ar-testo p{font-size:18px;line-height:1.65;margin:0 0 16px}
+.ar-inter{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:28px 0 12px}
+.ar-nw{white-space:nowrap}
+.ar-video{display:inline-block;margin:6px 0 22px;padding:10px 16px;border-radius:10px;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:600}
+.ar-scheda{background:var(--fb-card);border:1px solid var(--fb-border);border-radius:12px;padding:14px 16px;margin:20px 0;font-size:15px}
+.ar-scheda h2{margin:0 0 8px;font:800 18px var(--f-tit);text-transform:uppercase}
+.ar-scheda div{padding:6px 0;border-top:1px solid var(--fb-border)}.ar-scheda div:first-of-type{border-top:0}.ar-scheda span{color:var(--fb-muted);display:block;font-size:13px}
+.ar-crediti{font-size:12px;color:var(--fb-muted);margin-top:16px}
+@media (max-width:899px){.ar-pc{display:none}}
+@media (min-width:900px){
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:44px;align-items:start}
+.ar-torna{grid-column:1/-1;justify-self:start}
+.ar-cop{grid-column:1/-1;aspect-ratio:auto;height:300px}
+.ar-spec .ar-cop{height:420px}
+.ar-titolo,.ar-testo{grid-column:1}.ar-testo p{font-size:19px}
+.ar-lato{grid-column:2;grid-row:3/span 2;position:sticky;top:80px;margin-top:18px}
+.ar-lato>div:first-child{margin-top:0}
+}
+"""
+GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
+
+
+def _menu_sito(r, lega):
+    """Le voci principali del sito, come nella pagina principale (Articoli in evidenza)."""
+    q = "&lega=college" if lega == "college" else ""
+    casa = f"{r or './'}#lega=college" if lega == "college" else (r or "./")
+    voci = [("Home", casa, False), ("Calendario", f"{r}#vista=partite{q}", False),
+            ("Articoli", f"{r}#vista=articoli{q}", True), ("Statistiche", f"{r}#vista=statistiche{q}", False),
+            ("Leggende", f"{r}#vista=leggende{q}", False)]
+    attivo = ' class="on" aria-current="page"'
+    return '<nav class="t-menu" aria-label="Menu del sito">' + "".join(
+        f'<a href="{e(u)}"{attivo if on else ""}>{t}</a>' for t, u, on in voci) + "</nav>"
+
+
+def _rgba(colore, alfa):
+    h = (colore or "#0B1428").lstrip("#")
+    try:
+        r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    except ValueError:
+        r, g, b = 11, 20, 40
+    return f"rgba({r},{g},{b},{alfa})"
+
+
+def _quando_it(iso):
+    try:
+        d = datetime.fromisoformat(iso)
+        return f"{d.day} {MESI[d.month - 1]} {d.year}, {d:%H:%M}"
+    except (TypeError, ValueError):
+        return ""
+
+
+def pagina_articolo(base, a, nomi, stemmi=None):
     lega = a.get("lega", "nfl")
+    st = Stemmi((stemmi or {}).get(lega))
     nome = lambda s: nomi.get((lega, s), s)
-    ospite, casa = nome(a.get("ospite")), nome(a.get("casa"))
-    tipo = "Cronaca" if a.get("tipo") == "cronaca" else "Anteprima"
-    campionato = "College football" if lega == "college" else "NFL"
-    sett = f" · Week {a['settimana']}" if a.get("settimana") else ""
-    quando = ""
-    if a.get("dataIt"):
-        g = datetime.strptime(a["dataIt"], "%Y-%m-%d").strftime("%d/%m/%Y")
-        quando = f" · {g}" + (f", ore {e(a['oraIt'])} italiane" if a.get("oraIt") else "")
-    luogo = f" · {e(a['stadio'])}" if a.get("stadio") else ""
-    punteggio = ""
-    if a.get("punti"):
-        p = a["punti"]
-        punteggio = f'<p class="punteggio">{e(ospite)} {e(p.get("ospite"))} – {e(p.get("casa"))} {e(casa)}</p>'
-    paragrafi = "\n".join((_par_speciale(x) if a.get("tipo") == "speciale" else f"<p>{e(x)}</p>") for x in a.get("paragrafi") or [])
-    if a.get("tipo") == "speciale":   # 04/12/2026: articolo su più partite, niente squadre in testa
-        tipo, ospite, casa = "Speciale", "", ""
-    c = a.get("colori") or {}
-    striscia = f'<div class="copertina" style="background:linear-gradient(90deg,{e(c.get("ospite","#0B1428"))} 50%,{e(c.get("casa","#C8102E"))} 50%)"></div>'
-    foto = f'<img class="foto" src="../{e(a["foto"])}" alt="{e(a.get("stadio") or "Stadio")}" loading="lazy">' if a.get("foto") else ""
-    video = ""
-    if a.get("video"):
-        video = f'<a class="bottone" href="https://www.youtube.com/watch?v={e(a["video"])}" rel="noopener">▶ Highlights su YouTube</a>'
-    fonte = "ESPN e SP+ (CollegeFootballData)" if lega == "college" else "nflverse (CC BY 4.0)"
-    pubbl = a.get("pubblicato", "")
-    agg = a.get("aggiornato") or ""
-    def quando_it(iso):
-        try:
-            d = datetime.fromisoformat(iso)
-            return f"{d.day} {MESI[d.month - 1]} {d.year}, {d:%H:%M}"
-        except (TypeError, ValueError):
-            return ""
-    date_txt = f'<p class="info">Pubblicato {e(quando_it(pubbl))}' + (f' · <b>Aggiornato {e(quando_it(agg))}</b>' if agg else "") + "</p>"
-    note = "".join(f'<p class="aggiornamento"><b>Aggiornamento · {e(quando_it(x.get("quando")))}</b><br>{e(x.get("nota"))}</p>'
+    speciale = a.get("tipo") == "speciale"
+    cronaca = a.get("tipo") == "cronaca"
+    campionato = "College" if lega == "college" else "NFL"
+    nw = lambda t: re.sub(r"(\d+)-(\d+)", r'<span class="ar-nw">\1-\2</span>', t)
+    if speciale:
+        par = [(f'<h2 class="ar-inter">{e(x[3:])}</h2>' if x.startswith("## ") else
+                (lambda m: f"<p><b>{e(m.group(1))}</b> {nw(e(m.group(2)))}</p>" if m else f"<p>{nw(e(x))}</p>")(
+                    re.match(r"^\*\*(.+?)\*\*\s*(.*)$", x))) for x in a.get("paragrafi") or []]
+    else:
+        par = [f"<p>{nw(e(x))}</p>" for x in a.get("paragrafi") or []]
+    if cronaca and a.get("video"):
+        bott = (f'<p><a class="ar-video" href="https://www.youtube.com/watch?v={e(a["video"])}" rel="noopener">'
+                f'▶ Highlights ufficiali su YouTube</a></p>')
+        par.insert(min(len(par), max(2, len(par) // 2)), bott)
+    parole = len(" ".join(a.get("paragrafi") or []).split())
+    minuti = max(1, round(parole / 200))
+    pubbl, agg = a.get("pubblicato", ""), a.get("aggiornato") or ""
+    firma = (f'<div class="ar-firma">PureStats · Pubblicato {e(_quando_it(pubbl))}'
+             + (f' · <b class="ar-agg-firma">Aggiornato {e(_quando_it(agg))}</b>' if agg else "")
+             + f' · lettura {minuti} minut{"o" if minuti == 1 else "i"}</div>')
+    note = "".join(f'<div class="ar-agg"><b>Aggiornamento · {e(_quando_it(x.get("quando")))}</b>{e(x.get("nota"))}</div>'
                    for x in reversed(a.get("aggiornamenti") or []))
-    corpo = f"""<article>
-{striscia}{foto}
-<div class="corpo">
-<p class="occhiello">{tipo} · {campionato}{sett}</p>
+    fonte = "ESPN e SP+ (CollegeFootballData)" if lega == "college" else "nflverse (CC BY 4.0)"
+    torna = '<a class="ar-torna" href="../archivio.html">← Tutti gli articoli</a>'
+    if speciale:
+        foto = f"../{a['foto']}" if a.get("foto") else ""
+        corpo = f"""<article class="ar ar-spec">
+{torna}
+<div class="ar-cop" style="background-image:url({e(foto)});background-position:center top"><div class="ar-cop-in" style="justify-content:flex-end">
+<div class="ar-cop-basso"><span></span><small>Immagine creata con AI</small></div></div></div>
+<div class="ar-titolo"><div class="ar-occhiello">Speciale · {campionato} · {e(a.get("occhiello") or "")}</div>
 <h1>{e(a.get("titolo"))}</h1>
-<p class="info">{e(a.get("occhiello") or "") if a.get("tipo") == "speciale" else e(ospite) + " @ " + e(casa)}{quando}{luogo}</p>
-{date_txt}
-{punteggio}
-{note}{paragrafi}
-{video}
-<a class="bottone" href="../#articolo={e(a["id"])}">Leggi su PureStats con meteo e numeri</a>
-<div class="piede">Articolo scritto con l'aiuto di Claude (Anthropic) su dati {fonte}, verificati prima della pubblicazione.
-{"Immagine di copertina creata con AI." if a.get("tipo") == "speciale" else credito_foto(a.get("fotoCrediti"))}</div>
-</div>
+{firma}</div>
+<div class="ar-testo">{note}{chr(10).join(par)}</div>
+<aside class="ar-lato"><div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati {"ESPN" if lega == "college" else "nflverse (CC BY 4.0)"} elaborati da PureStats, verificati prima della pubblicazione. Immagine di copertina creata con AI.</div></aside>
 </article>"""
-    titolo = a.get("titolo") or f"{ospite} @ {casa}"
+    else:
+        ospite, casa = a.get("ospite"), a.get("casa")
+        col = a.get("colori") or {}
+        sfuma = f"linear-gradient(90deg,{_rgba(col.get('ospite'), .86)} 0%,rgba(11,20,40,.45) 50%,{_rgba(col.get('casa'), .86)} 100%)"
+        sfondo = f"background-image:url(../{e(a['foto'])})" if a.get("foto") else ""
+        d = datetime.strptime(a["dataIt"], "%Y-%m-%d") if a.get("dataIt") else None
+        ora = a.get("oraIt") or ""
+        if cronaca and a.get("punti"):
+            p = a["punti"]
+            po, pc = p.get("ospite"), p.get("casa")
+            mezzo = (f'<div class="ar-punti"><span class="{"perde" if (po or 0) < (pc or 0) else ""}">{e(po)}</span><i>–</i>'
+                     f'<span class="{"perde" if (pc or 0) < (po or 0) else ""}">{e(pc)}</span></div>')
+        else:
+            giorno = f"{GIORNI[d.weekday()][:3]} {d.day} {MESI[d.month - 1][:3]}" if d else ""
+            mezzo = (f'<div class="ar-ora"><b>{e(str(int(ora[:2])) + ora[2:] if ora else "")}</b>'
+                     f'<small>{e(giorno)}<span class="ar-pc"> · ora italiana</span></small></div>')
+        bil = a.get("bilanci") or {}
+        lato_sq = lambda s, k: (f'<div class="ar-sq">{st.svg(s)}<span>{e(nome(s))}</span>'
+                                + (f"<small>{e(bil.get(k))}</small>" if not cronaca and bil.get(k) else "") + "</div>")
+        stadio = e(a.get("stadio") or "") + (" · campo neutro" if a.get("campoNeutro") else "")
+        quando = (f"{GIORNI[d.weekday()]} {d.day} {MESI[d.month - 1]} {d.year}" + (f", ore {e(ora)} italiane" if ora else "")) if d else ""
+        scheda = (f'<div class="ar-scheda"><h2>La partita</h2><div><span>Squadre</span>{e(nome(ospite))} @ {e(nome(casa))}</div>'
+                  + (f"<div><span>Quando</span>{quando}</div>" if quando else "")
+                  + (f"<div><span>Dove</span>{stadio}</div>" if stadio else "") + "</div>")
+        corpo = f"""<article class="ar">
+{torna}
+<div class="ar-cop" style="{sfondo}"><div class="ar-sfuma" style="background:{sfuma}"></div><div class="ar-cop-in">
+<div class="ar-cop-alto"><b>{"Finale" if cronaca else "Anteprima"}</b><span>{campionato} · Week {e(a.get("settimana"))}</span></div>
+<div class="ar-cop-mezzo">{lato_sq(ospite, "ospite")}{mezzo}{lato_sq(casa, "casa")}</div>
+<div class="ar-cop-basso"><span>{stadio}</span><small>{credito_foto(a.get("fotoCrediti")) if a.get("foto") else ""}</small></div>
+</div></div>
+<div class="ar-titolo"><div class="ar-occhiello">{"Cronaca" if cronaca else "Anteprima"} · {e(nome(ospite))}–{e(nome(casa))}</div>
+<h1>{e(a.get("titolo"))}</h1>
+{firma}</div>
+<div class="ar-testo">{note}{chr(10).join(par)}</div>
+<aside class="ar-lato">{scheda}<div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati {fonte}, verificati prima della pubblicazione.</div></aside>
+</article>"""
+    titolo = a.get("titolo") or f"{a.get('ospite')} @ {a.get('casa')}"
     desc = descrizione(a.get("paragrafi"))
     immagine = base + a["foto"] if a.get("foto") else None
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": titolo[:110],
@@ -355,7 +467,8 @@ def pagina_articolo(base, a, nomi):
           "mainEntityOfPage": base + f"a/{a['id']}.html"}
     if immagine:
         ld["image"] = [immagine]
-    return pagina(base, f"a/{a['id']}.html", titolo, desc, corpo, ld, immagine)
+    return pagina(base, f"a/{a['id']}.html", titolo, desc, corpo, ld, immagine,
+                  apri=f"#articolo={a['id']}", articolo=lega)
 
 
 def pagina_racconto(base, r):
@@ -1122,7 +1235,7 @@ def main():
                 print(f"Avviso: {voce['id']} è nell'indice ma il file manca, saltato.")
                 continue
             a = leggi_json(percorso)
-            testo = pagina_articolo(base, a, nomi)
+            testo = pagina_articolo(base, a, nomi, leggi_json(os.path.join(DOCS, "stemmi.json")))
             controlla(" ".join([a.get("titolo") or ""] + (a.get("paragrafi") or [])), f"articolo {a['id']}")
             with open(os.path.join(tmp, "a", a["id"] + ".html"), "w", encoding="utf-8") as f:
                 f.write(testo)

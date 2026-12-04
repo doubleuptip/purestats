@@ -115,30 +115,80 @@ header.testata{position:relative;background:var(--ts-sfondo,var(--ts-bg));border
 .t-destra{gap:10px}.t-soc{width:30px;height:30px}.t-soc svg{width:16px;height:16px}
 }
 @media (max-width:520px){.t-apri{display:none}}
+
+:root{--fb-text:var(--testo);--fb-muted:var(--tenue);--fb-border:var(--bordo);--fb-acc:var(--acc);--fb-card:var(--carta);--fb-pill:color-mix(in srgb,var(--tenue) 14%,transparent);--f-testo:Inter,system-ui,sans-serif;--f-tit:"Barlow Condensed",Inter,sans-serif}
+html[data-tema="chiaro"]{--f-tit:Archivo,Inter,sans-serif}
+body.articolo main{max-width:1152px}
+.t-menu{display:flex;gap:18px;height:60px;align-items:stretch}
+.t-menu a{display:flex;align-items:center;font:600 14px/1 Inter,sans-serif;color:var(--ts-testo);text-decoration:none;white-space:nowrap}
+.t-menu a:hover{color:var(--ts-acc)}.t-menu a.on{box-shadow:inset 0 -3px 0 var(--ts-acc)}
+@media (max-width:899.98px){.t-menu{position:static;height:auto;gap:4px;overflow-x:auto;padding:8px 16px;max-width:none;border-top:1px solid var(--ts-bordo)}.t-menu a{padding:7px 12px;border-radius:10px;background:var(--ts-pill)}.t-menu a.on{background:var(--ts-acc);color:#fff;box-shadow:none}.t-menu{order:3;width:100%;margin:0 -16px}.testata .t-barra{flex-wrap:wrap;height:auto;min-height:56px}}
+article.ar{margin-top:18px;background:none;border:0;border-radius:0;overflow:visible}
+.ar-torna{display:inline-block;margin-bottom:12px;font:600 14px var(--f-testo);color:var(--fb-muted);text-decoration:none}
+.ar-cop{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#0B1428 center/cover no-repeat;color:#fff}
+.ar-sfuma{position:absolute;inset:0}
+.ar-cop:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.7) 100%)}
+.ar-cop-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px}
+.ar-cop-alto{display:flex;justify-content:space-between;font:700 12px var(--f-testo);letter-spacing:.08em;text-transform:uppercase}
+.ar-cop-alto b{background:rgba(255,255,255,.18);padding:4px 8px;border-radius:6px}
+.ar-cop-mezzo{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,44px)}
+.ar-sq{display:flex;flex-direction:column;align-items:center;gap:6px;font:800 clamp(14px,2.6vw,20px) var(--f-tit);text-transform:uppercase;text-align:center}
+.ar-sq small{font:600 12px var(--f-testo);opacity:.85}
+.ar-sq .st{width:clamp(56px,13vw,104px);height:clamp(56px,13vw,104px);filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.ar-punti{font:800 clamp(40px,10vw,84px)/1 var(--f-tit);display:flex;gap:.25em;align-items:center;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.ar-punti .perde{opacity:.6}.ar-punti i{font-style:normal;opacity:.6;font-size:.6em}
+.ar-ora{display:flex;flex-direction:column;align-items:center;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.ar-ora b{font:800 clamp(34px,8vw,64px)/1 var(--f-tit)}.ar-ora small{font:600 12px var(--f-testo);margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.ar-cop-basso{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font:600 12px var(--f-testo)}
+.ar-cop-basso small{font-weight:400;font-size:10px;opacity:.75;text-align:right;max-width:50%}
+.ar-cop-basso small a,.ar-crediti a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ar-occhiello{margin:18px 0 6px;font:700 13px var(--f-testo);letter-spacing:.06em;text-transform:uppercase;color:var(--fb-acc)}
+.ar h1{margin:0 0 10px;font:800 clamp(28px,5vw,40px)/1.08 var(--f-tit)}
+.ar-firma{font-size:13px;color:var(--fb-muted);margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--fb-border)}
+.ar-agg-firma{color:var(--fb-acc);font-weight:700}
+.ar-agg{border-left:3px solid var(--fb-acc);background:var(--fb-pill);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 16px;font-size:15px;line-height:1.5}
+.ar-agg b{display:block;font:700 12px var(--f-testo);letter-spacing:1px;text-transform:uppercase;color:var(--fb-acc);margin-bottom:4px}
+.ar-testo p{font-size:18px;line-height:1.65;margin:0 0 16px}
+.ar-inter{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:28px 0 12px}
+.ar-nw{white-space:nowrap}
+.ar-video{display:inline-block;margin:6px 0 22px;padding:10px 16px;border-radius:10px;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:600}
+.ar-scheda{background:var(--fb-card);border:1px solid var(--fb-border);border-radius:12px;padding:14px 16px;margin:20px 0;font-size:15px}
+.ar-scheda h2{margin:0 0 8px;font:800 18px var(--f-tit);text-transform:uppercase}
+.ar-scheda div{padding:6px 0;border-top:1px solid var(--fb-border)}.ar-scheda div:first-of-type{border-top:0}.ar-scheda span{color:var(--fb-muted);display:block;font-size:13px}
+.ar-crediti{font-size:12px;color:var(--fb-muted);margin-top:16px}
+@media (max-width:899px){.ar-pc{display:none}}
+@media (min-width:900px){
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:44px;align-items:start}
+.ar-torna{grid-column:1/-1;justify-self:start}
+.ar-cop{grid-column:1/-1;aspect-ratio:auto;height:300px}
+.ar-spec .ar-cop{height:420px}
+.ar-titolo,.ar-testo{grid-column:1}.ar-testo p{font-size:19px}
+.ar-lato{grid-column:2;grid-row:3/span 2;position:sticky;top:80px;margin-top:18px}
+.ar-lato>div:first-child{margin-top:0}
+}
 :root{--ts-sfondo:var(--fondo)}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "USC travolge UCLA 45-10 al Rose Bowl, ma i Bruins volano lo stesso in finale", "description": "Il derby cittadino lo vince USC, e in modo netto: 45-10 al Rose Bowl contro una UCLA che si presentava da prima della Big Ten. Per i Bruins, partiti 10-0…", "inLanguage": "it", "datePublished": "2026-11-29T11:51+01:00", "dateModified": "2026-11-29T11:51+01:00", "author": {"@type": "Organization", "name": "PureStats"}, "publisher": {"@type": "Organization", "name": "PureStats"}, "mainEntityOfPage": "https://purestats.it/a/2026_13_USC_UCLA_cronaca.html", "image": ["https://purestats.it/articoli/stadi/Rose_Bowl__UCLA.jpg"]}</script>
 </head>
-<body>
-<header class="testata"><div class="t-barra"><a class="t-logo" href="../" aria-label="PureStats, pagina principale"><svg class="t-simbolo" viewBox="84 96 350 272" aria-hidden="true"><g class="lt"><rect x="110" y="285" width="44" height="51" rx="5"/><rect x="174" y="248" width="44" height="88" rx="5"/><rect x="302" y="164" width="44" height="172" rx="5"/><rect x="90" y="344" width="337" height="16" rx="5"/></g><g class="lr"><rect x="238" y="208" width="44" height="128" rx="5"/><rect x="366" y="104" width="44" height="232" rx="5"/><polyline points="95,172 133,172 150,147 170,190 190,116 210,186 228,162 258,162" fill="none" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="262" cy="163" r="13"/></g></svg><span>PURE<b>STATS</b></span></a><div class="t-destra"><span class="t-socs"><a class="t-soc soc-ig" href="https://www.instagram.com/purestats1/" target="_blank" rel="noopener" title="PureStats su Instagram" aria-label="PureStats su Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a class="t-soc soc-fb" href="https://www.facebook.com/purestats" target="_blank" rel="noopener" title="PureStats su Facebook" aria-label="PureStats su Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/></svg></a><a class="t-soc soc-tg" href="https://t.me/purestats1" target="_blank" rel="noopener" title="PureStats su Telegram" aria-label="PureStats su Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/></svg></a></span><a class="t-apri" href="../">Apri il sito →</a><button type="button" class="tema-btn" onclick="cambiaTema()" aria-label="Passa dal tema scuro al chiaro e viceversa" title="Tema chiaro / scuro"><svg class="t-sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="t-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button></div></div></header>
+<body class="articolo">
+<header class="testata"><div class="t-barra"><a class="t-logo" href="../" aria-label="PureStats, pagina principale"><svg class="t-simbolo" viewBox="84 96 350 272" aria-hidden="true"><g class="lt"><rect x="110" y="285" width="44" height="51" rx="5"/><rect x="174" y="248" width="44" height="88" rx="5"/><rect x="302" y="164" width="44" height="172" rx="5"/><rect x="90" y="344" width="337" height="16" rx="5"/></g><g class="lr"><rect x="238" y="208" width="44" height="128" rx="5"/><rect x="366" y="104" width="44" height="232" rx="5"/><polyline points="95,172 133,172 150,147 170,190 190,116 210,186 228,162 258,162" fill="none" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="262" cy="163" r="13"/></g></svg><span>PURE<b>STATS</b></span></a><nav class="t-menu" aria-label="Menu del sito"><a href="../#lega=college">Home</a><a href="../#vista=partite&amp;lega=college">Calendario</a><a href="../#vista=articoli&amp;lega=college" class="on" aria-current="page">Articoli</a><a href="../#vista=statistiche&amp;lega=college">Statistiche</a><a href="../#vista=leggende&amp;lega=college">Leggende</a></nav><div class="t-destra"><span class="t-socs"><a class="t-soc soc-ig" href="https://www.instagram.com/purestats1/" target="_blank" rel="noopener" title="PureStats su Instagram" aria-label="PureStats su Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a><a class="t-soc soc-fb" href="https://www.facebook.com/purestats" target="_blank" rel="noopener" title="PureStats su Facebook" aria-label="PureStats su Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/></svg></a><a class="t-soc soc-tg" href="https://t.me/purestats1" target="_blank" rel="noopener" title="PureStats su Telegram" aria-label="PureStats su Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/></svg></a></span><a class="t-apri" href="../#articolo=2026_13_USC_UCLA_cronaca">Apri il sito →</a><button type="button" class="tema-btn" onclick="cambiaTema()" aria-label="Passa dal tema scuro al chiaro e viceversa" title="Tema chiaro / scuro"><svg class="t-sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="t-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button></div></div></header>
 <main>
-<article>
-<div class="copertina" style="background:linear-gradient(90deg,#990000 50%,#2774ae 50%)"></div><img class="foto" src="../articoli/stadi/Rose_Bowl__UCLA.jpg" alt="Rose Bowl" loading="lazy">
-<div class="corpo">
-<p class="occhiello">Cronaca · College football · Week 13</p>
+<article class="ar">
+<a class="ar-torna" href="../archivio.html">← Tutti gli articoli</a>
+<div class="ar-cop" style="background-image:url(../articoli/stadi/Rose_Bowl__UCLA.jpg)"><div class="ar-sfuma" style="background:linear-gradient(90deg,rgba(153,0,0,0.86) 0%,rgba(11,20,40,.45) 50%,rgba(39,116,174,0.86) 100%)"></div><div class="ar-cop-in">
+<div class="ar-cop-alto"><b>Finale</b><span>College · Week 13</span></div>
+<div class="ar-cop-mezzo"><div class="ar-sq"><span class="st"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="st1"><circle cx="50" cy="50" r="46"/></clipPath></defs><g clip-path="url(#st1)"><rect width="100" height="100" fill="#9D2235"/><path d="M100 58 L100 100 L30 100 Z" fill="#FFC72C"/></g><circle cx="50" cy="50" r="46" fill="none" stroke="#FFC72C" stroke-width="4"/><text x="50" y="63" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="38" fill="#FFFFFF" letter-spacing="-1">USC</text></svg></span><span>USC</span></div><div class="ar-punti"><span class="">45</span><i>–</i><span class="perde">10</span></div><div class="ar-sq"><span class="st"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="st2"><circle cx="50" cy="50" r="46"/></clipPath></defs><g clip-path="url(#st2)"><rect width="100" height="100" fill="#2774AE"/><path d="M100 58 L100 100 L30 100 Z" fill="#F2A900"/></g><circle cx="50" cy="50" r="46" fill="none" stroke="#F2A900" stroke-width="4"/><text x="50" y="61" text-anchor="middle" font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="30" fill="#FFFFFF" letter-spacing="-1">UCLA</text></svg></span><span>UCLA</span></div></div>
+<div class="ar-cop-basso"><span>Rose Bowl</span><small>Foto dello stadio: Ted Eytan · <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="license noopener">CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:2018.06.17_Over_the_Rose_Bowl,_Pasadena,_CA_USA_0039_(42855669451)_(cropped).jpg" rel="noopener">Wikimedia Commons</a></small></div>
+</div></div>
+<div class="ar-titolo"><div class="ar-occhiello">Cronaca · USC–UCLA</div>
 <h1>USC travolge UCLA 45-10 al Rose Bowl, ma i Bruins volano lo stesso in finale</h1>
-<p class="info">USC @ UCLA · 28/11/2026, ore 21:30 italiane · Rose Bowl</p>
-<p class="info">Pubblicato 29 novembre 2026, 11:51</p>
-<p class="punteggio">USC 45 – 10 UCLA</p>
-<p>Il derby cittadino lo vince USC, e in modo netto: 45-10 al Rose Bowl contro una UCLA che si presentava da prima della Big Ten. Per i Bruins, partiti 10-0 al primo anno di Bob Chesney, è la seconda sconfitta di fila, eppure la serata non toglie loro la finale: la vittoria di Washington su Oregon li manda comunque a Indianapolis, dove il 5 dicembre affronteranno Indiana al Lucas Oil Stadium.</p>
-<p>I Trojans, già fuori dalla corsa al titolo, hanno giocato senza nulla da perdere e hanno indirizzato tutto nel primo tempo. Jayden Maiava ha aperto con un passaggio da touchdown per Tanook Hines, poi Waymond Jordan ha preso in mano la partita: tre touchdown su corsa, 124 yard e perfino un lancio da 4 yard per Mark Bowman. All&#x27;intervallo il tabellone diceva 28-3.</p>
+<div class="ar-firma">PureStats · Pubblicato 29 novembre 2026, 11:51 · lettura 1 minuto</div></div>
+<div class="ar-testo"><p>Il derby cittadino lo vince USC, e in modo netto: <span class="ar-nw">45-10</span> al Rose Bowl contro una UCLA che si presentava da prima della Big Ten. Per i Bruins, partiti <span class="ar-nw">10-0</span> al primo anno di Bob Chesney, è la seconda sconfitta di fila, eppure la serata non toglie loro la finale: la vittoria di Washington su Oregon li manda comunque a Indianapolis, dove il 5 dicembre affronteranno Indiana al Lucas Oil Stadium.</p>
+<p>I Trojans, già fuori dalla corsa al titolo, hanno giocato senza nulla da perdere e hanno indirizzato tutto nel primo tempo. Jayden Maiava ha aperto con un passaggio da touchdown per Tanook Hines, poi Waymond Jordan ha preso in mano la partita: tre touchdown su corsa, 124 yard e perfino un lancio da 4 yard per Mark Bowman. All&#x27;intervallo il tabellone diceva <span class="ar-nw">28-3</span>.</p>
+<p><a class="ar-video" href="https://www.youtube.com/watch?v=T5JThfXaOQ0" rel="noopener">▶ Highlights ufficiali su YouTube</a></p>
 <p>Dall&#x27;altra parte Ty Dieffenbach, in campo nonostante fosse in dubbio per tutta la settimana dopo l&#x27;infortunio di Michigan, ha vissuto la sua giornata più difficile. Tre intercetti, l&#x27;ultimo di Marcelles Williams a due secondi dall&#x27;intervallo, e due fumble: UCLA ha perso cinque palloni, mentre Luke Wafle le metteva addosso due sack. L&#x27;unico a salvarsi è stato Semaj Morgan, nove ricezioni e il touchdown della bandiera nel finale.</p>
-<p>La difesa dei Bruins, tra le migliori del paese per tutta la stagione, ha concesso 409 yard e non ha mai trovato il modo di fermare le corse. È il segnale che UCLA si porta in finale, dove arriverà sul 10-2.</p>
-<p>USC chiude invece la stagione regolare sul 9-3 con la vittoria più larga degli ultimi incroci, la terza di fila. Per Lincoln Riley è un modo pesante di chiudere un anno in cui la Big Ten gli è sfuggita.</p>
-<a class="bottone" href="https://www.youtube.com/watch?v=T5JThfXaOQ0" rel="noopener">▶ Highlights su YouTube</a>
-<a class="bottone" href="../#articolo=2026_13_USC_UCLA_cronaca">Leggi su PureStats con meteo e numeri</a>
-<div class="piede">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ESPN e SP+ (CollegeFootballData), verificati prima della pubblicazione.
-Foto dello stadio: Ted Eytan · <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="license noopener">CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:2018.06.17_Over_the_Rose_Bowl,_Pasadena,_CA_USA_0039_(42855669451)_(cropped).jpg" rel="noopener">Wikimedia Commons</a></div>
-</div>
+<p>La difesa dei Bruins, tra le migliori del paese per tutta la stagione, ha concesso 409 yard e non ha mai trovato il modo di fermare le corse. È il segnale che UCLA si porta in finale, dove arriverà sul <span class="ar-nw">10-2</span>.</p>
+<p>USC chiude invece la stagione regolare sul <span class="ar-nw">9-3</span> con la vittoria più larga degli ultimi incroci, la terza di fila. Per Lincoln Riley è un modo pesante di chiudere un anno in cui la Big Ten gli è sfuggita.</p></div>
+<aside class="ar-lato"><div class="ar-scheda"><h2>La partita</h2><div><span>Squadre</span>USC @ UCLA</div><div><span>Quando</span>sabato 28 novembre 2026, ore 21:30 italiane</div><div><span>Dove</span>Rose Bowl</div></div><div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ESPN e SP+ (CollegeFootballData), verificati prima della pubblicazione.</div></aside>
 </article>
 </main>
 <footer>PureStats · statistiche NFL e college football · <a href="../">pagina principale</a> · <a href="../nfl/calendario.html">calendario NFL</a> · <a href="../nfl/classifica.html">classifica NFL</a> · <a href="../archivio.html">archivio</a> · <a href="../chi-siamo.html">chi siamo</a> · <a href="../privacy.html">privacy</a></footer>
