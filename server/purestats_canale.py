@@ -192,6 +192,9 @@ def meteo_rilevante(meteo, dati_nfl, dati_college, articoli, ore=36, livelli=("a
 
 
 def msg_articolo(a):
+    if a.get("tipo") == "speciale":   # 04/12/2026: articolo su più partite, senza squadre
+        lega = "NFL" if a.get("lega") == "nfl" else "College"
+        return f"⭐ Speciale {lega} · {e(a.get('occhiello') or '')}\n<b>{e(a.get('titolo'))}</b>\n{SITO}/a/{a['id']}.html"
     tipo = "🏁 Cronaca" if a.get("tipo") == "cronaca" else "📰 Anteprima"
     lega = "NFL" if a.get("lega") == "nfl" else "College"
     sq = f"{nome(a['ospite'])} @ {nome(a['casa'])}" if a.get("lega") == "nfl" else f"{a.get('ospite')} @ {a.get('casa')}"

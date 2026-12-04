@@ -1302,9 +1302,12 @@ def pubblica(gid: str, tipo: str, file_testo: str) -> None:
 
 def aggiorna_indice() -> None:
     voci = []
-    for p in sorted(USCITA.glob("*_anteprima.json")) + sorted(USCITA.glob("*_cronaca.json")):
+    for p in sorted(USCITA.glob("*_anteprima.json")) + sorted(USCITA.glob("*_cronaca.json")) + sorted(USCITA.glob("*_speciale.json")):
         a = json.loads(p.read_text())
-        voci.append({k: a.get(k) for k in ("id", "lega", "tipo", "stagione", "settimana", "ospite", "casa", "dataIt", "oraIt", "titolo", "pubblicato", "aggiornato")})
+        v = {k: a.get(k) for k in ("id", "lega", "tipo", "stagione", "settimana", "ospite", "casa", "dataIt", "oraIt", "titolo", "pubblicato", "aggiornato")}
+        if a.get("tipo") == "speciale":   # 04/12/2026: articolo su più partite (scritto a mano, senza squadre)
+            v["occhiello"] = a.get("occhiello")
+        voci.append(v)
     voci.sort(key=lambda v: v["pubblicato"] or "", reverse=True)
     (USCITA / "indice.json").write_text(json.dumps(voci, ensure_ascii=False, indent=1))
 

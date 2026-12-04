@@ -285,6 +285,14 @@ def pagina(base, percorso, titolo, desc, corpo, ld=None, immagine=None, tipo_og=
 """
 
 
+def _par_speciale(x):
+    """Paragrafo degli articoli speciali: «## » intertitolo, «**Testo.**» in grassetto all'inizio."""
+    if x.startswith("## "):
+        return f"<h2>{e(x[3:])}</h2>"
+    m = re.match(r"^\*\*(.+?)\*\*\s*(.*)$", x)
+    return f"<p><b>{e(m.group(1))}</b> {e(m.group(2))}</p>" if m else f"<p>{e(x)}</p>"
+
+
 def pagina_articolo(base, a, nomi):
     lega = a.get("lega", "nfl")
     nome = lambda s: nomi.get((lega, s), s)
@@ -301,7 +309,9 @@ def pagina_articolo(base, a, nomi):
     if a.get("punti"):
         p = a["punti"]
         punteggio = f'<p class="punteggio">{e(ospite)} {e(p.get("ospite"))} – {e(p.get("casa"))} {e(casa)}</p>'
-    paragrafi = "\n".join(f"<p>{e(x)}</p>" for x in a.get("paragrafi") or [])
+    paragrafi = "\n".join((_par_speciale(x) if a.get("tipo") == "speciale" else f"<p>{e(x)}</p>") for x in a.get("paragrafi") or [])
+    if a.get("tipo") == "speciale":   # 04/12/2026: articolo su più partite, niente squadre in testa
+        tipo, ospite, casa = "Speciale", "", ""
     c = a.get("colori") or {}
     striscia = f'<div class="copertina" style="background:linear-gradient(90deg,{e(c.get("ospite","#0B1428"))} 50%,{e(c.get("casa","#C8102E"))} 50%)"></div>'
     foto = f'<img class="foto" src="../{e(a["foto"])}" alt="{e(a.get("stadio") or "Stadio")}" loading="lazy">' if a.get("foto") else ""
@@ -325,14 +335,14 @@ def pagina_articolo(base, a, nomi):
 <div class="corpo">
 <p class="occhiello">{tipo} · {campionato}{sett}</p>
 <h1>{e(a.get("titolo"))}</h1>
-<p class="info">{e(ospite)} @ {e(casa)}{quando}{luogo}</p>
+<p class="info">{e(a.get("occhiello") or "") if a.get("tipo") == "speciale" else e(ospite) + " @ " + e(casa)}{quando}{luogo}</p>
 {date_txt}
 {punteggio}
 {note}{paragrafi}
 {video}
 <a class="bottone" href="../#articolo={e(a["id"])}">Leggi su PureStats con meteo e numeri</a>
 <div class="piede">Articolo scritto con l'aiuto di Claude (Anthropic) su dati {fonte}, verificati prima della pubblicazione.
-{credito_foto(a.get("fotoCrediti"))}</div>
+{"Immagine di copertina creata con AI." if a.get("tipo") == "speciale" else credito_foto(a.get("fotoCrediti"))}</div>
 </div>
 </article>"""
     titolo = a.get("titolo") or f"{ospite} @ {casa}"
@@ -849,8 +859,9 @@ def pagina_archivio(base, articoli, racconti, nomi):
     def riga_a(a):
         lega = a.get("lega", "nfl")
         camp = "College football" if lega == "college" else "NFL"
-        tipo = "Cronaca" if a.get("tipo") == "cronaca" else "Anteprima"
-        sq = f"{nomi.get((lega, a.get('ospite')), a.get('ospite'))} @ {nomi.get((lega, a.get('casa')), a.get('casa'))}"
+        tipo = "Speciale" if a.get("tipo") == "speciale" else "Cronaca" if a.get("tipo") == "cronaca" else "Anteprima"
+        sq = a.get("occhiello") or "" if a.get("tipo") == "speciale" else \
+            f"{nomi.get((lega, a.get('ospite')), a.get('ospite'))} @ {nomi.get((lega, a.get('casa')), a.get('casa'))}"
         sett = f" · Week {a['settimana']}" if a.get("settimana") else ""
         q = quando(a)
         return (f'<li><a href="a/{e(a["id"])}.html">{e(a.get("titolo"))}</a>'

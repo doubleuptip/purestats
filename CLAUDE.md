@@ -462,6 +462,11 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   `docs/meteo/partite.json` (NFL e college, prossimi 7 giorni, chiave stagione|week|casa|ospite) con la regola d'impatto
   generica degli articoli; previsione rifatta ogni 3 ore, ogni ora nelle 12 ore prima del via; niente meteo in campo
   neutro; stadi coperti segnati. Nelle schede delle partite da giocare (`meteoPartita`).
+- Articoli speciali (04/12/2026, primo: Championship Weekend college): più partite in un solo articolo, scritto e
+  verificato in chat, file docs/articoli/<id>_speciale.json (tipo «speciale», «occhiello», niente squadre; paragrafi con
+  «## » = intertitolo e «**Testo.**» in grassetto) e immagine propria in docs/articoli/speciali/ (creata con AI, dichiarato).
+  Bozza in data/articoli/speciale_*.json; si pubblica copiando in docs/articoli con «pubblicato» e articoli.aggiorna_indice().
+  Sito (`vSpeciale`, copertinaH), pagine statiche e canale Telegram (msg_articolo) lo gestiscono.
 - Sito: menu ARTICOLI, articolo con impaginazione B (testo a sinistra, colonna con meteo e numeri), collegamento
   «Leggi l'anteprima/la cronaca» dalle schede partita, indirizzo diretto `#articolo=<id>`.
 

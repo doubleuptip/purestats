@@ -593,6 +593,7 @@
   .ar-vers{margin-top:22px;border:1px solid var(--fb-border);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--fb-muted)}
   .ar-vers summary{cursor:pointer;font-weight:700;color:var(--fb-text)}.ar-vers h3{font-size:16px;margin:12px 0 6px;color:var(--fb-text)}
   .ar-testo p{font-size:18px;line-height:1.65;margin:0 0 16px}
+  .ar-inter{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:28px 0 12px}
   .ar-numeri,.ar-meteo{background:var(--fb-card);border:1px solid var(--fb-border);border-radius:12px;padding:14px 16px;margin:20px 0}
   .ar-numeri h2{margin:0 0 10px;font:800 18px var(--f-tit);text-transform:uppercase}
   .ar-numeri h2 small{display:block;font:600 12px var(--f-testo);text-transform:none;color:var(--fb-muted);margin-top:2px}
@@ -3597,6 +3598,12 @@ function creditoFoto(c, conLink){
 }
 function copertinaH(a, lega, nelCarosello){
   if(!a) return `<div class="h-cover vuota"><b>Gli articoli della settimana arrivano qui</b></div>`;
+  if(a.tipo==="speciale"){ /* 04/12/2026: articolo speciale su più partite (Championship Weekend), immagine propria */
+    const pi=articoloPieno(a.id)||{};
+    return `<a class="h-cover" style="background-image:linear-gradient(180deg,rgba(6,10,20,0) 40%,rgba(6,10,20,.92)),url(${esc(pi.foto||"")})" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false">
+    <span class="h-tag luce">SPECIALE · ${a.lega==="college"?"COLLEGE":"NFL"}</span><b>${esc(a.titolo)}</b><small>${esc(a.occhiello||"")}</small>
+    <span class="h-cred">Immagine creata con AI</span></a>`;
+  }
   const pieno=articoloPieno(a.id)||{};
   const col=(pieno.colori||[]);
   const sfondo=pieno.foto?`background-image:linear-gradient(180deg,rgba(6,10,20,0) 30%,rgba(6,10,20,.92)),url(${esc(pieno.foto)})`
@@ -3818,7 +3825,7 @@ function leggereH(lega){
     const pieno=articoloPieno(a.id)||{}, col=pieno.colori||[];
     const img=pieno.foto?`background-image:url(${esc(pieno.foto)})`:`background:linear-gradient(135deg,${esc(col[0]||"#1F2937")},${esc(col[1]||"#0B0F1A")})`;
     return `<a class="h-card h-art" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false"><span class="h-img" style="${img}">${pieno.foto&&pieno.fotoCrediti?`<span class="h-cred">${creditoFoto(pieno.fotoCrediti,false)}</span>`:""}</span>
-      <span class="h-art-t"><span class="h-tag rosso">${a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · WEEK ${esc(a.settimana)}</span><b>${esc(a.titolo)}</b></span></a>`;
+      <span class="h-art-t"><span class="h-tag rosso">${a.tipo==="speciale"?"SPECIALE":a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · WEEK ${esc(a.settimana)}</span><b>${esc(a.titolo)}</b></span></a>`;
   };
   const rc=r?`<a class="h-card h-art" href="#leggenda=${esc(r.id)}" onclick="apriLeggenda('${esc(r.id)}');return false">
       ${legCopertina(r,"carta")}
@@ -4140,9 +4147,9 @@ function vArticoli(){
   <p class="fb-lead">Anteprime e cronache delle partite più importanti della settimana.</p>
   ${lista.length?`<div class="ar-elenco">${lista.map(a=>`
     <a class="ar-voce" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false">
-      <span class="ar-loghi">${stemma(a.ospite,true)}${stemma(a.casa,true)}</span>
-      <span class="ar-testo"><span class="ar-tag ${esc(a.tipo)}">${a.tipo==="cronaca"?"Cronaca":"Anteprima"}</span>
-      <b>${esc(a.titolo)}</b><small>${esc(breve(a.ospite))}–${esc(breve(a.casa))} · Week ${esc(a.settimana)} · ${esc(dataLungaIt(a.dataIt))}</small></span>
+      <span class="ar-loghi">${a.tipo==="speciale"?"":stemma(a.ospite,true)+stemma(a.casa,true)}</span>
+      <span class="ar-testo"><span class="ar-tag ${esc(a.tipo)}">${a.tipo==="speciale"?"Speciale":a.tipo==="cronaca"?"Cronaca":"Anteprima"}</span>
+      <b>${esc(a.titolo)}</b><small>${a.tipo==="speciale"?esc(a.occhiello||""):`${esc(breve(a.ospite))}–${esc(breve(a.casa))}`} · Week ${esc(a.settimana)} · ${esc(dataLungaIt(a.dataIt))}</small></span>
     </a>`).join("")}</div>`:`<p class="fb-lead">${ART===null||!ART.length?"Nessun articolo per ora: i primi arrivano con la prossima giornata.":""}</p>`}`;
 }
 function rgbaHex(h,a){ h=String(h||"#0B1428").replace("#",""); if(h.length!==6) h="0B1428";
@@ -4208,6 +4215,27 @@ function riquadroSquadre(a){
     ${R.linea&&privato()?`<div class="ar-cf-et">${R.titolo?"Contro la linea del mercato americano":"Linea e totale del mercato americano"}</div><div class="ar-cf-linea">${esc(R.linea)}</div>`:""}
   </div>`;
 }
+/* Articolo speciale su più partite (04/12/2026, Championship Weekend): immagine propria creata con AI, paragrafi con
+   «## » = intertitolo e «**Testo.**» in grassetto all'inizio. Nessuna squadra in copertina, nessun meteo. */
+function vSpeciale(a){
+  const parole=(a.paragrafi||[]).join(" ").split(/\s+/).length, minuti=Math.max(1,Math.round(parole/200));
+  const par=(a.paragrafi||[]).map(p=>{
+    if(p.startsWith("## ")) return `<h2 class="ar-inter">${esc(p.slice(3))}</h2>`;
+    const m=p.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+    return m?`<p><b>${esc(m[1])}</b> ${esc(m[2]).replace(/(\d+)-(\d+)/g,'<span class="ar-nw">$1-$2</span>')}</p>`
+            :`<p>${esc(p).replace(/(\d+)-(\d+)/g,'<span class="ar-nw">$1-$2</span>')}</p>`;
+  });
+  return `<article class="ar ar-spec">
+    <a class="ar-torna" href="#" onclick="chiudiArticolo();return false">← Tutti gli articoli</a>
+    <div class="ar-cop" style="background-image:url(${esc(a.foto||"")});background-position:center top"><div class="ar-cop-in" style="justify-content:flex-end">
+      <div class="ar-cop-basso"><span></span><small>Immagine creata con AI</small></div></div></div>
+    <div class="ar-titolo"><div class="ar-occhiello">Speciale · ${a.lega==="college"?"College":"NFL"} · ${esc(a.occhiello||"")}</div>
+      <h1>${esc(a.titolo)}</h1>
+      <div class="ar-firma">PureStats · Pubblicato ${esc(quandoIt(a.pubblicato))} · lettura ${minuti} minut${minuti===1?"o":"i"}</div></div>
+    <div class="ar-testo">${par.join("")}</div>
+    <aside class="ar-lato"><div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ${a.lega==="college"?"ESPN":"nflverse (CC-BY 4.0)"} elaborati da PureStats, verificati prima della pubblicazione. Immagine di copertina creata con AI.</div></aside>
+  </article>`;
+}
 function vArticolo(id){
   const a=ART_CACHE[id];
   if(!a){
@@ -4225,6 +4253,7 @@ function vArticolo(id){
   ART_SEGUI=false;
   if(a.errore) return `<p class="fb-lead">Articolo non trovato.</p><p><a class="ar-torna" href="#" onclick="chiudiArticolo();return false">← Tutti gli articoli</a></p>`;
   const cronaca=a.tipo==="cronaca";
+  if(a.tipo==="speciale") return vSpeciale(a);
   const sfondo=a.foto?`background-image:url(${esc(a.foto)})`:"";
   const sfuma=`linear-gradient(90deg,${rgbaHex(a.colori&&a.colori.ospite,.86)} 0%,rgba(11,20,40,.45) 50%,${rgbaHex(a.colori&&a.colori.casa,.86)} 100%)`;
   const d=new Date(a.dataIt+"T12:00:00");
