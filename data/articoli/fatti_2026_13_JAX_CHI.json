@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Chicago Bears",
   "vantaggio": 3.0,
-  "totale": 45.5,
+  "totale": 43.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -124,7 +124,7 @@
     "eta": 24,
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
-     "stato": "",
+     "stato": "Out",
      "allenamento": "Did Not Participate In Practice",
      "infortunio": "Ankle"
     }
@@ -138,7 +138,7 @@
     "eta": 24,
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
-     "stato": "",
+     "stato": "Out",
      "allenamento": "Did Not Participate In Practice",
      "infortunio": "Shoulder"
     }
@@ -153,7 +153,7 @@
     "rispettoAllAnnoScorso": "sugli stessi livelli",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Limited Participation in Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Ankle"
     }
    },
@@ -190,14 +190,22 @@
     "nome": "Jakobi Meyers",
     "ruolo": "WR",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
    },
    {
+    "nome": "Walker Little",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Parker Washington",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
@@ -205,15 +213,31 @@
    {
     "nome": "Brenton Strange",
     "ruolo": "TE",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Concussion",
     "giocatoreImportante": true
    },
    {
+    "nome": "Jarrian Jones",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Wyatt Milum",
+    "ruolo": "G",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Concussion",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Bhayshul Tuten",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
@@ -364,8 +388,8 @@
    {
     "nome": "Kyler Gordon",
     "ruolo": "CB",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
    },
@@ -388,7 +412,7 @@
    {
     "nome": "Colston Loveland",
     "ruolo": "TE",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true

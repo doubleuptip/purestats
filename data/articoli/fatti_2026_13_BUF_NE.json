@@ -17,8 +17,8 @@
  "sfidaDiDivision": true,
  "mercato": {
   "favorita": "Buffalo Bills",
-  "vantaggio": 9.5,
-  "totale": 42.5,
+  "vantaggio": 8.5,
+  "totale": 44.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -122,7 +122,12 @@
     "stagione": "1.177 yard di corsa, 11 TD",
     "posizioneNellaLega": 2,
     "eta": 27,
-    "rispettoAllAnnoScorso": "sugli stessi livelli"
+    "rispettoAllAnnoScorso": "sugli stessi livelli",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Illness"
+    }
    },
    {
     "nome": "Khalil Shakir",
@@ -154,7 +159,12 @@
     "stagione": "11 sack",
     "posizioneNellaLega": 4,
     "eta": 26,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Not injury related - resting player"
+    }
    }
   ],
   "cedutiInStagione": [],
@@ -167,9 +177,41 @@
   ],
   "rapportoInfortuni": [
    {
+    "nome": "Bradley Chubb",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Greg Rousseau",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "James Cook",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Illness",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Terrel Bernard",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
     "nome": "Christian Benford",
     "ruolo": "CB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Questionable",
     "allenamento": "Limited Participation in Practice",
     "infortunio": "Groin",
     "giocatoreImportante": true
@@ -312,22 +354,30 @@
     "nome": "Mack Hollins",
     "ruolo": "WR",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
    },
    {
+    "nome": "Carlton Davis III",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Christian Elliss",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
     "infortunio": "Foot",
     "giocatoreImportante": true
    },
    {
     "nome": "Christian Barmore",
     "ruolo": "DT",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
@@ -335,15 +385,15 @@
    {
     "nome": "Romeo Doubs",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "stato": "Questionable",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
    },
    {
     "nome": "Drake Maye",
     "ruolo": "QB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Fibula",
     "giocatoreImportante": true

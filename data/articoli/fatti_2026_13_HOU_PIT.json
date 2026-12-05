@@ -17,8 +17,8 @@
  "sfidaDiDivision": false,
  "mercato": {
   "favorita": "Houston Texans",
-  "vantaggio": 2.5,
-  "totale": 38.5,
+  "vantaggio": 1.5,
+  "totale": 36.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -157,7 +157,7 @@
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Limited Participation in Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Eye"
     }
    }
@@ -195,7 +195,7 @@
    {
     "nome": "Danielle Hunter",
     "ruolo": "DE",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Hamstring",
     "giocatoreImportante": true
@@ -204,22 +204,30 @@
     "nome": "David Montgomery",
     "ruolo": "RB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Foot",
     "giocatoreImportante": true
    },
    {
     "nome": "Jake Hansen",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Back",
     "giocatoreImportante": true
    },
    {
+    "nome": "Jacob Hummel",
+    "ruolo": "LB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Abdomen",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Nikko Remigio",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Concussion",
     "giocatoreImportante": false
@@ -227,16 +235,24 @@
    {
     "nome": "Kayshon Boutte",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Hip",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Tank Dell",
+    "ruolo": "WR",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Shoulder",
     "giocatoreImportante": true
    },
    {
     "nome": "Will Anderson Jr.",
     "ruolo": "DE",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Eye",
     "giocatoreImportante": true
    },
@@ -259,8 +275,8 @@
    {
     "nome": "Marvin Harrison Jr.",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "stato": "Questionable",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Hamstring",
     "giocatoreImportante": false
    }
@@ -351,7 +367,12 @@
     "stagione": "793 yard di corsa, 2 TD",
     "posizioneNellaLega": 11,
     "eta": 28,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Not injury related - personal matter"
+    }
    },
    {
     "nome": "DK Metcalf",
@@ -360,7 +381,12 @@
     "stagione": "470 yard ricevute, 39 ricezioni, 3 TD",
     "posizioneNellaLega": 51,
     "eta": 28,
-    "rispettoAllAnnoScorso": "in netto calo"
+    "rispettoAllAnnoScorso": "in netto calo",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Groin"
+    }
    },
    {
     "nome": "Germie Bernard",
@@ -377,7 +403,12 @@
     "stagione": "7,5 sack",
     "posizioneNellaLega": 15,
     "eta": 32,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Not injury related - resting player"
+    }
    }
   ],
   "cedutiInStagione": [
@@ -393,8 +424,32 @@
     "nome": "Jalen Ramsey",
     "ruolo": "CB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "T.J. Watt",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "DK Metcalf",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Groin",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Michael Pittman",
+    "ruolo": "WR",
+    "stato": "Questionable",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Foot",
     "giocatoreImportante": true
    },
    {
@@ -406,17 +461,41 @@
     "giocatoreImportante": true
    },
    {
+    "nome": "Brandin Echols",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Quadricep",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Pat Freiermuth",
+    "ruolo": "TE",
+    "stato": "Questionable",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Illness",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Jaylen Warren",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Not injury related - personal matter",
+    "giocatoreImportante": true
+   },
+   {
     "nome": "Darnell Washington",
     "ruolo": "TE",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Not injury related - resting player",
     "giocatoreImportante": true
    },
    {
     "nome": "Jack Sawyer",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
