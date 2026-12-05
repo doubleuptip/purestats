@@ -129,7 +129,7 @@ html[data-tema="chiaro"] .t-logo{font-family:Archivo,Inter,sans-serif;font-size:
 .t-apri{color:var(--ts-acc);font:600 14px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap}
 .t-apri:hover{text-decoration:underline}
 .testata .tema-btn{position:static;color:var(--ts-testo)}
-.t-socs{display:flex;gap:6px}.soc-ig{--sc:#E1306C}.soc-fb{--sc:#1877F2}.soc-tg{--sc:#27A7E7}
+.t-socs{display:flex;gap:6px}.soc-ig{--sc:#E1306C}.soc-fb{--sc:#1877F2}.soc-yt{--sc:#FF0000}.soc-tg{--sc:#27A7E7}
 .t-soc{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--ts-muto);background:var(--ts-pill);transition:background .15s,color .15s}
 .t-soc svg{width:18px;height:18px;display:block}.t-soc:hover,.t-soc:focus-visible{color:#fff;background:var(--sc)}
 .testata a:focus-visible,.testata button:focus-visible{outline:2px solid var(--ts-acc);outline-offset:2px}
@@ -144,12 +144,13 @@ header.testata{position:relative;background:var(--ts-sfondo,var(--ts-bg));border
 """
 
 
-# Social (28/11/2026, scelta di Valerio): Instagram, Facebook e Telegram nella testata, come in index.html (icone
+# Social (28/11/2026, scelta di Valerio; YouTube dal 05/12/2026): Instagram, Facebook, YouTube e Telegram nella testata, come in index.html (icone
 # disegnate da noi, non i loghi ufficiali). Sono collegamenti semplici: nessun codice dei social nella pagina.
 SOCIAL = [("ig", "Instagram", "https://www.instagram.com/purestats1/",
            '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>'),
           ("fb", "Facebook", "https://www.facebook.com/purestats",
            '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="10" r="2.8"/><path d="M7 17.5c1-2.4 2.8-3.5 5-3.5s4 1.1 5 3.5"/>'),
+          ("yt", "YouTube", "https://www.youtube.com/@purestatsit", '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/>'),
           ("tg", "Telegram", "https://t.me/purestats1", '<path d="M21 4 3 11l6.5 2.3L12 20l3-5 6-11z"/><path d="M9.5 13.3 21 4"/>')]
 SOCIAL_TESTATA = '<span class="t-socs">' + "".join(
     f'<a class="t-soc soc-{k}" href="{u}" target="_blank" rel="noopener" title="PureStats su {n}" aria-label="PureStats su {n}">'
@@ -1075,7 +1076,8 @@ torna non viene pubblicato. Ogni articolo è firmato PureStats e porta la data d
 cronache, racconti e carte di 2187, e ogni mattina dei giorni di partita pubblica la guida alle partite NFL in TV in
 Italia. Su <a href="https://www.instagram.com/purestats1/" rel="noopener">Instagram</a> e sulla
 <a href="https://www.facebook.com/purestats" rel="noopener">pagina Facebook</a> escono le stesse cose in immagini: guida TV, carte e reel di 2187,
-anteprime, cronache, risultati della settimana e la corsa ai playoff.</p>
+anteprime, cronache, risultati della settimana e la corsa ai playoff. Sul canale
+<a href="https://www.youtube.com/@purestatsit" rel="noopener">YouTube di PureStats</a> escono i video e gli Shorts con Charlie.</p>
 <h2>Charlie Ardenzi, il conduttore virtuale</h2>
 <p>Nei reel i numeri della settimana li racconta <a href="charlie.html">Charlie Ardenzi</a>, il conduttore virtuale di
 PureStats. Non è una persona reale: volto e voce sono creati con l'intelligenza artificiale e ogni video lo dichiara.
@@ -1087,7 +1089,7 @@ italiana</a> · <a href="nfl/classifica.html">Classifica NFL</a> · <a href="pri
     ld = ld_pagina(base, percorso, "AboutPage", titolo + " · PureStats", desc, mainEntity={
         "@type": "Organization", "name": "PureStats", "url": base, "email": "info@purestats.it",
         "logo": base + "icona-512.png", "founder": {"@type": "Person", "name": "Valerio La Rocca"},
-        "sameAs": ["https://t.me/purestats1", "https://www.instagram.com/purestats1/", "https://www.facebook.com/purestats"]})
+        "sameAs": ["https://t.me/purestats1", "https://www.instagram.com/purestats1/", "https://www.facebook.com/purestats", "https://www.youtube.com/@purestatsit"]})
     return percorso, pagina(base, percorso, titolo, desc, corpo, ld, tipo_og="website", apri="")
 
 
@@ -1188,7 +1190,7 @@ I copioni partono dai dati del sito e vengono controllati prima di ogni pubblica
 {('<h2>Gli ultimi video</h2>' + righe) if righe else ''}
 <h2>Dove vederlo</h2>
 <div class="dove"><a href="https://www.instagram.com/purestats1/" rel="noopener">Instagram</a><a
-href="https://www.facebook.com/purestats" rel="noopener">Facebook</a><a href="https://t.me/purestats1" rel="noopener">Telegram</a></div>
+href="https://www.facebook.com/purestats" rel="noopener">Facebook</a><a href="https://www.youtube.com/@purestatsit" rel="noopener">YouTube</a><a href="https://t.me/purestats1" rel="noopener">Telegram</a></div>
 <p class="nota">Immagini di Charlie create con AI · copioni e dati di PureStats.</p>
 </div></article>"""
     ld = ld_pagina(base, percorso, "WebPage", titolo, desc, primaryImageOfPage=base + "charlie/ritratto.jpg")
