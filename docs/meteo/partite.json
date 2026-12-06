@@ -1,13 +1,13 @@
 {
- "aggiornato": "2026-12-06T13:31+01:00",
+ "aggiornato": "2026-12-06T21:53+01:00",
  "nfl": {
   "2026|13|ARI|PHI": {
-   "tempC": 16,
+   "tempC": 17,
    "pioggia": 0,
    "ventoKmh": 8,
-   "raffKmh": 10,
+   "raffKmh": 11,
    "fonte": "NWS",
-   "aggiornato": "2026-12-06T12:31+00:00",
+   "aggiornato": "2026-12-06T20:53+00:00",
    "coperto": true,
    "impatto": "coperto"
   },
@@ -42,22 +42,22 @@
    "impatto": "medio"
   },
   "2026|13|DEN|MIA": {
-   "tempC": 1,
-   "pioggia": 53,
-   "ventoKmh": 3,
-   "raffKmh": 16,
+   "tempC": 2,
+   "pioggia": 4,
+   "ventoKmh": 5,
+   "raffKmh": 6,
    "fonte": "NWS",
-   "aggiornato": "2026-12-06T12:31+00:00",
+   "aggiornato": "2026-12-06T20:53+00:00",
    "coperto": false,
-   "impatto": "medio"
+   "impatto": "basso"
   },
   "2026|13|MIN|CAR": {
    "tempC": 4,
    "pioggia": 0,
    "ventoKmh": 24,
-   "raffKmh": 47,
+   "raffKmh": 48,
    "fonte": "NWS",
-   "aggiornato": "2026-12-06T12:31+00:00",
+   "aggiornato": "2026-12-06T20:53+00:00",
    "coperto": true,
    "impatto": "coperto"
   },
@@ -67,7 +67,7 @@
    "ventoKmh": 8,
    "raffKmh": 19,
    "fonte": "NWS",
-   "aggiornato": "2026-12-06T12:31+00:00",
+   "aggiornato": "2026-12-06T20:53+00:00",
    "coperto": false,
    "impatto": "basso"
   },
@@ -92,12 +92,12 @@
    "impatto": "basso"
   },
   "2026|13|PIT|HOU": {
-   "tempC": 16,
-   "pioggia": 82,
-   "ventoKmh": 21,
-   "raffKmh": 45,
+   "tempC": 14,
+   "pioggia": 94,
+   "ventoKmh": 24,
+   "raffKmh": 53,
    "fonte": "NWS",
-   "aggiornato": "2026-12-06T12:31+00:00",
+   "aggiornato": "2026-12-06T20:53+00:00",
    "coperto": false,
    "impatto": "alto"
   },
@@ -123,13 +123,13 @@
   },
   "2026|13|SEA|DAL": {
    "tempC": 10,
-   "pioggia": 36,
-   "ventoKmh": 16,
-   "raffKmh": 32,
+   "pioggia": 25,
+   "ventoKmh": 21,
+   "raffKmh": 47,
    "fonte": "NWS",
-   "aggiornato": "2026-12-06T12:31+00:00",
+   "aggiornato": "2026-12-06T20:53+00:00",
    "coperto": false,
-   "impatto": "basso"
+   "impatto": "medio"
   },
   "2026|14|NE|MIN": {
    "tempC": 3,
@@ -137,7 +137,97 @@
    "ventoKmh": 5,
    "raffKmh": 11,
    "fonte": "NWS",
-   "aggiornato": "2026-12-06T12:31+00:00",
+   "aggiornato": "2026-12-06T20:53+00:00",
+   "coperto": false,
+   "impatto": "basso"
+  },
+  "2026|14|BAL|TB": {
+   "tempC": 4,
+   "pioggia": 0,
+   "ventoKmh": 3,
+   "raffKmh": 26,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-06T20:53+00:00",
+   "coperto": false,
+   "impatto": "basso"
+  },
+  "2026|14|CAR|NO": {
+   "tempC": 3,
+   "pioggia": 1,
+   "ventoKmh": 2,
+   "raffKmh": 19,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-06T20:53+00:00",
+   "coperto": false,
+   "impatto": "basso"
+  },
+  "2026|14|CIN|KC": {
+   "tempC": 6,
+   "pioggia": 50,
+   "ventoKmh": 13,
+   "raffKmh": 45,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-06T20:53+00:00",
+   "coperto": false,
+   "impatto": "medio"
+  },
+  "2026|14|CLE|ATL": {
+   "tempC": 6,
+   "pioggia": 20,
+   "ventoKmh": 23,
+   "raffKmh": 48,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-06T20:53+00:00",
+   "coperto": false,
+   "impatto": "medio"
+  },
+  "2026|14|DET|TEN": {
+   "tempC": 4,
+   "pioggia": 26,
+   "ventoKmh": 13,
+   "raffKmh": 37,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-06T20:53+00:00",
+   "coperto": true,
+   "impatto": "coperto"
+  },
+  "2026|14|MIA|CHI": {
+   "tempC": 23,
+   "pioggia": 18,
+   "ventoKmh": 14,
+   "raffKmh": 35,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-06T20:53+00:00",
+   "coperto": false,
+   "impatto": "medio"
+  },
+  "2026|14|NYJ|DEN": {
+   "tempC": 4,
+   "pioggia": 0,
+   "ventoKmh": 5,
+   "raffKmh": 23,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-06T20:53+00:00",
+   "coperto": false,
+   "impatto": "basso"
+  },
+  "2026|14|PHI|IND": {
+   "tempC": 4,
+   "pioggia": 0,
+   "ventoKmh": 0,
+   "raffKmh": 27,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-06T20:53+00:00",
+   "coperto": false,
+   "impatto": "basso"
+  },
+  "2026|14|WAS|HOU": {
+   "tempC": 4,
+   "pioggia": 0,
+   "ventoKmh": 8,
+   "raffKmh": 31,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-06T20:53+00:00",
    "coperto": false,
    "impatto": "basso"
   }
