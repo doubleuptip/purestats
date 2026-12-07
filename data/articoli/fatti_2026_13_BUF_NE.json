@@ -403,5 +403,398 @@
  "colori": {
   "ospite": "#00338D",
   "casa": "#002244"
+ },
+ "partitaGiocata": {
+  "risultato": "Buffalo Bills 24 - New England Patriots 26",
+  "puntiOspite": 24,
+  "puntiCasa": 26,
+  "vincitore": "New England Patriots",
+  "scarto": 2,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 7,
+    "casa": 7
+   },
+   {
+    "quarto": "2°",
+    "ospite": 3,
+    "casa": 13
+   },
+   {
+    "quarto": "3°",
+    "ospite": 7,
+    "casa": 3
+   },
+   {
+    "quarto": "4°",
+    "ospite": 7,
+    "casa": 3
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "12:06",
+    "squadra": "New England Patriots",
+    "tipo": "touchdown",
+    "azione": "DeVito lancia corto a sinistra per Raridon, 1 yard: touchdown",
+    "chi": [
+     "DeVito",
+     "Raridon"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Eli Raridon"
+    ],
+    "punteggioDopo": "Buffalo Bills 0 - New England Patriots 7"
+   },
+   {
+    "quarto": "1",
+    "tempo": "10:39",
+    "squadra": "Buffalo Bills",
+    "tipo": "touchdown",
+    "azione": "Allen lancia corto al centro per Shakir, 61 yard: touchdown",
+    "chi": [
+     "Allen",
+     "Shakir"
+    ],
+    "giocatori": [
+     "Josh Allen",
+     "Khalil Shakir"
+    ],
+    "punteggioDopo": "Buffalo Bills 7 - New England Patriots 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "13:28",
+    "squadra": "New England Patriots",
+    "tipo": "touchdown",
+    "azione": "DeVito lancia corto a destra per Henry, 25 yard: touchdown",
+    "chi": [
+     "DeVito",
+     "Henry"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Hunter Henry"
+    ],
+    "punteggioDopo": "Buffalo Bills 7 - New England Patriots 14"
+   },
+   {
+    "quarto": "2",
+    "tempo": "04:29",
+    "squadra": "New England Patriots",
+    "tipo": "field goal",
+    "azione": "Borregales: field goal da 30 yard riuscito",
+    "chi": [
+     "Borregales"
+    ],
+    "giocatori": [
+     "Andy Borregales"
+    ],
+    "punteggioDopo": "Buffalo Bills 7 - New England Patriots 17"
+   },
+   {
+    "quarto": "2",
+    "tempo": "02:09",
+    "squadra": "New England Patriots",
+    "tipo": "field goal",
+    "azione": "Borregales: field goal da 35 yard riuscito",
+    "chi": [
+     "Borregales"
+    ],
+    "giocatori": [
+     "Andy Borregales"
+    ],
+    "punteggioDopo": "Buffalo Bills 7 - New England Patriots 20"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:34",
+    "squadra": "Buffalo Bills",
+    "tipo": "field goal",
+    "azione": "Bass: field goal da 49 yard riuscito",
+    "chi": [
+     "Bass"
+    ],
+    "giocatori": [
+     "Tyler Bass"
+    ],
+    "punteggioDopo": "Buffalo Bills 10 - New England Patriots 20"
+   },
+   {
+    "quarto": "3",
+    "tempo": "09:37",
+    "squadra": "New England Patriots",
+    "tipo": "field goal",
+    "azione": "Borregales: field goal da 54 yard riuscito",
+    "chi": [
+     "Borregales"
+    ],
+    "giocatori": [
+     "Andy Borregales"
+    ],
+    "punteggioDopo": "Buffalo Bills 10 - New England Patriots 23"
+   },
+   {
+    "quarto": "3",
+    "tempo": "05:22",
+    "squadra": "Buffalo Bills",
+    "tipo": "touchdown",
+    "azione": "Allen lancia corto al centro per Kincaid, 7 yard: touchdown",
+    "chi": [
+     "Allen",
+     "Kincaid"
+    ],
+    "giocatori": [
+     "Josh Allen",
+     "Dalton Kincaid"
+    ],
+    "punteggioDopo": "Buffalo Bills 17 - New England Patriots 23"
+   },
+   {
+    "quarto": "4",
+    "tempo": "11:33",
+    "squadra": "Buffalo Bills",
+    "tipo": "touchdown",
+    "azione": "Cook corre centralmente, 5 yard: touchdown",
+    "chi": [
+     "Cook"
+    ],
+    "giocatori": [
+     "James Cook"
+    ],
+    "punteggioDopo": "Buffalo Bills 24 - New England Patriots 23"
+   },
+   {
+    "quarto": "4",
+    "tempo": "07:17",
+    "squadra": "New England Patriots",
+    "tipo": "field goal",
+    "azione": "Borregales: field goal da 41 yard riuscito",
+    "chi": [
+     "Borregales"
+    ],
+    "giocatori": [
+     "Andy Borregales"
+    ],
+    "punteggioDopo": "Buffalo Bills 24 - New England Patriots 26"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "13:08",
+    "squadra": "New England Patriots",
+    "azione": "DeVito lancia corto al centro per Raridon, 61 yard: touchdown",
+    "chi": [
+     "DeVito",
+     "Raridon"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Eli Raridon"
+    ],
+    "probabilitaVittoria": "New England Patriots da 25% a 35%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "09:05",
+    "squadra": "Buffalo Bills",
+    "azione": "Allen: lancio corto a sinistra per Hawes incompleto",
+    "chi": [
+     "Allen"
+    ],
+    "giocatori": [
+     "Josh Allen",
+     "Jackson Hawes"
+    ],
+    "probabilitaVittoria": "New England Patriots da 39% a 49%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "03:43",
+    "squadra": "Buffalo Bills",
+    "azione": "Allen intercettato da Jones",
+    "chi": [
+     "Allen",
+     "Jones"
+    ],
+    "giocatori": [
+     "Josh Allen",
+     "Dalton Kincaid",
+     "Marcus Jones"
+    ],
+    "probabilitaVittoria": "New England Patriots da 57% a 73%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "02:00",
+    "squadra": "Buffalo Bills",
+    "azione": "Allen corre centralmente, nessun guadagno",
+    "chi": [
+     "Allen"
+    ],
+    "giocatori": [
+     "Josh Allen"
+    ],
+    "probabilitaVittoria": "New England Patriots da 29% a 69%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "01:56",
+    "squadra": "New England Patriots",
+    "azione": "DeVito lancia corto a sinistra per Hollins, 13 yard",
+    "chi": [
+     "DeVito",
+     "Hollins"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Mack Hollins"
+    ],
+    "probabilitaVittoria": "New England Patriots da 69% a 93%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 353,
+    "yardLancio": 217,
+    "yardCorsa": 136,
+    "azioni": 57,
+    "primiDown": 20,
+    "terziDown": "4/10",
+    "quartiDown": "0/2",
+    "palle perse": 1,
+    "sackSubiti": 0,
+    "penalita": 7,
+    "possesso": "25:16"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 364,
+    "yardLancio": 265,
+    "yardCorsa": 142,
+    "azioni": 57,
+    "primiDown": 20,
+    "terziDown": "4/12",
+    "quartiDown": "2/2",
+    "palle perse": 0,
+    "sackSubiti": 6,
+    "penalita": 8,
+    "possesso": "34:44"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Josh Allen",
+     "completiTentati": "18/31",
+     "yardLanciate": 217,
+     "tdLancio": 2,
+     "intercettiSubiti": 1,
+     "sackSubiti": 0,
+     "yardCorsa": 70
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "James Cook",
+     "posizione": "RB",
+     "corse": 15,
+     "yardCorsa": 53,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Khalil Shakir",
+     "posizione": "WR",
+     "ricezioni": 5,
+     "bersagli": 7,
+     "yardRicevute": 90,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Dalton Kincaid",
+     "posizione": "TE",
+     "ricezioni": 4,
+     "bersagli": 7,
+     "yardRicevute": 41,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Ed Oliver",
+     "posizione": "DT",
+     "placcaggi": 6,
+     "sack": 1.5,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Tommy DeVito",
+     "completiTentati": "19/25",
+     "yardLanciate": 265,
+     "tdLancio": 2,
+     "intercettiSubiti": 0,
+     "sackSubiti": 6,
+     "yardCorsa": 31
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Rhamondre Stevenson",
+     "posizione": "RB",
+     "corse": 17,
+     "yardCorsa": 92,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "DeMario Douglas",
+     "posizione": "WR",
+     "ricezioni": 5,
+     "bersagli": 7,
+     "yardRicevute": 76,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Eli Raridon",
+     "posizione": "TE",
+     "ricezioni": 2,
+     "bersagli": 3,
+     "yardRicevute": 61,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Marcus Jones",
+     "posizione": "CB",
+     "placcaggi": 5,
+     "sack": 0.0,
+     "intercetti": 1,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 3
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Buffalo Bills favoriti di 8,5: hanno perso",
+   "totale": "50 punti in tutto contro un totale di 44,5: sopra"
+  },
+  "bilancioDopo": {
+   "ospiti": "10-2",
+   "padroniDiCasa": "7-5"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": "2 vittorie di fila"
+  },
+  "video": ""
  }
 }

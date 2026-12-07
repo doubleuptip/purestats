@@ -17,7 +17,7 @@
  "sfidaDiDivision": false,
  "mercato": {
   "favorita": "Houston Texans",
-  "vantaggio": 1.5,
+  "vantaggio": 2.5,
   "totale": 36.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
@@ -505,5 +505,325 @@
  "colori": {
   "ospite": "#03202F",
   "casa": "#000000"
+ },
+ "partitaGiocata": {
+  "risultato": "Houston Texans 10 - Pittsburgh Steelers 13",
+  "puntiOspite": 10,
+  "puntiCasa": 13,
+  "vincitore": "Pittsburgh Steelers",
+  "scarto": 3,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 0,
+    "casa": 0
+   },
+   {
+    "quarto": "2°",
+    "ospite": 3,
+    "casa": 7
+   },
+   {
+    "quarto": "3°",
+    "ospite": 7,
+    "casa": 3
+   },
+   {
+    "quarto": "4°",
+    "ospite": 0,
+    "casa": 3
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "2",
+    "tempo": "00:58",
+    "squadra": "Houston Texans",
+    "tipo": "field goal",
+    "azione": "Fairbairn: field goal da 37 yard riuscito",
+    "chi": [
+     "Fairbairn"
+    ],
+    "giocatori": [
+     "Ka'imi Fairbairn"
+    ],
+    "punteggioDopo": "Houston Texans 3 - Pittsburgh Steelers 0"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:08",
+    "squadra": "Pittsburgh Steelers",
+    "tipo": "touchdown",
+    "azione": "Rudolph lancia corto a destra per Freiermuth, 5 yard: touchdown",
+    "chi": [
+     "Rudolph",
+     "Freiermuth"
+    ],
+    "giocatori": [
+     "Mason Rudolph",
+     "Pat Freiermuth"
+    ],
+    "punteggioDopo": "Houston Texans 3 - Pittsburgh Steelers 7"
+   },
+   {
+    "quarto": "3",
+    "tempo": "08:50",
+    "squadra": "Houston Texans",
+    "tipo": "touchdown",
+    "azione": "Stroud lancia corto a destra per Klein, 2 yard: touchdown",
+    "chi": [
+     "Stroud",
+     "Klein"
+    ],
+    "giocatori": [
+     "C.J. Stroud",
+     "Marlin Klein"
+    ],
+    "punteggioDopo": "Houston Texans 10 - Pittsburgh Steelers 7"
+   },
+   {
+    "quarto": "3",
+    "tempo": "02:14",
+    "squadra": "Pittsburgh Steelers",
+    "tipo": "field goal",
+    "azione": "Boswell: field goal da 29 yard riuscito",
+    "chi": [
+     "Boswell"
+    ],
+    "giocatori": [
+     "Chris Boswell"
+    ],
+    "punteggioDopo": "Houston Texans 10 - Pittsburgh Steelers 10"
+   },
+   {
+    "quarto": "4",
+    "tempo": "00:03",
+    "squadra": "Pittsburgh Steelers",
+    "tipo": "field goal",
+    "azione": "Boswell: field goal da 32 yard riuscito",
+    "chi": [
+     "Boswell"
+    ],
+    "giocatori": [
+     "Chris Boswell"
+    ],
+    "punteggioDopo": "Houston Texans 10 - Pittsburgh Steelers 13"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "11:28",
+    "squadra": "Houston Texans",
+    "azione": "Stroud intercettato da Dean",
+    "chi": [
+     "Stroud",
+     "Dean"
+    ],
+    "giocatori": [
+     "C.J. Stroud",
+     "Nico Collins",
+     "Jamel Dean"
+    ],
+    "probabilitaVittoria": "Pittsburgh Steelers da 28% a 41%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:08",
+    "squadra": "Pittsburgh Steelers",
+    "azione": "Rudolph lancia corto a destra per Freiermuth, 5 yard: touchdown",
+    "chi": [
+     "Rudolph",
+     "Freiermuth"
+    ],
+    "giocatori": [
+     "Mason Rudolph",
+     "Pat Freiermuth"
+    ],
+    "probabilitaVittoria": "Pittsburgh Steelers da 45% a 55%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "04:08",
+    "squadra": "Pittsburgh Steelers",
+    "azione": "Rudolph lancia lungo a destra per Wilson, 31 yard",
+    "chi": [
+     "Rudolph",
+     "Wilson"
+    ],
+    "giocatori": [
+     "Mason Rudolph",
+     "Roman Wilson"
+    ],
+    "probabilitaVittoria": "Pittsburgh Steelers da 39% a 52%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "10:49",
+    "squadra": "Houston Texans",
+    "azione": "Fairbairn: field goal da 56 yard sbagliato",
+    "chi": [
+     "Fairbairn"
+    ],
+    "giocatori": [
+     "Ka'imi Fairbairn"
+    ],
+    "probabilitaVittoria": "Pittsburgh Steelers da 42% a 54%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "01:52",
+    "squadra": "Pittsburgh Steelers",
+    "azione": "Rudolph lancia corto a destra per Pittman, 10 yard",
+    "chi": [
+     "Rudolph",
+     "Pittman"
+    ],
+    "giocatori": [
+     "Mason Rudolph",
+     "Michael Pittman"
+    ],
+    "probabilitaVittoria": "Pittsburgh Steelers da 76% a 87%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 288,
+    "yardLancio": 238,
+    "yardCorsa": 59,
+    "azioni": 58,
+    "primiDown": 21,
+    "terziDown": "4/9",
+    "quartiDown": "0/0",
+    "palle perse": 1,
+    "sackSubiti": 1,
+    "penalita": 4,
+    "possesso": "31:12"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 353,
+    "yardLancio": 286,
+    "yardCorsa": 67,
+    "azioni": 54,
+    "primiDown": 16,
+    "terziDown": "8/15",
+    "quartiDown": "0/1",
+    "palle perse": 1,
+    "sackSubiti": 0,
+    "penalita": 10,
+    "possesso": "28:48"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "C.J. Stroud",
+     "completiTentati": "25/39",
+     "yardLanciate": 238,
+     "tdLancio": 1,
+     "intercettiSubiti": 1,
+     "sackSubiti": 1,
+     "yardCorsa": 3
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Woody Marks",
+     "posizione": "RB",
+     "corse": 10,
+     "yardCorsa": 45,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Xavier Hutchinson",
+     "posizione": "WR",
+     "ricezioni": 4,
+     "bersagli": 7,
+     "yardRicevute": 83,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Marvin Harrison Jr.",
+     "posizione": "WR",
+     "ricezioni": 4,
+     "bersagli": 6,
+     "yardRicevute": 48,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Kamari Lassiter",
+     "posizione": "CB",
+     "placcaggi": 7,
+     "sack": 0.0,
+     "intercetti": 1,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Mason Rudolph",
+     "completiTentati": "20/29",
+     "yardLanciate": 286,
+     "tdLancio": 1,
+     "intercettiSubiti": 1,
+     "sackSubiti": 0,
+     "yardCorsa": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jaylen Warren",
+     "posizione": "RB",
+     "corse": 18,
+     "yardCorsa": 63,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "DK Metcalf",
+     "posizione": "WR",
+     "ricezioni": 4,
+     "bersagli": 7,
+     "yardRicevute": 59,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Max Hurleman",
+     "posizione": "WR",
+     "ricezioni": 2,
+     "bersagli": 3,
+     "yardRicevute": 56,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Jamel Dean",
+     "posizione": "CB",
+     "placcaggi": 6,
+     "sack": 0.0,
+     "intercetti": 1,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Houston Texans favoriti di 2,5: hanno perso",
+   "totale": "23 punti in tutto contro un totale di 36,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "5-7",
+   "padroniDiCasa": "8-4"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": "2 vittorie di fila"
+  },
+  "video": "RwSes5_Izy8"
  }
 }

@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Chicago Bears",
   "vantaggio": 3.0,
-  "totale": 43.5,
+  "totale": 42.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -422,5 +422,347 @@
  "colori": {
   "ospite": "#006778",
   "casa": "#0B162A"
+ },
+ "partitaGiocata": {
+  "risultato": "Jacksonville Jaguars 9 - Chicago Bears 27",
+  "puntiOspite": 9,
+  "puntiCasa": 27,
+  "vincitore": "Chicago Bears",
+  "scarto": 18,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 6,
+    "casa": 0
+   },
+   {
+    "quarto": "2°",
+    "ospite": 3,
+    "casa": 10
+   },
+   {
+    "quarto": "3°",
+    "ospite": 0,
+    "casa": 7
+   },
+   {
+    "quarto": "4°",
+    "ospite": 0,
+    "casa": 10
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "03:47",
+    "squadra": "Jacksonville Jaguars",
+    "tipo": "touchdown",
+    "azione": "Lawrence corre sull'esterno sinistro, 9 yard: touchdown",
+    "chi": [
+     "Lawrence"
+    ],
+    "giocatori": [
+     "Trevor Lawrence"
+    ],
+    "punteggioDopo": "Jacksonville Jaguars 6 - Chicago Bears 0"
+   },
+   {
+    "quarto": "2",
+    "tempo": "07:38",
+    "squadra": "Jacksonville Jaguars",
+    "tipo": "field goal",
+    "azione": "Little: field goal da 33 yard riuscito",
+    "chi": [
+     "Little"
+    ],
+    "giocatori": [
+     "Cam Little"
+    ],
+    "punteggioDopo": "Jacksonville Jaguars 9 - Chicago Bears 0"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:46",
+    "squadra": "Chicago Bears",
+    "tipo": "touchdown",
+    "azione": "Williams lancia lungo a destra per Odunze, 49 yard: touchdown",
+    "chi": [
+     "Williams",
+     "Odunze"
+    ],
+    "giocatori": [
+     "Caleb Williams",
+     "Rome Odunze"
+    ],
+    "punteggioDopo": "Jacksonville Jaguars 9 - Chicago Bears 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:06",
+    "squadra": "Chicago Bears",
+    "tipo": "field goal",
+    "azione": "Santos: field goal da 47 yard riuscito",
+    "chi": [
+     "Santos"
+    ],
+    "giocatori": [
+     "Cairo Santos"
+    ],
+    "punteggioDopo": "Jacksonville Jaguars 9 - Chicago Bears 10"
+   },
+   {
+    "quarto": "3",
+    "tempo": "13:49",
+    "squadra": "Chicago Bears",
+    "tipo": "touchdown",
+    "azione": "Williams lancia lungo a destra per Thomas, 32 yard: touchdown",
+    "chi": [
+     "Williams",
+     "Thomas"
+    ],
+    "giocatori": [
+     "Caleb Williams",
+     "Zavion Thomas"
+    ],
+    "punteggioDopo": "Jacksonville Jaguars 9 - Chicago Bears 17"
+   },
+   {
+    "quarto": "4",
+    "tempo": "07:23",
+    "squadra": "Chicago Bears",
+    "tipo": "field goal",
+    "azione": "Santos: field goal da 37 yard riuscito",
+    "chi": [
+     "Santos"
+    ],
+    "giocatori": [
+     "Cairo Santos"
+    ],
+    "punteggioDopo": "Jacksonville Jaguars 9 - Chicago Bears 20"
+   },
+   {
+    "quarto": "4",
+    "tempo": "02:27",
+    "squadra": "Chicago Bears",
+    "tipo": "touchdown",
+    "azione": "Williams lancia lungo a destra per Odunze, 44 yard: touchdown",
+    "chi": [
+     "Williams",
+     "Odunze"
+    ],
+    "giocatori": [
+     "Caleb Williams",
+     "Rome Odunze"
+    ],
+    "punteggioDopo": "Jacksonville Jaguars 9 - Chicago Bears 27"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "00:46",
+    "squadra": "Chicago Bears",
+    "azione": "Williams lancia lungo a destra per Odunze, 49 yard: touchdown",
+    "chi": [
+     "Williams",
+     "Odunze"
+    ],
+    "giocatori": [
+     "Caleb Williams",
+     "Rome Odunze"
+    ],
+    "probabilitaVittoria": "Chicago Bears da 34% a 49%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:34",
+    "squadra": "Jacksonville Jaguars",
+    "azione": "Santos batte il kickoff, ritorno di Huzzie per 18 yard, fumble, recuperato da Hicks (CHI)",
+    "chi": [
+     "Santos"
+    ],
+    "giocatori": [
+     "Cairo Santos",
+     "Alijah Huzzie",
+     "Elijah Hicks"
+    ],
+    "probabilitaVittoria": "Chicago Bears da 49% a 63%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "13:59",
+    "squadra": "Jacksonville Jaguars",
+    "azione": "Lawrence intercettato da Phillips",
+    "chi": [
+     "Lawrence",
+     "Phillips"
+    ],
+    "giocatori": [
+     "Trevor Lawrence",
+     "Josh Cameron",
+     "Clark Phillips III"
+    ],
+    "probabilitaVittoria": "Chicago Bears da 54% a 69%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "13:49",
+    "squadra": "Chicago Bears",
+    "azione": "Williams lancia lungo a destra per Thomas, 32 yard: touchdown",
+    "chi": [
+     "Williams",
+     "Thomas"
+    ],
+    "giocatori": [
+     "Caleb Williams",
+     "Zavion Thomas"
+    ],
+    "probabilitaVittoria": "Chicago Bears da 69% a 76%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "04:14",
+    "squadra": "Jacksonville Jaguars",
+    "azione": "Lawrence: lancio corto a destra per Meyers incompleto",
+    "chi": [
+     "Lawrence"
+    ],
+    "giocatori": [
+     "Trevor Lawrence",
+     "Jakobi Meyers"
+    ],
+    "probabilitaVittoria": "Chicago Bears da 94% a 98%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 245,
+    "yardLancio": 149,
+    "yardCorsa": 114,
+    "azioni": 64,
+    "primiDown": 13,
+    "terziDown": "3/16",
+    "quartiDown": "2/4",
+    "palle perse": 4,
+    "sackSubiti": 2,
+    "penalita": 5,
+    "possesso": "31:56"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 318,
+    "yardLancio": 234,
+    "yardCorsa": 90,
+    "azioni": 59,
+    "primiDown": 12,
+    "terziDown": "5/17",
+    "quartiDown": "0/0",
+    "palle perse": 0,
+    "sackSubiti": 1,
+    "penalita": 9,
+    "possesso": "28:04"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Trevor Lawrence",
+     "completiTentati": "18/38",
+     "yardLanciate": 149,
+     "tdLancio": 0,
+     "intercettiSubiti": 3,
+     "sackSubiti": 2,
+     "yardCorsa": 46
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Ameer Abdullah",
+     "posizione": "RB",
+     "corse": 12,
+     "yardCorsa": 51,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jakobi Meyers",
+     "posizione": "WR",
+     "ricezioni": 9,
+     "bersagli": 15,
+     "yardRicevute": 83,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Jessie Bates",
+     "posizione": "FS",
+     "placcaggi": 8,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 1,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Caleb Williams",
+     "completiTentati": "17/34",
+     "yardLanciate": 234,
+     "tdLancio": 3,
+     "intercettiSubiti": 0,
+     "sackSubiti": 1,
+     "yardCorsa": -2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Kyle Monangai",
+     "posizione": "RB",
+     "corse": 12,
+     "yardCorsa": 55,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Rome Odunze",
+     "posizione": "WR",
+     "ricezioni": 5,
+     "bersagli": 7,
+     "yardRicevute": 129,
+     "tdRicezione": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Zavion Thomas",
+     "posizione": "WR",
+     "ricezioni": 2,
+     "bersagli": 3,
+     "yardRicevute": 39,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Jaylon Johnson",
+     "posizione": "CB",
+     "placcaggi": 3,
+     "sack": 1.0,
+     "intercetti": 2,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 3
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Chicago Bears favoriti di 3: hanno vinto con un margine più largo",
+   "totale": "36 punti in tutto contro un totale di 42,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "8-4",
+   "padroniDiCasa": "10-2"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": "7 vittorie di fila"
+  },
+  "video": "JeCHKnM9n0k"
  }
 }

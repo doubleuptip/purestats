@@ -17,8 +17,8 @@
  "sfidaDiDivision": false,
  "mercato": {
   "favorita": "San Francisco 49ers",
-  "vantaggio": 6.5,
-  "totale": 46.5,
+  "vantaggio": 7.0,
+  "totale": 47.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -512,5 +512,400 @@
  "colori": {
   "ospite": "#AA0000",
   "casa": "#0B2265"
+ },
+ "partitaGiocata": {
+  "risultato": "San Francisco 49ers 33 - New York Giants 23",
+  "puntiOspite": 33,
+  "puntiCasa": 23,
+  "vincitore": "San Francisco 49ers",
+  "scarto": 10,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 6,
+    "casa": 10
+   },
+   {
+    "quarto": "2°",
+    "ospite": 14,
+    "casa": 6
+   },
+   {
+    "quarto": "3°",
+    "ospite": 3,
+    "casa": 0
+   },
+   {
+    "quarto": "4°",
+    "ospite": 10,
+    "casa": 7
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "12:02",
+    "squadra": "New York Giants",
+    "tipo": "field goal",
+    "azione": "Zvada: field goal da 31 yard riuscito",
+    "chi": [
+     "Zvada"
+    ],
+    "giocatori": [
+     "Dominic Zvada"
+    ],
+    "punteggioDopo": "San Francisco 49ers 0 - New York Giants 3"
+   },
+   {
+    "quarto": "1",
+    "tempo": "09:24",
+    "squadra": "San Francisco 49ers",
+    "tipo": "touchdown",
+    "azione": "Purdy lancia corto a destra per Farrell, 1 yard: touchdown",
+    "chi": [
+     "Purdy",
+     "Farrell"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "Luke Farrell"
+    ],
+    "punteggioDopo": "San Francisco 49ers 6 - New York Giants 3"
+   },
+   {
+    "quarto": "1",
+    "tempo": "04:44",
+    "squadra": "New York Giants",
+    "tipo": "touchdown",
+    "azione": "Winston corre centralmente, 1 yard: touchdown",
+    "chi": [
+     "Winston"
+    ],
+    "giocatori": [
+     "Jameis Winston"
+    ],
+    "punteggioDopo": "San Francisco 49ers 6 - New York Giants 10"
+   },
+   {
+    "quarto": "2",
+    "tempo": "10:17",
+    "squadra": "San Francisco 49ers",
+    "tipo": "touchdown",
+    "azione": "Purdy lancia corto al centro per McCaffrey, 4 yard: touchdown",
+    "chi": [
+     "Purdy",
+     "McCaffrey"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "Christian McCaffrey"
+    ],
+    "punteggioDopo": "San Francisco 49ers 13 - New York Giants 10"
+   },
+   {
+    "quarto": "2",
+    "tempo": "02:11",
+    "squadra": "New York Giants",
+    "tipo": "touchdown",
+    "azione": "McCarthy lancia corto a destra per Singletary, 5 yard: touchdown",
+    "chi": [
+     "McCarthy",
+     "Singletary"
+    ],
+    "giocatori": [
+     "J.J. McCarthy",
+     "Devin Singletary"
+    ],
+    "punteggioDopo": "San Francisco 49ers 13 - New York Giants 16"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:12",
+    "squadra": "San Francisco 49ers",
+    "tipo": "touchdown",
+    "azione": "Purdy lancia corto a sinistra per Kittle, 4 yard: touchdown",
+    "chi": [
+     "Purdy",
+     "Kittle"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "George Kittle"
+    ],
+    "punteggioDopo": "San Francisco 49ers 20 - New York Giants 16"
+   },
+   {
+    "quarto": "3",
+    "tempo": "04:07",
+    "squadra": "San Francisco 49ers",
+    "tipo": "field goal",
+    "azione": "Pineiro: field goal da 21 yard riuscito",
+    "chi": [
+     "Pineiro"
+    ],
+    "giocatori": [
+     "Eddy Pineiro"
+    ],
+    "punteggioDopo": "San Francisco 49ers 23 - New York Giants 16"
+   },
+   {
+    "quarto": "4",
+    "tempo": "11:34",
+    "squadra": "San Francisco 49ers",
+    "tipo": "field goal",
+    "azione": "Pineiro: field goal da 33 yard riuscito",
+    "chi": [
+     "Pineiro"
+    ],
+    "giocatori": [
+     "Eddy Pineiro"
+    ],
+    "punteggioDopo": "San Francisco 49ers 26 - New York Giants 16"
+   },
+   {
+    "quarto": "4",
+    "tempo": "08:12",
+    "squadra": "New York Giants",
+    "tipo": "touchdown",
+    "azione": "McCarthy lancia corto a sinistra per Likely, 7 yard: touchdown",
+    "chi": [
+     "McCarthy",
+     "Likely"
+    ],
+    "giocatori": [
+     "J.J. McCarthy",
+     "Isaiah Likely"
+    ],
+    "punteggioDopo": "San Francisco 49ers 26 - New York Giants 23"
+   },
+   {
+    "quarto": "4",
+    "tempo": "03:46",
+    "squadra": "San Francisco 49ers",
+    "tipo": "touchdown",
+    "azione": "Purdy lancia corto a sinistra per Allen, 5 yard: touchdown",
+    "chi": [
+     "Purdy",
+     "Allen"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "Keenan Allen"
+    ],
+    "punteggioDopo": "San Francisco 49ers 33 - New York Giants 23"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "00:49",
+    "squadra": "New York Giants",
+    "azione": "McCarthy subisce un sack, -12 yard (perdita)",
+    "chi": [
+     "McCarthy"
+    ],
+    "giocatori": [
+     "J.J. McCarthy",
+     "Nick Bosa"
+    ],
+    "probabilitaVittoria": "New York Giants da 39% a 33%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:12",
+    "squadra": "San Francisco 49ers",
+    "azione": "Purdy lancia corto a sinistra per Kittle, 4 yard: touchdown",
+    "chi": [
+     "Purdy",
+     "Kittle"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "George Kittle"
+    ],
+    "probabilitaVittoria": "New York Giants da 24% a 18%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "07:58",
+    "squadra": "New York Giants",
+    "azione": "McCarthy: lancio corto al centro per Fields incompleto",
+    "chi": [
+     "McCarthy"
+    ],
+    "giocatori": [
+     "J.J. McCarthy",
+     "Malachi Fields"
+    ],
+    "probabilitaVittoria": "New York Giants da 23% a 17%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "05:26",
+    "squadra": "San Francisco 49ers",
+    "azione": "McCaffrey corre centralmente, 39 yard",
+    "chi": [
+     "McCaffrey"
+    ],
+    "giocatori": [
+     "Christian McCaffrey"
+    ],
+    "probabilitaVittoria": "New York Giants da 16% a 10%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "05:59",
+    "squadra": "San Francisco 49ers",
+    "azione": "Purdy lancia lungo a sinistra per Kittle, 48 yard",
+    "chi": [
+     "Purdy",
+     "Kittle"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "George Kittle"
+    ],
+    "probabilitaVittoria": "New York Giants da 18% a 10%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 438,
+    "yardLancio": 308,
+    "yardCorsa": 141,
+    "azioni": 62,
+    "primiDown": 28,
+    "terziDown": "7/11",
+    "quartiDown": "0/0",
+    "palle perse": 0,
+    "sackSubiti": 3,
+    "penalita": 8,
+    "possesso": "31:17"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 288,
+    "yardLancio": 238,
+    "yardCorsa": 62,
+    "azioni": 55,
+    "primiDown": 19,
+    "terziDown": "7/11",
+    "quartiDown": "0/1",
+    "palle perse": 2,
+    "sackSubiti": 1,
+    "penalita": 7,
+    "possesso": "28:43"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Brock Purdy",
+     "completiTentati": "25/34",
+     "yardLanciate": 308,
+     "tdLancio": 4,
+     "intercettiSubiti": 0,
+     "sackSubiti": 3,
+     "yardCorsa": 10
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Christian McCaffrey",
+     "posizione": "RB",
+     "corse": 15,
+     "yardCorsa": 95,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Keenan Allen",
+     "posizione": "WR",
+     "ricezioni": 7,
+     "bersagli": 7,
+     "yardRicevute": 99,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "George Kittle",
+     "posizione": "TE",
+     "ricezioni": 3,
+     "bersagli": 5,
+     "yardRicevute": 58,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Ji'Ayir Brown",
+     "posizione": "SAF",
+     "placcaggi": 7,
+     "sack": 0.0,
+     "intercetti": 1,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 3
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "J.J. McCarthy",
+     "completiTentati": "19/34",
+     "yardLanciate": 238,
+     "tdLancio": 2,
+     "intercettiSubiti": 2,
+     "sackSubiti": 1,
+     "yardCorsa": 5
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Devin Singletary",
+     "posizione": "RB",
+     "corse": 8,
+     "yardCorsa": 21,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Darnell Mooney",
+     "posizione": "WR",
+     "ricezioni": 3,
+     "bersagli": 5,
+     "yardRicevute": 106,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Isaiah Likely",
+     "posizione": "TE",
+     "ricezioni": 7,
+     "bersagli": 11,
+     "yardRicevute": 57,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Arvell Reese",
+     "posizione": "LB",
+     "placcaggi": 7,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 2
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "San Francisco 49ers favoriti di 7: hanno vinto con un margine più largo",
+   "totale": "56 punti in tutto contro un totale di 47,5: sopra"
+  },
+  "bilancioDopo": {
+   "ospiti": "11-1",
+   "padroniDiCasa": "7-4-1"
+  },
+  "serieDopo": {
+   "ospiti": "5 vittorie di fila",
+   "padroniDiCasa": ""
+  },
+  "video": "q3QIHoo82js"
  }
 }
