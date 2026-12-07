@@ -1196,6 +1196,12 @@
   .chb .ch-tipo{display:inline-block;margin-top:10px;font:700 12px var(--f-testo);color:var(--fb-text);background:var(--fb-pill);padding:4px 10px;border-radius:999px}
   .chb h3{font:800 30px/1.02 var(--f-tit);text-transform:uppercase;margin:8px 0 8px}
   .chb p{margin:0 0 14px;color:var(--fb-muted);font:500 14px/1.45 var(--f-testo)}
+  .chb .ch-guarda{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px;margin:4px 0 14px}
+  .chb .ch-guarda a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--fb-pill);color:var(--fb-text);text-decoration:none;min-width:0}
+  .chb .ch-guarda a:hover{background:var(--sc);color:#fff}
+  .chb .ch-guarda .soc-ico{width:24px;height:24px;flex:none;color:var(--sc)}.chb .ch-guarda a:hover .soc-ico{color:#fff}
+  .chb .ch-guarda small{display:block;font:600 11px var(--f-testo);opacity:.75}.chb .ch-guarda b{display:block;font:700 14px var(--f-testo)}
+  @media(max-width:520px){.chb .ch-guarda a{flex-direction:column;gap:4px;text-align:center;padding:10px 4px}}
   .chb .az{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
   .chb .az a.pieno{background:var(--fb-acc);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font:700 14px var(--f-testo);box-shadow:0 6px 16px rgba(239,68,68,.3)}
   .chb .az a.testo{color:var(--fb-text);font:600 14px var(--f-testo);text-decoration:none}
@@ -3959,12 +3965,12 @@ function charlieH(){
       <span><small>${esc(x.tipo||"Reel")}</small><b>${esc(x.titolo)}</b><em>${x.data?esc(giorno(x.data)):""}${ar?`<i>${ar.t} →</i>`:""}</em></span></a>
       <a class="ch-r-ig" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="Guarda su Instagram" title="Guarda su Instagram">▶</a></div>`; };
   const ar0=chArticolo(r);
-  return `<section class="chb${altri.length?" con-altri":""}" aria-label="Contenuti originali con Charlie"><a class="cop" href="${esc(r.url)}" target="_blank" rel="noopener"
-    aria-label="Guarda su Instagram"><img src="${esc(r.copertina||"charlie/quadrato.jpg")}" alt="" loading="lazy"><span><i>▶</i></span></a>
+  const dove=[["ig","Instagram",r.url],["yt","YouTube",r.youtube],["fb","Facebook",r.facebook]].filter(x=>x[2]);
+  return `<section class="chb${altri.length?" con-altri":""}" aria-label="Contenuti originali con Charlie"><div class="cop"><img src="${esc(r.copertina||"charlie/quadrato.jpg")}" alt="" loading="lazy"></div>
     <div><div class="occ">Contenuti originali · con Charlie</div><span class="ch-tipo">${esc(r.tipo||"Reel")}${r.occhiello&&r.occhiello!==r.tipo?" · "+esc(r.occhiello.replace((r.tipo||"")+" · ","")):""}</span><h3>${esc(r.titolo)}</h3>
     <p>Il lunedì il riepilogo della week, il martedì la Play of the Week, il mercoledì le Leggende, il giovedì la presentazione della prossima.</p>
-    <div class="az">${ar0?`<a class="pieno" href="${ar0.href}"${ar0.on?` onclick="${ar0.on}"`:""}>${ar0.t} →</a><a class="sec" href="${esc(r.url)}" target="_blank" rel="noopener">▶ Guarda su Instagram</a>`
-      :`<a class="pieno" href="${esc(r.url)}" target="_blank" rel="noopener">▶ Guarda su Instagram</a>`}<a class="testo" href="charlie.html">Chi è Charlie →</a></div>
+    <div class="ch-guarda" style="--n:${dove.length}">${dove.map(([k,n,u])=>`<a class="soc-${k}" href="${esc(u)}" target="_blank" rel="noopener">${SOC_ICO[k]}<span><small>Guarda su</small><b>${n}</b></span></a>`).join("")}</div>
+    <div class="az">${ar0?`<a class="pieno" href="${ar0.href}"${ar0.on?` onclick="${ar0.on}"`:""}>${ar0.t} →</a>`:""}<a class="testo" href="charlie.html">Chi è Charlie →</a></div>
     <span class="ai">Conduttore virtuale · creato con AI</span></div>
     ${altri.length?`<div class="ch-lato"><h4>Gli altri contenuti</h4>${altri.map(riga).join("")}${lista.length>4?`<a class="ch-tutti" href="charlie.html">Tutti i video →</a>`:""}</div>`:""}</section>`;
 }
