@@ -10,6 +10,11 @@ Graph API Explorer. Poi da solo:
 Nessuna chiave viene stampata né scritta nel registro.
 
 Uso (dalla cartella del bot Radar Assenze):  python3 strumenti/instagram_token.py
+                                             python3 strumenti/instagram_token.py sistema
+«sistema» (dal 07/12/2026, CONSIGLIATO): token di un utente di sistema del portfolio business Meta, generato con
+scadenza «Mai». Non dipende dal profilo personale: cambi di password, «esci da tutte le sessioni» e controlli di
+sicurezza di Facebook non lo invalidano (con il token di Graph API Explorer succedeva: errore «session has been
+invalidated»). Al posto dei passi 1-2 si usa direttamente il token di sistema per prendere quello della Pagina.
 """
 import json
 import re
@@ -24,6 +29,7 @@ CARTELLA = Path(__file__).resolve().parent.parent
 CONFIG = CARTELLA / "config.toml"
 GRAPH = "https://graph.facebook.com/v25.0"
 SEZIONE = "purestats_instagram"
+SISTEMA = len(sys.argv) > 1 and sys.argv[1] == "sistema"
 
 
 def chiama(percorso, **parametri):
@@ -61,16 +67,20 @@ def main():
             sys.exit("Lasciato tutto com'era.")
     app_id = chiedi("Id dell'app (numero, si vede): ", nascosto=False, forma=r"\d{6,20}")
     segreto = chiedi("Chiave segreta dell'app: ", forma=r"[0-9a-fA-F]{32}")
-    breve = chiedi("Token di Graph API Explorer: ", forma=r"[A-Za-z0-9_\-]{60,}")
-
-    lungo = chiama("oauth/access_token", grant_type="fb_exchange_token", client_id=app_id,
-                   client_secret=segreto, fb_exchange_token=breve)["access_token"]
+    if SISTEMA:
+        lungo = chiedi("Token dell'utente di sistema (scadenza «Mai»): ", forma=r"[A-Za-z0-9_\-]{60,}")
+    else:
+        breve = chiedi("Token di Graph API Explorer: ", forma=r"[A-Za-z0-9_\-]{60,}")
+        lungo = chiama("oauth/access_token", grant_type="fb_exchange_token", client_id=app_id,
+                       client_secret=segreto, fb_exchange_token=breve)["access_token"]
     pagine = chiama("me/accounts", fields="id,name,access_token,instagram_business_account",
                     access_token=lungo).get("data") or []
     pagine = [p for p in pagine if p.get("instagram_business_account")]
     if not pagine:
         sys.exit("Nessuna Pagina Facebook con un account Instagram collegato tra quelle autorizzate.\n"
-                 "In Graph API Explorer, quando entri, spunta la Pagina PureStats e l'account Instagram. Niente è stato scritto.")
+                 ("All'utente di sistema non sono assegnate la Pagina e l'account Instagram: assegnale in Utenti di sistema → "
+                 "Assegna risorse e rigenera il token. Niente è stato scritto." if SISTEMA else
+                 "In Graph API Explorer, quando entri, spunta la Pagina PureStats e l'account Instagram. Niente è stato scritto."))
     if len(pagine) > 1:
         for i, p in enumerate(pagine, 1):
             print(f"  {i}. {p['name']}")
@@ -91,7 +101,8 @@ def main():
               f'instagram_id = "{ig_id}"\n'
               f'app_id = "{app_id}"\n'
               f'app_segreto = "{segreto}"\n'
-              f'token = "{token_pagina}"\n')
+              f'token = "{token_pagina}"\n'
+              f'tipo_token = "{"sistema" if SISTEMA else "explorer"}"\n')
     tomllib.loads(testo)                                     # se non è valido si ferma prima di scrivere
     copia = CONFIG.with_suffix(".toml.prima_instagram")
     copia.write_text(CONFIG.read_text(encoding="utf-8"), encoding="utf-8")
@@ -105,7 +116,7 @@ def main():
           f"config.toml valido (copia di prima in {copia.name}).")
     if mancano:
         print("ATTENZIONE: al token mancano i permessi " + ", ".join(sorted(mancano)) +
-              ". Rigenera il token in Graph API Explorer aggiungendoli e rilancia lo script.")
+              ". Rigenera il token " + ("dell'utente di sistema" if SISTEMA else "in Graph API Explorer") + " aggiungendoli e rilancia lo script.")
 
 
 if __name__ == "__main__":

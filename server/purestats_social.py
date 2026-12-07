@@ -215,6 +215,37 @@ def pubblica(voce, dove, meta):
     return ok, ("✅ <b>Pubblicato</b> · " if ok else "❌ <b>Non pubblicato</b> · ") + " · ".join(righe)
 
 
+def controlla_token(ig, bot, meta, stato):
+    """Ogni 3 ore prova il token (1 chiamata gratuita). Se Meta lo rifiuta avvisa Valerio su Telegram, al massimo una
+    volta al giorno, con il motivo e il comando per rifarlo: così non lo si scopre solo quando fallisce un post."""
+    ct = stato.setdefault("token", {})
+    if ct.get("provato") and (ADESSO - datetime.fromisoformat(ct["provato"])).total_seconds() < 3 * 3600:
+        return
+    ct["provato"] = ADESSO.isoformat(timespec="minutes")
+    try:
+        meta.g(meta.ig, fields="username")
+        if ct.get("rotto"):
+            bot.chiama("sendMessage", chat_id=bot.chat, text="✅ Instagram e Facebook: il token funziona di nuovo.")
+        ct.pop("rotto", None); ct.pop("avvisato", None)
+    except Exception as x:               # noqa: BLE001
+        testo = str(x)
+        if not any(k in testo.lower() for k in ("access token", "session", "oauth", "190")):
+            scrivi(f"controllo token: errore non legato al token ({testo[:200]}), riprovo tra 3 ore")
+            return
+        ct["rotto"] = testo[:300]
+        scrivi(f"controllo token: Meta lo rifiuta ({testo[:200]})")
+        if not ct.get("avvisato") or (ADESSO - datetime.fromisoformat(ct["avvisato"])).days >= 1:
+            sistema = ig.get("tipo_token") == "sistema"
+            bot.chiama("sendMessage", chat_id=bot.chat, parse_mode="HTML", text=(
+                "⚠️ <b>Instagram e Facebook: il token non vale più</b>\n" + esc(testo[:300]) + "\n\n"
+                + ("È un token di utente di sistema: controlla in business.facebook.com che l'utente di sistema e le risorse "
+                   "assegnate ci siano ancora, rigenera il token e lancia:" if sistema else
+                   "Succede con il token di Graph API Explorer (cambio password, uscita da tutte le sessioni, controlli di "
+                   "sicurezza). Soluzione definitiva: token di utente di sistema, poi:")
+                + "\n<code>cd /home/ubuntu/radar-assenze &amp;&amp; python3 strumenti/instagram_token.py sistema</code>"))
+            ct["avvisato"] = ADESSO.isoformat(timespec="minutes")
+
+
 def giro():
     ig, bot, meta = configurazione()
     automatici = set(ig.get("automatici") or [])
@@ -226,6 +257,11 @@ def giro():
     voci = {v["chiave"]: v for v in (coda.get("voci") if isinstance(coda, dict) else None) or []}
     stato = leggi_json(STATO, {"voci": {}, "numero": 0})
     sv = stato["voci"]
+    try:
+        controlla_token(ig, bot, meta, stato)
+    except Exception as x:               # noqa: BLE001
+        scrivi(f"controllo token non riuscito ({x})")
+    salva_json(STATO, stato)
 
     # 1. scelte arrivate dai bottoni
     scelte = leggi_json(SCELTE, [])
