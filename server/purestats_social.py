@@ -50,14 +50,17 @@ NOMI_DOVE = {"ig": "Instagram", "fb": "Facebook"}
 LIMITE_USO = 80              # % del limite di Meta oltre cui Instagram aspetta invece di provare
 RIPROVE_AUTO = 2             # nuovi tentativi da soli dopo un errore temporaneo (poi resta il bottone)
 CODICI_LIMITE = {4, 17, 32, 613, 80002}    # «troppe richieste» nelle risposte di Meta
+BLOCCO_SPAM = 2207051        # codice 4 con questo sottocodice: Instagram frena le pubblicazioni dell'account (anti-spam)
+IG_SPAZIO_MIN = 60           # account nuovo: almeno un'ora tra due post Instagram; Facebook esce subito
+IG_PAUSA_BLOCCO_ORE = 6      # dopo un blocco anti-spam Instagram non si riprova per 6 ore
 USO = {}                     # ultime intestazioni di uso lette da Meta in questo giro
 
 
 class ErroreMeta(RuntimeError):
     """Errore HTTP con il codice di Meta (quando c'è): serve a distinguere limite, token e il resto."""
-    def __init__(self, testo, codice=None):
+    def __init__(self, testo, codice=None, sottocodice=None, dopo=None):
         super().__init__(testo)
-        self.codice = codice
+        self.codice, self.sottocodice, self.dopo = codice, sottocodice, dopo
 
 
 def _leggi_uso(intestazioni):
@@ -77,6 +80,15 @@ def _leggi_uso(intestazioni):
             pc = max(float(x.get(k) or 0) for k in ("call_count", "total_cputime", "total_time"))
             USO["percento"] = max(USO.get("percento", 0), pc)
             USO["minuti"] = max(USO.get("minuti", 0), float(x.get("estimated_time_to_regain_access") or 0))
+
+
+def e_blocco(x):
+    return getattr(x, "sottocodice", None) == BLOCCO_SPAM
+
+
+def chiave_testo(t):
+    """Didascalia ridotta a lettere e cifre (primi 80): per riconoscere un post già uscito."""
+    return "".join(c for c in (t or "").lower() if c.isalnum())[:80]
 
 
 def e_limite(x):
@@ -120,16 +132,17 @@ def http(url, dati=None, intestazioni=None, corpo=None, attesa=60):
             testo = r.read()
     except urllib.error.HTTPError as err:
         _leggi_uso(err.headers)
-        dettaglio, codice = err.read().decode("utf-8", "replace"), None
+        dettaglio, codice, sotto = err.read().decode("utf-8", "replace"), None, None
         try:
             j = json.loads(dettaglio)
             e = j.get("error") or {}
             codice = e.get("code") if isinstance(e, dict) else None
+            sotto = e.get("error_subcode") if isinstance(e, dict) else None
             dettaglio = (e.get("message") if isinstance(e, dict) else None) or j.get("description") or dettaglio
         except ValueError:
             pass
-        raise ErroreMeta(f"HTTP {err.code}" + (f" (codice {codice})" if codice else "") + f": {str(dettaglio)[:300]}",
-                         codice) from None
+        raise ErroreMeta(f"HTTP {err.code}" + (f" (codice {codice}" + (f"/{sotto}" if sotto else "") + ")" if codice else "")
+                         + f": {str(dettaglio)[:300]}", codice, sotto) from None
     try:
         return json.loads(testo.decode("utf-8"))
     except ValueError:
@@ -224,6 +237,19 @@ class Meta:
                 time.sleep(20)
         raise RuntimeError(f"Instagram non ha finito di preparare il contenuto in {n} controlli")
 
+    def gia_pubblicato(self, voce):
+        """Collegamento al post Instagram con la stessa didascalia uscito negli ultimi 3 giorni, se c'è. Meta a volte
+        risponde con un errore a media_publish ma il post esce lo stesso: senza questo controllo si rischia il doppione."""
+        k = chiave_testo(voce["didascalia"])
+        for m in self.g(f"{self.ig}/media", fields="caption,permalink,timestamp", limit="12").get("data") or []:
+            try:
+                recente = (ADESSO - datetime.strptime(m.get("timestamp", ""), "%Y-%m-%dT%H:%M:%S%z")).days < 3
+            except ValueError:
+                recente = True
+            if recente and k and chiave_testo(m.get("caption")) == k:
+                return m.get("permalink") or "https://www.instagram.com/purestats1/"
+        return None
+
     def spazio(self):
         """Una richiesta leggera per leggere quanto limite resta. Minuti da aspettare se è oltre LIMITE_USO, altrimenti 0."""
         USO.clear()
@@ -296,26 +322,59 @@ def ora_it(t):
 
 
 def pubblica(voce, dove, meta, stato):
-    """Pubblica su ciascuna piattaforma di `dove` («ig», «fb») e restituisce {piattaforma: collegamento o errore}.
-    Un errore su una non ferma l'altra. Instagram non si prova se Meta ha appena detto che il limite è finito
-    (stato["ig_pausa"]) o se ne resta poco: si risparmiano richieste e si riprova più tardi."""
+    """Pubblica su ciascuna piattaforma di `dove` («ig», «fb») e restituisce {piattaforma: (riuscito, link o errore)}.
+    Un errore su una non ferma l'altra. Instagram (08/12/2026):
+    - non si prova durante una pausa (limite pieno o blocco anti-spam, stato["ig_pausa"]);
+    - account nuovo: almeno IG_SPAZIO_MIN minuti tra due post, gli altri restano in coda ed escono da soli;
+    - prima di pubblicare e dopo un errore si guarda se il post è già uscito (mai doppioni);
+    - con il blocco anti-spam (codice 4/2207051) pausa di IG_PAUSA_BLOCCO_ORE ore."""
     esiti = {}
     for d in dove:
         try:
             if d == "ig":
                 pausa = stato.get("ig_pausa")
                 if pausa and datetime.fromisoformat(pausa) > ADESSO:
-                    raise ErroreMeta(f"limite di richieste di Meta ancora pieno fino alle {ora_it(datetime.fromisoformat(pausa))}", 4)
+                    raise ErroreMeta(f"{stato.get('ig_pausa_motivo') or 'limite di richieste di Meta'}: pausa fino alle "
+                                     f"{ora_it(datetime.fromisoformat(pausa))}", 4, stato.get("ig_pausa_sotto"),
+                                     datetime.fromisoformat(pausa))
+                ultimo = stato.get("ig_ultimo")
+                if ultimo and ADESSO - datetime.fromisoformat(ultimo) < timedelta(minutes=IG_SPAZIO_MIN):
+                    dopo = datetime.fromisoformat(ultimo) + timedelta(minutes=IG_SPAZIO_MIN)
+                    raise ErroreMeta(f"in coda, per non pubblicare troppo di fila su un account nuovo: esce alle {ora_it(dopo)}",
+                                     "coda", None, dopo)
                 minuti = meta.spazio()
                 if minuti:
                     stato["ig_pausa"] = (ADESSO + timedelta(minutes=minuti)).isoformat(timespec="minutes")
+                    stato["ig_pausa_motivo"], stato["ig_pausa_sotto"] = "limite di richieste di Meta quasi finito", None
                     raise ErroreMeta(f"limite di richieste di Meta quasi finito ({USO.get('percento', 0):.0f}%)", 4)
-                esiti[d] = (True, meta.instagram(voce))
+                gia = meta.gia_pubblicato(voce)
+                if gia:
+                    scrivi(f"{voce['chiave']}: su Instagram c'era già (uscito a un tentativo precedente), nessun doppione")
+                    esiti[d] = (True, gia)
+                else:
+                    esiti[d] = (True, meta.instagram(voce))
+                stato["ig_ultimo"] = ADESSO.isoformat(timespec="minutes")
             else:
                 esiti[d] = (True, meta.facebook(voce))
         except Exception as x:               # noqa: BLE001
-            if d == "ig" and e_limite(x) and not (stato.get("ig_pausa") and datetime.fromisoformat(stato["ig_pausa"]) > ADESSO):
-                stato["ig_pausa"] = (ADESSO + timedelta(minutes=max(60, USO.get("minuti", 0)))).isoformat(timespec="minutes")
+            if d == "ig" and getattr(x, "codice", None) not in ("coda",) and not getattr(x, "dopo", None):
+                if e_blocco(x) or e_limite(x):
+                    try:                     # a volte il post esce lo stesso
+                        gia = meta.gia_pubblicato(voce)
+                    except Exception:        # noqa: BLE001
+                        gia = None
+                    if gia:
+                        scrivi(f"{voce['chiave']}: Instagram ha risposto con un errore ma il post è uscito ({x})")
+                        stato["ig_ultimo"] = ADESSO.isoformat(timespec="minutes")
+                        esiti[d] = (True, gia)
+                        continue
+                if e_blocco(x):
+                    stato["ig_pausa"] = (ADESSO + timedelta(hours=IG_PAUSA_BLOCCO_ORE)).isoformat(timespec="minutes")
+                    stato["ig_pausa_motivo"] = "Instagram ha frenato le pubblicazioni automatiche (protezione anti-spam)"
+                    stato["ig_pausa_sotto"] = BLOCCO_SPAM
+                elif e_limite(x):
+                    stato["ig_pausa"] = (ADESSO + timedelta(minutes=max(60, USO.get("minuti", 0)))).isoformat(timespec="minutes")
+                    stato["ig_pausa_motivo"], stato["ig_pausa_sotto"] = "limite di richieste di Meta", None
             esiti[d] = (False, x)
             scrivi(f"{voce['chiave']}: {NOMI_DOVE[d]} non riuscito ({x}; uso del limite {USO.get('percento', 0):.0f}%)")
     return esiti
@@ -345,20 +404,33 @@ def applica_esito(chiave, s, voce, dove, esiti, bot, stato, automatica=False):
         return
     errori = {d: esiti[d][1] for d in manca if d in esiti and not esiti[d][0]}
     token = any(e_token(x) for x in errori.values())
-    if token:
+    coda = bool(errori) and all(getattr(x, "codice", None) == "coda" for x in errori.values())
+    s["coda"] = coda
+    attese = [x.dopo for x in errori.values() if getattr(x, "dopo", None)]
+    if any(e_blocco(x) for x in errori.values()) and stato.get("ig_pausa"):
+        attese.append(datetime.fromisoformat(stato["ig_pausa"]))
+    if coda:
+        dopo = max(attese) if attese else ADESSO + timedelta(minutes=IG_SPAZIO_MIN)
+        s["riprova"] = dopo.isoformat(timespec="minutes")
+        quando = f"Esce da solo su Instagram alle {ora_it(dopo)}."
+    elif token:
         s.pop("riprova", None)          # col token rotto riprovare da soli non serve: si rinnova e si preme Riprova
         quando = "Rinnova il token, poi premi Riprova."
     elif s.get("tentativi", 0) < RIPROVE_AUTO and datetime.fromisoformat(voce["scade"]) > ADESSO:
-        dopo = max(ADESSO + timedelta(hours=1), datetime.fromisoformat(stato["ig_pausa"])
-                   if "ig" in manca and stato.get("ig_pausa") else ADESSO)
+        dopo = max([ADESSO + timedelta(hours=1)] + attese
+                   + ([datetime.fromisoformat(stato["ig_pausa"])] if "ig" in manca and stato.get("ig_pausa") else []))
         s["riprova"] = dopo.isoformat(timespec="minutes")
         quando = f"Riprovo da solo alle {ora_it(dopo)}."
     else:
         s.pop("riprova", None)
         quando = "Tentativi automatici finiti: premi Riprova quando vuoi."
-    motivi = " · ".join(f"⚠️ {NOMI_DOVE[d]} non riuscito: {esc(str(x)[:200])}" for d, x in errori.items())
-    testa = (f"⚠️ <b>Pubblicato solo su {' e '.join(NOMI_DOVE[d] for d in sorted(fatti))}</b> · {link}" if fatti
-             else "❌ <b>Non pubblicato</b>")
+    motivi = " · ".join((f"⏳ {NOMI_DOVE[d]} {esc(str(x)[:200])}" if getattr(x, "codice", None) == "coda" else
+                         f"⚠️ {NOMI_DOVE[d]} non riuscito: " + ("Instagram ha frenato le pubblicazioni automatiche dell'account "
+                          "(protezione anti-spam per gli account nuovi, codice 4/2207051)" if e_blocco(x) else esc(str(x)[:200])))
+                         for d, x in errori.items())
+    testa = ((f"📘 <b>Pubblicato su Facebook</b> · {link}" if coda else
+              f"⚠️ <b>Pubblicato solo su {' e '.join(NOMI_DOVE[d] for d in sorted(fatti))}</b> · {link}") if fatti
+             else ("⏳ <b>In coda</b>" if coda else "❌ <b>Non pubblicato</b>"))
     bottone = ("🔁 Riprova " + " e ".join(NOMI_DOVE[d] for d in manca), s["numero"])
     riga = f"{testa}\n{motivi}\n<i>{quando}</i>"
     if s.get("msg"):
@@ -478,7 +550,8 @@ def giro():
         voce = voci.get(chiave)
         if (s["stato"] in ("parziale", "errore") and s.get("riprova") and datetime.fromisoformat(s["riprova"]) <= ADESSO
                 and voce and datetime.fromisoformat(voce["scade"]) > ADESSO):
-            s["tentativi"] = s.get("tentativi", 0) + 1
+            if not s.get("coda"):
+                s["tentativi"] = s.get("tentativi", 0) + 1      # l'attesa in coda non è un tentativo fallito
             applica_esito(chiave, s, voce, s.get("dove") or ["ig", "fb"], pubblica(voce, list(s["manca"]), meta, stato),
                           bot, stato, automatica=True)
             salva_json(STATO, stato)

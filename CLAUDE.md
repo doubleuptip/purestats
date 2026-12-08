@@ -803,6 +803,12 @@ davvero che si veda quello che deve vedersi.
   Prima di dare un'immagine a Meta il server controlla che sia raggiungibile su raw.githubusercontent (`file_pronto`, fino a
   4 prove a 30 s, non conta sul limite): l'8/12 la prova ha preso «codice 9004 Only photo or video» subito dopo che il
   workflow aveva ripubblicato il ramo. `prova` usa il contenuto più recente non scaduto.
+  08/12/2026, stessa mattina: con il limite all'1% Instagram ha risposto ancora «codice 4» alle 4 cronache approvate insieme.
+  Era il sottocodice 2207051 su media_publish: blocco anti-spam di Instagram per un account nuovo che pubblica più post di
+  fila via API, non il nostro numero di richieste. Ora: sottocodice letto e mostrato; IG_SPAZIO_MIN = 60 minuti tra due post
+  Instagram (gli altri «⏳ in coda», escono da soli e non contano come tentativi; Facebook esce subito); con 2207051 pausa
+  di 6 ore (IG_PAUSA_BLOCCO_ORE); prima di pubblicare e dopo un errore `gia_pubblicato` guarda gli ultimi 12 post (stessa
+  didascalia negli ultimi 3 giorni) perché Meta a volte dà errore ma il post esce: mai doppioni.
 
 - Dicembre 2026, rinunce ai bowl: i titolari si contano sull'intera stagione (Protocollo 12), quindi una squadra
   che ha cambiato QB a metà anno ha ancora il vecchio come titolare (Rice: Jacurri Brown, ora ricevitore; gioca
