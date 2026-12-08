@@ -790,6 +790,16 @@ davvero che si veda quello che deve vedersi.
   [purestats_instagram] (token della Pagina senza scadenza, instagram_id, pagina_id) da `server/instagram_token.py`: smette di
   valere se Valerio cambia la password di Facebook, toglie l'app o il ruolo sulla Pagina → rilanciare lo script.
   Modelli scelti da Valerio il 28/11 («bellissimi»); le prime settimane 1-2 post al giorno, account nuovo.
+  08/12/2026 (Valerio: «una volta per tutte»): il 6 e il 7/12 Instagram ha rifiutato i post con «Application request limit
+  reached» (codice 4) mentre Facebook li pubblicava, e il bot scriveva comunque «pubblicato (Instagram + Facebook)». Causa: il
+  controllo «è pronto?» ogni 5 s fino a 60 volte a post, con il limite molto basso di un account nuovo. Ora: attesa iniziale
+  e controllo ogni 20 s (al massimo 9, video 15); prima di Instagram una richiesta legge l'uso del limite (intestazioni
+  X-App-Usage / X-Business-Use-Case-Usage) e oltre l'80% aspetta (stato «ig_pausa»); esito per piattaforma (stati
+  pubblicato / parziale / errore, campi dove, fatti, manca): «⚠️ Pubblicato solo su Facebook» con il bottone «🔁 Riprova
+  Instagram» (callback s|r|n, gestita da purestats_canale.py) e fino a 2 nuovi tentativi da soli (dopo almeno 1 ora o quando
+  Meta dice che il limite è libero), mai col token rotto; registro con codice di Meta e uso del limite. GitHub saltava molti
+  giri orari di social.yml (il 7/12 solo 3 su 19): `sentinella_purestats.py social.yml` dal crontab del server (minuto 3,
+  dalle 5 alle 22 UTC) lo avvia con la stessa chiave della sentinella.
 
 - Dicembre 2026, rinunce ai bowl: i titolari si contano sull'intera stagione (Protocollo 12), quindi una squadra
   che ha cambiato QB a metà anno ha ancora il vecchio come titolare (Rice: Jacurri Brown, ora ricevitore; gioca

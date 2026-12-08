@@ -15,6 +15,13 @@ Uso (crontab, ogni 2 minuti, con flock):
   python3 strumenti/purestats_social.py giro     propone i nuovi, esegue le scelte, segna gli scaduti
   python3 strumenti/purestats_social.py prova    controlla token e account e prova a preparare (non pubblica) un'immagine
 Stato in data/social_stato.json, registro in data/social.log (ultime 300 righe).
+
+08/12/2026 (Valerio: «correggiamo una volta per tutte»): Instagram rifiutava i post con «Application request limit
+reached» (limite di richieste di Meta, molto basso per un account nuovo) perché il controllo «è pronto?» girava ogni
+5 secondi, fino a 60 volte a post. Ora: attesa iniziale e controllo ogni 20 secondi con un tetto; prima di pubblicare
+si legge quanto limite resta (intestazioni di Meta) e se è quasi finito Instagram aspetta; esito separato per
+Instagram e Facebook («⚠️ Pubblicato solo su Facebook» con il bottone «Riprova Instagram»), nuovo tentativo da solo
+fino a 2 volte quando il limite si libera; registro con il codice d'errore di Meta e l'uso del limite.
 """
 import json
 import sys
@@ -23,7 +30,7 @@ import tomllib
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -39,6 +46,46 @@ UA = {"User-Agent": "purestats-social (pubblicazione PureStats)"}
 NOMI_TIPO = {"guida": "📺 Guida TV", "carte": "⭐ Carte 2187", "reel": "🎬 Reel 2187", "leggenda": "📖 Leggende",
              "anteprima": "🏈 Anteprima", "cronaca": "🏁 Cronaca", "risultati": "📊 Risultati", "accadde": "📅 Accadde oggi",
              "corsa": "📈 Corsa ai playoff"}
+NOMI_DOVE = {"ig": "Instagram", "fb": "Facebook"}
+LIMITE_USO = 80              # % del limite di Meta oltre cui Instagram aspetta invece di provare
+RIPROVE_AUTO = 2             # nuovi tentativi da soli dopo un errore temporaneo (poi resta il bottone)
+CODICI_LIMITE = {4, 17, 32, 613, 80002}    # «troppe richieste» nelle risposte di Meta
+USO = {}                     # ultime intestazioni di uso lette da Meta in questo giro
+
+
+class ErroreMeta(RuntimeError):
+    """Errore HTTP con il codice di Meta (quando c'è): serve a distinguere limite, token e il resto."""
+    def __init__(self, testo, codice=None):
+        super().__init__(testo)
+        self.codice = codice
+
+
+def _leggi_uso(intestazioni):
+    """Intestazioni X-App-Usage e X-Business-Use-Case-Usage: percentuale più alta e minuti per tornare liberi."""
+    if not intestazioni:
+        return
+    for nome in ("x-app-usage", "x-business-use-case-usage"):
+        v = intestazioni.get(nome)
+        if not v:
+            continue
+        try:
+            j = json.loads(v)
+        except ValueError:
+            continue
+        voci = [j] if "call_count" in j else [x for lst in j.values() if isinstance(lst, list) for x in lst]
+        for x in voci:
+            pc = max(float(x.get(k) or 0) for k in ("call_count", "total_cputime", "total_time"))
+            USO["percento"] = max(USO.get("percento", 0), pc)
+            USO["minuti"] = max(USO.get("minuti", 0), float(x.get("estimated_time_to_regain_access") or 0))
+
+
+def e_limite(x):
+    return getattr(x, "codice", None) in CODICI_LIMITE or "request limit" in str(x).lower() or "too many calls" in str(x).lower()
+
+
+def e_token(x):
+    t = str(x).lower()
+    return getattr(x, "codice", None) == 190 or "access token" in t or "session has been invalidated" in t
 
 
 def scrivi(riga):
@@ -69,15 +116,20 @@ def http(url, dati=None, intestazioni=None, corpo=None, attesa=60):
     req = urllib.request.Request(url, data=corpo, headers={**UA, **(intestazioni or {})})
     try:
         with urllib.request.urlopen(req, timeout=attesa) as r:
+            _leggi_uso(r.headers)
             testo = r.read()
     except urllib.error.HTTPError as err:
-        dettaglio = err.read().decode("utf-8", "replace")
+        _leggi_uso(err.headers)
+        dettaglio, codice = err.read().decode("utf-8", "replace"), None
         try:
             j = json.loads(dettaglio)
-            dettaglio = (j.get("error") or {}).get("message") or j.get("description") or dettaglio
+            e = j.get("error") or {}
+            codice = e.get("code") if isinstance(e, dict) else None
+            dettaglio = (e.get("message") if isinstance(e, dict) else None) or j.get("description") or dettaglio
         except ValueError:
             pass
-        raise RuntimeError(f"HTTP {err.code}: {str(dettaglio)[:300]}") from None
+        raise ErroreMeta(f"HTTP {err.code}" + (f" (codice {codice})" if codice else "") + f": {str(dettaglio)[:300]}",
+                         codice) from None
     try:
         return json.loads(testo.decode("utf-8"))
     except ValueError:
@@ -109,12 +161,15 @@ class Bot:
                            text=f"<b>{NOMI_TIPO.get(voce['tipo'], voce['tipo'])}</b> · da pubblicare?\n"
                                 f"<i>Scade il {scade}</i>\n\n{esc(voce['didascalia'])}")["message_id"]
 
-    def esito(self, msg_id, testo_vecchio, riga):
+    def esito(self, msg_id, testo_vecchio, riga, bottone=None):
+        """Riscrive il messaggio della proposta con il risultato (sostituisce quello di prima). bottone = (testo,
+        numero) aggiunge «Riprova», altrimenti i bottoni spariscono."""
+        tastiera = {"inline_keyboard": [[{"text": bottone[0], "callback_data": f"s|r|{bottone[1]}"}]] if bottone else []}
         try:
-            self.chiama("editMessageText", chat_id=self.chat, message_id=msg_id, parse_mode="HTML",
+            self.chiama("editMessageText", chat_id=self.chat, message_id=msg_id, parse_mode="HTML", reply_markup=tastiera,
                         text=(testo_vecchio or "")[:3500] + "\n\n" + riga, disable_web_page_preview="true")
         except RuntimeError:
-            self.chiama("sendMessage", chat_id=self.chat, parse_mode="HTML", text=riga)
+            self.chiama("sendMessage", chat_id=self.chat, parse_mode="HTML", text=riga, reply_markup=tastiera)
 
 
 def esc(t):
@@ -132,17 +187,30 @@ class Meta:
     def p(self, percorso, base=GRAPH, **dati):
         return http(f"{base}/{percorso}", dati={**dati, "access_token": self.token}, attesa=180)
 
-    def aspetta(self, contenitore, massimo=300):
-        """Meta prepara il contenuto in background: si aspetta FINISHED (immagini pochi secondi, video fino a minuti)."""
-        fine = time.time() + massimo
-        while time.time() < fine:
-            st = self.g(contenitore, fields="status_code,status").get("status_code")
+    def aspetta(self, contenitore, video=False, prima=None, controlli=None):
+        """Meta prepara il contenuto in background: si aspetta FINISHED. Ogni controllo è una richiesta che conta sul
+        limite: attesa iniziale (immagini 10 s, video 30 s), poi un controllo ogni 20 s, al massimo 9 (immagini, circa
+        3 minuti) o 15 (video, circa 5 minuti). Prima era ogni 5 s fino a 60 volte."""
+        time.sleep(prima if prima is not None else (30 if video else 10))
+        n = controlli or (15 if video else 9)
+        for i in range(n):
+            r = self.g(contenitore, fields="status_code,status")
+            st = r.get("status_code")
             if st == "FINISHED":
                 return
             if st in ("ERROR", "EXPIRED"):
-                raise RuntimeError(f"Instagram non ha accettato il contenuto ({self.g(contenitore, fields='status').get('status')})")
-            time.sleep(5)
-        raise RuntimeError("Instagram non ha finito di preparare il contenuto in 5 minuti")
+                raise RuntimeError(f"Instagram non ha accettato il contenuto ({r.get('status')})")
+            if i < n - 1:
+                time.sleep(20)
+        raise RuntimeError(f"Instagram non ha finito di preparare il contenuto in {n} controlli")
+
+    def spazio(self):
+        """Una richiesta leggera per leggere quanto limite resta. Minuti da aspettare se è oltre LIMITE_USO, altrimenti 0."""
+        USO.clear()
+        self.g(self.ig, fields="id")
+        if USO.get("percento", 0) >= LIMITE_USO:
+            return max(60, USO.get("minuti", 0))
+        return 0
 
     def instagram(self, voce):
         ai = {"is_ai_generated": "true"} if voce.get("ai") else {}
@@ -153,17 +221,20 @@ class Meta:
             http(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v25.0/{c['id']}", corpo=dati, attesa=300,
                  intestazioni={"Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(len(dati))})
             contenitore = c["id"]
+            self.aspetta(contenitore, video=True)
         elif len(voce["immagini"]) == 1:
             contenitore = self.p(f"{self.ig}/media", image_url=f"{RAMO}/{voce['immagini'][0]}", caption=voce["didascalia"], **ai)["id"]
+            self.aspetta(contenitore)
         else:
             figli = []
             for x in voce["immagini"][:10]:
                 figli.append(self.p(f"{self.ig}/media", image_url=f"{RAMO}/{x}", is_carousel_item="true")["id"])
+            time.sleep(10)                    # di solito bastano: un controllo a immagine, non un giro di attese
             for f in figli:
-                self.aspetta(f, 120)
+                self.aspetta(f, prima=0, controlli=4)
             contenitore = self.p(f"{self.ig}/media", media_type="CAROUSEL", children=",".join(figli),
                                  caption=voce["didascalia"], **ai)["id"]
-        self.aspetta(contenitore)
+            self.aspetta(contenitore)
         mid = self.p(f"{self.ig}/media_publish", creation_id=contenitore)["id"]
         try:
             return self.g(mid, fields="permalink").get("permalink") or "https://www.instagram.com/purestats1/"
@@ -196,23 +267,87 @@ def configurazione():
     return ig, Bot(can["token"], chat), Meta(ig)
 
 
-def pubblica(voce, dove, meta):
-    """Pubblica e restituisce la riga per Telegram. Un errore su Facebook non annulla Instagram (e viceversa)."""
-    righe, ok = [], False
-    try:
-        righe.append(f'📸 <a href="{meta.instagram(voce)}">Instagram</a>')
-        ok = True
-    except Exception as x:               # noqa: BLE001
-        righe.append(f"⚠️ Instagram non riuscito: {esc(x)}")
-        scrivi(f"{voce['chiave']}: Instagram non riuscito ({x})")
-    if dove == "e":
+def ora_it(t):
+    return t.astimezone(ZoneInfo("Europe/Rome")).strftime("%H:%M")
+
+
+def pubblica(voce, dove, meta, stato):
+    """Pubblica su ciascuna piattaforma di `dove` («ig», «fb») e restituisce {piattaforma: collegamento o errore}.
+    Un errore su una non ferma l'altra. Instagram non si prova se Meta ha appena detto che il limite è finito
+    (stato["ig_pausa"]) o se ne resta poco: si risparmiano richieste e si riprova più tardi."""
+    esiti = {}
+    for d in dove:
         try:
-            righe.append(f'📘 <a href="{meta.facebook(voce)}">Facebook</a>')
-            ok = True
-        except Exception as x:           # noqa: BLE001
-            righe.append(f"⚠️ Facebook non riuscito: {esc(x)}")
-            scrivi(f"{voce['chiave']}: Facebook non riuscito ({x})")
-    return ok, ("✅ <b>Pubblicato</b> · " if ok else "❌ <b>Non pubblicato</b> · ") + " · ".join(righe)
+            if d == "ig":
+                pausa = stato.get("ig_pausa")
+                if pausa and datetime.fromisoformat(pausa) > ADESSO:
+                    raise ErroreMeta(f"limite di richieste di Meta ancora pieno fino alle {ora_it(datetime.fromisoformat(pausa))}", 4)
+                minuti = meta.spazio()
+                if minuti:
+                    stato["ig_pausa"] = (ADESSO + timedelta(minutes=minuti)).isoformat(timespec="minutes")
+                    raise ErroreMeta(f"limite di richieste di Meta quasi finito ({USO.get('percento', 0):.0f}%)", 4)
+                esiti[d] = (True, meta.instagram(voce))
+            else:
+                esiti[d] = (True, meta.facebook(voce))
+        except Exception as x:               # noqa: BLE001
+            if d == "ig" and e_limite(x) and not (stato.get("ig_pausa") and datetime.fromisoformat(stato["ig_pausa"]) > ADESSO):
+                stato["ig_pausa"] = (ADESSO + timedelta(minutes=max(60, USO.get("minuti", 0)))).isoformat(timespec="minutes")
+            esiti[d] = (False, x)
+            scrivi(f"{voce['chiave']}: {NOMI_DOVE[d]} non riuscito ({x}; uso del limite {USO.get('percento', 0):.0f}%)")
+    return esiti
+
+
+def applica_esito(chiave, s, voce, dove, esiti, bot, stato, automatica=False):
+    """Aggiorna lo stato della voce e il messaggio su Telegram: chi è riuscito, chi no e perché, quando si riprova."""
+    fatti = set(s.get("fatti") or [])
+    for d, (ok, val) in esiti.items():
+        if ok:
+            fatti.add(d)
+            s.setdefault("link", {})[d] = val
+    manca = [d for d in dove if d not in fatti]
+    s["fatti"], s["manca"] = sorted(fatti), manca
+    s["stato"] = "pubblicato" if not manca else ("parziale" if fatti else "errore")
+    s["quando"] = ADESSO.isoformat(timespec="minutes")
+    link = " · ".join(f'{"📸" if d == "ig" else "📘"} <a href="{s["link"][d]}">{NOMI_DOVE[d]}</a>'
+                      for d in ("ig", "fb") if d in fatti)
+    if not manca:
+        s.pop("riprova", None)
+        s["bottone"] = False
+        riga = f"✅ <b>Pubblicato su {' e '.join(NOMI_DOVE[d] for d in ('ig', 'fb') if d in fatti)}</b> · {link}"
+        bot.esito(s["msg"], s.get("testo"), riga) if s.get("msg") else bot.chiama(
+            "sendMessage", chat_id=bot.chat, parse_mode="HTML", disable_web_page_preview="true", text=riga)
+        scrivi(f"{chiave}: pubblicato ({' + '.join(NOMI_DOVE[d] for d in sorted(fatti))})"
+               + (" al nuovo tentativo automatico" if automatica else ""))
+        return
+    errori = {d: esiti[d][1] for d in manca if d in esiti and not esiti[d][0]}
+    token = any(e_token(x) for x in errori.values())
+    if token:
+        s.pop("riprova", None)          # col token rotto riprovare da soli non serve: si rinnova e si preme Riprova
+        quando = "Rinnova il token, poi premi Riprova."
+    elif s.get("tentativi", 0) < RIPROVE_AUTO and datetime.fromisoformat(voce["scade"]) > ADESSO:
+        dopo = max(ADESSO + timedelta(hours=1), datetime.fromisoformat(stato["ig_pausa"])
+                   if "ig" in manca and stato.get("ig_pausa") else ADESSO)
+        s["riprova"] = dopo.isoformat(timespec="minutes")
+        quando = f"Riprovo da solo alle {ora_it(dopo)}."
+    else:
+        s.pop("riprova", None)
+        quando = "Tentativi automatici finiti: premi Riprova quando vuoi."
+    motivi = " · ".join(f"⚠️ {NOMI_DOVE[d]} non riuscito: {esc(str(x)[:200])}" for d, x in errori.items())
+    testa = (f"⚠️ <b>Pubblicato solo su {' e '.join(NOMI_DOVE[d] for d in sorted(fatti))}</b> · {link}" if fatti
+             else "❌ <b>Non pubblicato</b>")
+    bottone = ("🔁 Riprova " + " e ".join(NOMI_DOVE[d] for d in manca), s["numero"])
+    riga = f"{testa}\n{motivi}\n<i>{quando}</i>"
+    if s.get("msg"):
+        bot.esito(s["msg"], s.get("testo"), riga, bottone)
+    else:
+        s["msg"] = bot.chiama("sendMessage", chat_id=bot.chat, parse_mode="HTML", disable_web_page_preview="true", text=riga,
+                              reply_markup={"inline_keyboard": [[{"text": bottone[0], "callback_data": f"s|r|{bottone[1]}"}]]}
+                              )["message_id"]
+        s["testo"] = f"<b>{NOMI_TIPO.get(voce['tipo'], voce['tipo'])}</b> (automatico)"
+    s["bottone"] = True
+    scrivi(f"{chiave}: {s['stato']} (riuscito: {', '.join(NOMI_DOVE[d] for d in sorted(fatti)) or 'niente'}; "
+           f"manca: {', '.join(NOMI_DOVE[d] for d in manca)})" + (f"; nuovo tentativo alle {ora_it(datetime.fromisoformat(s['riprova']))}"
+                                                                  if s.get("riprova") else ""))
 
 
 def controlla_token(ig, bot, meta, stato):
@@ -271,21 +406,25 @@ def giro():
     for sc in scelte:
         chiave = per_numero.get(sc.get("numero"))
         s = sv.get(chiave or "")
-        if not s or s["stato"] != "proposto":
+        riprova = sc["scelta"] == "r"
+        if not s or s["stato"] not in (("parziale", "errore") if riprova else ("proposto",)) or (riprova and not s.get("manca")):
             continue
         voce = voci.get(chiave)
         if sc["scelta"] == "x":
             s["stato"] = "scartato"
             bot.esito(s["msg"], s.get("testo"), "❌ Scartato")
+            s["quando"] = ADESSO.isoformat(timespec="minutes")
         elif not voce or datetime.fromisoformat(voce["scade"]) <= ADESSO:
-            s["stato"] = "scaduto"
+            s["stato"] = "scaduto" if not riprova else s["stato"]
             bot.esito(s["msg"], s.get("testo"), "⌛ Scaduto: non più pubblicabile")
+            s["bottone"] = False
+            s["quando"] = ADESSO.isoformat(timespec="minutes")
         else:
-            ok, riga = pubblica(voce, sc["scelta"], meta)
-            s["stato"] = "pubblicato" if ok else "errore"
-            bot.esito(s["msg"], s.get("testo"), riga)
-            scrivi(f"{chiave}: {s['stato']} ({'Instagram + Facebook' if sc['scelta'] == 'e' else 'solo Instagram'})")
-        s["quando"] = ADESSO.isoformat(timespec="minutes")
+            dove = list(s.get("manca") or []) if riprova else (["ig", "fb"] if sc["scelta"] == "e" else ["ig"])
+            if riprova:
+                stato.pop("ig_pausa", None)    # l'ha chiesto Valerio: si prova davvero (il controllo del limite resta)
+            applica_esito(chiave, s, voce, s.get("dove") or dove, pubblica(voce, dove, meta, stato), bot, stato)
+            s.setdefault("dove", dove)
         salva_json(STATO, stato)
 
     # 2. nuovi contenuti: proposti (o pubblicati da soli se il tipo è tra gli «automatici»)
@@ -297,10 +436,8 @@ def giro():
                           "quando": ADESSO.isoformat(timespec="minutes")}
         try:
             if voce["tipo"] in automatici:
-                ok, riga = pubblica(voce, "e", meta)
-                s["stato"] = "pubblicato" if ok else "errore"
-                bot.chiama("sendMessage", chat_id=bot.chat, parse_mode="HTML", disable_web_page_preview="true",
-                           text=f"<b>{NOMI_TIPO.get(voce['tipo'], voce['tipo'])}</b> (automatico)\n{riga}")
+                s["dove"] = ["ig", "fb"]
+                applica_esito(chiave, s, voce, s["dove"], pubblica(voce, s["dove"], meta, stato), bot, stato)
             else:
                 s["msg"] = bot.proponi(voce, s["numero"])
                 s["testo"] = (f"<b>{NOMI_TIPO.get(voce['tipo'], voce['tipo'])}</b>\n\n{esc(voce['didascalia'])}")
@@ -312,10 +449,28 @@ def giro():
         scrivi(f"{chiave}: {s['stato']}")
         salva_json(STATO, stato)
 
-    # 3. proposte scadute senza risposta
+    # 3. nuovi tentativi automatici (errori temporanei, al massimo RIPROVE_AUTO volte, mai col token rotto)
     for chiave, s in sv.items():
         voce = voci.get(chiave)
-        if s["stato"] == "proposto" and (not voce or datetime.fromisoformat(voce["scade"]) <= ADESSO):
+        if (s["stato"] in ("parziale", "errore") and s.get("riprova") and datetime.fromisoformat(s["riprova"]) <= ADESSO
+                and voce and datetime.fromisoformat(voce["scade"]) > ADESSO):
+            s["tentativi"] = s.get("tentativi", 0) + 1
+            applica_esito(chiave, s, voce, s.get("dove") or ["ig", "fb"], pubblica(voce, list(s["manca"]), meta, stato),
+                          bot, stato, automatica=True)
+            salva_json(STATO, stato)
+
+    # 4. proposte scadute senza risposta; bottone «Riprova» tolto quando il contenuto scade
+    for chiave, s in sv.items():
+        voce = voci.get(chiave)
+        scaduta = not voce or datetime.fromisoformat(voce["scade"]) <= ADESSO
+        if s.get("bottone") and scaduta and s.get("msg"):
+            s["bottone"] = False
+            s.pop("riprova", None)
+            try:
+                bot.chiama("editMessageReplyMarkup", chat_id=bot.chat, message_id=s["msg"], reply_markup={"inline_keyboard": []})
+            except RuntimeError:
+                pass
+        if s["stato"] == "proposto" and scaduta:
             s["stato"] = "scaduto"
             if s.get("msg"):
                 try:
@@ -338,10 +493,13 @@ def prova():
     voce = next((v for v in coda.get("voci") or [] if v.get("immagini")), None) if isinstance(coda, dict) else None
     if voce:
         c = meta.p(f"{meta.ig}/media", image_url=f"{RAMO}/{voce['immagini'][0]}", is_carousel_item="true")["id"]
-        meta.aspetta(c, 120)
+        meta.aspetta(c, prima=10, controlli=4)
         print(f"Instagram legge le immagini dal ramo «social»: contenitore di prova pronto (NON pubblicato, scade da solo in 24 ore)")
     else:
         print("Coda vuota o non ancora creata: controllo delle immagini rimandato")
+    print(f"Uso del limite di richieste di Meta: {USO.get('percento', 0):.0f}%"
+          + (f", libero tra circa {USO['minuti']:.0f} minuti" if USO.get("minuti") else "")
+          + f" (Instagram aspetta da solo oltre il {LIMITE_USO}%)")
     bot.chiama("sendMessage", chat_id=bot.chat, text="Prova PureStats social: il bot può scriverti qui. Nessun post pubblicato.")
     print("Messaggio di prova mandato su Telegram. Tutto a posto.")
 

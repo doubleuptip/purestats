@@ -423,11 +423,11 @@ def bot(cfg):
 
 
 def scelta_social(tg, cq, titolare):
-    """Bottoni ✅/📸/❌ delle proposte Instagram-Facebook: la scelta va in social_scelte.json, la esegue
+    """Bottoni ✅/📸/❌ delle proposte Instagram-Facebook (e 🔁 Riprova dal 08/12/2026): la scelta va in social_scelte.json, la esegue
     purestats_social.py al suo giro (entro 2 minuti). Solo Valerio; i bottoni spariscono subito (niente doppio clic)."""
     dati = (cq.get("data") or "").split("|")
     msg = cq.get("message") or {}
-    if str((cq.get("from") or {}).get("id")) != titolare or len(dati) != 3 or dati[0] != "s" or dati[1] not in ("e", "i", "x"):
+    if str((cq.get("from") or {}).get("id")) != titolare or len(dati) != 3 or dati[0] != "s" or dati[1] not in ("e", "i", "x", "r"):
         try:
             tg.chiama("answerCallbackQuery", {"callback_query_id": cq["id"]})    # niente rotellina infinita
         except Exception:                # noqa: BLE001
@@ -442,7 +442,8 @@ def scelta_social(tg, cq, titolare):
     tmp = SCELTE_SOCIAL.with_suffix(".tmp")
     tmp.write_text(json.dumps(scelte), encoding="utf-8")
     tmp.replace(SCELTE_SOCIAL)
-    avviso = {"e": "Pubblico su Instagram e Facebook…", "i": "Pubblico solo su Instagram…", "x": "Scartato"}[dati[1]]
+    avviso = {"e": "Pubblico su Instagram e Facebook…", "i": "Pubblico solo su Instagram…", "x": "Scartato",
+              "r": "Riprovo…"}[dati[1]]
     # il giro di pubblicazione parte subito, senza aspettare il crontab (stesso lucchetto: mai due giri insieme)
     try:
         subprocess.Popen(["flock", "-n", "/tmp/purestats_social.lock", sys.executable,
