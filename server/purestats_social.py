@@ -136,6 +136,26 @@ def http(url, dati=None, intestazioni=None, corpo=None, attesa=60):
         return testo
 
 
+def file_pronto(url, tentativi=4):
+    """Controlla che il file del ramo «social» sia davvero raggiungibile come immagine o video prima di darlo a Meta.
+    08/12/2026: subito dopo che il workflow ripubblica il ramo, raw.githubusercontent può rispondere per qualche
+    minuto senza il file e Meta rifiuta il post (codice 9004 «Only photo or video can be accepted»), sprecando
+    richieste del limite. Questo controllo non conta sul limite di Meta: fino a 4 prove, 30 secondi l'una dall'altra."""
+    for i in range(tentativi):
+        try:
+            req = urllib.request.Request(f"{url}?t={int(time.time())}", headers={**UA, "Range": "bytes=0-1023"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                tipo = (r.headers.get("Content-Type") or "").lower()
+                if r.status in (200, 206) and (tipo.startswith(("image/", "video/")) or url.lower().endswith((".jpg", ".mp4"))):
+                    return
+                motivo = f"tipo {tipo or 'sconosciuto'}"
+        except (urllib.error.URLError, TimeoutError) as x:
+            motivo = str(x)
+        if i < tentativi - 1:
+            time.sleep(30)
+    raise RuntimeError(f"il file {url.rsplit('/', 2)[-2]}/{url.rsplit('/', 1)[-1]} non è ancora raggiungibile su GitHub ({motivo})")
+
+
 # ------------------------------------------------------------------ Telegram (bot PureStats, chat di Valerio)
 class Bot:
     def __init__(self, token, chat):
@@ -214,6 +234,8 @@ class Meta:
 
     def instagram(self, voce):
         ai = {"is_ai_generated": "true"} if voce.get("ai") else {}
+        for x in ([] if voce.get("video") else voce["immagini"][:10]):
+            file_pronto(f"{RAMO}/{x}")
         if voce.get("video"):
             dati = http(f"{RAMO}/{voce['video']}", attesa=120)
             c = self.p(f"{self.ig}/media", media_type="REELS", upload_type="resumable", caption=voce["didascalia"],
@@ -242,6 +264,8 @@ class Meta:
             return "https://www.instagram.com/purestats1/"
 
     def facebook(self, voce):
+        for x in ([] if voce.get("video") else voce["immagini"][:10]):
+            file_pronto(f"{RAMO}/{x}")
         if voce.get("video"):
             r = self.p(f"{self.pagina}/videos", base=VIDEO, file_url=f"{RAMO}/{voce['video']}", description=voce["didascalia"])
             return f"https://www.facebook.com/{r.get('id')}"
@@ -490,8 +514,12 @@ def prova():
     pg = meta.g(meta.pagina, fields="name")
     print(f"Instagram @{u.get('username')} ({u.get('followers_count', 0)} follower) · Pagina Facebook «{pg.get('name')}»")
     coda = http(f"{RAMO}/coda.json", attesa=30)
-    voce = next((v for v in coda.get("voci") or [] if v.get("immagini")), None) if isinstance(coda, dict) else None
+    # il contenuto più recente non ancora scaduto (i vecchi possono essere già usciti dal ramo)
+    voci = [v for v in (coda.get("voci") if isinstance(coda, dict) else None) or []
+            if v.get("immagini") and datetime.fromisoformat(v["scade"]) > ADESSO]
+    voce = voci[-1] if voci else None
     if voce:
+        file_pronto(f"{RAMO}/{voce['immagini'][0]}")
         c = meta.p(f"{meta.ig}/media", image_url=f"{RAMO}/{voce['immagini'][0]}", is_carousel_item="true")["id"]
         meta.aspetta(c, prima=10, controlli=4)
         print(f"Instagram legge le immagini dal ramo «social»: contenitore di prova pronto (NON pubblicato, scade da solo in 24 ore)")

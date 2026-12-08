@@ -800,6 +800,9 @@ davvero che si veda quello che deve vedersi.
   Meta dice che il limite è libero), mai col token rotto; registro con codice di Meta e uso del limite. GitHub saltava molti
   giri orari di social.yml (il 7/12 solo 3 su 19): `sentinella_purestats.py social.yml` dal crontab del server (minuto 3,
   dalle 5 alle 22 UTC) lo avvia con la stessa chiave della sentinella.
+  Prima di dare un'immagine a Meta il server controlla che sia raggiungibile su raw.githubusercontent (`file_pronto`, fino a
+  4 prove a 30 s, non conta sul limite): l'8/12 la prova ha preso «codice 9004 Only photo or video» subito dopo che il
+  workflow aveva ripubblicato il ramo. `prova` usa il contenuto più recente non scaduto.
 
 - Dicembre 2026, rinunce ai bowl: i titolari si contano sull'intera stagione (Protocollo 12), quindi una squadra
   che ha cambiato QB a metà anno ha ancora il vecchio come titolare (Rice: Jacurri Brown, ora ricevitore; gioca
