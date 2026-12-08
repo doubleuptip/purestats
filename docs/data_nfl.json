@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-08T00:20:37.326082+00:00",
+  "aggiornato": "2026-12-08T05:34:30.024542+00:00",
   "campionato": "NFL",
   "fonte": "nflverse (CC BY 4.0)",
   "stagioni": [
@@ -10,7 +10,7 @@
     "2022"
   ],
   "totalePartite": 1411,
-  "partiteGiocate": 1331,
+  "partiteGiocate": 1332,
   "squadre": [
     {
       "nome": "BUF",
@@ -623,29 +623,29 @@
       "nomeCompleto": "Seattle Seahawks",
       "conference": "NFC",
       "division": "NFC West",
-      "partite": 83,
-      "vittorie": 51,
+      "partite": 84,
+      "vittorie": 52,
       "sconfitte": 32,
       "pareggi": 0,
-      "percVittorie": 61.4,
-      "mediaFatti": 24.0,
-      "mediaSubiti": 21.0,
-      "differenza": 248,
+      "percVittorie": 61.9,
+      "mediaFatti": 24.2,
+      "mediaSubiti": 20.9,
+      "differenza": 274,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 11,
-          "vittorie": 6,
+          "partite": 12,
+          "vittorie": 7,
           "sconfitte": 5,
           "pareggi": 0,
-          "percVittorie": 54.5,
-          "puntiFatti": 240,
-          "puntiSubiti": 195,
-          "mediaFatti": 21.8,
-          "mediaSubiti": 17.7,
-          "differenza": 45,
-          "vittorieCasa": 4,
-          "partiteCasa": 6,
+          "percVittorie": 58.3,
+          "puntiFatti": 276,
+          "puntiSubiti": 205,
+          "mediaFatti": 23.0,
+          "mediaSubiti": 17.1,
+          "differenza": 71,
+          "vittorieCasa": 5,
+          "partiteCasa": 7,
           "vittorieFuori": 2,
           "partiteFuori": 5
         },
@@ -1326,107 +1326,6 @@
       ]
     },
     {
-      "nome": "DAL",
-      "nomeCompleto": "Dallas Cowboys",
-      "conference": "NFC",
-      "division": "NFC East",
-      "partite": 83,
-      "vittorie": 44,
-      "sconfitte": 38,
-      "pareggi": 1,
-      "percVittorie": 53.0,
-      "mediaFatti": 27.1,
-      "mediaSubiti": 24.9,
-      "differenza": 179,
-      "perStagione": [
-        {
-          "stagione": "2026",
-          "partite": 12,
-          "vittorie": 5,
-          "sconfitte": 7,
-          "pareggi": 0,
-          "percVittorie": 41.7,
-          "puntiFatti": 375,
-          "puntiSubiti": 351,
-          "mediaFatti": 31.2,
-          "mediaSubiti": 29.2,
-          "differenza": 24,
-          "vittorieCasa": 2,
-          "partiteCasa": 7,
-          "vittorieFuori": 3,
-          "partiteFuori": 5
-        },
-        {
-          "stagione": "2025",
-          "partite": 17,
-          "vittorie": 7,
-          "sconfitte": 9,
-          "pareggi": 1,
-          "percVittorie": 41.2,
-          "puntiFatti": 471,
-          "puntiSubiti": 511,
-          "mediaFatti": 27.7,
-          "mediaSubiti": 30.1,
-          "differenza": -40,
-          "vittorieCasa": 4,
-          "partiteCasa": 8,
-          "vittorieFuori": 3,
-          "partiteFuori": 9
-        },
-        {
-          "stagione": "2024",
-          "partite": 17,
-          "vittorie": 7,
-          "sconfitte": 10,
-          "pareggi": 0,
-          "percVittorie": 41.2,
-          "puntiFatti": 350,
-          "puntiSubiti": 468,
-          "mediaFatti": 20.6,
-          "mediaSubiti": 27.5,
-          "differenza": -118,
-          "vittorieCasa": 2,
-          "partiteCasa": 9,
-          "vittorieFuori": 5,
-          "partiteFuori": 8
-        },
-        {
-          "stagione": "2023",
-          "partite": 18,
-          "vittorie": 12,
-          "sconfitte": 6,
-          "pareggi": 0,
-          "percVittorie": 66.7,
-          "puntiFatti": 541,
-          "puntiSubiti": 363,
-          "mediaFatti": 30.1,
-          "mediaSubiti": 20.2,
-          "differenza": 178,
-          "vittorieCasa": 8,
-          "partiteCasa": 9,
-          "vittorieFuori": 4,
-          "partiteFuori": 9
-        },
-        {
-          "stagione": "2022",
-          "partite": 19,
-          "vittorie": 13,
-          "sconfitte": 6,
-          "pareggi": 0,
-          "percVittorie": 68.4,
-          "puntiFatti": 510,
-          "puntiSubiti": 375,
-          "mediaFatti": 26.8,
-          "mediaSubiti": 19.7,
-          "differenza": 135,
-          "vittorieCasa": 8,
-          "partiteCasa": 9,
-          "vittorieFuori": 5,
-          "partiteFuori": 10
-        }
-      ]
-    },
-    {
       "nome": "JAX",
       "nomeCompleto": "Jacksonville Jaguars",
       "conference": "AFC",
@@ -1523,6 +1422,107 @@
           "vittorieCasa": 6,
           "partiteCasa": 9,
           "vittorieFuori": 4,
+          "partiteFuori": 10
+        }
+      ]
+    },
+    {
+      "nome": "DAL",
+      "nomeCompleto": "Dallas Cowboys",
+      "conference": "NFC",
+      "division": "NFC East",
+      "partite": 84,
+      "vittorie": 44,
+      "sconfitte": 39,
+      "pareggi": 1,
+      "percVittorie": 52.4,
+      "mediaFatti": 26.9,
+      "mediaSubiti": 25.0,
+      "differenza": 153,
+      "perStagione": [
+        {
+          "stagione": "2026",
+          "partite": 13,
+          "vittorie": 5,
+          "sconfitte": 8,
+          "pareggi": 0,
+          "percVittorie": 38.5,
+          "puntiFatti": 385,
+          "puntiSubiti": 387,
+          "mediaFatti": 29.6,
+          "mediaSubiti": 29.8,
+          "differenza": -2,
+          "vittorieCasa": 2,
+          "partiteCasa": 7,
+          "vittorieFuori": 3,
+          "partiteFuori": 6
+        },
+        {
+          "stagione": "2025",
+          "partite": 17,
+          "vittorie": 7,
+          "sconfitte": 9,
+          "pareggi": 1,
+          "percVittorie": 41.2,
+          "puntiFatti": 471,
+          "puntiSubiti": 511,
+          "mediaFatti": 27.7,
+          "mediaSubiti": 30.1,
+          "differenza": -40,
+          "vittorieCasa": 4,
+          "partiteCasa": 8,
+          "vittorieFuori": 3,
+          "partiteFuori": 9
+        },
+        {
+          "stagione": "2024",
+          "partite": 17,
+          "vittorie": 7,
+          "sconfitte": 10,
+          "pareggi": 0,
+          "percVittorie": 41.2,
+          "puntiFatti": 350,
+          "puntiSubiti": 468,
+          "mediaFatti": 20.6,
+          "mediaSubiti": 27.5,
+          "differenza": -118,
+          "vittorieCasa": 2,
+          "partiteCasa": 9,
+          "vittorieFuori": 5,
+          "partiteFuori": 8
+        },
+        {
+          "stagione": "2023",
+          "partite": 18,
+          "vittorie": 12,
+          "sconfitte": 6,
+          "pareggi": 0,
+          "percVittorie": 66.7,
+          "puntiFatti": 541,
+          "puntiSubiti": 363,
+          "mediaFatti": 30.1,
+          "mediaSubiti": 20.2,
+          "differenza": 178,
+          "vittorieCasa": 8,
+          "partiteCasa": 9,
+          "vittorieFuori": 4,
+          "partiteFuori": 9
+        },
+        {
+          "stagione": "2022",
+          "partite": 19,
+          "vittorie": 13,
+          "sconfitte": 6,
+          "pareggi": 0,
+          "percVittorie": 68.4,
+          "puntiFatti": 510,
+          "puntiSubiti": 375,
+          "mediaFatti": 26.8,
+          "mediaSubiti": 19.7,
+          "differenza": 135,
+          "vittorieCasa": 8,
+          "partiteCasa": 9,
+          "vittorieFuori": 5,
           "partiteFuori": 10
         }
       ]
@@ -144069,11 +144069,100 @@
       "oraIt": "02:15",
       "casa": "SEA",
       "ospite": "DAL",
-      "pc": null,
-      "po": null,
+      "pc": 36,
+      "po": 10,
       "stadio": "Lumen Field",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Sam Darnold",
+          "ruolo": "QB",
+          "valore": 137,
+          "misura": "yard passate",
+          "dettagli": []
+        },
+        {
+          "nome": "Zach Charbonnet",
+          "ruolo": "RB",
+          "valore": 111,
+          "misura": "yard corse",
+          "dettagli": [
+            "2 TD"
+          ]
+        },
+        {
+          "nome": "Jaxon Smith-Njigba",
+          "ruolo": "WR",
+          "valore": 32,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "2 ric."
+          ]
+        },
+        {
+          "nome": "Rashid Shaheed",
+          "ruolo": "WR",
+          "valore": 22,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "2 ric."
+          ]
+        },
+        {
+          "nome": "AJ Barner",
+          "ruolo": "TE",
+          "valore": 34,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "1 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "Dak Prescott",
+          "ruolo": "QB",
+          "valore": 193,
+          "misura": "yard passate",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Javonte Williams",
+          "ruolo": "RB",
+          "valore": 32,
+          "misura": "yard corse",
+          "dettagli": []
+        },
+        {
+          "nome": "CeeDee Lamb",
+          "ruolo": "WR",
+          "valore": 99,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Ryan Flournoy",
+          "ruolo": "WR",
+          "valore": 33,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric."
+          ]
+        },
+        {
+          "nome": "Brevyn Spann-Ford",
+          "ruolo": "TE",
+          "valore": 25,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "2 ric."
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -146645,15 +146734,99 @@
         "oraIt": "02:15",
         "casa": "SEA",
         "ospite": "DAL",
-        "pc": null,
-        "po": null,
+        "pc": 36,
+        "po": 10,
         "favorita": "SEA",
-        "linea": 6.0,
-        "totaleLinea": 51.5,
-        "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "Lumen Field"
+        "linea": 5.5,
+        "totaleLinea": 50.5,
+        "battutaDa": "SEA",
+        "totaleEsito": "under",
+        "scartoLinea": 20.5,
+        "stadio": "Lumen Field",
+        "highlights": "https://www.youtube.com/results?search_query=Dallas+Cowboys+vs.+Seattle+Seahawks+highlights+December+7%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "13:42",
+            "squadra": "DAL",
+            "descrizione": "4-D.Prescott pass deep left to 88-C.Lamb for 67 yards, TOUCHDOWN.",
+            "testo": "Prescott lancia lungo a sinistra per Lamb, 67 yard: touchdown",
+            "chi": [
+              "Prescott",
+              "Lamb"
+            ],
+            "yard": 67.0,
+            "touchdown": true,
+            "casaPrima": 68,
+            "casaDopo": 55,
+            "clip": {
+              "id": "24fmyt8mopg",
+              "titolo": "DAK PRESCOTT ➡️ CEEDEE LAMB FOR THE 67-YARD TD ‼️"
+            }
+          },
+          {
+            "quarto": "1",
+            "tempo": "01:16",
+            "squadra": "SEA",
+            "descrizione": "23-E.Wilson right end pushed ob at DAL 2 for 31 yards (13-C.Downs). Penalty on DAL-92-Q.Williams, Defensive Offside, declined.",
+            "testo": "Wilson corre sull'esterno destro, 31 yard",
+            "chi": [
+              "Wilson"
+            ],
+            "yard": 31.0,
+            "touchdown": false,
+            "casaPrima": 66,
+            "casaDopo": 73
+          },
+          {
+            "quarto": "2",
+            "tempo": "11:30",
+            "squadra": "SEA",
+            "descrizione": "14-S.Darnold pass short left to 26-Z.Charbonnet pushed ob at DAL 4 for 20 yards (24-M.Hooker). DAL-34-J.Thompson was injured during the play.",
+            "testo": "Darnold lancia corto a sinistra per Charbonnet, 20 yard",
+            "chi": [
+              "Darnold",
+              "Charbonnet"
+            ],
+            "yard": 20.0,
+            "touchdown": false,
+            "casaPrima": 82,
+            "casaDopo": 86
+          },
+          {
+            "quarto": "2",
+            "tempo": "08:50",
+            "squadra": "DAL",
+            "descrizione": "4-D.Prescott sacked at DAL 34 for -6 yards (56-D.Fowler). FUMBLES (56-D.Fowler), RECOVERED by SEA-91-B.Murphy at DAL 32.",
+            "testo": "Prescott subisce un sack, -6 yard (perdita), fumble, recuperato da Murphy (SEA)",
+            "chi": [
+              "Prescott"
+            ],
+            "yard": -8.0,
+            "touchdown": false,
+            "casaPrima": 90,
+            "casaDopo": 94
+          },
+          {
+            "quarto": "4",
+            "tempo": "13:39",
+            "squadra": "DAL",
+            "descrizione": "4-D.Prescott pass short left intended for 88-C.Lamb INTERCEPTED by 21-D.Witherspoon at SEA 0. 21-D.Witherspoon to SEA 49 for 49 yards (89-B.Spann-Ford).",
+            "testo": "Prescott intercettato da Witherspoon",
+            "chi": [
+              "Prescott",
+              "Witherspoon"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 99,
+            "casaDopo": 100
+          }
+        ],
+        "video": {
+          "id": "Oic-NnPrJcU",
+          "titolo": "Dallas Cowboys vs Seattle Seahawks Game Highlights | 2026 NFL Season Week 13"
+        }
       }
     ],
     "sorprese": [
@@ -146664,24 +146837,24 @@
         "battutaDa": "CLE"
       },
       {
+        "casa": "SEA",
+        "ospite": "DAL",
+        "scarto": 20.5,
+        "battutaDa": "SEA"
+      },
+      {
         "casa": "CHI",
         "ospite": "JAX",
         "scarto": 15.0,
         "battutaDa": "CHI"
-      },
-      {
-        "casa": "DEN",
-        "ospite": "MIA",
-        "scarto": 14.5,
-        "battutaDa": "DEN"
       }
     ],
-    "completa": false,
+    "completa": true,
     "riepilogo": {
-      "partite": 13,
-      "favoriteCoperte": 7,
+      "partite": 14,
+      "favoriteCoperte": 8,
       "over": 7,
-      "under": 6
+      "under": 7
     },
     "prestazioni": {
       "lanci": [
@@ -146744,6 +146917,14 @@
           "dettagli": "17 corse"
         },
         {
+          "nome": "Zach Charbonnet",
+          "ruolo": "RB",
+          "squadra": "SEA",
+          "avversario": "DAL",
+          "valore": 111,
+          "dettagli": "23 corse · 2 TD"
+        },
+        {
           "nome": "Blake Corum",
           "ruolo": "RB",
           "squadra": "LA",
@@ -146758,14 +146939,6 @@
           "avversario": "GB",
           "valore": 106,
           "dettagli": "19 corse"
-        },
-        {
-          "nome": "Tony Pollard",
-          "ruolo": "RB",
-          "squadra": "TEN",
-          "avversario": "WAS",
-          "valore": 105,
-          "dettagli": "37 corse"
         }
       ],
       "ricezioni": [
@@ -146878,20 +147051,20 @@
           "dettagli": "5 yard di ritorno · 1 passaggi deviati"
         },
         {
+          "nome": "Uchenna Nwosu",
+          "ruolo": "LB",
+          "squadra": "SEA",
+          "avversario": "DAL",
+          "valore": 1,
+          "dettagli": "38 yard di ritorno · 1 passaggi deviati"
+        },
+        {
           "nome": "Denzel Ward",
           "ruolo": "CB",
           "squadra": "CLE",
           "avversario": "CIN",
           "valore": 1,
           "dettagli": "34 yard di ritorno · 3 passaggi deviati"
-        },
-        {
-          "nome": "Dre Greenlaw",
-          "ruolo": "LB",
-          "squadra": "SF",
-          "avversario": "NYG",
-          "valore": 1,
-          "dettagli": "2 passaggi deviati"
         }
       ],
       "placcaggi": [
@@ -146938,6 +147111,14 @@
       ],
       "fumbleForzati": [
         {
+          "nome": "Dante Fowler Jr.",
+          "ruolo": "LB",
+          "squadra": "SEA",
+          "avversario": "DAL",
+          "valore": 1,
+          "dettagli": "2 placcaggi da solo"
+        },
+        {
           "nome": "Chuck Clark",
           "ruolo": "SAF",
           "squadra": "DET",
@@ -146968,14 +147149,6 @@
           "avversario": "JAX",
           "valore": 1,
           "dettagli": "1 placcaggi da solo"
-        },
-        {
-          "nome": "Quincy Williams",
-          "ruolo": "LB",
-          "squadra": "CLE",
-          "avversario": "CIN",
-          "valore": 1,
-          "dettagli": "6 placcaggi da solo"
         }
       ],
       "deviati": [
@@ -147066,6 +147239,20 @@
           "partita": "2026_13_GB_NO"
         },
         {
+          "squadra": "DAL",
+          "avversario": "SEA",
+          "quarto": "1",
+          "tempo": "13:42",
+          "testo": "Prescott lancia lungo a sinistra per Lamb, 67 yard: touchdown",
+          "yard": 67.0,
+          "touchdown": true,
+          "evento": "",
+          "valore": 18.1,
+          "prima": 42,
+          "dopo": 60,
+          "partita": "2026_13_DAL_SEA"
+        },
+        {
           "squadra": "CLE",
           "avversario": "CIN",
           "quarto": "1",
@@ -147078,20 +147265,6 @@
           "prima": 60,
           "dopo": 75,
           "partita": "2026_13_CIN_CLE"
-        },
-        {
-          "squadra": "CHI",
-          "avversario": "JAX",
-          "quarto": "2",
-          "tempo": "00:46",
-          "testo": "Williams lancia lungo a destra per Odunze, 49 yard: touchdown",
-          "yard": 49.0,
-          "touchdown": true,
-          "evento": "",
-          "valore": 14.8,
-          "prima": 29,
-          "dopo": 44,
-          "partita": "2026_13_JAX_CHI"
         }
       ],
       "difesa": [
@@ -147173,9 +147346,9 @@
           "squadra": "SF",
           "nome": "San Francisco 49ers",
           "avversario": "NYG",
-          "attacco": 0.319,
-          "difesa": -0.063,
-          "netto": 0.256,
+          "attacco": 0.318,
+          "difesa": -0.064,
+          "netto": 0.254,
           "epaAzione": 0.345,
           "epaConcesso": 0.086,
           "partita": "2026_13_SF_NYG"
@@ -147203,26 +147376,26 @@
           "partita": "2026_13_CAR_MIN"
         },
         {
+          "squadra": "SEA",
+          "nome": "Seattle Seahawks",
+          "avversario": "DAL",
+          "attacco": 0.163,
+          "difesa": 0.232,
+          "netto": 0.394,
+          "epaAzione": 0.252,
+          "epaConcesso": -0.159,
+          "partita": "2026_13_DAL_SEA"
+        },
+        {
           "squadra": "NE",
           "nome": "New England Patriots",
           "avversario": "BUF",
-          "attacco": 0.114,
+          "attacco": 0.115,
           "difesa": 0.002,
-          "netto": 0.116,
+          "netto": 0.117,
           "epaAzione": 0.114,
           "epaConcesso": 0.062,
           "partita": "2026_13_BUF_NE"
-        },
-        {
-          "squadra": "KC",
-          "nome": "Kansas City Chiefs",
-          "avversario": "LA",
-          "attacco": 0.102,
-          "difesa": 0.128,
-          "netto": 0.23,
-          "epaAzione": 0.084,
-          "epaConcesso": -0.07,
-          "partita": "2026_13_KC_LA"
         }
       ],
       "difese": [
@@ -147236,6 +147409,17 @@
           "epaAzione": 0.007,
           "epaConcesso": -0.237,
           "partita": "2026_13_JAX_CHI"
+        },
+        {
+          "squadra": "SEA",
+          "nome": "Seattle Seahawks",
+          "avversario": "DAL",
+          "attacco": 0.163,
+          "difesa": 0.232,
+          "netto": 0.394,
+          "epaAzione": 0.252,
+          "epaConcesso": -0.159,
+          "partita": "2026_13_DAL_SEA"
         },
         {
           "squadra": "CLE",
@@ -147254,7 +147438,7 @@
           "avversario": "ATL",
           "attacco": -0.043,
           "difesa": 0.19,
-          "netto": 0.147,
+          "netto": 0.148,
           "epaAzione": -0.023,
           "epaConcesso": -0.214,
           "partita": "2026_13_DET_ATL"
@@ -147269,20 +147453,20 @@
           "epaAzione": 0.084,
           "epaConcesso": -0.07,
           "partita": "2026_13_KC_LA"
-        },
-        {
-          "squadra": "ATL",
-          "nome": "Atlanta Falcons",
-          "avversario": "DET",
-          "attacco": -0.243,
-          "difesa": 0.092,
-          "netto": -0.151,
-          "epaAzione": -0.214,
-          "epaConcesso": -0.023,
-          "partita": "2026_13_DET_ATL"
         }
       ],
       "migliori": [
+        {
+          "squadra": "SEA",
+          "nome": "Seattle Seahawks",
+          "avversario": "DAL",
+          "attacco": 0.163,
+          "difesa": 0.232,
+          "netto": 0.394,
+          "epaAzione": 0.252,
+          "epaConcesso": -0.159,
+          "partita": "2026_13_DAL_SEA"
+        },
         {
           "squadra": "CHI",
           "nome": "Chicago Bears",
@@ -147304,17 +147488,6 @@
           "epaAzione": 0.261,
           "epaConcesso": -0.09,
           "partita": "2026_13_MIA_DEN"
-        },
-        {
-          "squadra": "SF",
-          "nome": "San Francisco 49ers",
-          "avversario": "NYG",
-          "attacco": 0.319,
-          "difesa": -0.063,
-          "netto": 0.256,
-          "epaAzione": 0.345,
-          "epaConcesso": 0.086,
-          "partita": "2026_13_SF_NYG"
         }
       ],
       "nota": "EPA per azione corretto per la forza dell'avversario (stesse stime degli indici): +0,10 vuol dire circa 6 punti in più di una squadra media contro lo stesso avversario."
@@ -147410,17 +147583,6 @@
           "netto": 0.17
         },
         {
-          "squadra": "DAL",
-          "nome": "Dallas Cowboys",
-          "partite": 12,
-          "fatti1": 1.92,
-          "fatti2": 2.83,
-          "subiti1": 1.92,
-          "subiti2": 2.42,
-          "quota": 15.2,
-          "netto": 0.42
-        },
-        {
           "squadra": "CIN",
           "nome": "Cincinnati Bengals",
           "partite": 12,
@@ -147443,6 +147605,17 @@
           "netto": 1.33
         },
         {
+          "squadra": "DAL",
+          "nome": "Dallas Cowboys",
+          "partite": 13,
+          "fatti1": 1.77,
+          "fatti2": 2.62,
+          "subiti1": 2.0,
+          "subiti2": 2.23,
+          "quota": 14.8,
+          "netto": 0.15
+        },
+        {
           "squadra": "TB",
           "nome": "Tampa Bay Buccaneers",
           "partite": 12,
@@ -147456,13 +147629,13 @@
         {
           "squadra": "SEA",
           "nome": "Seattle Seahawks",
-          "partite": 11,
-          "fatti1": 3.27,
-          "fatti2": 0.91,
-          "subiti1": 1.45,
-          "subiti2": 0.27,
-          "quota": 19.2,
-          "netto": 2.45
+          "partite": 12,
+          "fatti1": 3.25,
+          "fatti2": 0.83,
+          "subiti1": 1.33,
+          "subiti2": 0.25,
+          "quota": 17.8,
+          "netto": 2.5
         },
         {
           "squadra": "LV",
@@ -147675,8 +147848,8 @@
         }
       ],
       "media": {
-        "fatti1": 2.45,
-        "fatti2": 1.32
+        "fatti1": 2.44,
+        "fatti2": 1.31
       },
       "nota": "Punti a partita segnati e subiti dopo il two-minute warning (ultimi 2 minuti) del primo e del secondo tempo; quota = parte dei punti della squadra fatta in quei minuti. Sono pochi minuti a partita: come segnale per giocare va ancora misurata."
     },
@@ -147707,22 +147880,22 @@
         {
           "squadra": "DAL",
           "nome": "Dallas Cowboys",
-          "partite": 12,
-          "flag": 8.33,
-          "yard": 75.9,
-          "subite": 9.17,
+          "partite": 13,
+          "flag": 8.31,
+          "yard": 72.4,
+          "subite": 8.69,
           "tipi": [
             [
               "holding in attacco",
               22
             ],
             [
-              "interferenza in difesa",
+              "fuorigioco in difesa",
               12
             ],
             [
-              "fuorigioco in difesa",
-              7
+              "interferenza in difesa",
+              12
             ]
           ]
         },
@@ -148057,28 +148230,6 @@
           ]
         },
         {
-          "squadra": "SEA",
-          "nome": "Seattle Seahawks",
-          "partite": 11,
-          "flag": 6.91,
-          "yard": 60.7,
-          "subite": 7.27,
-          "tipi": [
-            [
-              "falsa partenza",
-              17
-            ],
-            [
-              "holding in attacco",
-              13
-            ],
-            [
-              "gioco violento",
-              11
-            ]
-          ]
-        },
-        {
           "squadra": "NYG",
           "nome": "New York Giants",
           "partite": 12,
@@ -148141,6 +148292,28 @@
             [
               "ritardo di gioco",
               5
+            ]
+          ]
+        },
+        {
+          "squadra": "SEA",
+          "nome": "Seattle Seahawks",
+          "partite": 12,
+          "flag": 6.58,
+          "yard": 56.8,
+          "subite": 7.33,
+          "tipi": [
+            [
+              "falsa partenza",
+              19
+            ],
+            [
+              "holding in attacco",
+              13
+            ],
+            [
+              "gioco violento",
+              11
             ]
           ]
         },
@@ -148387,7 +148560,7 @@
           ]
         }
       ],
-      "media": 6.81,
+      "media": 6.8,
       "nota": "Penalità accettate a partita (le rifiutate non contano). Se in un'azione ci sono più flag, nflverse ne registra una sola.",
       "arbitri": [
         {
