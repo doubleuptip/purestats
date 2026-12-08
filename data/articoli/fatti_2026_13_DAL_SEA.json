@@ -17,8 +17,8 @@
  "sfidaDiDivision": false,
  "mercato": {
   "favorita": "Seattle Seahawks",
-  "vantaggio": 6.5,
-  "totale": 51.5,
+  "vantaggio": 5.5,
+  "totale": 50.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -152,7 +152,7 @@
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Limited Participation in Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Ribs"
     }
    }
@@ -170,14 +170,14 @@
     "nome": "Quinnen Williams",
     "ruolo": "DT",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Ribs",
     "giocatoreImportante": true
    },
    {
     "nome": "KaVontae Turpin",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Toe",
     "giocatoreImportante": true
@@ -185,10 +185,34 @@
    {
     "nome": "Jake Ferguson",
     "ruolo": "TE",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "TJ Bass",
+    "ruolo": "G",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Jonathan Mingo",
+    "ruolo": "WR",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "LT Overton",
+    "ruolo": "DT",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Shoulder",
+    "giocatoreImportante": false
    }
   ]
  },
@@ -304,7 +328,7 @@
     "rispettoAllAnnoScorso": "in netto calo",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Did Not Participate In Practice",
+     "allenamento": "Limited Participation in Practice",
      "infortunio": "Hip"
     }
    },
@@ -336,7 +360,7 @@
     "nome": "DeMarcus Lawrence",
     "ruolo": "LB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
    },
@@ -344,15 +368,23 @@
     "nome": "Leonard Williams",
     "ruolo": "DT",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Stinger",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Jarran Reed",
+    "ruolo": "DT",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Toe",
+    "giocatoreImportante": false
    },
    {
     "nome": "Cooper Kupp",
     "ruolo": "WR",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Limited Participation in Practice",
     "infortunio": "Hip",
     "giocatoreImportante": true
    },
@@ -368,9 +400,17 @@
     "nome": "Ernest Jones",
     "ruolo": "LB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Abraham Lucas",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": false
    },
    {
     "nome": "Jaxon Smith-Njigba",
@@ -387,6 +427,14 @@
     "allenamento": "Full Participation in Practice",
     "infortunio": "Elbow",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Anthony Bradford",
+    "ruolo": "G",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
    },
    {
     "nome": "Derick Hall",
@@ -407,7 +455,7 @@
    {
     "nome": "Jadarian Price",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
@@ -417,5 +465,375 @@
  "colori": {
   "ospite": "#002244",
   "casa": "#002244"
+ },
+ "partitaGiocata": {
+  "risultato": "Dallas Cowboys 10 - Seattle Seahawks 36",
+  "puntiOspite": 10,
+  "puntiCasa": 36,
+  "vincitore": "Seattle Seahawks",
+  "scarto": 26,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 10,
+    "casa": 14
+   },
+   {
+    "quarto": "2°",
+    "ospite": 0,
+    "casa": 16
+   },
+   {
+    "quarto": "3°",
+    "ospite": 0,
+    "casa": 0
+   },
+   {
+    "quarto": "4°",
+    "ospite": 0,
+    "casa": 6
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "13:42",
+    "squadra": "Dallas Cowboys",
+    "tipo": "touchdown",
+    "azione": "Prescott lancia lungo a sinistra per Lamb, 67 yard: touchdown",
+    "chi": [
+     "Prescott",
+     "Lamb"
+    ],
+    "giocatori": [
+     "Dak Prescott",
+     "CeeDee Lamb"
+    ],
+    "punteggioDopo": "Dallas Cowboys 7 - Seattle Seahawks 0"
+   },
+   {
+    "quarto": "1",
+    "tempo": "10:32",
+    "squadra": "Seattle Seahawks",
+    "tipo": "touchdown",
+    "azione": "Charbonnet corre sull'esterno sinistro, 2 yard: touchdown",
+    "chi": [
+     "Charbonnet"
+    ],
+    "giocatori": [
+     "Zach Charbonnet"
+    ],
+    "punteggioDopo": "Dallas Cowboys 7 - Seattle Seahawks 7"
+   },
+   {
+    "quarto": "1",
+    "tempo": "04:58",
+    "squadra": "Dallas Cowboys",
+    "tipo": "field goal",
+    "azione": "Aubrey: field goal da 29 yard riuscito",
+    "chi": [
+     "Aubrey"
+    ],
+    "giocatori": [
+     "Brandon Aubrey"
+    ],
+    "punteggioDopo": "Dallas Cowboys 10 - Seattle Seahawks 7"
+   },
+   {
+    "quarto": "1",
+    "tempo": "00:09",
+    "squadra": "Seattle Seahawks",
+    "tipo": "touchdown",
+    "azione": "O.Oluwatimi and Direct snap to A.Barner. A.Barner up the middle for 1 yard, TOUCHDOWN.",
+    "chi": [],
+    "giocatori": [
+     "AJ Barner"
+    ],
+    "punteggioDopo": "Dallas Cowboys 10 - Seattle Seahawks 14"
+   },
+   {
+    "quarto": "2",
+    "tempo": "10:16",
+    "squadra": "Seattle Seahawks",
+    "tipo": "touchdown",
+    "azione": "Charbonnet corre sull'esterno sinistro, 2 yard: touchdown",
+    "chi": [
+     "Charbonnet"
+    ],
+    "giocatori": [
+     "Zach Charbonnet"
+    ],
+    "punteggioDopo": "Dallas Cowboys 10 - Seattle Seahawks 21"
+   },
+   {
+    "quarto": "2",
+    "tempo": "04:12",
+    "squadra": "Seattle Seahawks",
+    "tipo": "touchdown",
+    "azione": "O.Oluwatimi and Direct snap to A.Barner. A.Barner left guard for 1 yard, TOUCHDOWN.",
+    "chi": [],
+    "giocatori": [
+     "AJ Barner"
+    ],
+    "punteggioDopo": "Dallas Cowboys 10 - Seattle Seahawks 27"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:03",
+    "squadra": "Seattle Seahawks",
+    "tipo": "field goal",
+    "azione": "Myers: field goal da 19 yard riuscito",
+    "chi": [
+     "Myers"
+    ],
+    "giocatori": [
+     "Jason Myers"
+    ],
+    "punteggioDopo": "Dallas Cowboys 10 - Seattle Seahawks 30"
+   },
+   {
+    "quarto": "4",
+    "tempo": "08:28",
+    "squadra": "Seattle Seahawks",
+    "tipo": "field goal",
+    "azione": "Myers: field goal da 36 yard riuscito",
+    "chi": [
+     "Myers"
+    ],
+    "giocatori": [
+     "Jason Myers"
+    ],
+    "punteggioDopo": "Dallas Cowboys 10 - Seattle Seahawks 33"
+   },
+   {
+    "quarto": "4",
+    "tempo": "04:19",
+    "squadra": "Seattle Seahawks",
+    "tipo": "field goal",
+    "azione": "Myers: field goal da 42 yard riuscito",
+    "chi": [
+     "Myers"
+    ],
+    "giocatori": [
+     "Jason Myers"
+    ],
+    "punteggioDopo": "Dallas Cowboys 10 - Seattle Seahawks 36"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "13:42",
+    "squadra": "Dallas Cowboys",
+    "azione": "Prescott lancia lungo a sinistra per Lamb, 67 yard: touchdown",
+    "chi": [
+     "Prescott",
+     "Lamb"
+    ],
+    "giocatori": [
+     "Dak Prescott",
+     "CeeDee Lamb"
+    ],
+    "probabilitaVittoria": "Seattle Seahawks da 68% a 55%"
+   },
+   {
+    "quarto": "1",
+    "tempo": "01:16",
+    "squadra": "Seattle Seahawks",
+    "azione": "Wilson corre sull'esterno destro, 31 yard",
+    "chi": [
+     "Wilson"
+    ],
+    "giocatori": [
+     "Emanuel Wilson"
+    ],
+    "probabilitaVittoria": "Seattle Seahawks da 66% a 73%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "11:30",
+    "squadra": "Seattle Seahawks",
+    "azione": "Darnold lancia corto a sinistra per Charbonnet, 20 yard",
+    "chi": [
+     "Darnold",
+     "Charbonnet"
+    ],
+    "giocatori": [
+     "Sam Darnold",
+     "Zach Charbonnet"
+    ],
+    "probabilitaVittoria": "Seattle Seahawks da 82% a 86%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "08:50",
+    "squadra": "Dallas Cowboys",
+    "azione": "Prescott subisce un sack, -6 yard (perdita), fumble, recuperato da Murphy (SEA)",
+    "chi": [
+     "Prescott"
+    ],
+    "giocatori": [
+     "Dak Prescott",
+     "Dante Fowler Jr.",
+     "Byron Murphy II"
+    ],
+    "probabilitaVittoria": "Seattle Seahawks da 90% a 94%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "13:39",
+    "squadra": "Dallas Cowboys",
+    "azione": "Prescott intercettato da Witherspoon",
+    "chi": [
+     "Prescott",
+     "Witherspoon"
+    ],
+    "giocatori": [
+     "Dak Prescott",
+     "CeeDee Lamb",
+     "Devon Witherspoon"
+    ],
+    "probabilitaVittoria": "Seattle Seahawks da 99% a 100%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 276,
+    "yardLancio": 213,
+    "yardCorsa": 76,
+    "azioni": 56,
+    "primiDown": 15,
+    "terziDown": "6/13",
+    "quartiDown": "2/2",
+    "palle perse": 3,
+    "sackSubiti": 2,
+    "penalita": 8,
+    "possesso": "28:36"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 336,
+    "yardLancio": 137,
+    "yardCorsa": 208,
+    "azioni": 56,
+    "primiDown": 22,
+    "terziDown": "4/9",
+    "quartiDown": "1/1",
+    "palle perse": 0,
+    "sackSubiti": 1,
+    "penalita": 3,
+    "possesso": "31:24"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Dak Prescott",
+     "completiTentati": "16/24",
+     "yardLanciate": 193,
+     "tdLancio": 1,
+     "intercettiSubiti": 2,
+     "sackSubiti": 2,
+     "yardCorsa": 21
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Javonte Williams",
+     "posizione": "RB",
+     "corse": 14,
+     "yardCorsa": 32,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "CeeDee Lamb",
+     "posizione": "WR",
+     "ricezioni": 5,
+     "bersagli": 9,
+     "yardRicevute": 99,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Ryan Flournoy",
+     "posizione": "WR",
+     "ricezioni": 4,
+     "bersagli": 5,
+     "yardRicevute": 33,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Quinnen Williams",
+     "posizione": "DT",
+     "placcaggi": 9,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 1,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Sam Darnold",
+     "completiTentati": "10/14",
+     "yardLanciate": 137,
+     "tdLancio": 0,
+     "intercettiSubiti": 0,
+     "sackSubiti": 1,
+     "yardCorsa": 8
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Zach Charbonnet",
+     "posizione": "RB",
+     "corse": 23,
+     "yardCorsa": 111,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "AJ Barner",
+     "posizione": "TE",
+     "ricezioni": 1,
+     "bersagli": 2,
+     "yardRicevute": 34,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jaxon Smith-Njigba",
+     "posizione": "WR",
+     "ricezioni": 2,
+     "bersagli": 3,
+     "yardRicevute": 32,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Dante Fowler Jr.",
+     "posizione": "LB",
+     "placcaggi": 3,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 1,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Seattle Seahawks favoriti di 5,5: hanno vinto con un margine più largo",
+   "totale": "46 punti in tutto contro un totale di 50,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "5-8",
+   "padroniDiCasa": "7-5"
+  },
+  "serieDopo": {
+   "ospiti": "2 sconfitte di fila",
+   "padroniDiCasa": ""
+  },
+  "video": "Oic-NnPrJcU"
  }
 }
