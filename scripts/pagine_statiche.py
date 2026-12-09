@@ -1113,7 +1113,12 @@ CHARLIE_STILE = """<style>
 .reel img{width:84px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;flex:none}
 .reel small{display:block;color:var(--tenue);font-size:13px}
 .reel b{display:block;font-size:16px;line-height:1.3}
-.reel i{font-style:normal;color:var(--acc);font-weight:700;font-size:14px}
+.reel>span{min-width:0;flex:1}
+.reel-dove{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.reel-dove a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;background:var(--fondo,rgba(127,127,127,.12));color:var(--testo);text-decoration:none;font-size:13px;font-weight:700}
+.reel-dove svg{width:17px;height:17px;color:var(--sc)}
+.reel-dove a:hover{background:var(--sc);color:#fff}.reel-dove a:hover svg{color:#fff}
+.soc-ig{--sc:#E1306C}.soc-fb{--sc:#1877F2}.soc-yt{--sc:#FF0000}
 .reel-art{display:inline-block;margin:-2px 0 16px 4px;font-weight:700;font-size:15px;color:var(--testo);text-decoration:none}
 .dove{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 .dove a{flex:1;min-width:100px;text-align:center;padding:12px;border-radius:10px;background:var(--carta);border:1px solid var(--bordo);color:var(--testo);text-decoration:none;font-weight:700}
@@ -1145,10 +1150,21 @@ def pagina_charlie(base):
         d = r.get("data") or ""
         return data_lunga(d) if re.match(r"\d{4}-\d\d-\d\d$", d) else ""
 
+    ICO = {k: d for k, n, u, d in SOCIAL}
+
+    def guarda(r):
+        """Le piattaforme dove si vede il reel (09/12/2026, Valerio): un bottone per ognuna, solo se c'è il link."""
+        dove = [("ig", "Instagram", r.get("url")), ("yt", "YouTube", r.get("youtube")), ("fb", "Facebook", r.get("facebook"))]
+        return '<span class="reel-dove">' + "".join(
+            f'<a class="soc-{k}" href="{e(u)}" target="_blank" rel="noopener" aria-label="Guarda su {n}">'
+            f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
+            f'stroke-linejoin="round" aria-hidden="true">{ICO[k]}</svg><span>{n}</span></a>'
+            for k, n, u in dove if u) + '</span>'
+
     righe = "".join(
-        f'<a class="reel" href="{e(r["url"])}" rel="noopener"><img src="{e(r.get("copertina") or "charlie/quadrato.jpg")}" '
+        f'<div class="reel"><img src="{e(r.get("copertina") or "charlie/quadrato.jpg")}" '
         f'alt="Copertina del reel: {e(r["titolo"])}" loading="lazy"><span><small>{e(r.get("occhiello") or "Reel")}'
-        f'{(" · " + e(data_r(r))) if data_r(r) else ""}</small><b>{e(r["titolo"])}</b><i>▶ Guarda su Instagram</i></span></a>'
+        f'{(" · " + e(data_r(r))) if data_r(r) else ""}</small><b>{e(r["titolo"])}</b>{guarda(r)}</span></div>'
         + (f'<a class="reel-art" href="{e(link_articolo(r))}">{e((r.get("articolo") or {}).get("testo") or "Leggi su PureStats")} →</a>'
            if link_articolo(r) else "")
         for r in reel)
