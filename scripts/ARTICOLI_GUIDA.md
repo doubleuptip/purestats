@@ -70,7 +70,10 @@ Ogni settimana: 3 partite NFL e 3 college, anteprima prima del via e cronaca dop
 - Meteo nel testo solo se conta davvero (all'aperto, con pioggia, vento forte o freddo). Mai frasi come «il meteo non conta»
   o «si gioca al coperto»: la scheda meteo accanto all'articolo dice già tutto.
 - Rapporto infortuni: dire solo ciò che dice il rapporto (stato ufficiale, o «non si è allenato» se lo stato non c'è ancora).
-- Anteprima 220-300 parole in 4 paragrafi; cronaca 230-320 parole in 4-5 paragrafi.
+- Formato (10/12/2026, Valerio: le anteprime seguono le regole delle cronache): anteprima e cronaca in 8 paragrafi,
+  tra 470 e 550 parole. Anteprima: quando e dove; momento delle due squadre; quarterback e protagonisti di una squadra e
+  dell'altra; assenze ufficiali; confronto tra reparti dal play-by-play (calcolo PureStats in notizie_<id>.json con fonte
+  nflverse); precedenti e cosa si gioca; chi parte favorito a parole comuni.
 - Cronaca: si scrive dal blocco «partitaGiocata» dei fatti (marcature, momenti decisivi, protagonisti, numeri) e dal
   contesto della vigilia (assenze, scambi, andata). Apertura sul risultato e su cosa significa; poi come si è decisa,
   con i protagonisti per nome e cognome alla prima citazione; le assenze solo se hanno pesato; in chiusura dove lascia
