@@ -161,7 +161,7 @@
     "eta": 31,
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
-     "stato": "",
+     "stato": "Out",
      "allenamento": "Did Not Participate In Practice",
      "infortunio": "Shoulder"
     }
@@ -185,14 +185,14 @@
     "nome": "Kyle Van Noy",
     "ruolo": "LB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Not injury related - personal matter",
     "giocatoreImportante": true
    },
    {
     "nome": "Andrew Van Ginkel",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
@@ -200,10 +200,18 @@
    {
     "nome": "Blake Cashman",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "stato": "Questionable",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Back",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Isaiah Rodgers",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Thigh",
+    "giocatoreImportante": false
    },
    {
     "nome": "Jordan Addison",
@@ -216,7 +224,7 @@
    {
     "nome": "Myles Price",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Groin",
     "giocatoreImportante": true
@@ -330,7 +338,7 @@
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Limited Participation in Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Ankle"
     }
    },
@@ -366,7 +374,7 @@
     "nome": "Christian Elliss",
     "ruolo": "LB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Foot",
     "giocatoreImportante": true
    },
@@ -382,7 +390,7 @@
     "nome": "Christian Barmore",
     "ruolo": "DT",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
    },
@@ -406,14 +414,14 @@
     "nome": "DeMario Douglas",
     "ruolo": "WR",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
    },
    {
     "nome": "Drake Maye",
     "ruolo": "QB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Fibula",
     "giocatoreImportante": true
@@ -423,5 +431,320 @@
  "colori": {
   "ospite": "#4F2683",
   "casa": "#002244"
+ },
+ "partitaGiocata": {
+  "risultato": "Minnesota Vikings 10 - New England Patriots 9",
+  "puntiOspite": 10,
+  "puntiCasa": 9,
+  "vincitore": "Minnesota Vikings",
+  "scarto": 1,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 0,
+    "casa": 0
+   },
+   {
+    "quarto": "2°",
+    "ospite": 0,
+    "casa": 3
+   },
+   {
+    "quarto": "3°",
+    "ospite": 7,
+    "casa": 0
+   },
+   {
+    "quarto": "4°",
+    "ospite": 3,
+    "casa": 6
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "2",
+    "tempo": "02:46",
+    "squadra": "New England Patriots",
+    "tipo": "field goal",
+    "azione": "Borregales: field goal da 47 yard riuscito",
+    "chi": [
+     "Borregales"
+    ],
+    "giocatori": [
+     "Andy Borregales"
+    ],
+    "punteggioDopo": "Minnesota Vikings 0 - New England Patriots 3"
+   },
+   {
+    "quarto": "3",
+    "tempo": "06:12",
+    "squadra": "Minnesota Vikings",
+    "tipo": "touchdown",
+    "azione": "Mason corre centralmente, 3 yard: touchdown",
+    "chi": [
+     "Mason"
+    ],
+    "giocatori": [
+     "Jordan Mason"
+    ],
+    "punteggioDopo": "Minnesota Vikings 7 - New England Patriots 3"
+   },
+   {
+    "quarto": "4",
+    "tempo": "15:00",
+    "squadra": "New England Patriots",
+    "tipo": "field goal",
+    "azione": "Borregales: field goal da 60 yard riuscito",
+    "chi": [
+     "Borregales"
+    ],
+    "giocatori": [
+     "Andy Borregales"
+    ],
+    "punteggioDopo": "Minnesota Vikings 7 - New England Patriots 6"
+   },
+   {
+    "quarto": "4",
+    "tempo": "11:09",
+    "squadra": "Minnesota Vikings",
+    "tipo": "field goal",
+    "azione": "Reichard: field goal da 57 yard riuscito",
+    "chi": [
+     "Reichard"
+    ],
+    "giocatori": [
+     "Will Reichard"
+    ],
+    "punteggioDopo": "Minnesota Vikings 10 - New England Patriots 6"
+   },
+   {
+    "quarto": "4",
+    "tempo": "05:52",
+    "squadra": "New England Patriots",
+    "tipo": "field goal",
+    "azione": "Borregales: field goal da 29 yard riuscito",
+    "chi": [
+     "Borregales"
+    ],
+    "giocatori": [
+     "Andy Borregales"
+    ],
+    "punteggioDopo": "Minnesota Vikings 10 - New England Patriots 9"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "07:09",
+    "squadra": "Minnesota Vikings",
+    "azione": "Cousins intercettato da Gonzalez",
+    "chi": [
+     "Cousins",
+     "Gonzalez"
+    ],
+    "giocatori": [
+     "Kirk Cousins",
+     "Justin Jefferson",
+     "Christian Gonzalez"
+    ],
+    "probabilitaVittoria": "New England Patriots da 31% a 39%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "09:06",
+    "squadra": "Minnesota Vikings",
+    "azione": "Cousins lancia lungo a destra per Hockenson, 28 yard",
+    "chi": [
+     "Cousins",
+     "Hockenson"
+    ],
+    "giocatori": [
+     "Kirk Cousins",
+     "T.J. Hockenson"
+    ],
+    "probabilitaVittoria": "New England Patriots da 44% a 38%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "00:19",
+    "squadra": "Minnesota Vikings",
+    "azione": "K.Cousins FUMBLES at MIN 36, RECOVERED by NE-K.Byard at MIN 39.",
+    "chi": [],
+    "giocatori": [
+     "Kirk Cousins",
+     "Kevin Byard"
+    ],
+    "probabilitaVittoria": "New England Patriots da 21% a 30%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "02:02",
+    "squadra": "New England Patriots",
+    "azione": "DeVito subisce un sack, -7 yard (perdita)",
+    "chi": [
+     "DeVito"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Dallas Turner"
+    ],
+    "probabilitaVittoria": "New England Patriots da 34% a 21%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "00:47",
+    "squadra": "New England Patriots",
+    "azione": "DeVito intercettato da Thomas",
+    "chi": [
+     "DeVito",
+     "Thomas"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Efton Chism III",
+     "Jacob Thomas"
+    ],
+    "probabilitaVittoria": "New England Patriots da 42% a 0%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 324,
+    "yardLancio": 266,
+    "yardCorsa": 72,
+    "azioni": 64,
+    "primiDown": 17,
+    "terziDown": "3/13",
+    "quartiDown": "0/1",
+    "palle perse": 3,
+    "sackSubiti": 2,
+    "penalita": 8,
+    "possesso": "32:52"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 194,
+    "yardLancio": 163,
+    "yardCorsa": 55,
+    "azioni": 58,
+    "primiDown": 13,
+    "terziDown": "5/15",
+    "quartiDown": "0/0",
+    "palle perse": 2,
+    "sackSubiti": 3,
+    "penalita": 3,
+    "possesso": "27:08"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Kirk Cousins",
+     "completiTentati": "24/38",
+     "yardLanciate": 266,
+     "tdLancio": 0,
+     "intercettiSubiti": 2,
+     "sackSubiti": 2,
+     "yardCorsa": -1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jordan Mason",
+     "posizione": "RB",
+     "corse": 12,
+     "yardCorsa": 38,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Justin Jefferson",
+     "posizione": "WR",
+     "ricezioni": 7,
+     "bersagli": 14,
+     "yardRicevute": 83,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jordan Addison",
+     "posizione": "WR",
+     "ricezioni": 4,
+     "bersagli": 5,
+     "yardRicevute": 60,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Blake Cashman",
+     "posizione": "LB",
+     "placcaggi": 8,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 2
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Tommy DeVito",
+     "completiTentati": "16/33",
+     "yardLanciate": 163,
+     "tdLancio": 0,
+     "intercettiSubiti": 2,
+     "sackSubiti": 3,
+     "yardCorsa": 3
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Rhamondre Stevenson",
+     "posizione": "RB",
+     "corse": 13,
+     "yardCorsa": 34,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Romeo Doubs",
+     "posizione": "WR",
+     "ricezioni": 4,
+     "bersagli": 7,
+     "yardRicevute": 54,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "DeMario Douglas",
+     "posizione": "WR",
+     "ricezioni": 3,
+     "bersagli": 4,
+     "yardRicevute": 51,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Christian Gonzalez",
+     "posizione": "CB",
+     "placcaggi": 6,
+     "sack": 0.0,
+     "intercetti": 1,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Minnesota Vikings favoriti di 4,5: hanno vinto ma con un margine più stretto",
+   "totale": "19 punti in tutto contro un totale di 39,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "10-3",
+   "padroniDiCasa": "7-6"
+  },
+  "serieDopo": {
+   "ospiti": "3 vittorie di fila",
+   "padroniDiCasa": ""
+  },
+  "video": "79_H9Smw_rM"
  }
 }
