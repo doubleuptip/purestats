@@ -1115,7 +1115,7 @@ def aggiorna_foto() -> None:
         if file.name in ("indice.json",):
             continue
         art = json.loads(file.read_text())
-        if "stadio" not in art:
+        if "stadio" not in art or art.get("locandina"):
             continue
         foto, credito = foto_stadio(art["lega"], art["stadio"], art["casa"])
         if (foto, credito) != (art.get("foto", ""), art.get("fotoCrediti", "")):
@@ -1273,13 +1273,18 @@ def pubblica(gid: str, tipo: str, file_testo: str) -> None:
         sys.exit(1)
     USCITA.mkdir(parents=True, exist_ok=True)
     foto, credito = foto_stadio(f["lega"], f["stadio"], f["casa"])
+    # Locandina al posto della foto dello stadio (12/12/2026, Valerio, Army-Navy): se esiste
+    # docs/articoli/locandine/<id>.jpg la copertina è la sola locandina (immagine nostra, senza crediti di foto)
+    locandina = (USCITA / "locandine" / f"{aid}.jpg").exists()
+    if locandina:
+        foto, credito = f"articoli/locandine/{aid}.jpg", ""
     art = {"id": aid, "lega": f["lega"], "tipo": tipo, "stagione": f["stagione"], "settimana": f["settimana"], "ospite": f["ospite"], "casa": f["casa"],
            "dataIt": f["dataIt"], "oraIt": f["oraIt"], "inizioUtc": f["inizioUtc"], "stadio": f["stadio"],
            "campoNeutro": f["campoNeutro"], "coperto": f["coperto"],
            "bilanci": {"ospite": f["ospiti"]["bilancio"], "casa": f["padroniDiCasa"]["bilancio"]},
            "colori": f["colori"], "titolo": testo["titolo"], "paragrafi": testo["paragrafi"],
            "riquadro": riquadro_cronaca(f) if tipo == "cronaca" else riquadro_college(f) if f["lega"] == "college" else riquadro(f),
-           "foto": foto, "fotoCrediti": credito, "pubblicato": dt.datetime.now(ROMA).isoformat(timespec="minutes")}
+           "foto": foto, "fotoCrediti": credito, **({"locandina": True} if locandina else {}), "pubblicato": dt.datetime.now(ROMA).isoformat(timespec="minutes")}
     if tipo == "cronaca":
         p = f["partitaGiocata"]
         art["punti"] = {"ospite": p["puntiOspite"], "casa": p["puntiCasa"]}

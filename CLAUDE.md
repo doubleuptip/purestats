@@ -467,6 +467,11 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   «## » = intertitolo e «**Testo.**» in grassetto) e immagine propria in docs/articoli/speciali/ (creata con AI, dichiarato).
   Bozza in data/articoli/speciale_*.json; si pubblica copiando in docs/articoli con «pubblicato» e articoli.aggiorna_indice().
   Sito (`vSpeciale`, copertinaH), pagine statiche e canale Telegram (msg_articolo) lo gestiscono.
+- Locandina al posto della foto dello stadio (12/12/2026, Valerio, primo caso Army-Navy): se esiste
+  `docs/articoli/locandine/<id>.jpg` (id = <gid>_<tipo>), `pubblica` la usa come copertina (campo «locandina»: true,
+  nessun credito foto) e il sito (`vArticolo`, pagine statiche) mostra la sola immagine senza stemmi e ora sovrapposti,
+  con la dicitura «Locandina PureStats». Va disegnata con il fondo libero (il titolo delle carte della Home ci si
+  sovrappone); sorgente in data/articoli/bozza_locandina_<gid>.py (stemmi PureStats, mai loghi). `aggiorna_foto` la lascia stare.
 - Sito: menu ARTICOLI, articolo con impaginazione B (testo a sinistra, colonna con meteo e numeri), collegamento
   «Leggi l'anteprima/la cronaca» dalle schede partita, indirizzo diretto `#articolo=<id>`.
 

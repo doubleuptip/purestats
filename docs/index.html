@@ -4299,7 +4299,8 @@ function vArticolo(id){
   if(video) par.splice(Math.min(par.length, Math.max(2, Math.floor(par.length/2))), 0, video);
   return `<article class="ar">
     <a class="ar-torna" href="#" onclick="chiudiArticolo();return false">← Tutti gli articoli</a>
-    <div class="ar-cop" style="${sfondo}"><div class="ar-sfuma" style="background:${sfuma}"></div><div class="ar-cop-in">
+    ${a.locandina?`<div class="ar-cop" style="${sfondo}"><div class="ar-cop-in" style="justify-content:flex-end"><div class="ar-cop-basso"><span></span><small>Locandina PureStats</small></div></div></div>`:
+    `<div class="ar-cop" style="${sfondo}"><div class="ar-sfuma" style="background:${sfuma}"></div><div class="ar-cop-in">
       <div class="ar-cop-alto"><b>${cronaca?"Finale":"Anteprima"}</b><span>${a.lega==="college"?"College":"NFL"} · Week ${esc(a.settimana)}</span></div>
       <div class="ar-cop-mezzo">
         <div class="ar-sq">${stemma(a.ospite)}<span>${esc(breve(a.ospite))}</span>${!cronaca&&a.bilanci?`<small>${esc(a.bilanci.ospite)}</small>`:""}</div>
@@ -4307,7 +4308,7 @@ function vArticolo(id){
         <div class="ar-sq">${stemma(a.casa)}<span>${esc(breve(a.casa))}</span>${!cronaca&&a.bilanci?`<small>${esc(a.bilanci.casa)}</small>`:""}</div>
       </div>
       <div class="ar-cop-basso"><span>${esc(a.stadio||"")}${a.campoNeutro?" · campo neutro":""}</span><small>${a.foto?creditoFoto(a.fotoCrediti,true):""}</small></div>
-    </div></div>
+    </div></div>`}
     <div class="ar-titolo"><div class="ar-occhiello">${cronaca?"Cronaca":"Anteprima"} · ${esc(breve(a.ospite))}–${esc(breve(a.casa))}</div>
       <h1>${esc(a.titolo)}</h1>
       <div class="ar-firma">PureStats · Pubblicato ${esc(quandoIt(a.pubblicato))}${a.aggiornato?` · <b class="ar-agg-firma">Aggiornato ${esc(quandoIt(a.aggiornato))}</b>`:""} · lettura ${minuti} minut${minuti===1?"o":"i"}</div></div>

@@ -476,13 +476,18 @@ def pagina_articolo(base, a, nomi, stemmi=None):
         scheda = (f'<div class="ar-scheda"><h2>La partita</h2><div><span>Squadre</span>{e(nome(ospite))} @ {e(nome(casa))}</div>'
                   + (f"<div><span>Quando</span>{quando}</div>" if quando else "")
                   + (f"<div><span>Dove</span>{stadio}</div>" if stadio else "") + "</div>")
-        corpo = f"""<article class="ar">
-{torna}
-<div class="ar-cop" style="{sfondo}"><div class="ar-sfuma" style="background:{sfuma}"></div><div class="ar-cop-in">
+        if a.get("locandina"):      # 12/12/2026: la locandina prende il posto della foto dello stadio (solo l'immagine)
+            cop = (f'<div class="ar-cop" style="{sfondo}"><div class="ar-cop-in" style="justify-content:flex-end">'
+                   '<div class="ar-cop-basso"><span></span><small>Locandina PureStats</small></div></div></div>')
+        else:
+            cop = f'''<div class="ar-cop" style="{sfondo}"><div class="ar-sfuma" style="background:{sfuma}"></div><div class="ar-cop-in">
 <div class="ar-cop-alto"><b>{"Finale" if cronaca else "Anteprima"}</b><span>{campionato} · Week {e(a.get("settimana"))}</span></div>
 <div class="ar-cop-mezzo">{lato_sq(ospite, "ospite")}{mezzo}{lato_sq(casa, "casa")}</div>
 <div class="ar-cop-basso"><span>{stadio}</span><small>{credito_foto(a.get("fotoCrediti")) if a.get("foto") else ""}</small></div>
-</div></div>
+</div></div>'''
+        corpo = f"""<article class="ar">
+{torna}
+{cop}
 <div class="ar-titolo"><div class="ar-occhiello">{"Cronaca" if cronaca else "Anteprima"} · {e(nome(ospite))}–{e(nome(casa))}</div>
 <h1>{e(a.get("titolo"))}</h1>
 {firma}</div>
