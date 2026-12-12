@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Buffalo Bills",
   "vantaggio": 2.5,
-  "totale": 49.5,
+  "totale": 50.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -149,7 +149,12 @@
     "stagione": "12 sack",
     "posizioneNellaLega": 2,
     "eta": 26,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "Out",
+     "allenamento": "Did Not Participate In Practice",
+     "infortunio": "Knee"
+    }
    }
   ],
   "cedutiInStagione": [],
@@ -160,7 +165,32 @@
     "daSquadra": "Tennessee Titans"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Ed Oliver",
+    "ruolo": "DE",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Greg Rousseau",
+    "ruolo": "LB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Terrel Bernard",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "padroniDiCasa": {
   "squadra": "Green Bay Packers",
@@ -252,7 +282,12 @@
     "stagione": "1.084 yard ricevute, 60 ricezioni, 9 TD",
     "posizioneNellaLega": 4,
     "eta": 27,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Rib"
+    }
    },
    {
     "nome": "Matthew Golden",
@@ -261,7 +296,12 @@
     "stagione": "1.028 yard ricevute, 65 ricezioni, 6 TD",
     "posizioneNellaLega": 5,
     "eta": 23,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Ankle"
+    }
    },
    {
     "nome": "Lukas Van Ness",
@@ -270,12 +310,66 @@
     "stagione": "6 sack",
     "posizioneNellaLega": 29,
     "eta": 25,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Toe"
+    }
    }
   ],
   "cedutiInStagione": [],
   "arrivatiInStagione": [],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Josh Jacobs",
+    "ruolo": "RB",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Finger",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Skyy Moore",
+    "ruolo": "WR",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Rib",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Christian Watson",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Rib",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Lukas Van Ness",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Toe",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Collin Oliver",
+    "ruolo": "LB",
+    "stato": "Out",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Calf",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Matthew Golden",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "colori": {
   "ospite": "#00338D",

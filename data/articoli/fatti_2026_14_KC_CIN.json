@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Kansas City Chiefs",
   "vantaggio": 2.5,
-  "totale": 46.5,
+  "totale": 48.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -113,7 +113,12 @@
     "stagione": "3.198 yard su lancio, 22 TD, 6 intercetti in 12 partite",
     "posizioneNellaLega": 8,
     "eta": 31,
-    "rispettoAllAnnoScorso": "sugli stessi livelli"
+    "rispettoAllAnnoScorso": "sugli stessi livelli",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Elbow"
+    }
    },
    {
     "nome": "Kenneth Walker III",
@@ -140,7 +145,12 @@
     "stagione": "498 yard ricevute, 42 ricezioni, 2 TD",
     "posizioneNellaLega": 54,
     "eta": 26,
-    "rispettoAllAnnoScorso": "in netto calo"
+    "rispettoAllAnnoScorso": "in netto calo",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Knee"
+    }
    },
    {
     "nome": "George Karlaftis",
@@ -166,7 +176,48 @@
     "daSquadra": "Indianapolis Colts"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Patrick Mahomes",
+    "ruolo": "QB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Elbow",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "L'Jarius Sneed",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Chamarri Conner",
+    "ruolo": "S",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Hand",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Rashee Rice",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Omarr Norman-Lott",
+    "ruolo": "DT",
+    "stato": "Out",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   }
+  ]
  },
  "padroniDiCasa": {
   "squadra": "Cincinnati Bengals",
@@ -240,7 +291,12 @@
     "stagione": "3.542 yard su lancio, 30 TD, 7 intercetti in 12 partite",
     "posizioneNellaLega": 1,
     "eta": 30,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Ankle"
+    }
    },
    {
     "nome": "Chase Brown",
@@ -267,7 +323,12 @@
     "stagione": "867 yard ricevute, 55 ricezioni, 7 TD",
     "posizioneNellaLega": 12,
     "eta": 27,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Hamstring"
+    }
    },
    {
     "nome": "Boye Mafe",
@@ -287,7 +348,48 @@
    }
   ],
   "arrivatiInStagione": [],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Jonathan Allen",
+    "ruolo": "DT",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Dexter Lawrence",
+    "ruolo": "DT",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Tee Higgins",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Hamstring",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Joe Burrow",
+    "ruolo": "QB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Demetrius Knight Jr.",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "colori": {
   "ospite": "#E31837",
