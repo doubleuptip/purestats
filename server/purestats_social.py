@@ -11,6 +11,14 @@ Configurazione in config.toml:
   [purestats_instagram]  token (della Pagina, senza scadenza), instagram_id, pagina_id  ← strumenti/instagram_token.py
                          automatici = []   tipi da pubblicare senza chiedere (es. ["accadde"]); vuoto = chiede sempre
   [purestats_canale]     token del bot PureStats;  [telegram] chat_id di Valerio
+12/12/2026 (Valerio: «penso sia ora che vengano pubblicate da sole»): tutti i tipi escono DA SOLI, tranne i «manuali»
+(carte 2187 e reel delle carte, che restano con i bottoni; i video di Charlie non passano di qui). Ogni contenuto nuovo
+riceve un orario d'uscita: almeno PREAVVISO_MIN minuti dopo, almeno SPAZIO_MIN minuti dopo il precedente (Instagram,
+account giovane), mai di notte (NOTTE: 23-7 ora italiana, si sposta alle 7). Nessun tetto giornaliero: il calendario
+lo fa la coda. Il bot avvisa Valerio «esce alle HH:MM» con le immagini e il bottone ❌ Annulla. Prima escono i
+contenuti che scadono prima (guida TV). [purestats_instagram] manuali = [...] cambia l'elenco dei manuali;
+«automatici» non serve più.
+
 Uso (crontab, ogni 2 minuti, con flock):
   python3 strumenti/purestats_social.py giro     propone i nuovi, esegue le scelte, segna gli scaduti
   python3 strumenti/purestats_social.py prova    controlla token e account e prova a preparare (non pubblica) un'immagine
@@ -51,7 +59,12 @@ LIMITE_USO = 80              # % del limite di Meta oltre cui Instagram aspetta 
 RIPROVE_AUTO = 2             # nuovi tentativi da soli dopo un errore temporaneo (poi resta il bottone)
 CODICI_LIMITE = {4, 17, 32, 613, 80002}    # «troppe richieste» nelle risposte di Meta
 BLOCCO_SPAM = 2207051        # codice 4 con questo sottocodice: Instagram frena le pubblicazioni dell'account (anti-spam)
-IG_SPAZIO_MIN = 60           # account nuovo: almeno un'ora tra due post Instagram; Facebook esce subito
+IG_SPAZIO_MIN = 30           # 12/12/2026 (Valerio: «parti da 30»): almeno 30 minuti tra due post Instagram
+SPAZIO_MIN = 30              # distanza tra due uscite automatiche programmate (Instagram e Facebook insieme)
+PREAVVISO_MIN = 10           # l'avviso con ❌ Annulla arriva almeno 10 minuti prima dell'uscita
+NOTTE = (23, 7)              # niente uscite automatiche dalle 23 alle 7 italiane
+MANUALI = {"carte", "reel"}  # tipi che chiedono ancora i bottoni (carte 2187 spente fino al 31/12/2026)
+ROMA = ZoneInfo("Europe/Rome")
 IG_PAUSA_BLOCCO_ORE = 6      # dopo un blocco anti-spam Instagram non si riprova per 6 ore
 USO = {}                     # ultime intestazioni di uso lette da Meta in questo giro
 
@@ -194,6 +207,24 @@ class Bot:
                            text=f"<b>{NOMI_TIPO.get(voce['tipo'], voce['tipo'])}</b> · da pubblicare?\n"
                                 f"<i>Scade il {scade}</i>\n\n{esc(voce['didascalia'])}")["message_id"]
 
+    def preavvisa(self, voce, numero, esce):
+        """Contenuto automatico (12/12/2026): immagini + «esce alle HH:MM» + ❌ Annulla (stesso bottone «Scarta»)."""
+        self.mostra(voce)
+        bottoni = {"inline_keyboard": [[{"text": "❌ Annulla", "callback_data": f"s|x|{numero}"}]]}
+        return self.chiama("sendMessage", chat_id=self.chat, parse_mode="HTML", reply_markup=bottoni,
+                           text=f"<b>{NOMI_TIPO.get(voce['tipo'], voce['tipo'])}</b> · esce da solo {quando_it(esce)}\n"
+                                f"<i>Su Instagram e Facebook. Se non va bene premi Annulla prima di quell'ora.</i>\n\n"
+                                f"{esc(voce['didascalia'])}")["message_id"]
+
+    def mostra(self, voce):
+        if voce.get("video"):
+            self.chiama("sendVideo", chat_id=self.chat, video=f"{RAMO}/{voce['video']}", supports_streaming="true")
+        elif len(voce["immagini"]) == 1:
+            self.chiama("sendPhoto", chat_id=self.chat, photo=f"{RAMO}/{voce['immagini'][0]}")
+        else:
+            self.chiama("sendMediaGroup", chat_id=self.chat,
+                        media=[{"type": "photo", "media": f"{RAMO}/{x}"} for x in voce["immagini"][:10]])
+
     def esito(self, msg_id, testo_vecchio, riga, bottone=None):
         """Riscrive il messaggio della proposta con il risultato (sostituisce quello di prima). bottone = (testo,
         numero) aggiunge «Riprova», altrimenti i bottoni spariscono."""
@@ -318,7 +349,33 @@ def configurazione():
 
 
 def ora_it(t):
-    return t.astimezone(ZoneInfo("Europe/Rome")).strftime("%H:%M")
+    return t.astimezone(ROMA).strftime("%H:%M")
+
+
+def quando_it(t):
+    """«alle 14:30» oggi, «domani alle 7:00», altrimenti «il 14/12 alle 9:00» (ora italiana)."""
+    r, oggi = t.astimezone(ROMA), ADESSO.astimezone(ROMA).date()
+    if r.date() == oggi:
+        return f"alle {r:%H:%M}"
+    if r.date() == oggi + timedelta(days=1):
+        return f"domani alle {r:%H:%M}"
+    return f"il {r:%d/%m} alle {r:%H:%M}"
+
+
+def prossima_uscita(stato):
+    """Orario d'uscita del prossimo contenuto automatico: dopo il preavviso, dopo l'ultima uscita programmata o fatta su
+    Instagram + SPAZIO_MIN, dopo un'eventuale pausa di Instagram, fuori dalla notte."""
+    t = ADESSO + timedelta(minutes=PREAVVISO_MIN)
+    for k in ("ultima_uscita", "ig_ultimo"):
+        if stato.get(k):
+            t = max(t, datetime.fromisoformat(stato[k]) + timedelta(minutes=SPAZIO_MIN))
+    if stato.get("ig_pausa"):
+        t = max(t, datetime.fromisoformat(stato["ig_pausa"]))
+    r = t.astimezone(ROMA)
+    if r.hour >= NOTTE[0] or r.hour < NOTTE[1]:
+        giorno = r.date() + timedelta(days=1 if r.hour >= NOTTE[0] else 0)
+        t = datetime(giorno.year, giorno.month, giorno.day, NOTTE[1], 0, tzinfo=ROMA).astimezone(timezone.utc)
+    return t.replace(second=0, microsecond=0)
 
 
 def pubblica(voce, dove, meta, stato):
@@ -479,7 +536,7 @@ def controlla_token(ig, bot, meta, stato):
 
 def giro():
     ig, bot, meta = configurazione()
-    automatici = set(ig.get("automatici") or [])
+    manuali = set(ig["manuali"]) if isinstance(ig.get("manuali"), list) else MANUALI
     try:
         coda = http(f"{RAMO}/coda.json?t={int(ADESSO.timestamp())}", attesa=30)
     except Exception as x:               # noqa: BLE001
@@ -503,12 +560,12 @@ def giro():
         chiave = per_numero.get(sc.get("numero"))
         s = sv.get(chiave or "")
         riprova = sc["scelta"] == "r"
-        if not s or s["stato"] not in (("parziale", "errore") if riprova else ("proposto",)) or (riprova and not s.get("manca")):
+        if not s or s["stato"] not in (("parziale", "errore") if riprova else ("proposto", "programmato")) or (riprova and not s.get("manca")):
             continue
         voce = voci.get(chiave)
         if sc["scelta"] == "x":
             s["stato"] = "scartato"
-            bot.esito(s["msg"], s.get("testo"), "❌ Scartato")
+            bot.esito(s["msg"], s.get("testo"), "❌ Annullato: non esce" if s.get("esce") else "❌ Scartato")
             s["quando"] = ADESSO.isoformat(timespec="minutes")
         elif not voce or datetime.fromisoformat(voce["scade"]) <= ADESSO:
             s["stato"] = "scaduto" if not riprova else s["stato"]
@@ -523,27 +580,53 @@ def giro():
             s.setdefault("dove", dove)
         salva_json(STATO, stato)
 
-    # 2. nuovi contenuti: proposti (o pubblicati da soli se il tipo è tra gli «automatici»)
-    for chiave, voce in voci.items():
+    # 2. nuovi contenuti: i manuali si propongono con i bottoni, gli altri ricevono un orario d'uscita e l'avviso
+    #    con ❌ Annulla. Prima quelli che scadono prima (la guida TV del giorno prima di un'anteprima di domenica).
+    for chiave, voce in sorted(voci.items(), key=lambda kv: kv[1]["scade"]):
         if chiave in sv or datetime.fromisoformat(voce["scade"]) <= ADESSO:
             continue
         stato["numero"] += 1
         s = sv[chiave] = {"numero": stato["numero"], "tipo": voce["tipo"], "stato": "proposto",
                           "quando": ADESSO.isoformat(timespec="minutes")}
         try:
-            if voce["tipo"] in automatici:
-                s["dove"] = ["ig", "fb"]
-                applica_esito(chiave, s, voce, s["dove"], pubblica(voce, s["dove"], meta, stato), bot, stato)
+            if voce["tipo"] not in manuali:
+                esce = prossima_uscita(stato)
+                if esce >= datetime.fromisoformat(voce["scade"]):
+                    s["stato"] = "scaduto"
+                    scrivi(f"{chiave}: non programmato, la coda arriva alle {ora_it(esce)} e il contenuto scade prima")
+                    salva_json(STATO, stato)
+                    continue
+                s.update(stato="programmato", esce=esce.isoformat(timespec="minutes"), dove=["ig", "fb"])
+                s["msg"] = bot.preavvisa(voce, s["numero"], esce)
+                s["testo"] = (f"<b>{NOMI_TIPO.get(voce['tipo'], voce['tipo'])}</b> (automatico)\n\n{esc(voce['didascalia'])}")
+                stato["ultima_uscita"] = s["esce"]
             else:
                 s["msg"] = bot.proponi(voce, s["numero"])
                 s["testo"] = (f"<b>{NOMI_TIPO.get(voce['tipo'], voce['tipo'])}</b>\n\n{esc(voce['didascalia'])}")
         except Exception as x:           # noqa: BLE001
             del sv[chiave]
             stato["numero"] -= 1
-            scrivi(f"{chiave}: proposta non mandata ({x}), riprovo al prossimo giro")
+            scrivi(f"{chiave}: avviso non mandato ({x}), riprovo al prossimo giro")
             continue
-        scrivi(f"{chiave}: {s['stato']}")
+        scrivi(f"{chiave}: {s['stato']}" + (f", esce {quando_it(datetime.fromisoformat(s['esce']))}" if s.get("esce") else ""))
         salva_json(STATO, stato)
+
+    # 2b. uscite automatiche arrivate all'ora (una per giro: lo spazio tra i post lo dà già la programmazione)
+    for chiave, s in sorted(sv.items(), key=lambda kv: kv[1].get("esce") or ""):
+        if s["stato"] != "programmato" or datetime.fromisoformat(s["esce"]) > ADESSO:
+            continue
+        voce = voci.get(chiave)
+        if not voce or datetime.fromisoformat(voce["scade"]) <= ADESSO:
+            s["stato"], s["quando"] = "scaduto", ADESSO.isoformat(timespec="minutes")
+            bot.esito(s["msg"], s.get("testo"), "⌛ Scaduto prima dell'uscita")
+            scrivi(f"{chiave}: scaduto prima dell'uscita")
+        else:
+            ultimo = stato.get("ig_ultimo")
+            if ultimo and ADESSO - datetime.fromisoformat(ultimo) < timedelta(minutes=IG_SPAZIO_MIN):
+                break                    # il crontab ha ritardato l'ultimo post: si aspetta il giro dopo, insieme
+            applica_esito(chiave, s, voce, s["dove"], pubblica(voce, s["dove"], meta, stato), bot, stato)
+        salva_json(STATO, stato)
+        break
 
     # 3. nuovi tentativi automatici (errori temporanei, al massimo RIPROVE_AUTO volte, mai col token rotto)
     for chiave, s in sv.items():

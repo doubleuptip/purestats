@@ -561,8 +561,11 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   identico), partite decisive (somma dei salti vittoria/sconfitta), ranking (metà margini corretti per gli avversari,
   metà EPA degli indici se il giro li ha; movimento dalla settimana prima, `storico` nel file), il meglio della week
   (giocata dalla Giornata, giocatore per punti fantasy standard nflverse, squadra EPA; resta l'ultima week completa finché
-  quella nuova ha solo il giovedì), accadde oggi (partita più importante della data dal 1999: turno di playoff, punti,
-  supplementari, finale punto a punto).
+  quella nuova ha solo il giovedì), accadde oggi (dal 12/12/2026, Valerio: «non solo 35-50», `scripts/accadde.py`: per le 3
+  candidate migliori dal calendario si leggono play-by-play e tabellino della stagione, scaricati su disco e letti riga
+  per riga; vince rimonta, sorpasso negli ultimi 2 minuti o ai supplementari, record 400/200/200 yard; voce con perche,
+  protagonisti, numeri, finale/decisiva, versione 2; ogni data si calcola una volta e resta in home_nfl.json). Il post
+  social (social.py) è un carosello di 3 slide: risultato e perché, protagonisti, numeri e azione decisiva.
 - `scripts/home_college.py` (workflow College) → `docs/home_college.json`: classifica CFP (prima che esca, AP) e FPI
   ESPN (playoff %, finale %), 2 richieste ESPN gratis; nomi delle squadre dall'id nel logo. Il 22/11 era passato a
   CollegeFootballData + rating PureStats, ma la chiave CFBD esaurita fermava gli aggiornamenti: il 23/11 Valerio ha
@@ -790,6 +793,11 @@ davvero che si veda quello che deve vedersi.
   [purestats_instagram] (token della Pagina senza scadenza, instagram_id, pagina_id) da `server/instagram_token.py`: smette di
   valere se Valerio cambia la password di Facebook, toglie l'app o il ruolo sulla Pagina → rilanciare lo script.
   Modelli scelti da Valerio il 28/11 («bellissimi»); le prime settimane 1-2 post al giorno, account nuovo.
+  12/12/2026 (Valerio: «vengano pubblicate da sole»): tutti i tipi escono da soli tranne i MANUALI (carte e reel 2187, spente
+  fino al 31/12; Charlie non passa di qui). Ogni contenuto nuovo ha un orario d'uscita (prima quelli che scadono prima):
+  almeno 10 minuti dopo l'avviso Telegram con ❌ Annulla, 30 minuti dopo il precedente (SPAZIO_MIN, IG_SPAZIO_MIN), mai dalle
+  23 alle 7 italiane (si sposta alle 7). Nessun tetto giornaliero (Valerio: «lascia libero»). Restano pausa anti-spam,
+  controllo dei doppioni e Riprova. «automatici» in config non serve più; [purestats_instagram] manuali = [...] cambia l'elenco.
   08/12/2026 (Valerio: «una volta per tutte»): il 6 e il 7/12 Instagram ha rifiutato i post con «Application request limit
   reached» (codice 4) mentre Facebook li pubblicava, e il bot scriveva comunque «pubblicato (Instagram + Facebook)». Causa: il
   controllo «è pronto?» ogni 5 s fino a 60 volte a post, con il limite molto basso di un account nuovo. Ora: attesa iniziale

@@ -531,9 +531,109 @@ def risultati():
 
 
 def accadde():
+    """Accadde oggi (12/12/2026, Valerio: «non solo il risultato»): carosello di 3 slide con il perché, i protagonisti,
+    i numeri e l'azione decisiva, tutti da scripts/accadde.py (nflverse). Le voci vecchie senza «versione» restano a 1 slide."""
     x = (H.get("accadde") or {}).get(f"{OGGI:%m-%d}")
     if not x:
         return []
+    if not x.get("versione"):
+        return accadde_semplice(x)
+    a, m, g = x["data"].split("-")
+    vc = x["pc"] > x["po"]
+    nv, np_ = (x["nomeCasa"], x["nomeOspite"]) if vc else (x["nomeOspite"], x["nomeCasa"])
+    turno = {"SB": "nel Super Bowl", "CON": "nella finale di conference", "DIV": "nel turno di division",
+             "WC": "nella wild card"}.get(x["tipo"], f"nella week {x['settimana']} della stagione {x['stagione']}")
+    etichetta = ("ACCADDE OGGI · " + turno.replace("nel ", "").replace("nella ", "").upper() if x["tipo"] in ("SB", "CON", "DIV", "WC")
+                 else f"ACCADDE OGGI · WEEK {x['settimana']} · STAGIONE {x['stagione']}")
+    perche = x.get("perche") or []
+    prot = x.get("protagonisti") or []
+    dec = x.get("decisiva") or {}
+    fin = x.get("finale") or {}
+    nu = x.get("numeri") or {}
+    quarto = lambda q: "ai supplementari" if q >= 5 else f"nel {q}º quarto"
+    # didascalia: solo fatti presenti nei dati
+    righe = [f"📅 Accadde oggi, {int(g)} {MESI[int(m) - 1]} {a}, {turno}: {x['nomeOspite']} {x['po']}, {x['nomeCasa']} {x['pc']}"
+             + (" dopo i supplementari." if x.get("supplementari") else ".")]
+    if x.get("rimonta", 0) >= 10:
+        righe.append(f"I {nv} erano sotto di {x['rimonta']} punti e l'hanno ribaltata.")
+    if fin:
+        quando_f = ("Ai supplementari decide" if fin["quarto"] >= 5 else "A " + (f"{fin['secondi']} secondi" if fin.get("secondi", 99) < 60
+                    else fin["tempo"]) + " dalla fine il sorpasso")
+        righe.append(f"{quando_f}: {fin['testo'].replace(': ', ', ', 1)}.")
+    elif dec:
+        righe.append(f"L'azione che la decide, {quarto(dec['quarto'])}: {dec['testo'].replace(': ', ', ', 1)}.")
+    if prot:
+        righe.append("Protagonisti: " + "; ".join(f"{p['nome']} ({p['riga']})" for p in prot[:3]) + ".")
+    v = Voce(f"accadde|{OGGI.isoformat()}", "accadde", f"Accadde oggi {OGGI:%d/%m}",
+             datetime(OGGI.year, OGGI.month, OGGI.day, 23, 59, tzinfo=ROMA),
+             "\n".join(righe) + "\n\nOgni giorno una partita dalla storia della NFL su purestats.it (link in bio)."
+             f"\n\n{tag('NFL', 'StoriaNFL', 'AccaddeOggi', 'PureStats')}")
+    base = """.cop{position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,#3A1618 0,#0B0F1A 55%)}
+.data{position:absolute;top:140px;left:64px;right:64px}.data .q{font:800 26px Inter;letter-spacing:5px;color:#EF4444}
+.data h1{font-size:112px;margin-top:8px}.data .an{font:700 28px Inter;color:#A3ADC2;margin-top:6px}"""
+    # 1 · risultato e perché
+    css1 = base + """.ris{position:absolute;left:64px;right:64px;top:480px;background:#131A2B;border:1px solid #232C42;border-radius:28px;padding:34px 44px}
+.r{display:flex;align-items:center;gap:24px;padding:12px 0}.r .n{flex:1;font:800 48px 'Barlow Condensed';text-transform:uppercase;color:#A3ADC2}
+.r .p{font:800 96px/1 'Barlow Condensed';color:#6B7690}.r.v .n,.r.v .p{color:#fff}.r .qb{font:600 19px Inter;color:#8A93A8;text-transform:none}
+.ot{font:800 22px Inter;letter-spacing:3px;color:#EF4444;text-align:right;margin-top:6px}
+.pq{position:absolute;left:64px;right:64px;top:860px}.pq .t{font:800 24px Inter;letter-spacing:4px;color:#EF4444;margin-bottom:16px}
+.pq div.i{font:700 33px/1.28 Inter;color:#E6EAF2;padding:10px 0 10px 26px;border-left:6px solid #EF4444;margin-bottom:14px}"""
+    riga = lambda s, n, qb, pt, vv: (f'<div class="r{" v" if vv else ""}">{stemma(s, 90)}<div class="n">{e(n)}'
+                                     f'{"<div class=qb>QB " + e(qb) + "</div>" if qb else ""}</div><div class="p">{pt}</div></div>')
+    v.slide.append((css1, '<div class="cop"></div>' + testata("Accadde oggi") +
+                    f'<div class="data"><div class="q">{e(etichetta)}</div><h1>{int(g)} {MESI[int(m) - 1]} {a}</h1>'
+                    f'<div class="an">{x["anni"]} ann{"o" if x["anni"] == 1 else "i"} fa{" · " + e(x["stadio"]) if x.get("stadio") else ""}</div></div>'
+                    f'<div class="ris">{riga(x["ospite"], x["nomeOspite"], x.get("qbOspite"), x["po"], not vc)}'
+                    f'{riga(x["casa"], x["nomeCasa"], x.get("qbCasa"), x["pc"], vc)}'
+                    f'{"<div class=ot>DOPO I SUPPLEMENTARI</div>" if x.get("supplementari") else ""}</div>'
+                    '<div class="pq"><div class="t">PERCHÉ SI RICORDA</div>' +
+                    "".join(f'<div class="i">{e(t)}</div>' for t in perche[:4]) + '</div>' + '@@PIEDE@@'))
+    # 2 · protagonisti
+    if prot:
+        css2 = base + """.lista{position:absolute;top:350px;left:64px;right:64px;display:flex;flex-direction:column;gap:14px}
+.sc{display:flex;align-items:center;gap:26px;background:#131A2B;border:1px solid #232C42;border-radius:24px;padding:16px 32px}
+.t{flex:1}.ti{font:800 24px 'Barlow Condensed';letter-spacing:3px;color:#EF4444;text-transform:uppercase}
+.nm{font:800 44px/1.05 'Barlow Condensed';text-transform:uppercase;margin-top:2px}.dt{font:600 25px Inter;color:#C9D1E0;margin-top:6px}"""
+        schede = "".join(f'<div class="sc">{stemma(p["squadra"], 80)}<div class="t"><div class="ti">{e(p["ruolo"])}</div>'
+                         f'<div class="nm">{e(p["nome"])}</div><div class="dt">{e(p["riga"])}</div></div></div>' for p in prot[:5])
+        v.slide.append((css2, '<div class="cop"></div>' + testata("Accadde oggi") +
+                        f'<div class="data"><div class="q">{int(g)} {MESI[int(m) - 1].upper()} {a}</div><h1>I protagonisti</h1></div>'
+                        f'<div class="lista">{schede}</div>' + '@@PIEDE@@'))
+    # 3 · numeri e azione decisiva
+    if nu.get("casa") and nu.get("ospite"):
+        css3 = base + """.tab{position:absolute;top:420px;left:64px;right:64px;background:#131A2B;border:1px solid #232C42;border-radius:28px;padding:26px 40px}
+.h,.l{display:flex;align-items:center}.h{padding-bottom:14px;border-bottom:1px solid #232C42}.h .c{flex:1;display:flex;justify-content:center}
+.h .m{flex:1.4}.l{padding:11px 0;border-bottom:1px solid #1B2335}.l:last-child{border:0}
+.l .c{flex:1;text-align:center;font:800 56px/1 'Barlow Condensed'}.l .m{flex:1.4;text-align:center;font:700 22px Inter;letter-spacing:2px;color:#A3ADC2;text-transform:uppercase}
+.l .c.mg{color:#fff}.l .c.mn{color:#6B7690}
+.dec{position:absolute;left:64px;right:64px;top:1000px;background:linear-gradient(135deg,#3A1618,#131A2B);border:1px solid #5A2226;border-radius:28px;padding:32px 40px}
+.dec .t{font:800 24px Inter;letter-spacing:4px;color:#EF4444}.dec .w{font:700 24px Inter;color:#A3ADC2;margin-top:6px}
+.dec p{font:700 31px/1.3 Inter;color:#fff;margin-top:14px}"""
+        vo, vcs = nu["ospite"], nu["casa"]
+        def linea(et, k, meno=False):
+            a1, b1 = vo[k], vcs[k]
+            mo = (a1 < b1) if meno else (a1 > b1)
+            mc = (b1 < a1) if meno else (b1 > a1)
+            return (f'<div class="l"><div class="c {"mg" if mo else "mn"}">{a1}</div><div class="m">{et}</div>'
+                    f'<div class="c {"mg" if mc else "mn"}">{b1}</div></div>')
+        az = fin or dec
+        dec_html = ""
+        if az and az.get("testo"):
+            dec_html = (f'<div class="dec"><div class="t">{"IL SORPASSO DECISIVO" if fin else "L&#39;AZIONE DECISIVA"}</div>'
+                        f'<div class="w">{e(quarto(az["quarto"]).capitalize())} · {e(az["tempo"])} sul cronometro</div>'
+                        f'<p>{e(az["testo"][:260])}</p></div>')
+        v.slide.append((css3, '<div class="cop"></div>' + testata("Accadde oggi") +
+                        f'<div class="data"><div class="q">{int(g)} {MESI[int(m) - 1].upper()} {a}</div><h1>I numeri</h1></div>'
+                        f'<div class="tab"><div class="h"><div class="c">{stemma(x["ospite"], 80)}</div><div class="m"></div>'
+                        f'<div class="c">{stemma(x["casa"], 80)}</div></div>'
+                        + linea("Yard guadagnate", "yard") + linea("Yard lanciate", "yardLancio") + linea("Yard di corsa", "yardCorsa")
+                        + linea("Primi down", "primiDown") + linea("Palle perse", "pallePerse", True) + '</div>'
+                        + dec_html + '@@PIEDE@@'))
+    v.slide = [(c, h.replace("@@PIEDE@@", piede(i, len(v.slide)))) for i, (c, h) in enumerate(v.slide, 1)]
+    return [v]
+
+
+def accadde_semplice(x):
     a, m, g = x["data"].split("-")
     vc = x["pc"] > x["po"]
     note = x.get("note") or []

@@ -9,7 +9,8 @@ Home NFL: i blocchi calcolati che la pagina principale non può fare da sola. Sc
     calcolati); movimento rispetto alla fine della settimana prima;
   · il meglio della week: giocata (probabilità di vittoria aggiunta, dalla Giornata), giocatore (punti fantasy
     standard nflverse), squadra (EPA della Giornata). Si mostra l'ultima week completa; finché non c'è, quella in corso;
-  · accadde oggi: per oggi e i 3 giorni dopo, la partita più importante giocata in quella data dal 1999.
+  · accadde oggi: per oggi e i 3 giorni dopo, la partita più memorabile giocata in quella data dal 1999, con
+    protagonisti, numeri e azione decisiva (scripts/accadde.py, dal 12/12/2026). La vecchia funzione accadde() resta qui sotto, non usata.
 Nessun segnale di valore: niente linee contro quote, niente Charlie. Fonti nflverse (CC-BY 4.0), gratis.
 Ogni blocco che fallisce resta com'era nel file precedente. Solo libreria standard.
 """
@@ -25,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nfl_playoff                                                       # noqa: E402
+import accadde as accadde_v2                                             # noqa: E402
 from nfl_indici import PARTITE_URL, SQUADRE_URL, GIOCATORI_URL, scarica, _ora_italiana   # noqa: E402
 
 RADICE = Path(__file__).resolve().parent.parent
@@ -265,7 +267,7 @@ def main() -> int:
     try:
         oggi = dt.datetime.now(dt.timezone.utc).date()
         nomi = {r["team_abbr"]: r["team_name"] for r in csv.DictReader(io.StringIO(squadre or ""))}
-        out["accadde"] = accadde(righe, oggi - dt.timedelta(days=1), nomi)
+        out["accadde"] = accadde_v2.calcola(righe, oggi - dt.timedelta(days=1), nomi, vecchio.get("accadde") or {})
         print(f"Home NFL: accadde oggi per {len(out['accadde'])} giorni.")
     except Exception as e:                                                   # noqa: BLE001
         errori.append(f"accadde: {e}")
