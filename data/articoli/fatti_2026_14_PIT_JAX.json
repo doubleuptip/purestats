@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Jacksonville Jaguars",
   "vantaggio": 6.5,
-  "totale": 38.5,
+  "totale": 37.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -155,7 +155,7 @@
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Did Not Participate In Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Not injury related - resting player"
     }
    }
@@ -173,7 +173,7 @@
     "nome": "Cameron Heyward",
     "ruolo": "DT",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Not injury related - resting player",
     "giocatoreImportante": true
    },
@@ -181,7 +181,7 @@
     "nome": "Jalen Ramsey",
     "ruolo": "CB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Not injury related - resting player",
     "giocatoreImportante": true
    },
@@ -189,17 +189,25 @@
     "nome": "T.J. Watt",
     "ruolo": "LB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Not injury related - resting player",
     "giocatoreImportante": true
    },
    {
     "nome": "Rico Dowdle",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Full Participation in Practice",
+    "stato": "Questionable",
+    "allenamento": "Did Not Participate In Practice",
     "infortunio": "Concussion",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Brandin Echols",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Quadricep",
+    "giocatoreImportante": false
    },
    {
     "nome": "Darnell Washington",
@@ -208,6 +216,22 @@
     "allenamento": "Full Participation in Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Jack Sawyer",
+    "ruolo": "LB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Donte Kent",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
    }
   ]
  },
@@ -294,7 +318,7 @@
     "eta": 24,
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
-     "stato": "",
+     "stato": "Questionable",
      "allenamento": "Limited Participation in Practice",
      "infortunio": "Ankle"
     }
@@ -308,7 +332,7 @@
     "eta": 24,
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
-     "stato": "",
+     "stato": "Out",
      "allenamento": "Limited Participation in Practice",
      "infortunio": "Shoulder"
     }
@@ -323,7 +347,7 @@
     "rispettoAllAnnoScorso": "sugli stessi livelli",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Limited Participation in Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Ankle"
     }
    },
@@ -360,7 +384,7 @@
     "nome": "Foyesade Oluokun",
     "ruolo": "LB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Not injury related - resting player",
     "giocatoreImportante": true
    },
@@ -368,7 +392,7 @@
     "nome": "Jakobi Meyers",
     "ruolo": "WR",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
    },
@@ -383,7 +407,7 @@
    {
     "nome": "Parker Washington",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Limited Participation in Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
@@ -399,7 +423,7 @@
    {
     "nome": "Bhayshul Tuten",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Questionable",
     "allenamento": "Limited Participation in Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
