@@ -65,7 +65,9 @@ def leggi(percorso, vuoto=None):
 
 D = leggi("data_nfl.json", {}) or {}
 H = leggi("home_nfl.json", {}) or {}
-ST = Stemmi((leggi("stemmi.json", {}) or {}).get("nfl"))
+_STEMMI = leggi("stemmi.json", {}) or {}
+ST = Stemmi(_STEMMI.get("nfl"))
+ST_COLLEGE = Stemmi(_STEMMI.get("college"))
 NOMI = {k: v.get("breve") or k for k, v in (D.get("loghi") or {}).items()}
 
 
@@ -85,8 +87,8 @@ def inizio(p):
         return None
 
 
-def stemma(s, px):
-    return ST.svg(s).replace('class="st"', f'class="st" style="width:{px}px;height:{px}px"')
+def stemma(s, px, lega="nfl"):
+    return (ST_COLLEGE if lega == "college" else ST).svg(s).replace('class="st"', f'class="st" style="width:{px}px;height:{px}px"')
 
 
 # ------------------------------------------------------------------ impaginazione e foto
@@ -342,7 +344,7 @@ def leggende():
 def articoli():
     out = []
     for a in leggi("articoli/indice.json", []) or []:
-        if a.get("lega") != "nfl" or a.get("tipo") not in ("anteprima", "cronaca"):
+        if a.get("tipo") not in ("anteprima", "cronaca"):
             continue
         try:
             pub = datetime.fromisoformat(a.get("pubblicato") or "")
@@ -351,7 +353,8 @@ def articoli():
         if not (timedelta(0) <= ADESSO - pub <= timedelta(days=2)):
             continue
         x = leggi(f"articoli/{a['id']}.json")
-        if not x:
+        # college solo se l'articolo lo chiede («social»: true, 13/12/2026, Valerio, cronaca di Army-Navy)
+        if not x or (a.get("lega") != "nfl" and not (x.get("social") and x.get("tipo") == "cronaca")):
             continue
         try:
             via = datetime.fromisoformat(x["inizioUtc"])
@@ -430,9 +433,13 @@ def anteprima(a, via):
 def cronaca(a):
     o, c, p = a["ospite"], a["casa"], a["punti"]
     vo = p["ospite"] > p["casa"]
+    lega = a.get("lega") or "nfl"
+    college = lega == "college"
+    etichette = (("CollegeFootball",) if college else ("NFL", "NFLItalia")) + (nome(o).replace(" ", ""), nome(c).replace(" ", ""))
+    etichette += ("FootballAmericano", "PureStats") if college else ("PureStats",)
     v = Voce(f"cronaca|{a['id']}", "cronaca", a["titolo"], ADESSO + timedelta(days=2),
-             f"🏁 Finale · {nome(o)} {p['ospite']}, {nome(c)} {p['casa']}\n{a['titolo']}.\n\nLa cronaca completa, i numeri e gli "
-             f"highlights su purestats.it (link in bio).\n\n{tag('NFL', 'NFLItalia', nome(o).replace(' ', ''), nome(c).replace(' ', ''), 'PureStats')}")
+             f"🏁 Finale · {nome(o)} {p['ospite']}, {nome(c)} {p['casa']}\n{a['titolo']}.\n\nLa cronaca completa{' e i numeri' if college else ', i numeri e gli highlights'} "
+             f"su purestats.it (link in bio).\n\n{tag(*etichette)}")
     foto = f"file://{R}/{a['foto']}" if a.get("foto") else ""
     css1 = f""".img{{position:absolute;inset:0;background:{"url('" + foto + "') center/cover" if foto else "#131A2B"}}}
 .vel{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.7) 0,rgba(11,15,26,.6) 30%,rgba(11,15,26,.96) 58%,#0B0F1A 100%)}}
@@ -442,16 +449,16 @@ def cronaca(a):
 .fin{{position:absolute;left:0;right:0;top:262px;text-align:center;font:800 26px Inter;letter-spacing:5px;color:#EF4444}}
 .k{{position:absolute;left:64px;right:64px;top:720px}}.k h1{{font-size:80px}}.k .w{{font:700 26px Inter;color:#C9D1E0;margin-top:20px}}
 .cr{{position:absolute;right:64px;top:118px;font:500 15px Inter;color:rgba(255,255,255,.75)}}"""
-    v.slide.append((css1, '<div class="img"></div><div class="vel"></div>' + testata(f"Cronaca · Week {a['settimana']}") +
+    v.slide.append((css1, '<div class="img"></div><div class="vel"></div>' + testata("Cronaca · College" if college else f"Cronaca · Week {a['settimana']}") +
                     f'<div class="cr">{e(credito(a))}</div><div class="fin">FINALE</div>'
-                    f'<div class="ris"><div class="lato{" v" if vo else ""}">{stemma(o, 130)}{e(nome(o))}</div>'
+                    f'<div class="ris"><div class="lato{" v" if vo else ""}">{stemma(o, 130, lega)}{e(nome(o))}</div>'
                     f'<div class="pt"><span class="{"v" if vo else "p"}">{p["ospite"]}</span><i>–</i><span class="{"p" if vo else "v"}">{p["casa"]}</span></div>'
-                    f'<div class="lato{"" if vo else " v"}">{stemma(c, 130)}{e(nome(c))}</div></div>'
+                    f'<div class="lato{"" if vo else " v"}">{stemma(c, 130, lega)}{e(nome(c))}</div></div>'
                     f'<div class="k"><h1>{e(a["titolo"]).replace("-", "‑")}</h1><div class="w">{e(quando(a["dataIt"]))} · {e(a["stadio"])}</div></div>' + piede(1, 2)))
     righe = ""
     for s in (a.get("riquadro") or {}).get("squadre") or []:
         for g in s["giocatori"][:3]:
-            righe += (f'<div class="g">{stemma(s["sigla"], 56)}<div class="t"><div class="nm">{e(g["nome"])}</div><div class="r">{e(g["ruolo"])}</div></div>'
+            righe += (f'<div class="g">{stemma(s["sigla"], 56, lega)}<div class="t"><div class="nm">{e(g["nome"])}</div><div class="r">{e(g["ruolo"])}</div></div>'
                       f'<div class="d">{"".join(f"<div><b>{e(x)}</b><span>{e(t)}</span></div>" for x, t in g["dati"][:3])}</div></div>')
     css2 = """.tit{position:absolute;top:150px;left:64px}.tit h1{font-size:88px}
 .lista{position:absolute;top:390px;left:64px;right:64px}

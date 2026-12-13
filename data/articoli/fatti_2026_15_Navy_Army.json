@@ -63,42 +63,42 @@
     "nome": "Jackson Gutierrez",
     "ruolo": "quarterback",
     "misura": "yard passate",
-    "mediaStagione": 109.5,
-    "mediaUltime3": 126.0,
+    "mediaStagione": 115.3,
+    "mediaUltime3": 124.3,
     "mediaAnnoScorso": null,
     "forma": null,
-    "nota": "10 partite su 11 · 10 TD, 2 INT",
-    "corseAPartita": 153.5
+    "nota": "11 partite su 12 · 13 TD, 2 INT",
+    "corseAPartita": 150.3
    },
    {
-    "nome": "Michael Barrow",
+    "nome": "Vic Listorti",
     "ruolo": "running back",
     "misura": "yard corse",
-    "mediaStagione": 63.1,
-    "mediaUltime3": 62.3,
+    "mediaStagione": 30.5,
+    "mediaUltime3": 35.0,
     "mediaAnnoScorso": null,
     "forma": null,
-    "nota": "11 partite su 11 · 126 corse, 2 TD"
+    "nota": "12 partite su 12 · 74 corse, 3 TD"
    },
    {
     "nome": "Charles Robinson",
     "ruolo": "ricevitore",
     "misura": "yard ricevute",
-    "mediaStagione": 34.8,
-    "mediaUltime3": 52.0,
+    "mediaStagione": 33.1,
+    "mediaUltime3": 49.0,
     "mediaAnnoScorso": null,
     "forma": "in forma",
-    "nota": "6 partite su 11 · 14 ricezioni, 2 TD"
+    "nota": "7 partite su 12 · 16 ricezioni, 3 TD"
    },
    {
-    "nome": "Jordan Collins",
+    "nome": "Michael Barrow",
     "ruolo": "ricevitore",
     "misura": "yard ricevute",
-    "mediaStagione": 55.2,
-    "mediaUltime3": 47.3,
+    "mediaStagione": 14.9,
+    "mediaUltime3": 23.7,
     "mediaAnnoScorso": null,
-    "forma": null,
-    "nota": "6 partite su 11 · 9 ricezioni, 4 TD"
+    "forma": "in forma",
+    "nota": "9 partite su 12 · 17 ricezioni, 1 TD"
    }
   ],
   "soprannome": "Navy"
@@ -132,42 +132,42 @@
     "nome": "Cale Hellums",
     "ruolo": "quarterback",
     "misura": "yard passate",
-    "mediaStagione": 52.2,
-    "mediaUltime3": 37.3,
+    "mediaStagione": 53.5,
+    "mediaUltime3": 47.3,
     "mediaAnnoScorso": 45.8,
     "forma": null,
-    "nota": "11 partite su 11 · 4 TD, 4 INT",
-    "corseAPartita": 97.4
+    "nota": "12 partite su 12 · 6 TD, 4 INT",
+    "corseAPartita": 92.2
    },
    {
     "nome": "Godspower Nwawuihe",
     "ruolo": "running back",
     "misura": "yard corse",
-    "mediaStagione": 75.0,
-    "mediaUltime3": 73.3,
+    "mediaStagione": 73.0,
+    "mediaUltime3": 64.3,
     "mediaAnnoScorso": null,
     "forma": null,
-    "nota": "9 partite su 11 · 120 corse, 5 TD"
+    "nota": "10 partite su 12 · 132 corse, 5 TD"
    },
    {
     "nome": "Parker Poloskey",
     "ruolo": "ricevitore",
     "misura": "yard ricevute",
-    "mediaStagione": 28.7,
-    "mediaUltime3": 28.7,
+    "mediaStagione": 26.0,
+    "mediaUltime3": 27.3,
     "mediaAnnoScorso": null,
     "forma": null,
-    "nota": "3 partite su 11 · 8 ricezioni, 1 TD"
+    "nota": "4 partite su 12 · 10 ricezioni, 1 TD"
    },
    {
-    "nome": "Tobi Olawole",
+    "nome": "Stroman Bridges",
     "ruolo": "ricevitore",
     "misura": "yard ricevute",
-    "mediaStagione": 15.2,
-    "mediaUltime3": 10.3,
+    "mediaStagione": 9.0,
+    "mediaUltime3": 9.7,
     "mediaAnnoScorso": null,
-    "forma": "in calo",
-    "nota": "5 partite su 11 · 6 ricezioni, 0 TD"
+    "forma": null,
+    "nota": "4 partite su 12 · 5 ricezioni, 0 TD"
    }
   ],
   "soprannome": "Army"
@@ -175,5 +175,185 @@
  "colori": {
   "ospite": "#00225b",
   "casa": "#000000"
+ },
+ "partitaGiocata": {
+  "risultato": "Navy 24 - Army 27",
+  "puntiOspite": 24,
+  "puntiCasa": 27,
+  "vincitore": "Army",
+  "scarto": 3,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "11:30",
+    "squadra": "Army",
+    "azione": "B.Luter corre al centro, 57 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Army da 57% a 70%",
+    "giocatori": [
+     "Bryson Luter"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "14:15",
+    "squadra": "Navy",
+    "azione": "J.Gutierrez lancia corto a destra per C.Smith, 66 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Navy da 49% a 68%",
+    "giocatori": [
+     "Jackson Gutierrez",
+     "Casey Smith"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "5:58",
+    "squadra": "Army",
+    "azione": "J.Gutierrez corre a destra, 0 yard, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "Army da 24% a 28%",
+    "giocatori": [
+     "Jackson Gutierrez"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "5:35",
+    "squadra": "Navy",
+    "azione": "C.Hellums subisce un sack, −3 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Navy da 72% a 75%",
+    "giocatori": [
+     "Cale Hellums"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "9:57",
+    "squadra": "Army",
+    "azione": "B.Luter corre al centro, 14 yard",
+    "evento": "",
+    "probabilitaVittoria": "Army da 52% a 69%",
+    "giocatori": [
+     "Bryson Luter"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "4:16",
+    "squadra": "Army",
+    "azione": "B.Luter corre a destra, 26 yard",
+    "evento": "",
+    "probabilitaVittoria": "Army da 69% a 87%",
+    "giocatori": [
+     "Bryson Luter"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 352,
+    "azioni": 61,
+    "palle perse": 1,
+    "penalita": 4,
+    "yardPenalita": 35,
+    "puntiUltimiDueMinuti": 6
+   },
+   "padroniDiCasa": {
+    "yardTotali": 353,
+    "azioni": 53,
+    "palle perse": 0,
+    "penalita": 1,
+    "yardPenalita": 5,
+    "puntiUltimiDueMinuti": 6
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Jackson Gutierrez",
+     "completiTentati": "12/19",
+     "yardLanciate": 173,
+     "tdLancio": 3,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Charles Robinson",
+     "corse": 4,
+     "yardCorsa": 28,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Casey Smith",
+     "ricezioni": 3,
+     "yardRicevute": 84,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Merrick Barlow",
+     "ricezioni": 2,
+     "yardRicevute": 26,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Xavyer Arrington",
+     "placcaggi": 6,
+     "sack": 0.5,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Cale Hellums",
+     "completiTentati": "4/4",
+     "yardLanciate": 68,
+     "tdLancio": 2,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Bryson Luter",
+     "corse": 19,
+     "yardCorsa": 188,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Brady Anderson",
+     "ricezioni": 1,
+     "yardRicevute": 34,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Jack Bousum",
+     "placcaggi": 3,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Navy favoriti di 3: hanno perso",
+   "totale": "51 punti in tutto contro un totale di 40,5: sopra"
+  },
+  "bilancioDopo": {
+   "ospiti": "5-7",
+   "padroniDiCasa": "7-5"
+  },
+  "video": ""
  }
 }
