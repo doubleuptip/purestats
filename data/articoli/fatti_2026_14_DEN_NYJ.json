@@ -319,5 +319,407 @@
  "colori": {
   "ospite": "#002244",
   "casa": "#003F2D"
+ },
+ "partitaGiocata": {
+  "risultato": "Denver Broncos 24 - New York Jets 22",
+  "puntiOspite": 24,
+  "puntiCasa": 22,
+  "vincitore": "Denver Broncos",
+  "scarto": 2,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 7,
+    "casa": 3
+   },
+   {
+    "quarto": "2°",
+    "ospite": 3,
+    "casa": 6
+   },
+   {
+    "quarto": "3°",
+    "ospite": 0,
+    "casa": 6
+   },
+   {
+    "quarto": "4°",
+    "ospite": 14,
+    "casa": 7
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "05:28",
+    "squadra": "New York Jets",
+    "tipo": "field goal",
+    "azione": "Sanders: field goal da 46 yard riuscito",
+    "chi": [
+     "Sanders"
+    ],
+    "giocatori": [
+     "Jason Sanders"
+    ],
+    "punteggioDopo": "Denver Broncos 0 - New York Jets 3"
+   },
+   {
+    "quarto": "1",
+    "tempo": "02:20",
+    "squadra": "Denver Broncos",
+    "tipo": "touchdown",
+    "azione": "Nix lancia lungo a sinistra per Bryant, 20 yard: touchdown",
+    "chi": [
+     "Nix",
+     "Bryant"
+    ],
+    "giocatori": [
+     "Bo Nix",
+     "Pat Bryant"
+    ],
+    "punteggioDopo": "Denver Broncos 7 - New York Jets 3"
+   },
+   {
+    "quarto": "2",
+    "tempo": "14:53",
+    "squadra": "New York Jets",
+    "tipo": "field goal",
+    "azione": "Sanders: field goal da 36 yard riuscito",
+    "chi": [
+     "Sanders"
+    ],
+    "giocatori": [
+     "Jason Sanders"
+    ],
+    "punteggioDopo": "Denver Broncos 7 - New York Jets 6"
+   },
+   {
+    "quarto": "2",
+    "tempo": "08:35",
+    "squadra": "New York Jets",
+    "tipo": "field goal",
+    "azione": "Sanders: field goal da 55 yard riuscito",
+    "chi": [
+     "Sanders"
+    ],
+    "giocatori": [
+     "Jason Sanders"
+    ],
+    "punteggioDopo": "Denver Broncos 7 - New York Jets 9"
+   },
+   {
+    "quarto": "2",
+    "tempo": "04:36",
+    "squadra": "Denver Broncos",
+    "tipo": "field goal",
+    "azione": "Lutz: field goal da 36 yard riuscito",
+    "chi": [
+     "Lutz"
+    ],
+    "giocatori": [
+     "Wil Lutz"
+    ],
+    "punteggioDopo": "Denver Broncos 10 - New York Jets 9"
+   },
+   {
+    "quarto": "3",
+    "tempo": "08:52",
+    "squadra": "New York Jets",
+    "tipo": "field goal",
+    "azione": "Sanders: field goal da 34 yard riuscito",
+    "chi": [
+     "Sanders"
+    ],
+    "giocatori": [
+     "Jason Sanders"
+    ],
+    "punteggioDopo": "Denver Broncos 10 - New York Jets 12"
+   },
+   {
+    "quarto": "3",
+    "tempo": "02:51",
+    "squadra": "New York Jets",
+    "tipo": "field goal",
+    "azione": "Sanders: field goal da 25 yard riuscito",
+    "chi": [
+     "Sanders"
+    ],
+    "giocatori": [
+     "Jason Sanders"
+    ],
+    "punteggioDopo": "Denver Broncos 10 - New York Jets 15"
+   },
+   {
+    "quarto": "4",
+    "tempo": "14:18",
+    "squadra": "Denver Broncos",
+    "tipo": "field goal",
+    "azione": "Lutz: field goal da 38 yard riuscito",
+    "chi": [
+     "Lutz"
+    ],
+    "giocatori": [
+     "Wil Lutz"
+    ],
+    "punteggioDopo": "Denver Broncos 13 - New York Jets 15"
+   },
+   {
+    "quarto": "4",
+    "tempo": "02:00",
+    "squadra": "Denver Broncos",
+    "tipo": "touchdown",
+    "azione": "Coleman corre centralmente, 4 yard: touchdown",
+    "chi": [
+     "Coleman"
+    ],
+    "giocatori": [
+     "Jonah Coleman"
+    ],
+    "punteggioDopo": "Denver Broncos 21 - New York Jets 15"
+   },
+   {
+    "quarto": "4",
+    "tempo": "00:42",
+    "squadra": "New York Jets",
+    "tipo": "touchdown",
+    "azione": "Smith lancia corto a destra per Mitchell, 1 yard: touchdown",
+    "chi": [
+     "Smith",
+     "Mitchell"
+    ],
+    "giocatori": [
+     "Geno Smith",
+     "Adonai Mitchell"
+    ],
+    "punteggioDopo": "Denver Broncos 21 - New York Jets 22"
+   },
+   {
+    "quarto": "4",
+    "tempo": "00:03",
+    "squadra": "Denver Broncos",
+    "tipo": "field goal",
+    "azione": "Lutz: field goal da 39 yard riuscito",
+    "chi": [
+     "Lutz"
+    ],
+    "giocatori": [
+     "Wil Lutz"
+    ],
+    "punteggioDopo": "Denver Broncos 24 - New York Jets 22"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "00:02",
+    "squadra": "New York Jets",
+    "azione": "Sanders: field goal da 48 yard sbagliato",
+    "chi": [
+     "Sanders"
+    ],
+    "giocatori": [
+     "Jason Sanders"
+    ],
+    "probabilitaVittoria": "New York Jets da 47% a 40%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "09:54",
+    "squadra": "Denver Broncos",
+    "azione": "Nix intercettato da Thomas",
+    "chi": [
+     "Nix",
+     "Thomas"
+    ],
+    "giocatori": [
+     "Bo Nix",
+     "Pat Bryant",
+     "Azareye'h Thomas"
+    ],
+    "probabilitaVittoria": "New York Jets da 36% a 51%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "01:13",
+    "squadra": "Denver Broncos",
+    "azione": "Nix lancia lungo a destra per Bryant, 33 yard",
+    "chi": [
+     "Nix",
+     "Bryant"
+    ],
+    "giocatori": [
+     "Bo Nix",
+     "Pat Bryant"
+    ],
+    "probabilitaVittoria": "New York Jets da 58% a 50%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "00:24",
+    "squadra": "Denver Broncos",
+    "azione": "Nix lancia lungo a destra per Franklin, 37 yard",
+    "chi": [
+     "Nix",
+     "Franklin"
+    ],
+    "giocatori": [
+     "Bo Nix",
+     "Troy Franklin"
+    ],
+    "probabilitaVittoria": "New York Jets da 63% a 15%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "00:03",
+    "squadra": "Denver Broncos",
+    "azione": "Lutz: field goal da 39 yard riuscito",
+    "chi": [
+     "Lutz"
+    ],
+    "giocatori": [
+     "Wil Lutz"
+    ],
+    "probabilitaVittoria": "New York Jets da 12% a 0%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 358,
+    "yardLancio": 314,
+    "yardCorsa": 61,
+    "azioni": 60,
+    "primiDown": 20,
+    "terziDown": "2/11",
+    "quartiDown": "0/1",
+    "palle perse": 1,
+    "sackSubiti": 3,
+    "penalita": 5,
+    "possesso": "28:29"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 299,
+    "yardLancio": 171,
+    "yardCorsa": 129,
+    "azioni": 69,
+    "primiDown": 18,
+    "terziDown": "3/15",
+    "quartiDown": "1/1",
+    "palle perse": 0,
+    "sackSubiti": 1,
+    "penalita": 5,
+    "possesso": "31:31"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Bo Nix",
+     "completiTentati": "24/37",
+     "yardLanciate": 314,
+     "tdLancio": 1,
+     "intercettiSubiti": 1,
+     "sackSubiti": 3,
+     "yardCorsa": 6
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jonah Coleman",
+     "posizione": "RB",
+     "corse": 14,
+     "yardCorsa": 39,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Pat Bryant",
+     "posizione": "WR",
+     "ricezioni": 4,
+     "bersagli": 6,
+     "yardRicevute": 79,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "RJ Harvey",
+     "posizione": "RB",
+     "ricezioni": 7,
+     "bersagli": 7,
+     "yardRicevute": 66,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Alex Singleton",
+     "posizione": "LB",
+     "placcaggi": 11,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Geno Smith",
+     "completiTentati": "20/39",
+     "yardLanciate": 171,
+     "tdLancio": 1,
+     "intercettiSubiti": 0,
+     "sackSubiti": 1,
+     "yardCorsa": 26
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Braelon Allen",
+     "posizione": "RB",
+     "corse": 16,
+     "yardCorsa": 62,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Mason Taylor",
+     "posizione": "TE",
+     "ricezioni": 4,
+     "bersagli": 5,
+     "yardRicevute": 54,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Garrett Wilson",
+     "posizione": "WR",
+     "ricezioni": 5,
+     "bersagli": 8,
+     "yardRicevute": 46,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Azareye'h Thomas",
+     "posizione": "CB",
+     "placcaggi": 5,
+     "sack": 0.0,
+     "intercetti": 1,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Denver Broncos favoriti di 3: hanno vinto ma con un margine più stretto",
+   "totale": "46 punti in tutto contro un totale di 43,5: sopra"
+  },
+  "bilancioDopo": {
+   "ospiti": "10-3",
+   "padroniDiCasa": "4-9"
+  },
+  "serieDopo": {
+   "ospiti": "2 vittorie di fila",
+   "padroniDiCasa": ""
+  },
+  "video": "jQQeI2wZGxA"
  }
 }
