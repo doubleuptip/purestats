@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-14T02:21:13.612203+00:00",
+  "aggiornato": "2026-12-14T05:34:25.204836+00:00",
   "campionato": "NFL",
   "fonte": "nflverse (CC BY 4.0)",
   "stagioni": [
@@ -10,38 +10,38 @@
     "2022"
   ],
   "totalePartite": 1411,
-  "partiteGiocate": 1345,
+  "partiteGiocate": 1346,
   "squadre": [
     {
       "nome": "BUF",
       "nomeCompleto": "Buffalo Bills",
       "conference": "AFC",
       "division": "AFC East",
-      "partite": 88,
-      "vittorie": 64,
+      "partite": 89,
+      "vittorie": 65,
       "sconfitte": 24,
       "pareggi": 0,
-      "percVittorie": 72.7,
-      "mediaFatti": 28.5,
-      "mediaSubiti": 20.4,
-      "differenza": 708,
+      "percVittorie": 73.0,
+      "mediaFatti": 28.6,
+      "mediaSubiti": 20.6,
+      "differenza": 711,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 12,
-          "vittorie": 10,
+          "partite": 13,
+          "vittorie": 11,
           "sconfitte": 2,
           "pareggi": 0,
-          "percVittorie": 83.3,
-          "puntiFatti": 350,
-          "puntiSubiti": 244,
-          "mediaFatti": 29.2,
-          "mediaSubiti": 20.3,
-          "differenza": 106,
+          "percVittorie": 84.6,
+          "puntiFatti": 390,
+          "puntiSubiti": 281,
+          "mediaFatti": 30.0,
+          "mediaSubiti": 21.6,
+          "differenza": 109,
           "vittorieCasa": 5,
           "partiteCasa": 6,
-          "vittorieFuori": 5,
-          "partiteFuori": 6
+          "vittorieFuori": 6,
+          "partiteFuori": 7
         },
         {
           "stagione": "2025",
@@ -1225,107 +1225,6 @@
       ]
     },
     {
-      "nome": "GB",
-      "nomeCompleto": "Green Bay Packers",
-      "conference": "NFC",
-      "division": "NFC North",
-      "partite": 84,
-      "vittorie": 45,
-      "sconfitte": 38,
-      "pareggi": 1,
-      "percVittorie": 53.6,
-      "mediaFatti": 23.6,
-      "mediaSubiti": 21.4,
-      "differenza": 187,
-      "perStagione": [
-        {
-          "stagione": "2026",
-          "partite": 12,
-          "vittorie": 7,
-          "sconfitte": 5,
-          "pareggi": 0,
-          "percVittorie": 58.3,
-          "puntiFatti": 272,
-          "puntiSubiti": 267,
-          "mediaFatti": 22.7,
-          "mediaSubiti": 22.2,
-          "differenza": 5,
-          "vittorieCasa": 3,
-          "partiteCasa": 5,
-          "vittorieFuori": 4,
-          "partiteFuori": 7
-        },
-        {
-          "stagione": "2025",
-          "partite": 18,
-          "vittorie": 9,
-          "sconfitte": 8,
-          "pareggi": 1,
-          "percVittorie": 50.0,
-          "puntiFatti": 418,
-          "puntiSubiti": 391,
-          "mediaFatti": 23.2,
-          "mediaSubiti": 21.7,
-          "differenza": 27,
-          "vittorieCasa": 5,
-          "partiteCasa": 8,
-          "vittorieFuori": 4,
-          "partiteFuori": 10
-        },
-        {
-          "stagione": "2024",
-          "partite": 18,
-          "vittorie": 11,
-          "sconfitte": 7,
-          "pareggi": 0,
-          "percVittorie": 61.1,
-          "puntiFatti": 470,
-          "puntiSubiti": 360,
-          "mediaFatti": 26.1,
-          "mediaSubiti": 20.0,
-          "differenza": 110,
-          "vittorieCasa": 6,
-          "partiteCasa": 9,
-          "vittorieFuori": 5,
-          "partiteFuori": 9
-        },
-        {
-          "stagione": "2023",
-          "partite": 19,
-          "vittorie": 10,
-          "sconfitte": 9,
-          "pareggi": 0,
-          "percVittorie": 52.6,
-          "puntiFatti": 452,
-          "puntiSubiti": 406,
-          "mediaFatti": 23.8,
-          "mediaSubiti": 21.4,
-          "differenza": 46,
-          "vittorieCasa": 5,
-          "partiteCasa": 8,
-          "vittorieFuori": 5,
-          "partiteFuori": 11
-        },
-        {
-          "stagione": "2022",
-          "partite": 17,
-          "vittorie": 8,
-          "sconfitte": 9,
-          "pareggi": 0,
-          "percVittorie": 47.1,
-          "puntiFatti": 370,
-          "puntiSubiti": 371,
-          "mediaFatti": 21.8,
-          "mediaSubiti": 21.8,
-          "differenza": -1,
-          "vittorieCasa": 5,
-          "partiteCasa": 9,
-          "vittorieFuori": 3,
-          "partiteFuori": 8
-        }
-      ]
-    },
-    {
       "nome": "JAX",
       "nomeCompleto": "Jacksonville Jaguars",
       "conference": "AFC",
@@ -1423,6 +1322,107 @@
           "partiteCasa": 9,
           "vittorieFuori": 4,
           "partiteFuori": 10
+        }
+      ]
+    },
+    {
+      "nome": "GB",
+      "nomeCompleto": "Green Bay Packers",
+      "conference": "NFC",
+      "division": "NFC North",
+      "partite": 85,
+      "vittorie": 45,
+      "sconfitte": 39,
+      "pareggi": 1,
+      "percVittorie": 52.9,
+      "mediaFatti": 23.8,
+      "mediaSubiti": 21.6,
+      "differenza": 184,
+      "perStagione": [
+        {
+          "stagione": "2026",
+          "partite": 13,
+          "vittorie": 7,
+          "sconfitte": 6,
+          "pareggi": 0,
+          "percVittorie": 53.8,
+          "puntiFatti": 309,
+          "puntiSubiti": 307,
+          "mediaFatti": 23.8,
+          "mediaSubiti": 23.6,
+          "differenza": 2,
+          "vittorieCasa": 3,
+          "partiteCasa": 6,
+          "vittorieFuori": 4,
+          "partiteFuori": 7
+        },
+        {
+          "stagione": "2025",
+          "partite": 18,
+          "vittorie": 9,
+          "sconfitte": 8,
+          "pareggi": 1,
+          "percVittorie": 50.0,
+          "puntiFatti": 418,
+          "puntiSubiti": 391,
+          "mediaFatti": 23.2,
+          "mediaSubiti": 21.7,
+          "differenza": 27,
+          "vittorieCasa": 5,
+          "partiteCasa": 8,
+          "vittorieFuori": 4,
+          "partiteFuori": 10
+        },
+        {
+          "stagione": "2024",
+          "partite": 18,
+          "vittorie": 11,
+          "sconfitte": 7,
+          "pareggi": 0,
+          "percVittorie": 61.1,
+          "puntiFatti": 470,
+          "puntiSubiti": 360,
+          "mediaFatti": 26.1,
+          "mediaSubiti": 20.0,
+          "differenza": 110,
+          "vittorieCasa": 6,
+          "partiteCasa": 9,
+          "vittorieFuori": 5,
+          "partiteFuori": 9
+        },
+        {
+          "stagione": "2023",
+          "partite": 19,
+          "vittorie": 10,
+          "sconfitte": 9,
+          "pareggi": 0,
+          "percVittorie": 52.6,
+          "puntiFatti": 452,
+          "puntiSubiti": 406,
+          "mediaFatti": 23.8,
+          "mediaSubiti": 21.4,
+          "differenza": 46,
+          "vittorieCasa": 5,
+          "partiteCasa": 8,
+          "vittorieFuori": 5,
+          "partiteFuori": 11
+        },
+        {
+          "stagione": "2022",
+          "partite": 17,
+          "vittorie": 8,
+          "sconfitte": 9,
+          "pareggi": 0,
+          "percVittorie": 47.1,
+          "puntiFatti": 370,
+          "puntiSubiti": 371,
+          "mediaFatti": 21.8,
+          "mediaSubiti": 21.8,
+          "differenza": -1,
+          "vittorieCasa": 5,
+          "partiteCasa": 9,
+          "vittorieFuori": 3,
+          "partiteFuori": 8
         }
       ]
     },
@@ -145555,11 +145555,107 @@
       "oraIt": "02:20",
       "casa": "GB",
       "ospite": "BUF",
-      "pc": null,
-      "po": null,
+      "pc": 37,
+      "po": 40,
       "stadio": "Lambeau Field",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Jordan Love",
+          "ruolo": "QB",
+          "valore": 282,
+          "misura": "yard passate",
+          "dettagli": [
+            "3 TD"
+          ]
+        },
+        {
+          "nome": "Josh Jacobs",
+          "ruolo": "RB",
+          "valore": 76,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Matthew Golden",
+          "ruolo": "WR",
+          "valore": 94,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric.",
+            "2 TD"
+          ]
+        },
+        {
+          "nome": "Christian Watson",
+          "ruolo": "WR",
+          "valore": 48,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "6 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Tucker Kraft",
+          "ruolo": "TE",
+          "valore": 47,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "Josh Allen",
+          "ruolo": "QB",
+          "valore": 256,
+          "misura": "yard passate",
+          "dettagli": [
+            "4 TD"
+          ]
+        },
+        {
+          "nome": "James Cook",
+          "ruolo": "RB",
+          "valore": 96,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "DJ Moore",
+          "ruolo": "WR",
+          "valore": 98,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "7 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Khalil Shakir",
+          "ruolo": "WR",
+          "valore": 68,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "9 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Dalton Kincaid",
+          "ruolo": "TE",
+          "valore": 38,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric."
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -146797,7 +146893,11 @@
             "casaPrima": 79,
             "casaDopo": 0
           }
-        ]
+        ],
+        "video": {
+          "id": "AMUhLubvI1o",
+          "titolo": "Tampa Bay Buccaneers vs. Baltimore Ravens Game Highlights | NFL 2026 Season Week 14"
+        }
       },
       {
         "data": "2026-12-13",
@@ -146892,7 +146992,11 @@
             "casaPrima": 90,
             "casaDopo": 94
           }
-        ]
+        ],
+        "video": {
+          "id": "VaFE-c6bhEA",
+          "titolo": "New Orleans Saints vs. Carolina Panthers Game Highlights | NFL 2026 Season Week 14"
+        }
       },
       {
         "data": "2026-12-13",
@@ -147095,7 +147199,11 @@
               "titolo": "Goff calls up Williams for a HUGE Lions&#39; pickup and TD!"
             }
           }
-        ]
+        ],
+        "video": {
+          "id": "RgB7X4e9k64",
+          "titolo": "Tennessee Titans vs. Detroit Lions Game Highlights | NFL 2026 Season Week 14"
+        }
       },
       {
         "data": "2026-12-13",
@@ -147481,7 +147589,11 @@
             "casaPrima": 72,
             "casaDopo": 92
           }
-        ]
+        ],
+        "video": {
+          "id": "VXcRodg7YOE",
+          "titolo": "Houston Texans vs Washington Commanders Game Highlights | 2026 NFL Season Week 14"
+        }
       },
       {
         "data": "2026-12-13",
@@ -147575,7 +147687,11 @@
             "casaPrima": 43,
             "casaDopo": 74
           }
-        ]
+        ],
+        "video": {
+          "id": "iV5xpvlL5TA",
+          "titolo": "Kansas City Chiefs vs Cincinnati Bengals Game Highlights | 2026 NFL Season Week 14"
+        }
       },
       {
         "data": "2026-12-13",
@@ -147884,15 +148000,102 @@
         "oraIt": "02:20",
         "casa": "GB",
         "ospite": "BUF",
-        "pc": null,
-        "po": null,
+        "pc": 37,
+        "po": 40,
         "favorita": "BUF",
         "linea": 2.5,
         "totaleLinea": 51.5,
-        "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "Lambeau Field"
+        "battutaDa": "BUF",
+        "totaleEsito": "over",
+        "scartoLinea": 0.5,
+        "stadio": "Lambeau Field",
+        "highlights": "https://www.youtube.com/results?search_query=Buffalo+Bills+vs.+Green+Bay+Packers+highlights+December+13%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "14:55",
+            "squadra": "BUF",
+            "descrizione": "2-D.Moore left end to BUF 43 for -4 yards (2-B.Cisse). FUMBLES (2-B.Cisse), RECOVERED by GB-1-M.Parsons at BUF 39. GB-2-B.Cisse was injured during the play. The fumble was assisted by replay.",
+            "testo": "Moore corre sull'esterno sinistro, -4 yard (perdita), fumble, recuperato da Parsons (GB)",
+            "chi": [
+              "Moore"
+            ],
+            "yard": -8.0,
+            "touchdown": false,
+            "casaPrima": 37,
+            "casaDopo": 48
+          },
+          {
+            "quarto": "3",
+            "tempo": "06:19",
+            "squadra": "BUF",
+            "descrizione": "17-J.Allen pass short right to 2-D.Moore for 9 yards, TOUCHDOWN.",
+            "testo": "Allen lancia corto a destra per Moore, 9 yard: touchdown",
+            "chi": [
+              "Allen",
+              "Moore"
+            ],
+            "yard": 9.0,
+            "touchdown": true,
+            "casaPrima": 87,
+            "casaDopo": 82
+          },
+          {
+            "quarto": "3",
+            "tempo": "01:34",
+            "squadra": "BUF",
+            "descrizione": "4-J.Cook right end for 34 yards, TOUCHDOWN.",
+            "testo": "Cook corre sull'esterno destro, 34 yard: touchdown",
+            "chi": [
+              "Cook"
+            ],
+            "yard": 34.0,
+            "touchdown": true,
+            "casaPrima": 72,
+            "casaDopo": 63,
+            "clip": {
+              "id": "2SEaZTWHCsY",
+              "titolo": "Cook outruns the Packers&#39; defense on a TD SCORE"
+            }
+          },
+          {
+            "quarto": "4",
+            "tempo": "01:50",
+            "squadra": "BUF",
+            "descrizione": "17-J.Allen pass short middle to 2-D.Moore to GB 2 for 9 yards (25-K.Nixon).",
+            "testo": "Allen lancia corto al centro per Moore, 9 yard",
+            "chi": [
+              "Allen",
+              "Moore"
+            ],
+            "yard": 9.0,
+            "touchdown": false,
+            "casaPrima": 42,
+            "casaDopo": 20
+          },
+          {
+            "quarto": "4",
+            "tempo": "00:24",
+            "squadra": "BUF",
+            "descrizione": "(:24) 17-J.Allen left guard for 1 yard, TOUCHDOWN. Penalty on GB-55-C.McClellan, Defensive Offside, declined.",
+            "testo": "Allen corre a sinistra, in mezzo, 1 yard: touchdown",
+            "chi": [
+              "Allen"
+            ],
+            "yard": 1.0,
+            "touchdown": true,
+            "casaPrima": 16,
+            "casaDopo": 4,
+            "clip": {
+              "id": "czM_9gb5e_M",
+              "titolo": "Allen to Cook is clockwork"
+            }
+          }
+        ],
+        "video": {
+          "id": "sQO1lJJYIYc",
+          "titolo": "Buffalo Bills vs Green Bay Packers Game Highlights | 2026 NFL Season Week 14"
+        }
       },
       {
         "data": "2026-12-14",
@@ -147904,7 +148107,7 @@
         "pc": null,
         "po": null,
         "favorita": "JAX",
-        "linea": 6.5,
+        "linea": 6.0,
         "totaleLinea": 37.5,
         "battutaDa": null,
         "totaleEsito": null,
@@ -147934,9 +148137,9 @@
     ],
     "completa": false,
     "riepilogo": {
-      "partite": 13,
-      "favoriteCoperte": 4,
-      "over": 9,
+      "partite": 14,
+      "favoriteCoperte": 5,
+      "over": 10,
       "under": 4
     },
     "prestazioni": {
@@ -148016,12 +148219,12 @@
           "dettagli": "24 corse · 2 TD"
         },
         {
-          "nome": "Blake Corum",
+          "nome": "James Cook",
           "ruolo": "RB",
-          "squadra": "LA",
-          "avversario": "SF",
-          "valore": 93,
-          "dettagli": "11 corse"
+          "squadra": "BUF",
+          "avversario": "GB",
+          "valore": 96,
+          "dettagli": "14 corse · 1 TD"
         }
       ],
       "ricezioni": [
@@ -148126,6 +148329,14 @@
           "dettagli": "2 yard di ritorno · 1 passaggi deviati"
         },
         {
+          "nome": "Xavier McKinney",
+          "ruolo": "SAF",
+          "squadra": "GB",
+          "avversario": "BUF",
+          "valore": 1,
+          "dettagli": "23 yard di ritorno · 1 passaggi deviati"
+        },
+        {
           "nome": "Ernest Jones",
           "ruolo": "LB",
           "squadra": "SEA",
@@ -148140,14 +148351,6 @@
           "avversario": "KC",
           "valore": 1,
           "dettagli": "2 passaggi deviati"
-        },
-        {
-          "nome": "Rodney Thomas",
-          "ruolo": "SAF",
-          "squadra": "SEA",
-          "avversario": "NYG",
-          "valore": 1,
-          "dettagli": "1 passaggi deviati"
         }
       ],
       "placcaggi": [
@@ -148294,6 +148497,20 @@
           "partita": "2026_14_TB_BAL"
         },
         {
+          "squadra": "BUF",
+          "avversario": "GB",
+          "quarto": "4",
+          "tempo": "00:24",
+          "testo": "Allen corre a sinistra, in mezzo, 1 yard: touchdown",
+          "yard": 1.0,
+          "touchdown": true,
+          "evento": "",
+          "valore": 28.4,
+          "prima": 60,
+          "dopo": 89,
+          "partita": "2026_14_BUF_GB"
+        },
+        {
           "squadra": "DEN",
           "avversario": "NYJ",
           "quarto": "4",
@@ -148333,20 +148550,6 @@
           "valore": 22.0,
           "prima": 39,
           "dopo": 61,
-          "partita": "2026_14_HOU_WAS"
-        },
-        {
-          "squadra": "WAS",
-          "avversario": "HOU",
-          "quarto": "5",
-          "tempo": "04:39",
-          "testo": "Daniels corre sull'esterno sinistro, 29 yard",
-          "yard": 29.0,
-          "touchdown": false,
-          "evento": "",
-          "valore": 19.7,
-          "prima": 73,
-          "dopo": 93,
           "partita": "2026_14_HOU_WAS"
         }
       ],
@@ -148430,19 +148633,41 @@
           "nome": "Carolina Panthers",
           "avversario": "NO",
           "attacco": 0.301,
-          "difesa": -0.13,
-          "netto": 0.172,
+          "difesa": -0.129,
+          "netto": 0.173,
           "epaAzione": 0.338,
           "epaConcesso": 0.122,
           "partita": "2026_14_NO_CAR"
+        },
+        {
+          "squadra": "BUF",
+          "nome": "Buffalo Bills",
+          "avversario": "GB",
+          "attacco": 0.274,
+          "difesa": -0.222,
+          "netto": 0.052,
+          "epaAzione": 0.294,
+          "epaConcesso": 0.281,
+          "partita": "2026_14_BUF_GB"
+        },
+        {
+          "squadra": "GB",
+          "nome": "Green Bay Packers",
+          "avversario": "BUF",
+          "attacco": 0.269,
+          "difesa": -0.219,
+          "netto": 0.05,
+          "epaAzione": 0.281,
+          "epaConcesso": 0.294,
+          "partita": "2026_14_BUF_GB"
         },
         {
           "squadra": "LAC",
           "nome": "Los Angeles Chargers",
           "avversario": "LV",
           "attacco": 0.241,
-          "difesa": 0.06,
-          "netto": 0.301,
+          "difesa": 0.061,
+          "netto": 0.302,
           "epaAzione": 0.303,
           "epaConcesso": -0.064,
           "partita": "2026_14_LAC_LV"
@@ -148451,34 +148676,12 @@
           "squadra": "SEA",
           "nome": "Seattle Seahawks",
           "avversario": "NYG",
-          "attacco": 0.224,
+          "attacco": 0.223,
           "difesa": 0.064,
-          "netto": 0.288,
+          "netto": 0.287,
           "epaAzione": 0.261,
           "epaConcesso": -0.039,
           "partita": "2026_14_NYG_SEA"
-        },
-        {
-          "squadra": "SF",
-          "nome": "San Francisco 49ers",
-          "avversario": "LA",
-          "attacco": 0.163,
-          "difesa": 0.148,
-          "netto": 0.311,
-          "epaAzione": 0.149,
-          "epaConcesso": -0.096,
-          "partita": "2026_14_LA_SF"
-        },
-        {
-          "squadra": "CLE",
-          "nome": "Cleveland Browns",
-          "avversario": "ATL",
-          "attacco": 0.12,
-          "difesa": -0.117,
-          "netto": 0.002,
-          "epaAzione": 0.147,
-          "epaConcesso": 0.099,
-          "partita": "2026_14_ATL_CLE"
         }
       ],
       "difese": [
@@ -148486,9 +148689,9 @@
           "squadra": "IND",
           "nome": "Indianapolis Colts",
           "avversario": "PHI",
-          "attacco": 0.098,
+          "attacco": 0.097,
           "difesa": 0.392,
-          "netto": 0.49,
+          "netto": 0.489,
           "epaAzione": 0.128,
           "epaConcesso": -0.423,
           "partita": "2026_14_IND_PHI"
@@ -148498,8 +148701,8 @@
           "nome": "Minnesota Vikings",
           "avversario": "NE",
           "attacco": -0.131,
-          "difesa": 0.272,
-          "netto": 0.142,
+          "difesa": 0.271,
+          "netto": 0.141,
           "epaAzione": -0.128,
           "epaConcesso": -0.233,
           "partita": "2026_14_MIN_NE"
@@ -148519,8 +148722,8 @@
           "squadra": "NE",
           "nome": "New England Patriots",
           "avversario": "MIN",
-          "attacco": -0.191,
-          "difesa": 0.106,
+          "attacco": -0.19,
+          "difesa": 0.105,
           "netto": -0.086,
           "epaAzione": -0.233,
           "epaConcesso": -0.128,
@@ -148530,9 +148733,9 @@
           "squadra": "CIN",
           "nome": "Cincinnati Bengals",
           "avversario": "KC",
-          "attacco": 0.066,
+          "attacco": 0.065,
           "difesa": 0.066,
-          "netto": 0.132,
+          "netto": 0.131,
           "epaAzione": 0.05,
           "epaConcesso": -0.017,
           "partita": "2026_14_KC_CIN"
@@ -148543,9 +148746,9 @@
           "squadra": "IND",
           "nome": "Indianapolis Colts",
           "avversario": "PHI",
-          "attacco": 0.098,
+          "attacco": 0.097,
           "difesa": 0.392,
-          "netto": 0.49,
+          "netto": 0.489,
           "epaAzione": 0.128,
           "epaConcesso": -0.423,
           "partita": "2026_14_IND_PHI"
@@ -148566,8 +148769,8 @@
           "nome": "Los Angeles Chargers",
           "avversario": "LV",
           "attacco": 0.241,
-          "difesa": 0.06,
-          "netto": 0.301,
+          "difesa": 0.061,
+          "netto": 0.302,
           "epaAzione": 0.303,
           "epaConcesso": -0.064,
           "partita": "2026_14_LAC_LV"
@@ -148598,6 +148801,17 @@
           "subiti2": 0.5,
           "quota": 27.2,
           "netto": 2.42
+        },
+        {
+          "squadra": "BUF",
+          "nome": "Buffalo Bills",
+          "partite": 13,
+          "fatti1": 3.31,
+          "fatti2": 2.15,
+          "subiti1": 1.92,
+          "subiti2": 2.46,
+          "quota": 18.2,
+          "netto": 1.08
         },
         {
           "squadra": "CIN",
@@ -148653,17 +148867,6 @@
           "subiti2": 1.46,
           "quota": 21.6,
           "netto": 1.23
-        },
-        {
-          "squadra": "BUF",
-          "nome": "Buffalo Bills",
-          "partite": 12,
-          "fatti1": 3.08,
-          "fatti2": 1.83,
-          "subiti1": 2.08,
-          "subiti2": 2.67,
-          "quota": 16.9,
-          "netto": 0.17
         },
         {
           "squadra": "CHI",
@@ -148875,17 +149078,6 @@
           "netto": -2.54
         },
         {
-          "squadra": "GB",
-          "nome": "Green Bay Packers",
-          "partite": 12,
-          "fatti1": 2.25,
-          "fatti2": 0.0,
-          "subiti1": 1.5,
-          "subiti2": 1.0,
-          "quota": 9.9,
-          "netto": -0.25
-        },
-        {
           "squadra": "ATL",
           "nome": "Atlanta Falcons",
           "partite": 13,
@@ -148895,6 +149087,17 @@
           "subiti2": 1.15,
           "quota": 12.1,
           "netto": -1.0
+        },
+        {
+          "squadra": "GB",
+          "nome": "Green Bay Packers",
+          "partite": 13,
+          "fatti1": 2.08,
+          "fatti2": 0.0,
+          "subiti1": 1.85,
+          "subiti2": 1.38,
+          "quota": 8.7,
+          "netto": -1.15
         },
         {
           "squadra": "LAC",
@@ -148932,7 +149135,7 @@
       ],
       "media": {
         "fatti1": 2.45,
-        "fatti2": 1.35
+        "fatti2": 1.36
       },
       "nota": "Punti a partita segnati e subiti dopo il two-minute warning (ultimi 2 minuti) del primo e del secondo tempo; quota = parte dei punti della squadra fatta in quei minuti. Sono pochi minuti a partita: come segnale per giocare va ancora misurata."
     },
@@ -149007,43 +149210,21 @@
         {
           "squadra": "GB",
           "nome": "Green Bay Packers",
-          "partite": 12,
-          "flag": 7.75,
-          "yard": 64.4,
+          "partite": 13,
+          "flag": 7.77,
+          "yard": 64.0,
           "subite": 6.08,
           "tipi": [
             [
               "falsa partenza",
+              17
+            ],
+            [
+              "holding in attacco",
               16
             ],
             [
-              "holding in attacco",
-              15
-            ],
-            [
               "fallo sul quarterback",
-              10
-            ]
-          ]
-        },
-        {
-          "squadra": "BUF",
-          "nome": "Buffalo Bills",
-          "partite": 12,
-          "flag": 7.58,
-          "yard": 60.7,
-          "subite": 6.92,
-          "tipi": [
-            [
-              "falsa partenza",
-              20
-            ],
-            [
-              "holding in attacco",
-              19
-            ],
-            [
-              "holding in difesa",
               10
             ]
           ]
@@ -149066,6 +149247,28 @@
             ],
             [
               "ritardo di gioco",
+              10
+            ]
+          ]
+        },
+        {
+          "squadra": "BUF",
+          "nome": "Buffalo Bills",
+          "partite": 13,
+          "flag": 7.46,
+          "yard": 58.7,
+          "subite": 7.0,
+          "tipi": [
+            [
+              "falsa partenza",
+              22
+            ],
+            [
+              "holding in attacco",
+              20
+            ],
+            [
+              "holding in difesa",
               10
             ]
           ]
@@ -149643,7 +149846,7 @@
           ]
         }
       ],
-      "media": 6.76,
+      "media": 6.77,
       "nota": "Penalità accettate a partita (le rifiutate non contano). Se in un'azione ci sono più flag, nflverse ne registra una sola.",
       "arbitri": [
         {
