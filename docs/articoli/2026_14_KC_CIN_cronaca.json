@@ -1,0 +1,336 @@
+{
+ "id": "2026_14_KC_CIN_cronaca",
+ "lega": "nfl",
+ "tipo": "cronaca",
+ "stagione": 2026,
+ "settimana": 14,
+ "ospite": "KC",
+ "casa": "CIN",
+ "dataIt": "2026-12-13",
+ "oraIt": "19:00",
+ "inizioUtc": "2026-12-13T18:00+00:00",
+ "stadio": "Paycor Stadium",
+ "campoNeutro": false,
+ "coperto": false,
+ "bilanci": {
+  "ospite": "9-4",
+  "casa": "9-4"
+ },
+ "colori": {
+  "ospite": "#E31837",
+  "casa": "#FB4F14"
+ },
+ "titolo": "Bengals, la difesa firma il 30-20 sui Chiefs: decidono Cook e Lawrence",
+ "paragrafi": [
+  "I Cincinnati Bengals hanno battuto 30-20 i Kansas City Chiefs al Paycor Stadium e sono saliti a 9-4, lo stesso bilancio degli avversari. Dopo la brutta sconfitta di Cleveland, la squadra di Zac Taylor ha ritrovato la vittoria in una partita rimasta in bilico fino a quattro minuti dalla fine e decisa da due giocate della difesa nel finale.",
+  "L'avvio è stato equilibrato. Evan McPherson ha aperto con un field goal da 56 yard, Justin Tucker ha risposto per il 3-3, e i Bengals hanno sprecato la prima grande occasione con un quarto down fallito sulle 4 yard avversarie, con il passaggio per Tee Higgins finito a terra. Joe Burrow si è rifatto nel secondo quarto: dopo una ricezione da 21 yard di Ja'Marr Chase, il quarterback ha segnato di persona con una corsa da una yard per il 10-3.",
+  "Subito dopo è arrivato il primo errore pesante di Patrick Mahomes, intercettato da Jordan Battle su un lancio profondo per Josh Downs. Kansas City ha restituito il favore pochi minuti più tardi, quando George Karlaftis ha recuperato il pallone perso da Burrow su un sack. Si è andati all'intervallo sul 13-6, con un field goal per parte negli ultimi due minuti.",
+  "Il terzo quarto è stato il più vivace. Mahomes ha trovato Travis Kelce per il touchdown da 21 yard del 13-13, i Bengals hanno risposto con la corsa da una yard di Chase Brown, e a 21 secondi dalla fine del periodo Mahomes ha pescato Cyrus Allen con un lancio da 38 yard sulla destra, riportando la partita in parità sul 20-20.",
+  "Nel quarto periodo McPherson ha firmato il terzo field goal della sua giornata, da 48 yard, per il 23-20. Kansas City ha risposto con un drive paziente, superando anche un quarto down e 1 con una corsa di Mahomes e arrivando sulle 2 yard grazie a una ricezione di Kelce. Lì però l'attacco si è inceppato: una corsa persa di Kenneth Walker III, un passaggio incompleto e, sul terzo down, l'intercetto di Bryan Cook nella end zone su un lancio destinato proprio a Kelce.",
+  "È stato il momento che ha girato la partita, e i Bengals l'hanno gestito con calma, consumando il cronometro con il gioco di corsa fino al punt. Ai Chiefs sono rimasti 11 secondi da giocare partendo dalle loro 5 yard: alla prima azione Dexter Lawrence ha messo a terra Mahomes nella end zone e si è preso il pallone, touchdown e 30-20.",
+  "La giornata di Kansas City si riassume nelle tre palle perse e nelle 14 penalità, troppe per una squadra che arrivava con la miglior difesa della lega. Mahomes ha chiuso con due touchdown e due intercetti, Kelce ha raggiunto le 100 yard ricevute, ma ogni volta che i Chiefs sono rientrati in partita è mancato il colpo decisivo. Burrow invece non ha lanciato intercetti e ha guidato un attacco più costante, con 27 primi down contro 19.",
+  "Con questa vittoria Cincinnati passa davanti agli Steelers nella AFC North, almeno fino alla partita di lunedì sera di Pittsburgh a Jacksonville. Kansas City perde invece terreno nella AFC West: i Broncos, saliti a 10-3, ora comandano la division con una partita di vantaggio."
+ ],
+ "riquadro": {
+  "titolo": "I numeri della partita",
+  "sottotitolo": "nflverse",
+  "squadre": [
+   {
+    "sigla": "KC",
+    "nome": "Chiefs",
+    "bilancio": "9-4",
+    "giocatori": [
+     {
+      "nome": "Patrick Mahomes",
+      "ruolo": "QB",
+      "dati": [
+       [
+        "19/34",
+        "completi"
+       ],
+       [
+        "243",
+        "yard lanciate"
+       ],
+       [
+        "2",
+        "TD"
+       ],
+       [
+        "2",
+        "intercetti"
+       ]
+      ],
+      "stato": "",
+      "nota": ""
+     },
+     {
+      "nome": "Kenneth Walker III",
+      "ruolo": "Corse",
+      "dati": [
+       [
+        "19",
+        "corse"
+       ],
+       [
+        "59",
+        "yard"
+       ],
+       [
+        "0",
+        "TD"
+       ]
+      ],
+      "stato": "",
+      "nota": ""
+     },
+     {
+      "nome": "Travis Kelce",
+      "ruolo": "Ricezioni",
+      "dati": [
+       [
+        "7",
+        "ricezioni"
+       ],
+       [
+        "100",
+        "yard"
+       ],
+       [
+        "1",
+        "TD"
+       ]
+      ],
+      "stato": "",
+      "nota": ""
+     },
+     {
+      "nome": "Cyrus Allen",
+      "ruolo": "Ricezioni (2°)",
+      "dati": [
+       [
+        "1",
+        "ricezioni"
+       ],
+       [
+        "38",
+        "yard"
+       ],
+       [
+        "1",
+        "TD"
+       ]
+      ],
+      "stato": "",
+      "nota": ""
+     },
+     {
+      "nome": "George Karlaftis",
+      "ruolo": "Difesa",
+      "dati": [
+       [
+        "5",
+        "placcaggi"
+       ],
+       [
+        "0,5",
+        "sack"
+       ],
+       [
+        "1",
+        "deviati"
+       ]
+      ],
+      "stato": "",
+      "nota": ""
+     }
+    ]
+   },
+   {
+    "sigla": "CIN",
+    "nome": "Bengals",
+    "bilancio": "9-4",
+    "giocatori": [
+     {
+      "nome": "Joe Burrow",
+      "ruolo": "QB",
+      "dati": [
+       [
+        "20/31",
+        "completi"
+       ],
+       [
+        "217",
+        "yard lanciate"
+       ],
+       [
+        "0",
+        "TD"
+       ],
+       [
+        "0",
+        "intercetti"
+       ]
+      ],
+      "stato": "",
+      "nota": ""
+     },
+     {
+      "nome": "Chase Brown",
+      "ruolo": "Corse",
+      "dati": [
+       [
+        "17",
+        "corse"
+       ],
+       [
+        "80",
+        "yard"
+       ],
+       [
+        "1",
+        "TD"
+       ]
+      ],
+      "stato": "",
+      "nota": ""
+     },
+     {
+      "nome": "Ja'Marr Chase",
+      "ruolo": "Ricezioni",
+      "dati": [
+       [
+        "7",
+        "ricezioni"
+       ],
+       [
+        "80",
+        "yard"
+       ],
+       [
+        "0",
+        "TD"
+       ]
+      ],
+      "stato": "",
+      "nota": ""
+     },
+     {
+      "nome": "Tee Higgins",
+      "ruolo": "Ricezioni (2°)",
+      "dati": [
+       [
+        "3",
+        "ricezioni"
+       ],
+       [
+        "46",
+        "yard"
+       ],
+       [
+        "0",
+        "TD"
+       ]
+      ],
+      "stato": "",
+      "nota": ""
+     },
+     {
+      "nome": "Bryan Cook",
+      "ruolo": "Difesa",
+      "dati": [
+       [
+        "4",
+        "placcaggi"
+       ],
+       [
+        "1",
+        "intercetti"
+       ],
+       [
+        "2",
+        "deviati"
+       ]
+      ],
+      "stato": "",
+      "nota": ""
+     }
+    ]
+   }
+  ],
+  "righeSquadra": [
+   [
+    "Yard totali",
+    "319",
+    "331"
+   ],
+   [
+    "Yard su lancio",
+    "243",
+    "217"
+   ],
+   [
+    "Yard di corsa",
+    "85",
+    "131"
+   ],
+   [
+    "Primi down",
+    "19",
+    "27"
+   ],
+   [
+    "Terzi down",
+    "8/13",
+    "5/10"
+   ],
+   [
+    "Palle perse",
+    "3",
+    "1"
+   ],
+   [
+    "Possesso",
+    "25:28",
+    "34:32"
+   ]
+  ],
+  "quarti": [
+   [
+    "1°",
+    "3",
+    "3"
+   ],
+   [
+    "2°",
+    "3",
+    "10"
+   ],
+   [
+    "3°",
+    "14",
+    "7"
+   ],
+   [
+    "4°",
+    "0",
+    "10"
+   ]
+  ],
+  "linea": "Kansas City Chiefs favoriti di 2,5: hanno perso · 50 punti in tutto contro un totale di 49,5: sopra"
+ },
+ "foto": "articoli/stadi/Paycor_Stadium.jpg",
+ "fotoCrediti": {
+  "autore": "JonRidinger",
+  "licenza": "CC BY-SA 4.0",
+  "licenzaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "file": "Paul_Brown_Stadium_interior_2017.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Paul_Brown_Stadium_interior_2017.jpg"
+ },
+ "pubblicato": "2026-12-14T10:21+01:00",
+ "punti": {
+  "ospite": 20,
+  "casa": 30
+ },
+ "video": "iV5xpvlL5TA"
+}
