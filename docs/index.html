@@ -901,6 +901,7 @@
   .tv.incl{background:#F8FC00;color:#0C161C;margin-left:5px}
   .tv.incl.mini{margin-left:2px;font-size:10px;padding:1px 5px}
   /* barra delle partite (01/12/2026, Valerio): bollino DAZN leggibile (scritta scura sul giallo) e icone meteo/stadio più grandi */
+  .h-tk .tk-ev{font:700 11.5px var(--f-testo);color:var(--fb-acc);white-space:nowrap}
   .h-tk .tv{font-style:normal}
   .h-tk .tv.incl{color:#0C161C}
   .h-tk .tk-ic{font-style:normal;font-size:16px;line-height:1;display:inline-block;vertical-align:-2px}
@@ -3615,10 +3616,10 @@ function strisciaH(wk){
       <span>${esc(quandoBreve(pv.p))} · ${stesse} ${stesse===1?"partita":"partite"}</span></div>`;
     if(!homeTimer) homeTimer=setInterval(aggiornaContoAllaRovescia, 30000);
   }
-  const celle=P.slice(0,24).map(p=>{
+  const celle=P.slice(0,wk.bowl?60:24).map(p=>{
     const fin=finitaP(p), m=meteoDi(p), ic=fin?"":iconaMeteo(m);
     const w=fin?(p.pc>p.po?"c":p.po>p.pc?"o":""):"";
-    return `<div class="h-tk${fin?" fin":""}"><small>${fin?"FINALE":esc(quandoBreve(p)).toUpperCase()}${ic?` <i class="tk-ic" aria-hidden="true">${ic}</i>`:""}${!fin&&tvInclusa(p)?` <i class="tv incl mini" title="Inclusa negli abbonamenti DAZN">DAZN</i>`:""}</small>
+    return `<div class="h-tk${fin?" fin":""}"><small>${fin?"FINALE":esc(quandoBreve(p)).toUpperCase()}${ic?` <i class="tk-ic" aria-hidden="true">${ic}</i>`:""}${!fin&&tvInclusa(p)?` <i class="tv incl mini" title="Inclusa negli abbonamenti DAZN">DAZN</i>`:""}</small>${wk.bowl&&p.evento?`<em class="tk-ev">${esc(nomeBowl(p))}</em>`:""}
       <span class="${w==="o"?"vince":""}">${stemma(p.ospite,true)}${esc(breve(p.ospite))}<b>${fin?p.po:""}</b></span>
       <span class="${w==="c"?"vince":""}">${stemma(p.casa,true)}${esc(breve(p.casa))}<b>${fin?p.pc:""}</b></span></div>`;
   }).join("");
@@ -3951,7 +3952,16 @@ function collegeCorsaH(H){
       <p class="h-nota">Stime di ESPN (Football Power Index) sul resto della stagione: probabilità di entrare nei 12 dei playoff e di arrivare alla finale.</p>`):"";
   return sezioneH("La corsa ai playoff", `<div class="h-g11">${cl}${fp}</div>`, `<a href="#" onclick="homeTutteRank();return false">${homeTutte?"Mostra meno":"Mostra tutte"} →</a>`, "grafico");
 }
+/* Nome breve del bowl, senza sponsor (15/12/2026): «Radiance Technologies Independence Bowl» → «Independence Bowl» */
+const BOWL_BREVE=/(Salute to Veterans|San Juan|Boca Raton|Gasparilla|Myrtle Beach|Potato|Puerto Rico|Cure|Independence|New Orleans|Armed Forces|Poinsettia|New Mexico|Hawai.?i|Pinstripe|Fenway|Mayo|Military|Holiday|Birmingham|Alamo|Gator|Music City|Sun|Texas|Citrus|First Responder|Arizona|Liberty) Bowl/;
+function nomeBowl(p){
+  const n=p.evento||""; if(!n) return "";
+  if(n.includes("Playoff")) return n.includes("First Round")?"Playoff · 1° turno":"Playoff";
+  const m=n.match(BOWL_BREVE); return m?m[0]:n;
+}
 function strisciaCollege(wk, H){
+  // 15/12/2026 (Valerio): i bowl si vedono tutti, non solo quelli con squadre in classifica
+  if(wk.bowl) return strisciaH(wk);
   // college: troppe partite per una striscia: solo quelle con squadre in classifica
   const top=new Set(((H.classifica||{}).squadre||[]).map(s=>s.nome));
   const P=wk.partite.filter(p=>top.has(p.casa)||top.has(p.ospite));

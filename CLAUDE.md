@@ -559,7 +559,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   partita, poi Contenuti originali con Charlie e Segui PureStats; sotto (ordine scelto da Valerio il 01/12/2026) In TV in
   Italia, il meglio della week, la corsa (playoff AFC/NFC + ranking), la strada verso i playoff (partite decisive + meteo),
   da leggere, dal College, le carte 2187 (`legaH`), storia (accadde oggi, mai battuto, dinastie: le ultime due cambiano
-  ogni giorno). College: striscia con le partite delle squadre in classifica, apertura, da leggere, classifica CFP e rating PureStats, il meglio, dalla NFL.
+  ogni giorno). College: striscia con le partite delle squadre in classifica (nei bowl tutte, col nome del bowl: 15/12/2026), carosello, classifica CFP e rating PureStats, il meglio, dalla NFL.
 - Icone delle sezioni (21/11/2026, disegni di Valerio fatti con Gemini, piatti su fondo bianco): `docs/icone/<nome>_base.png`
   e `_rosso.png`, due maschere 128 px ricavate togliendo il bianco e separando il rosso; `iconaH(nome)` le colora con
   `--fb-text` e `--fb-acc`, quindi seguono da sole tema chiaro e scuro. tv, giornale, clessidra, casco, freccia,
