@@ -149,6 +149,26 @@ article.ar{margin-top:18px;background:none;border:0;border-radius:0;overflow:vis
 .ar-agg{border-left:3px solid var(--fb-acc);background:var(--fb-pill);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 16px;font-size:15px;line-height:1.5}
 .ar-agg b{display:block;font:700 12px var(--f-testo);letter-spacing:1px;text-transform:uppercase;color:var(--fb-acc);margin-bottom:4px}
 .ar-testo p{font-size:18px;line-height:1.65;margin:0 0 16px}
+/* Speciale dei bowl (15/12/2026, Valerio): scritta sulla copertina e calendario completo in alto */
+.sp-scritta{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:auto 0 0;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.sp-scritta b{font:800 clamp(34px,7vw,76px)/.95 var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:#fff}
+.sp-scritta span{font:700 clamp(12px,1.7vw,18px)/1.4 var(--f-testo);color:#E5E7EB}
+.sp-cal{grid-column:1/-1;margin:22px 0 8px}
+.sp-cal h2{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:0 0 4px}
+.sp-cal>p{font:500 14px var(--f-testo);color:var(--fb-muted);margin:0 0 14px}
+.sp-giorni{columns:3 280px;column-gap:14px}
+.sp-g{break-inside:avoid;background:var(--fb-card);border:1px solid var(--fb-border);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.sp-g h3{font:800 18px var(--f-tit);text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px;color:var(--fb-text)}
+.sp-p{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--fb-border);align-items:baseline}
+.sp-p>b{font:800 17px var(--f-tit);color:var(--fb-acc)}
+.sp-p small{display:block;font:600 12px/1.35 var(--f-testo);color:var(--fb-muted)}
+.sp-p span{font:700 14.5px/1.35 var(--f-testo);color:var(--fb-text)}
+.sp-apri,.sp-cal label{display:none}
+@media (max-width:700px){
+.sp-apri:not(:checked)~.sp-giorni .sp-g:nth-child(n+4){display:none}
+.sp-cal label{display:block;text-align:center;background:var(--fb-acc);color:#fff;border-radius:10px;padding:12px;font:700 15px var(--f-testo);cursor:pointer}
+.sp-apri:checked~label{display:none}
+}
 .ar-inter{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:28px 0 12px}
 .ar-nw{white-space:nowrap}
 .ar-video{display:inline-block;margin:6px 0 22px;padding:10px 16px;border-radius:10px;background:var(--acc);color:#fff!important;text-decoration:none;font-weight:600}
