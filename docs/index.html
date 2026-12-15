@@ -593,6 +593,26 @@
   .ar-vers{margin-top:22px;border:1px solid var(--fb-border);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--fb-muted)}
   .ar-vers summary{cursor:pointer;font-weight:700;color:var(--fb-text)}.ar-vers h3{font-size:16px;margin:12px 0 6px;color:var(--fb-text)}
   .ar-testo p{font-size:18px;line-height:1.65;margin:0 0 16px}
+  /* Speciale dei bowl (15/12/2026, Valerio): scritta sulla copertina e calendario completo in alto */
+  .sp-scritta{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin:auto 0 0;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+  .sp-scritta b{font:800 clamp(34px,7vw,76px)/.95 var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:#fff}
+  .sp-scritta span{font:700 clamp(12px,1.7vw,18px)/1.4 var(--f-testo);color:#E5E7EB}
+  .sp-cal{grid-column:1/-1;margin:22px 0 8px}
+  .sp-cal h2{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:0 0 4px}
+  .sp-cal>p{font:500 14px var(--f-testo);color:var(--fb-muted);margin:0 0 14px}
+  .sp-giorni{columns:3 280px;column-gap:14px}
+  .sp-g{break-inside:avoid;background:var(--fb-card);border:1px solid var(--fb-border);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+  .sp-g h3{font:800 18px var(--f-tit);text-transform:uppercase;letter-spacing:.5px;margin:0 0 4px;color:var(--fb-text)}
+  .sp-p{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--fb-border);align-items:baseline}
+  .sp-p>b{font:800 17px var(--f-tit);color:var(--fb-acc)}
+  .sp-p small{display:block;font:600 12px/1.35 var(--f-testo);color:var(--fb-muted)}
+  .sp-p span{font:700 14.5px/1.35 var(--f-testo);color:var(--fb-text)}
+  .sp-apri,.sp-cal label{display:none}
+  @media (max-width:700px){
+    .sp-apri:not(:checked)~.sp-giorni .sp-g:nth-child(n+4){display:none}
+    .sp-cal label{display:block;text-align:center;background:var(--fb-acc);color:#fff;border-radius:10px;padding:12px;font:700 15px var(--f-testo);cursor:pointer}
+    .sp-apri:checked~label{display:none}
+  }
   .ar-inter{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:28px 0 12px}
   .ar-numeri,.ar-meteo{background:var(--fb-card);border:1px solid var(--fb-border);border-radius:12px;padding:14px 16px;margin:20px 0}
   .ar-numeri h2{margin:0 0 10px;font:800 18px var(--f-tit);text-transform:uppercase}
@@ -4250,6 +4270,14 @@ function riquadroSquadre(a){
 }
 /* Articolo speciale su più partite (04/12/2026, Championship Weekend): immagine propria creata con AI, paragrafi con
    «## » = intertitolo e «**Testo.**» in grassetto all'inizio. Nessuna squadra in copertina, nessun meteo. */
+function calendarioSpeciale(a){
+  const C=a.calendario; if(!C||!C.length) return "";
+  const n=C.reduce((s,g)=>s+g.partite.length,0);
+  return `<section class="sp-cal"><h2>Il calendario completo</h2><p>${n} bowl, ora italiana. Le partite dopo mezzanotte sono segnate nella sera in cui cominciano.</p>
+    <input type="checkbox" id="spApri" class="sp-apri">
+    <div class="sp-giorni">${C.map(g=>`<div class="sp-g"><h3>${esc(g.giorno)}</h3>${g.partite.map(p=>`<div class="sp-p"><b>${esc(p.ora)}</b><div><span>${esc(p.ospite)}–${esc(p.casa)}</span><small>${esc(p.bowl)}${p.notte?" · notte":""}</small></div></div>`).join("")}</div>`).join("")}</div>
+    <label for="spApri">Mostra tutti i ${n} bowl</label></section>`;
+}
 function vSpeciale(a){
   const parole=(a.paragrafi||[]).join(" ").split(/\s+/).length, minuti=Math.max(1,Math.round(parole/200));
   const par=(a.paragrafi||[]).map(p=>{
@@ -4261,10 +4289,12 @@ function vSpeciale(a){
   return `<article class="ar ar-spec">
     <a class="ar-torna" href="#" onclick="chiudiArticolo();return false">← Tutti gli articoli</a>
     <div class="ar-cop" style="background-image:url(${esc(a.foto||"")});background-position:center top"><div class="ar-cop-in" style="justify-content:flex-end">
+      ${a.scritta?`<div class="sp-scritta"><b>${esc(a.scritta[0])}</b><span>${esc(a.scritta[1]||"")}</span></div>`:""}
       <div class="ar-cop-basso"><span></span><small>Immagine creata con AI</small></div></div></div>
     <div class="ar-titolo"><div class="ar-occhiello">Speciale · ${a.lega==="college"?"College":"NFL"} · ${esc(a.occhiello||"")}</div>
       <h1>${esc(a.titolo)}</h1>
       <div class="ar-firma">PureStats · Pubblicato ${esc(quandoIt(a.pubblicato))} · lettura ${minuti} minut${minuti===1?"o":"i"}</div></div>
+    ${calendarioSpeciale(a)}
     <div class="ar-testo">${par.join("")}</div>
     <aside class="ar-lato"><div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ${a.lega==="college"?"ESPN":"nflverse (CC-BY 4.0)"} elaborati da PureStats, verificati prima della pubblicazione. Immagine di copertina creata con AI.</div></aside>
   </article>`;
@@ -4324,7 +4354,7 @@ function vArticolo(id){
       <div class="ar-firma">PureStats · Pubblicato ${esc(quandoIt(a.pubblicato))}${a.aggiornato?` · <b class="ar-agg-firma">Aggiornato ${esc(quandoIt(a.aggiornato))}</b>`:""} · lettura ${minuti} minut${minuti===1?"o":"i"}</div></div>
     <div class="ar-testo">${(a.aggiornamenti||[]).slice().reverse().map(x=>`<div class="ar-agg"><b>Aggiornamento · ${esc(quandoIt(x.quando))}</b>${esc(x.nota)}</div>`).join("")}${par.join("")}
       ${(a.versioni||[]).slice().reverse().map(v=>`<details class="ar-vers"><summary>Versione del ${esc(quandoIt(v.quando))}</summary><h3>${esc(v.titolo||"")}</h3>${(v.paragrafi||[]).map(p=>`<p>${esc(p)}</p>`).join("")}</details>`).join("")}</div>
-    <aside class="ar-lato">${cronaca?"":schedaMeteo(a)}
+    <aside class="ar-lato">${cronaca||(a.campoNeutro&&!a.meteo)?"":schedaMeteo(a) /* in campo neutro la previsione non arriva mai */}
       ${riquadroSquadre(a)}
       <div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ${a.lega==="college"?"ESPN e SP+ (CollegeFootballData)":"nflverse (CC-BY 4.0)"}, verificati prima della pubblicazione.${a.foto&&(a.fotoCrediti||{}).ai?" "+creditoFoto(a.fotoCrediti)+".":a.foto&&a.fotoCrediti?" "+creditoFoto(a.fotoCrediti,true).replace(/^Foto:/,"Foto dello stadio:")+".":""}</div>
     </aside>

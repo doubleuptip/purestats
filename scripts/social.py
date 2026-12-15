@@ -383,7 +383,9 @@ def credito(x):
 
 def speciale(a):
     """Articolo speciale dei bowl: copertina, numeri (campo «numeri» = [[valore, testo], ...]) e rimando al sito."""
-    v = Voce(f"speciale|{a['id']}", "speciale", a["titolo"], ADESSO + timedelta(days=2),
+    # «socialVersione» nell'articolo: rifà il post quando la grafica cambia dopo la prima uscita (15/12/2026)
+    ver = f"|v{a['socialVersione']}" if a.get("socialVersione") else ""
+    v = Voce(f"speciale|{a['id']}{ver}", "speciale", a["titolo"], ADESSO + timedelta(days=2),
              f"🏈 {a['titolo']}.\n{a.get('sommario', '')}\n\nStoria, regole e calendario completo in ora italiana su purestats.it "
              f"(link in bio).\n\n{tag('CollegeFootball', 'BowlSeason', 'FootballAmericano', 'PureStats')}", ai=True)
     css1 = f""".img{{position:absolute;inset:0;background:#0B0F1A url('file://{R}/{a["foto"]}') 50% 0/auto 1120px no-repeat}}
@@ -436,7 +438,7 @@ def anteprima(a, via):
                     f'<div class="w">{e(quando(a["dataIt"]))} · {e(a["oraIt"])} · {e(a["stadio"])}</div></div>' + piede(1, 3)))
     col = ""
     for s in (a.get("riquadro") or {}).get("squadre") or []:
-        gg = "".join(f'<div class="g{" fuori" if g.get("stato") else ""}"><div class="r">{e(g["ruolo"])}'
+        gg = "".join(f'<div class="g{" fuori" if g.get("stato") and "dubbio" not in g["stato"] and "valutare" not in g["stato"] else ""}"><div class="r">{e(g["ruolo"])}'
                      f'{" · <b>" + e(g["stato"]) + "</b>" if g.get("stato") else ""}</div><div class="nm">{e(g["nome"])}</div>'
                      f'<div class="d">{" · ".join(e(x) + " " + e(t) for x, t in g["dati"])}</div></div>' for g in s["giocatori"][:3])
         pt = s.get("punti") or {}
