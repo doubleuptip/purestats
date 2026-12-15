@@ -457,6 +457,9 @@ def pagina_articolo(base, a, nomi, stemmi=None):
         col = a.get("colori") or {}
         sfuma = f"linear-gradient(90deg,{_rgba(col.get('ospite'), .86)} 0%,rgba(11,20,40,.45) 50%,{_rgba(col.get('casa'), .86)} 100%)"
         sfondo = f"background-image:url(../{e(a['foto'])})" if a.get("foto") else ""
+        ai = isinstance(a.get("fotoCrediti"), dict) and a["fotoCrediti"].get("ai")      # 15/12/2026: grafiche dei bowl
+        if ai:
+            sfuma = "linear-gradient(180deg,rgba(6,10,20,.3),rgba(6,10,20,.15) 50%,rgba(6,10,20,.6))"
         d = datetime.strptime(a["dataIt"], "%Y-%m-%d") if a.get("dataIt") else None
         ora = a.get("oraIt") or ""
         if cronaca and a.get("punti"):
@@ -481,9 +484,9 @@ def pagina_articolo(base, a, nomi, stemmi=None):
                    '<div class="ar-cop-basso"><span></span><small>Locandina PureStats</small></div></div></div>')
         else:
             cop = f'''<div class="ar-cop" style="{sfondo}"><div class="ar-sfuma" style="background:{sfuma}"></div><div class="ar-cop-in">
-<div class="ar-cop-alto"><b>{"Finale" if cronaca else "Anteprima"}</b><span>{campionato} · Week {e(a.get("settimana"))}</span></div>
+<div class="ar-cop-alto"><b>{"Finale" if cronaca else "Anteprima"}</b><span>{campionato} · {e(a.get("turno") or f"Week {a.get('settimana')}")}</span></div>
 <div class="ar-cop-mezzo">{lato_sq(ospite, "ospite")}{mezzo}{lato_sq(casa, "casa")}</div>
-<div class="ar-cop-basso"><span>{stadio}</span><small>{credito_foto(a.get("fotoCrediti")) if a.get("foto") else ""}</small></div>
+<div class="ar-cop-basso"><span>{stadio}</span><small>{("Grafica PureStats · immagine creata con AI" if ai else credito_foto(a.get("fotoCrediti"))) if a.get("foto") else ""}</small></div>
 </div></div>'''
         corpo = f"""<article class="ar">
 {torna}
@@ -1016,7 +1019,7 @@ def pagina_archivio(base, articoli, racconti, nomi):
         tipo = "Speciale" if a.get("tipo") == "speciale" else "Cronaca" if a.get("tipo") == "cronaca" else "Anteprima"
         sq = a.get("occhiello") or "" if a.get("tipo") == "speciale" else \
             f"{nomi.get((lega, a.get('ospite')), a.get('ospite'))} @ {nomi.get((lega, a.get('casa')), a.get('casa'))}"
-        sett = f" · Week {a['settimana']}" if a.get("settimana") else ""
+        sett = f" · {a['turno']}" if a.get("turno") else f" · Week {a['settimana']}" if a.get("settimana") else ""
         q = quando(a)
         return (f'<li><a href="a/{e(a["id"])}.html">{e(a.get("titolo"))}</a>'
                 f'<small>{tipo} · {camp}{e(sett)} · {e(sq)}{(" · " + e(q)) if q else ""}</small></li>')

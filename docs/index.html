@@ -811,8 +811,11 @@
   .h-cover{border-radius:16px;min-height:380px;background-size:cover;background-position:center;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none}
   .h-cover b{font:800 36px/1.08 var(--fb-head);max-width:720px}.h-cover small{font-size:14px;opacity:.9;margin-top:10px}
   .gara-evento{font:700 12px var(--f-testo);letter-spacing:.06em;text-transform:uppercase;color:var(--fb-acc,#B91C1C);margin:6px 0 0}
-  .h-cover.h-spec{background-position:center top;background-color:#060A14}
+  .h-cover.h-spec{background-position:center top;background-color:#060A14;background-repeat:no-repeat}
   @media (max-width:900px){.h-cover.h-spec{background-size:100% 100%,100% auto}}
+  .h-tab{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,36px);margin:auto 0;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  .h-tab .st{width:84px;height:84px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))} .h-cover .h-tab b{font-size:64px;line-height:1;white-space:nowrap}
+  @media (max-width:900px){.h-tab .st{width:62px;height:62px}.h-cover .h-tab b{font-size:46px}}
   .h-cover.vuota{background:var(--fb-card);border:1px solid var(--fb-border);color:var(--fb-muted)}
   /* 03/12/2026 (Valerio): riquadro grande scorrevole con gli ultimi 8 tra articoli e racconti (solo NFL) */
   .h-car{position:relative;min-width:0;display:flex;flex-direction:column;gap:10px}
@@ -3614,6 +3617,7 @@ function articoliLega(lega){ return (ART||[]).filter(a=>a.lega===lega).slice().s
    pagina del file. Accetta anche i crediti vecchi in testo («autore · licenza»). conLink=false dentro i collegamenti. */
 function creditoFoto(c, conLink){
   if(!c) return "";
+  if(c.ai) return "Grafica PureStats · immagine creata con AI";   /* 15/12/2026: grafiche dei bowl, docs/articoli/bowl */
   if(typeof c==="string") return "Foto: "+esc(c)+" · Wikimedia Commons";
   const L=(u,t)=>conLink&&/^https:\/\//.test(u||"")?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);
   return `Foto: ${L(c.pagina, c.autore)} · ${L(c.licenzaUrl, c.licenza)} · ${L(c.pagina,"Wikimedia Commons")}`;
@@ -3630,8 +3634,12 @@ function copertinaH(a, lega, nelCarosello){
   const col=(pieno.colori||[]);
   const sfondo=pieno.foto?`background-image:linear-gradient(180deg,rgba(6,10,20,0) 30%,rgba(6,10,20,.92)),url(${esc(pieno.foto)})`
     :`background:linear-gradient(135deg,${esc(col[0]||"#1F2937")},${esc(col[1]||"#0B0F1A")})`;
-  return `<a class="h-cover" style="${sfondo}" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false">
-    <span class="h-tag luce">${nelCarosello?`${a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · WEEK ${esc(a.settimana)}`:(a.tipo==="cronaca"?"LA CRONACA":"LA PARTITA DELLA SETTIMANA · ANTEPRIMA")}</span>
+  /* Bowl e playoff college (15/12/2026, Valerio): stessa grafica per anteprima e cronaca, cambia il tabellone
+     (ora prima della partita, risultato dopo) */
+  const fin=a.tipo==="cronaca"&&pieno.punti, ora=pieno.oraIt?`${parseInt(pieno.oraIt)}:${pieno.oraIt.slice(3)}`:"";
+  const tab=nelCarosello&&pieno.turno?`<span class="h-tab">${stemma(a.ospite)}<b>${fin?`${esc(pieno.punti.ospite)}–${esc(pieno.punti.casa)}`:esc(ora)}</b>${stemma(a.casa)}</span>`:"";
+  return `<a class="h-cover" style="${sfondo}" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false">${tab}
+    <span class="h-tag luce">${nelCarosello?`${a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · ${esc(settArt(a).toUpperCase())}`:(a.tipo==="cronaca"?"LA CRONACA":"LA PARTITA DELLA SETTIMANA · ANTEPRIMA")}</span>
     <b>${esc(a.titolo)}</b>
     <small>${esc(breve(a.ospite))}–${esc(breve(a.casa))} · ${esc(quandoBreve(a))}${pieno.stadio?" · "+esc(pieno.stadio):""}</small>
     ${pieno.foto&&pieno.fotoCrediti?`<span class="h-cred">${creditoFoto(pieno.fotoCrediti,false)}</span>`:""}</a>`;
@@ -3848,7 +3856,7 @@ function leggereH(lega){
     const pieno=articoloPieno(a.id)||{}, col=pieno.colori||[];
     const img=pieno.foto?`background-image:url(${esc(pieno.foto)})`:`background:linear-gradient(135deg,${esc(col[0]||"#1F2937")},${esc(col[1]||"#0B0F1A")})`;
     return `<a class="h-card h-art" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false"><span class="h-img" style="${img}">${pieno.foto&&pieno.fotoCrediti?`<span class="h-cred">${creditoFoto(pieno.fotoCrediti,false)}</span>`:""}</span>
-      <span class="h-art-t"><span class="h-tag rosso">${a.tipo==="speciale"?"SPECIALE":a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · WEEK ${esc(a.settimana)}</span><b>${esc(a.titolo)}</b></span></a>`;
+      <span class="h-art-t"><span class="h-tag rosso">${a.tipo==="speciale"?"SPECIALE":a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · ${esc(settArt(a).toUpperCase())}</span><b>${esc(a.titolo)}</b></span></a>`;
   };
   const rc=r?`<a class="h-card h-art" href="#leggenda=${esc(r.id)}" onclick="apriLeggenda('${esc(r.id)}');return false">
       ${legCopertina(r,"carta")}
@@ -3984,11 +3992,10 @@ function seguiH(){
 function vHome(){
   caricaHome(legaAttiva);
   const H=HOME_D[legaAttiva]||{}, wk=weekCorrente(D), lega=legaAttiva;
-  const art=articoliLega(lega)[0];
-  if(lega==="college"){
+  if(lega==="college"){   /* 15/12/2026 (Valerio): carosello come nella NFL, «Da leggere» tolta */
     return `<div class="h">${strisciaCollege(wk,H)}
-      <div class="h-hero">${copertinaH(art,lega)}${cfpOggiH(H)}</div>
-      ${charlieH()}${seguiH()}${leggereH(lega)}${collegeCorsaH(H)}${meglioCollegeH()}${altroH(lega)}</div>`;
+      <div class="h-hero">${caroselloH(lega)}${cfpOggiH(H)}</div>
+      ${charlieH()}${seguiH()}${collegeCorsaH(H)}${meglioCollegeH()}${altroH(lega)}</div>`;
   }
   return `<div class="h">${strisciaH(wk)}
     <div class="h-hero">${caroselloH(lega)}${ultimaPartitaH(D)}</div>
@@ -4175,7 +4182,7 @@ function vArticoli(){
     <a class="ar-voce" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false">
       <span class="ar-loghi">${a.tipo==="speciale"?"":stemma(a.ospite,true)+stemma(a.casa,true)}</span>
       <span class="ar-testo"><span class="ar-tag ${esc(a.tipo)}">${a.tipo==="speciale"?"Speciale":a.tipo==="cronaca"?"Cronaca":"Anteprima"}</span>
-      <b>${esc(a.titolo)}</b><small>${a.tipo==="speciale"?esc(a.occhiello||""):`${esc(breve(a.ospite))}–${esc(breve(a.casa))}`} · Week ${esc(a.settimana)} · ${esc(dataLungaIt(a.dataIt))}</small></span>
+      <b>${esc(a.titolo)}</b><small>${a.tipo==="speciale"?esc(a.occhiello||""):`${esc(breve(a.ospite))}–${esc(breve(a.casa))}`} · ${esc(settArt(a))} · ${esc(dataLungaIt(a.dataIt))}</small></span>
     </a>`).join("")}</div>`:`<p class="fb-lead">${ART===null||!ART.length?"Nessun articolo per ora: i primi arrivano con la prossima giornata.":""}</p>`}`;
 }
 function rgbaHex(h,a){ h=String(h||"#0B1428").replace("#",""); if(h.length!==6) h="0B1428";
@@ -4262,6 +4269,9 @@ function vSpeciale(a){
     <aside class="ar-lato"><div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ${a.lega==="college"?"ESPN":"nflverse (CC-BY 4.0)"} elaborati da PureStats, verificati prima della pubblicazione. Immagine di copertina creata con AI.</div></aside>
   </article>`;
 }
+/* Bowl e playoff college (15/12/2026): ESPN li mette tutti nella «week 1» della postseason, quindi l'articolo porta
+   il campo «turno» («Bowl Game», «Playoff») e si mostra quello al posto del numero della week. */
+function settArt(a){ return a.turno||("Week "+(a.settimana??"")); }
 function vArticolo(id){
   const a=ART_CACHE[id];
   if(!a){
@@ -4300,8 +4310,8 @@ function vArticolo(id){
   return `<article class="ar">
     <a class="ar-torna" href="#" onclick="chiudiArticolo();return false">← Tutti gli articoli</a>
     ${a.locandina?`<div class="ar-cop" style="${sfondo}"><div class="ar-cop-in" style="justify-content:flex-end"><div class="ar-cop-basso"><span></span><small>Locandina PureStats</small></div></div></div>`:
-    `<div class="ar-cop" style="${sfondo}"><div class="ar-sfuma" style="background:${sfuma}"></div><div class="ar-cop-in">
-      <div class="ar-cop-alto"><b>${cronaca?"Finale":"Anteprima"}</b><span>${a.lega==="college"?"College":"NFL"} · Week ${esc(a.settimana)}</span></div>
+    `<div class="ar-cop" style="${sfondo}"><div class="ar-sfuma" style="background:${a.foto&&(a.fotoCrediti||{}).ai?"linear-gradient(180deg,rgba(6,10,20,.3),rgba(6,10,20,.15) 50%,rgba(6,10,20,.6))":sfuma}"></div><div class="ar-cop-in">
+      <div class="ar-cop-alto"><b>${cronaca?"Finale":"Anteprima"}</b><span>${a.lega==="college"?"College":"NFL"} · ${esc(settArt(a))}</span></div>
       <div class="ar-cop-mezzo">
         <div class="ar-sq">${stemma(a.ospite)}<span>${esc(breve(a.ospite))}</span>${!cronaca&&a.bilanci?`<small>${esc(a.bilanci.ospite)}</small>`:""}</div>
         ${mezzo}
@@ -4316,7 +4326,7 @@ function vArticolo(id){
       ${(a.versioni||[]).slice().reverse().map(v=>`<details class="ar-vers"><summary>Versione del ${esc(quandoIt(v.quando))}</summary><h3>${esc(v.titolo||"")}</h3>${(v.paragrafi||[]).map(p=>`<p>${esc(p)}</p>`).join("")}</details>`).join("")}</div>
     <aside class="ar-lato">${cronaca?"":schedaMeteo(a)}
       ${riquadroSquadre(a)}
-      <div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ${a.lega==="college"?"ESPN e SP+ (CollegeFootballData)":"nflverse (CC-BY 4.0)"}, verificati prima della pubblicazione.${a.foto&&a.fotoCrediti?" "+creditoFoto(a.fotoCrediti,true).replace(/^Foto:/,"Foto dello stadio:")+".":""}</div>
+      <div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ${a.lega==="college"?"ESPN e SP+ (CollegeFootballData)":"nflverse (CC-BY 4.0)"}, verificati prima della pubblicazione.${a.foto&&(a.fotoCrediti||{}).ai?" "+creditoFoto(a.fotoCrediti)+".":a.foto&&a.fotoCrediti?" "+creditoFoto(a.fotoCrediti,true).replace(/^Foto:/,"Foto dello stadio:")+".":""}</div>
     </aside>
   </article>`;
 }

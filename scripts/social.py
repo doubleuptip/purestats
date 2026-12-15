@@ -10,6 +10,7 @@ Contenuti (una volta ciascuno, chiave in «fatti»):
   leggenda|<id>           racconto nuovo delle Leggende (copertina, numeri, grafico, chiusura)
   anteprima|<id>          anteprima NFL nuova (copertina con lo stadio, chi c'è in campo, meteo e link)
   cronaca|<id>            cronaca NFL nuova (risultato, protagonisti)
+  speciale|<id>           presentazione dei bowl; anteprime e cronache dei bowl college come quelle NFL (15/12/2026)
   risultati|<st>|<week>   risultati di una week NFL completa (copertina, punteggi, migliori)
   accadde|<data>          accadde oggi (partita più importante della data dal 1999)
   corsa|<st>|<week>       corsa ai playoff AFC e NFC (dalla week 10)
@@ -344,7 +345,7 @@ def leggende():
 def articoli():
     out = []
     for a in leggi("articoli/indice.json", []) or []:
-        if a.get("tipo") not in ("anteprima", "cronaca"):
+        if a.get("tipo") not in ("anteprima", "cronaca", "speciale"):
             continue
         try:
             pub = datetime.fromisoformat(a.get("pubblicato") or "")
@@ -354,7 +355,13 @@ def articoli():
             continue
         x = leggi(f"articoli/{a['id']}.json")
         # college solo se l'articolo lo chiede («social»: true, 13/12/2026, Valerio, cronaca di Army-Navy)
-        if not x or (a.get("lega") != "nfl" and not (x.get("social") and x.get("tipo") == "cronaca")):
+        # e sempre per la rubrica Bowl Game (15/12/2026, Valerio): presentazione, anteprime e cronache
+        bowl = bool(x) and x.get("turno") == "Bowl Game"
+        if not x or (a.get("lega") != "nfl" and not bowl and not (x.get("social") and x.get("tipo") == "cronaca")):
+            continue
+        if x["tipo"] == "speciale":
+            if bowl:
+                out.append(speciale(x))
             continue
         try:
             via = datetime.fromisoformat(x["inizioUtc"])
@@ -369,15 +376,49 @@ def articoli():
 
 def credito(x):
     cr = x.get("fotoCrediti") or {}
+    if isinstance(cr, dict) and cr.get("ai"):
+        return "Grafica PureStats · immagine creata con AI"
     return f'Foto: {cr.get("autore", "")} · {cr.get("licenza", "")} · Wikimedia Commons' if cr else ""
+
+
+def speciale(a):
+    """Articolo speciale dei bowl: copertina, numeri (campo «numeri» = [[valore, testo], ...]) e rimando al sito."""
+    v = Voce(f"speciale|{a['id']}", "speciale", a["titolo"], ADESSO + timedelta(days=2),
+             f"🏈 {a['titolo']}.\n{a.get('sommario', '')}\n\nStoria, regole e calendario completo in ora italiana su purestats.it "
+             f"(link in bio).\n\n{tag('CollegeFootball', 'BowlSeason', 'FootballAmericano', 'PureStats')}", ai=True)
+    css1 = f""".img{{position:absolute;inset:0;background:#0B0F1A url('file://{R}/{a["foto"]}') 50% 0/auto 1120px no-repeat}}
+.vel{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.5) 0,rgba(11,15,26,0) 25%,rgba(11,15,26,.25) 50%,#0B0F1A 78%)}}
+.k{{position:absolute;left:64px;right:64px;bottom:150px}}.k .q{{font:800 26px Inter;letter-spacing:4px;color:#EF4444;text-transform:uppercase}}
+.k h1{{font-size:104px;margin:14px 0 22px}}.k .w{{font:700 28px/1.35 Inter;color:#C9D1E0}}
+.cr{{position:absolute;right:64px;top:118px;font:500 15px Inter;color:rgba(255,255,255,.75)}}"""
+    v.slide.append((css1, '<div class="img"></div><div class="vel"></div>' + testata("College · Bowl Game") +
+                    f'<div class="cr">Immagine creata con AI</div><div class="k"><div class="q">Speciale</div><h1>{e(a["titolo"])}</h1>'
+                    f'<div class="w">{e(a.get("sommario", ""))}</div></div>' + piede(1, 3)))
+    css2 = """.tit{position:absolute;top:150px;left:64px}.tit h1{font-size:96px}
+.l{position:absolute;top:400px;left:64px;right:64px}.n{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:center;border-top:1px solid #232C42;padding:30px 0}
+.n b{font:800 112px/1 'Barlow Condensed';color:#fff}.n span{font:600 29px/1.35 Inter;color:#C9D1E0}"""
+    righe = "".join(f'<div class="n"><b>{e(x)}</b><span>{e(t)}</span></div>' for x, t in a.get("numeri") or [])
+    v.slide.append((css2, testata("College · Bowl Game") + '<div class="tit"><h1>I bowl<br><span class="rosso">in cinque numeri</span></h1></div>'
+                    f'<div class="l">{righe}</div>' + piede(2, 3)))
+    css3 = """.cop{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#1B2338 0,#0B0F1A 62%)}
+.c{position:absolute;left:64px;right:64px;top:420px;text-align:center}.c h1{font-size:112px}.c p{font:600 30px/1.4 Inter;color:#C9D1E0;margin:30px 0 0}
+.btn{display:inline-block;margin-top:56px;background:#EF4444;color:#fff;font:800 40px 'Barlow Condensed';letter-spacing:2px;padding:24px 54px;border-radius:18px}"""
+    v.slide.append((css3, '<div class="cop"></div>' + testata("College · Bowl Game") +
+                    '<div class="c"><h1>Il calendario<br><span class="rosso">completo</span></h1><p>Ogni bowl con l\'ora italiana.<br>Anteprima e cronaca di ogni partita.</p>'
+                    '<div class="btn">PURESTATS.IT · LINK IN BIO</div></div>' + piede(3, 3)))
+    return v
 
 
 def anteprima(a, via):
     o, c = a["ospite"], a["casa"]
+    lega = a.get("lega") or "nfl"
+    college = lega == "college"
+    etichette = ("CollegeFootball", "BowlSeason") if college else ("NFL", "NFLItalia")
+    turno = a.get("turno") or f"Week {a['settimana']}"
     v = Voce(f"anteprima|{a['id']}", "anteprima", a["titolo"], via - timedelta(minutes=30),
              f"🏈 L'anteprima · {nome(o)} @ {nome(c)}\n{a['titolo']}.\n{quando(a['dataIt'])} alle {a['oraIt']} (ora italiana), "
              f"{a['stadio']}.\n\nL'anteprima completa su purestats.it (link in bio).\n\n"
-             f"{tag('NFL', 'NFLItalia', nome(o).replace(' ', ''), nome(c).replace(' ', ''), 'PureStats')}")
+             f"{tag(*etichette, *(re.sub('[^A-Za-z0-9]', '', nome(x)) for x in (o, c)), 'PureStats')}")
     foto = f"file://{R}/{a['foto']}" if a.get("foto") else ""
     css1 = f""".img{{position:absolute;inset:0;background:{"url('" + foto + "') center/cover" if foto else f"linear-gradient(150deg,{a['colori']['ospite']},#0B0F1A 55%,{a['colori']['casa']})"}}}
 .vel{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.55) 0,rgba(11,15,26,.2) 30%,rgba(11,15,26,.92) 62%,#0B0F1A 100%)}}
@@ -388,9 +429,9 @@ def anteprima(a, via):
 .k h1{{font-size:84px;margin:14px 0 22px}}.k .w{{font:700 28px Inter;color:#C9D1E0}}
 .cr{{position:absolute;right:64px;top:118px;font:500 15px Inter;color:rgba(255,255,255,.75)}}"""
     bil = a.get("bilanci") or {}
-    v.slide.append((css1, '<div class="img"></div><div class="vel"></div>' + testata(f"Anteprima · Week {a['settimana']}") +
-                    f'<div class="cr">{e(credito(a))}</div><div class="sq">{stemma(o, 120)}<div class="b">{e(nome(o))}<span>{e(bil.get("ospite", ""))}</span></div>'
-                    f'<div class="vs">@</div>{stemma(c, 120)}<div class="b">{e(nome(c))}<span>{e(bil.get("casa", ""))}</span></div></div>'
+    v.slide.append((css1, '<div class="img"></div><div class="vel"></div>' + testata(f"Anteprima · {turno}") +
+                    f'<div class="cr">{e(credito(a))}</div><div class="sq">{stemma(o, 120, lega)}<div class="b">{e(nome(o))}<span>{e(bil.get("ospite", ""))}</span></div>'
+                    f'<div class="vs">@</div>{stemma(c, 120, lega)}<div class="b">{e(nome(c))}<span>{e(bil.get("casa", ""))}</span></div></div>'
                     f'<div class="k"><div class="q">L\'anteprima</div><h1>{e(a["titolo"])}</h1>'
                     f'<div class="w">{e(quando(a["dataIt"]))} · {e(a["oraIt"])} · {e(a["stadio"])}</div></div>' + piede(1, 3)))
     col = ""
@@ -399,7 +440,7 @@ def anteprima(a, via):
                      f'{" · <b>" + e(g["stato"]) + "</b>" if g.get("stato") else ""}</div><div class="nm">{e(g["nome"])}</div>'
                      f'<div class="d">{" · ".join(e(x) + " " + e(t) for x, t in g["dati"])}</div></div>' for g in s["giocatori"][:3])
         pt = s.get("punti") or {}
-        col += (f'<div class="col"><div class="tt">{stemma(s["sigla"], 64)}<div><b>{e(s["nome"])}</b><span>{e(s.get("bilancio", ""))}'
+        col += (f'<div class="col"><div class="tt">{stemma(s["sigla"], 64, lega)}<div><b>{e(s["nome"])}</b><span>{e(s.get("bilancio", ""))}'
                 f'{" · " + e(pt["fatti"]) + " punti fatti, " + e(pt["subiti"]) + " subiti a partita" if pt else ""}</span></div></div>{gg}</div>')
     css2 = """.tit{position:absolute;top:150px;left:64px}.tit h1{font-size:88px}
 .due{position:absolute;top:390px;left:64px;right:64px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -425,7 +466,7 @@ def anteprima(a, via):
                f'<div><b>{e(m.get("ventoKmh", "–"))}</b><span>km/h di vento</span></div><div><b>{e(m.get("pioggia", "–"))}%</b><span>pioggia</span></div></div></div>')
     else:
         met = ""
-    v.slide.append((css3, '<div class="cop"></div>' + testata("Meteo e anteprima") + met +
+    v.slide.append((css3, '<div class="cop"></div>' + testata("Meteo e anteprima" if met else "Anteprima") + met +
                     '<div class="c"><h1>L\'anteprima<br><span class="rosso">completa</span></h1><div class="btn">PURESTATS.IT · LINK IN BIO</div></div>' + piede(3, 3)))
     return v
 
@@ -435,7 +476,7 @@ def cronaca(a):
     vo = p["ospite"] > p["casa"]
     lega = a.get("lega") or "nfl"
     college = lega == "college"
-    etichette = (("CollegeFootball",) if college else ("NFL", "NFLItalia")) + (nome(o).replace(" ", ""), nome(c).replace(" ", ""))
+    etichette = (("CollegeFootball",) if college else ("NFL", "NFLItalia")) + tuple(re.sub("[^A-Za-z0-9]", "", nome(x)) for x in (o, c))
     etichette += ("FootballAmericano", "PureStats") if college else ("PureStats",)
     v = Voce(f"cronaca|{a['id']}", "cronaca", a["titolo"], ADESSO + timedelta(days=2),
              f"🏁 Finale · {nome(o)} {p['ospite']}, {nome(c)} {p['casa']}\n{a['titolo']}.\n\nLa cronaca completa{' e i numeri' if college else ', i numeri e gli highlights'} "
@@ -449,7 +490,7 @@ def cronaca(a):
 .fin{{position:absolute;left:0;right:0;top:262px;text-align:center;font:800 26px Inter;letter-spacing:5px;color:#EF4444}}
 .k{{position:absolute;left:64px;right:64px;top:720px}}.k h1{{font-size:80px}}.k .w{{font:700 26px Inter;color:#C9D1E0;margin-top:20px}}
 .cr{{position:absolute;right:64px;top:118px;font:500 15px Inter;color:rgba(255,255,255,.75)}}"""
-    v.slide.append((css1, '<div class="img"></div><div class="vel"></div>' + testata("Cronaca · College" if college else f"Cronaca · Week {a['settimana']}") +
+    v.slide.append((css1, '<div class="img"></div><div class="vel"></div>' + testata(f"Cronaca · {a.get('turno') or 'College'}" if college else f"Cronaca · Week {a['settimana']}") +
                     f'<div class="cr">{e(credito(a))}</div><div class="fin">FINALE</div>'
                     f'<div class="ris"><div class="lato{" v" if vo else ""}">{stemma(o, 130, lega)}{e(nome(o))}</div>'
                     f'<div class="pt"><span class="{"v" if vo else "p"}">{p["ospite"]}</span><i>–</i><span class="{"p" if vo else "v"}">{p["casa"]}</span></div>'

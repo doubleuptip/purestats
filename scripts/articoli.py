@@ -676,6 +676,39 @@ def id_college(stagione: int, settimana: int, ospite: str, casa: str) -> str:
     return f"{stagione}_{settimana:02d}_{pulito(ospite)}_{pulito(casa)}"
 
 
+def _turno_college(gara: dict) -> dict:
+    """Bowl e playoff (15/12/2026): ESPN li numera tutti «week 1»; l'articolo mostra «turno» al posto della week."""
+    if gara.get("tipo") != "postseason":
+        return {}
+    playoff = "Playoff" in (gara.get("evento") or "")
+    return {"turno": "Playoff" if playoff else "Bowl Game", "evento": gara.get("evento") or ""}
+
+
+def bowl_da_fare() -> list[dict]:
+    """Rubrica Bowl Game (15/12/2026, Valerio): tutti i bowl fuori dai playoff. Anteprime delle partite che iniziano
+    entro 24 ore (la giornata italiana va da mezzogiorno a mezzogiorno) e cronache di quelle finite con l'anteprima
+    già pubblicata. I playoff restano a parte: le partite le sceglie Valerio."""
+    ora = dt.datetime.now(dt.timezone.utc)
+    fatto = {p.stem for p in USCITA.glob("*.json")}
+    pub = json.loads((RADICE / "docs" / "data_college.json").read_text())
+    out = []
+    for x in sorted(pub["ultimePartite"], key=lambda x: x.get("inizio") or ""):
+        if x.get("tipo") != "postseason" or "Playoff" in (x.get("evento") or "") or "T" not in (x.get("inizio") or ""):
+            continue
+        via = dt.datetime.fromisoformat(x["inizio"].replace("Z", "+00:00"))
+        if not dt.timedelta(days=-5) < via - ora <= dt.timedelta(hours=24):
+            continue
+        stag, sett = int(x["stagione"]), int(x["settimana"])
+        gid = id_college(stag, sett, x["ospite"], x["casa"])
+        voce = {"id": gid, "partita": f"{x['ospite']} @ {x['casa']}", "evento": x.get("evento"), "dataIt": x["dataIt"], "oraIt": x["oraIt"],
+                "fatti": f'python3 scripts/articoli.py fatti_college {stag} {sett} "{x["ospite"]}" "{x["casa"]}"'}
+        if x.get("pc") is None and via > ora and f"{gid}_anteprima" not in fatto:
+            out.append({"tipo": "anteprima", **voce})
+        elif via < ora and f"{gid}_anteprima" in fatto and f"{gid}_cronaca" not in fatto:
+            out.append({"tipo": "cronaca", **voce, "risultatoInArchivio": x.get("pc") is not None})
+    return out
+
+
 def fatti_college(stagione: int, settimana: int, ospite: str, casa: str) -> dict:
     """Fatti per l'anteprima di una partita del college: bilanci (anche in conference), ultime partite, punti,
     SP+ (CollegeFootballData), giocatori chiave dai tabellini ESPN completi, precedenti dal 2019."""
@@ -754,6 +787,7 @@ def fatti_college(stagione: int, settimana: int, ospite: str, casa: str) -> dict
            "sfidaDiConference": riga.get("ConferenzaCasa") == riga.get("ConferenzaOspite"),
            "precedenti": prec, "mercato": {"favorita": "", "vantaggio": None, "totale": None},
            "ospiti": squadra(ospite, casa), "padroniDiCasa": squadra(casa, ospite),
+           **_turno_college(gara),
            "colori": {"ospite": (pub["loghi"].get(ospite) or {}).get("colore"), "casa": (pub["loghi"].get(casa) or {}).get("colore")}}
     for k, sq in (("ospiti", ospite), ("padroniDiCasa", casa)):
         out[k]["soprannome"] = sq
@@ -851,6 +885,17 @@ def fatti_partita_college(stagione: int, settimana: int, ospite: str, casa: str,
             "protagonisti": {"ospiti": protagonisti(ospite), "padroniDiCasa": protagonisti(casa)}, "contoLaLinea": esito,
             "bilancioDopo": {"ospiti": f"{bil[ospite]['v']}-{bil[ospite]['s']}", "padroniDiCasa": f"{bil[casa]['v']}-{bil[casa]['s']}"},
             "video": vid.get("id", "") if vid.get("ufficiale") else ""}
+
+def _correggi_riquadro(r: dict, cambi: dict) -> dict:
+    """Campo «riquadro» della bozza (15/12/2026, bowl): {"nome": {"stato": "non gioca"}} segna chi manca, oppure
+    {"nome": {"nome", "ruolo", "dati", "nota"}} lo sostituisce con chi gioca davvero. Un nome sconosciuto ferma tutto."""
+    for nome, c in (cambi or {}).items():
+        g = next((g for s in r["squadre"] for g in s["giocatori"] if g["nome"] == nome), None)
+        if g is None:
+            raise SystemExit(f"riquadro: «{nome}» non c'è tra i giocatori del riquadro")
+        g.update(c)
+    return r
+
 
 def riquadro_college(f: dict) -> dict:
     squadre = []
@@ -1109,6 +1154,14 @@ def foto_stadio(lega: str, stadio: str, casa: str) -> tuple:
     return f"articoli/stadi/{file.name}", crediti.get(file.name, "")
 
 
+def grafica_bowl(gid: str) -> tuple | None:
+    """Grafica dei bowl (15/12/2026, Valerio): un'immagine per partita (Gemini), docs/articoli/bowl/<gid>.jpg, la stessa
+    per anteprima, cronaca, carosello e social; stemmi, ora e risultato li mette il sito. Senza immagine: foto o colori."""
+    if (USCITA / "bowl" / f"{gid}.jpg").exists():
+        return f"articoli/bowl/{gid}.jpg", {"ai": True}
+    return None
+
+
 def aggiorna_foto() -> None:
     """Rimette foto e crediti negli articoli già pubblicati (dopo aver aggiunto foto nuove)."""
     for file in sorted(USCITA.glob("*_*.json")):
@@ -1117,7 +1170,7 @@ def aggiorna_foto() -> None:
         art = json.loads(file.read_text())
         if "stadio" not in art or art.get("locandina"):
             continue
-        foto, credito = foto_stadio(art["lega"], art["stadio"], art["casa"])
+        foto, credito = grafica_bowl(art["id"].rsplit("_", 1)[0]) or foto_stadio(art["lega"], art["stadio"], art["casa"])
         if (foto, credito) != (art.get("foto", ""), art.get("fotoCrediti", "")):
             art["foto"], art["fotoCrediti"] = foto, credito
             file.write_text(json.dumps(art, ensure_ascii=False, indent=1))
@@ -1133,11 +1186,11 @@ def _wiki(url: str, parametri: dict) -> dict:
         return json.loads(r.read())
 
 
-def _foto_commons(lega: str, stadio: str, casa: str) -> tuple[dict, dict] | None:
+def _foto_commons(lega: str, stadio: str, casa: str, neutro: bool = False) -> tuple[dict, dict] | None:
     """Foto principale della voce Wikipedia dello stadio, solo se libera: (imageinfo di Commons, credito completo).
     Credito = autore, licenza, collegamento alla licenza, nome del file e pagina del file su Commons (CC BY/BY-SA
     chiedono autore, licenza e collegamento)."""
-    cerca = stadio if lega == "nfl" else f"{stadio} {casa} football stadium"
+    cerca = stadio if lega == "nfl" or neutro else f"{stadio} {casa} football stadium"   # campo neutro: non lo stadio di casa
     risultati = _wiki("https://en.wikipedia.org/w/api.php", {"action": "query", "list": "search", "srsearch": cerca, "srlimit": 1})
     voce = risultati["query"]["search"][0]["title"]
     pagina = list(_wiki("https://en.wikipedia.org/w/api.php", {"action": "query", "titles": voce, "prop": "pageimages",
@@ -1221,11 +1274,11 @@ def foto_mancanti() -> None:
     for file in USCITA.glob("*_*.json"):
         art = json.loads(file.read_text())
         if "stadio" in art and not art.get("foto") and art.get("stadio"):
-            mancanti[(art["lega"], art["stadio"], art["casa"])] = True
-    for lega, stadio, casa in mancanti:
+            mancanti[(art["lega"], art["stadio"], art["casa"], bool(art.get("campoNeutro")))] = True
+    for lega, stadio, casa, neutro in mancanti:
         nome = _slug_stadio(stadio) + ("__" + _slug_stadio(casa) if lega == "college" else "")
         try:
-            trovata = _foto_commons(lega, stadio, casa)
+            trovata = _foto_commons(lega, stadio, casa, neutro)
             if not trovata:
                 continue
             ii, credito = trovata
@@ -1272,7 +1325,7 @@ def pubblica(gid: str, tipo: str, file_testo: str) -> None:
         print("NON pubblicato, da correggere:\n  " + "\n  ".join(problemi))
         sys.exit(1)
     USCITA.mkdir(parents=True, exist_ok=True)
-    foto, credito = foto_stadio(f["lega"], f["stadio"], f["casa"])
+    foto, credito = grafica_bowl(gid) or foto_stadio(f["lega"], f["stadio"], f["casa"])
     # Locandina al posto della foto dello stadio (12/12/2026, Valerio, Army-Navy): se esiste
     # docs/articoli/locandine/<id>.jpg la copertina è la sola locandina (immagine nostra, senza crediti di foto)
     locandina = (USCITA / "locandine" / f"{aid}.jpg").exists()
@@ -1282,9 +1335,11 @@ def pubblica(gid: str, tipo: str, file_testo: str) -> None:
            "dataIt": f["dataIt"], "oraIt": f["oraIt"], "inizioUtc": f["inizioUtc"], "stadio": f["stadio"],
            "campoNeutro": f["campoNeutro"], "coperto": f["coperto"],
            "bilanci": {"ospite": f["ospiti"]["bilancio"], "casa": f["padroniDiCasa"]["bilancio"]},
+           **({"turno": f["turno"], "evento": f.get("evento", "")} if f.get("turno") else {}),
            "colori": f["colori"], "titolo": testo["titolo"], "paragrafi": testo["paragrafi"],
            "riquadro": riquadro_cronaca(f) if tipo == "cronaca" else riquadro_college(f) if f["lega"] == "college" else riquadro(f),
            "foto": foto, "fotoCrediti": credito, **({"locandina": True} if locandina else {}), "pubblicato": dt.datetime.now(ROMA).isoformat(timespec="minutes")}
+    _correggi_riquadro(art["riquadro"], testo.get("riquadro"))
     if tipo == "cronaca":
         p = f["partitaGiocata"]
         art["punti"] = {"ospite": p["puntiOspite"], "casa": p["puntiCasa"]}
@@ -1310,6 +1365,8 @@ def aggiorna_indice() -> None:
     for p in sorted(USCITA.glob("*_anteprima.json")) + sorted(USCITA.glob("*_cronaca.json")) + sorted(USCITA.glob("*_speciale.json")):
         a = json.loads(p.read_text())
         v = {k: a.get(k) for k in ("id", "lega", "tipo", "stagione", "settimana", "ospite", "casa", "dataIt", "oraIt", "titolo", "pubblicato", "aggiornato")}
+        if a.get("turno"):                # 15/12/2026: bowl e playoff, al posto della week
+            v["turno"] = a["turno"]
         if a.get("tipo") == "speciale":   # 04/12/2026: articolo su più partite (scritto a mano, senza squadre)
             v["occhiello"] = a.get("occhiello")
         voci.append(v)
@@ -1446,6 +1503,8 @@ if __name__ == "__main__":
     elif len(sys.argv) >= 2 and sys.argv[1] == "da_fare":
         lavori = da_fare()
         print(json.dumps(lavori, ensure_ascii=False, indent=1) if lavori else "Niente da fare oggi.")
+    elif len(sys.argv) >= 2 and sys.argv[1] == "bowl":
+        print(json.dumps(bowl_da_fare(), ensure_ascii=False, indent=1))
     elif len(sys.argv) >= 4 and sys.argv[1] == "scegli":
         lega, sett = sys.argv[2], int(sys.argv[3])
         stag = int(sys.argv[4]) if len(sys.argv) >= 5 else dt.date.today().year

@@ -78,3 +78,21 @@ Ogni settimana: 3 partite NFL e 3 college, anteprima prima del via e cronaca dop
   contesto della vigilia (assenze, scambi, andata). Apertura sul risultato e su cosa significa; poi come si è decisa,
   con i protagonisti per nome e cognome alla prima citazione; le assenze solo se hanno pesato; in chiusura dove lascia
   le due squadre. Numeri nel testo pochi (punteggi, bilanci, un paio al massimo): il resto è nel riquadro.
+
+## Bowl Game del college (dal 15/12/2026, scelta di Valerio)
+- Un articolo per ogni bowl fuori dai playoff: anteprima il giorno della partita, cronaca il giorno dopo, come per la NFL
+  (8 paragrafi, 470-550 parole, stesse regole). `python3 scripts/articoli.py bowl` elenca cosa scrivere: la giornata va da
+  mezzogiorno a mezzogiorno, quindi le partite della sera e della notte italiana stanno insieme.
+- Dati: college.csv e tabellini ESPN (nflverse copre solo la NFL). Senza risultato o tabellino la cronaca aspetta.
+- Il paragrafo più importante dell'anteprima è quello delle assenze: infortunati con lo stato ufficiale, chi rinuncia per il
+  draft, chi è nel transfer portal, allenatori partiti o sostituiti. Nel college non si dice «fine contratto». Almeno due
+  fonti concordi (sito della squadra o giornalista che la segue, più un'agenzia); se si contraddicono, si scrive «in dubbio»
+  o si lascia fuori, e lo si segnala a Valerio. I tracker elencano anche uscite solo possibili: non sono assenze.
+- Niente Charlie per i bowl. I playoff non passano da qui: le partite le sceglie Valerio.
+- Articolo e indice portano «turno» («Bowl Game», «Playoff»), mostrato al posto della week.
+- Riquadro dei giocatori: se un protagonista non gioca, nella bozza il campo `"riquadro"` lo segna (`{"Nome": {"stato": "fuori"}}`)
+  o lo sostituisce con chi gioca (`{"Nome": {"nome": "...", "dati": [["111,8", "yard corse a partita"]], "nota": "..."}}`).
+- Grafica: un'immagine per partita in `docs/articoli/bowl/<id senza tipo>.jpg` (Gemini, 16:9, 1920×1080, senza testo né loghi, centro
+  libero). È la stessa per anteprima e cronaca, nel sito, nel carosello e sui social: il modello ci mette sopra stemmi e ora,
+  poi stemmi e risultato. Senza immagine restano i colori delle squadre; se arriva dopo, `articoli.py foto` la aggiunge.
+- Social e Telegram: presentazione, anteprime e cronache dei bowl escono da sole come quelle NFL (`social.py`, turno «Bowl Game»).

@@ -473,6 +473,10 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   nessun credito foto) e il sito (`vArticolo`, pagine statiche) mostra la sola immagine senza stemmi e ora sovrapposti,
   con la dicitura «Locandina PureStats». Va disegnata con il fondo libero (il titolo delle carte della Home ci si
   sovrappone); sorgente in data/articoli/bozza_locandina_<gid>.py (stemmi PureStats, mai loghi). `aggiorna_foto` la lascia stare.
+- Bowl Game (15/12/2026, Valerio): speciale di presentazione `2026_bowl_speciale` più anteprima e cronaca di ognuno dei 36 bowl
+  fuori dai playoff (`articoli.py bowl`, regole in ARTICOLI_GUIDA), attività programmata di mezzogiorno fino al 3/1/2027.
+  Home college: carosello come la NFL, «Da leggere» tolta. Grafica unica per partita in `docs/articoli/bowl/`, con il
+  tabellone (ora o risultato) messo dal sito e da social.py. Campo «turno» al posto della week (`settArt` nel sito); in campo neutro la foto si cerca col solo nome dello stadio.
 - Sito: menu ARTICOLI, articolo con impaginazione B (testo a sinistra, colonna con meteo e numeri), collegamento
   «Leggi l'anteprima/la cronaca» dalle schede partita, indirizzo diretto `#articolo=<id>`.
 
