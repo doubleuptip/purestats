@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-15T02:32:37.129505+00:00",
+  "aggiornato": "2026-12-15T05:34:24.368405+00:00",
   "campionato": "NFL",
   "fonte": "nflverse (CC BY 4.0)",
   "stagioni": [
@@ -10,7 +10,7 @@
     "2022"
   ],
   "totalePartite": 1411,
-  "partiteGiocate": 1346,
+  "partiteGiocate": 1347,
   "squadre": [
     {
       "nome": "BUF",
@@ -1027,31 +1027,31 @@
       "nomeCompleto": "Pittsburgh Steelers",
       "conference": "AFC",
       "division": "AFC North",
-      "partite": 83,
+      "partite": 84,
       "vittorie": 47,
-      "sconfitte": 36,
+      "sconfitte": 37,
       "pareggi": 0,
-      "percVittorie": 56.6,
-      "mediaFatti": 20.2,
-      "mediaSubiti": 20.6,
-      "differenza": -29,
+      "percVittorie": 56.0,
+      "mediaFatti": 20.1,
+      "mediaSubiti": 20.7,
+      "differenza": -47,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 12,
+          "partite": 13,
           "vittorie": 8,
-          "sconfitte": 4,
+          "sconfitte": 5,
           "pareggi": 0,
-          "percVittorie": 66.7,
-          "puntiFatti": 254,
-          "puntiSubiti": 216,
-          "mediaFatti": 21.2,
-          "mediaSubiti": 18.0,
-          "differenza": 38,
+          "percVittorie": 61.5,
+          "puntiFatti": 263,
+          "puntiSubiti": 243,
+          "mediaFatti": 20.2,
+          "mediaSubiti": 18.7,
+          "differenza": 20,
           "vittorieCasa": 6,
           "partiteCasa": 6,
           "vittorieFuori": 2,
-          "partiteFuori": 6
+          "partiteFuori": 7
         },
         {
           "stagione": "2025",
@@ -1229,29 +1229,29 @@
       "nomeCompleto": "Jacksonville Jaguars",
       "conference": "AFC",
       "division": "AFC South",
-      "partite": 83,
-      "vittorie": 44,
+      "partite": 84,
+      "vittorie": 45,
       "sconfitte": 39,
       "pareggi": 0,
-      "percVittorie": 53.0,
+      "percVittorie": 53.6,
       "mediaFatti": 23.9,
-      "mediaSubiti": 21.6,
-      "differenza": 193,
+      "mediaSubiti": 21.4,
+      "differenza": 211,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 12,
-          "vittorie": 8,
+          "partite": 13,
+          "vittorie": 9,
           "sconfitte": 4,
           "pareggi": 0,
-          "percVittorie": 66.7,
-          "puntiFatti": 333,
-          "puntiSubiti": 214,
-          "mediaFatti": 27.8,
-          "mediaSubiti": 17.8,
-          "differenza": 119,
-          "vittorieCasa": 5,
-          "partiteCasa": 6,
+          "percVittorie": 69.2,
+          "puntiFatti": 360,
+          "puntiSubiti": 223,
+          "mediaFatti": 27.7,
+          "mediaSubiti": 17.2,
+          "differenza": 137,
+          "vittorieCasa": 6,
+          "partiteCasa": 7,
           "vittorieFuori": 3,
           "partiteFuori": 6
         },
@@ -145667,11 +145667,100 @@
       "oraIt": "02:15",
       "casa": "JAX",
       "ospite": "PIT",
-      "pc": null,
-      "po": null,
+      "pc": 27,
+      "po": 9,
       "stadio": "EverBank Stadium",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Trevor Lawrence",
+          "ruolo": "QB",
+          "valore": 175,
+          "misura": "yard passate",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Bhayshul Tuten",
+          "ruolo": "RB",
+          "valore": 79,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Jakobi Meyers",
+          "ruolo": "WR",
+          "valore": 88,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "9 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Josh Cameron",
+          "ruolo": "WR",
+          "valore": 49,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        },
+        {
+          "nome": "Nate Boerkircher",
+          "ruolo": "TE",
+          "valore": 17,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "1 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "Mason Rudolph",
+          "ruolo": "QB",
+          "valore": 231,
+          "misura": "yard passate",
+          "dettagli": []
+        },
+        {
+          "nome": "Jaylen Warren",
+          "ruolo": "RB",
+          "valore": 42,
+          "misura": "yard corse",
+          "dettagli": []
+        },
+        {
+          "nome": "DK Metcalf",
+          "ruolo": "WR",
+          "valore": 91,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        },
+        {
+          "nome": "Germie Bernard",
+          "ruolo": "WR",
+          "valore": 26,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        },
+        {
+          "nome": "Pat Freiermuth",
+          "ruolo": "TE",
+          "valore": 52,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric."
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -148112,15 +148201,92 @@
         "oraIt": "02:15",
         "casa": "JAX",
         "ospite": "PIT",
-        "pc": null,
-        "po": null,
+        "pc": 27,
+        "po": 9,
         "favorita": "JAX",
         "linea": 5.5,
         "totaleLinea": 37.5,
-        "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "EverBank Stadium"
+        "battutaDa": "JAX",
+        "totaleEsito": "under",
+        "scartoLinea": 12.5,
+        "stadio": "EverBank Stadium",
+        "highlights": "https://www.youtube.com/results?search_query=Pittsburgh+Steelers+vs.+Jacksonville+Jaguars+highlights+December+14%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "10:02",
+            "squadra": "JAX",
+            "descrizione": "16-T.Lawrence to PIT 46 for -5 yards (56-A.Highsmith). FUMBLES (56-A.Highsmith), RECOVERED by PIT-56-A.Highsmith at JAX 39. The backward pass was assisted by replay.",
+            "testo": "T.Lawrence to PIT 46 for -5 yards. FUMBLES, RECOVERED by PIT-A.Highsmith at JAX 39. The backward pass was assisted by replay.",
+            "chi": [],
+            "yard": -20.0,
+            "touchdown": false,
+            "casaPrima": 71,
+            "casaDopo": 58
+          },
+          {
+            "quarto": "1",
+            "tempo": "03:30",
+            "squadra": "JAX",
+            "descrizione": "33-B.Tuten right end pushed ob at PIT 24 for 9 yards (3-J.Brisker). PENALTY on PIT-3-J.Brisker, Unnecessary Roughness, 12 yards, enforced at PIT 24.",
+            "testo": "Tuten corre sull'esterno destro, 9 yard",
+            "chi": [
+              "Tuten"
+            ],
+            "yard": 9.0,
+            "touchdown": false,
+            "casaPrima": 63,
+            "casaDopo": 67
+          },
+          {
+            "quarto": "2",
+            "tempo": "15:00",
+            "squadra": "PIT",
+            "descrizione": "2-M.Rudolph pass deep left to 4-D.Metcalf pushed ob at JAX 20 for 54 yards (12-T.Hunter).",
+            "testo": "Rudolph lancia lungo a sinistra per Metcalf, 54 yard",
+            "chi": [
+              "Rudolph",
+              "Metcalf"
+            ],
+            "yard": 54.0,
+            "touchdown": false,
+            "casaPrima": 63,
+            "casaDopo": 53
+          },
+          {
+            "quarto": "2",
+            "tempo": "06:59",
+            "squadra": "JAX",
+            "descrizione": "17-J.Dobbins up the middle for 8 yards, TOUCHDOWN.",
+            "testo": "Dobbins corre centralmente, 8 yard: touchdown",
+            "chi": [
+              "Dobbins"
+            ],
+            "yard": 8.0,
+            "touchdown": true,
+            "casaPrima": 67,
+            "casaDopo": 71
+          },
+          {
+            "quarto": "4",
+            "tempo": "09:05",
+            "squadra": "PIT",
+            "descrizione": "2-M.Rudolph pass short right intended for 17-G.Bernard INTERCEPTED by 12-T.Hunter at PIT 35. 12-T.Hunter ran ob at PIT 7 for 28 yards (13-R.Dowdle; 2-M.Rudolph).",
+            "testo": "Rudolph intercettato da Hunter",
+            "chi": [
+              "Rudolph",
+              "Hunter"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 95,
+            "casaDopo": 98
+          }
+        ],
+        "video": {
+          "id": "6G8pZ_RmFJI",
+          "titolo": "Pittsburgh Steelers vs Jacksonville Jaguars Game Highlights | 2026 NFL Season Week 14"
+        }
       }
     ],
     "sorprese": [
@@ -148143,12 +148309,12 @@
         "battutaDa": "SEA"
       }
     ],
-    "completa": false,
+    "completa": true,
     "riepilogo": {
-      "partite": 14,
-      "favoriteCoperte": 5,
+      "partite": 15,
+      "favoriteCoperte": 6,
       "over": 10,
-      "under": 4
+      "under": 5
     },
     "prestazioni": {
       "lanci": [
@@ -148303,23 +148469,31 @@
           "dettagli": "2 colpi al QB · 1 placcaggi con perdita"
         },
         {
+          "nome": "Travon Walker",
+          "ruolo": "DE",
+          "squadra": "JAX",
+          "avversario": "PIT",
+          "valore": 2,
+          "dettagli": "2 colpi al QB · 2 placcaggi con perdita"
+        },
+        {
           "nome": "Jalen Carter",
           "ruolo": "DT",
           "squadra": "PHI",
           "avversario": "IND",
           "valore": 2,
           "dettagli": "3 colpi al QB · 2 placcaggi con perdita"
-        },
-        {
-          "nome": "Trenton Simpson",
-          "ruolo": "LB",
-          "squadra": "BAL",
-          "avversario": "TB",
-          "valore": 2,
-          "dettagli": "2 colpi al QB · 2 placcaggi con perdita"
         }
       ],
       "intercetti": [
+        {
+          "nome": "Cameron Heyward",
+          "ruolo": "DE",
+          "squadra": "PIT",
+          "avversario": "JAX",
+          "valore": 1,
+          "dettagli": "7 yard di ritorno · 2 passaggi deviati"
+        },
         {
           "nome": "Al-Quadin Muhammad",
           "ruolo": "LB",
@@ -148349,14 +148523,6 @@
           "ruolo": "LB",
           "squadra": "SEA",
           "avversario": "NYG",
-          "valore": 1,
-          "dettagli": "2 passaggi deviati"
-        },
-        {
-          "nome": "Bryan Cook",
-          "ruolo": "SAF",
-          "squadra": "CIN",
-          "avversario": "KC",
           "valore": 1,
           "dettagli": "2 passaggi deviati"
         }
@@ -148471,18 +148637,18 @@
           "dettagli": "1 intercetti"
         },
         {
+          "nome": "Cameron Heyward",
+          "ruolo": "DE",
+          "squadra": "PIT",
+          "avversario": "JAX",
+          "valore": 2,
+          "dettagli": "1 intercetti"
+        },
+        {
           "nome": "Dante Fowler Jr.",
           "ruolo": "LB",
           "squadra": "SEA",
           "avversario": "NYG",
-          "valore": 2,
-          "dettagli": ""
-        },
-        {
-          "nome": "Fred Warner",
-          "ruolo": "MLB",
-          "squadra": "SF",
-          "avversario": "LA",
           "valore": 2,
           "dettagli": ""
         }
@@ -148642,7 +148808,7 @@
           "avversario": "NO",
           "attacco": 0.301,
           "difesa": -0.129,
-          "netto": 0.173,
+          "netto": 0.172,
           "epaAzione": 0.338,
           "epaConcesso": 0.122,
           "partita": "2026_14_NO_CAR"
@@ -148652,8 +148818,8 @@
           "nome": "Buffalo Bills",
           "avversario": "GB",
           "attacco": 0.274,
-          "difesa": -0.222,
-          "netto": 0.052,
+          "difesa": -0.223,
+          "netto": 0.051,
           "epaAzione": 0.294,
           "epaConcesso": 0.281,
           "partita": "2026_14_BUF_GB"
@@ -148662,9 +148828,9 @@
           "squadra": "GB",
           "nome": "Green Bay Packers",
           "avversario": "BUF",
-          "attacco": 0.269,
+          "attacco": 0.27,
           "difesa": -0.219,
-          "netto": 0.05,
+          "netto": 0.051,
           "epaAzione": 0.281,
           "epaConcesso": 0.294,
           "partita": "2026_14_BUF_GB"
@@ -148673,7 +148839,7 @@
           "squadra": "LAC",
           "nome": "Los Angeles Chargers",
           "avversario": "LV",
-          "attacco": 0.241,
+          "attacco": 0.242,
           "difesa": 0.061,
           "netto": 0.302,
           "epaAzione": 0.303,
@@ -148684,9 +148850,9 @@
           "squadra": "SEA",
           "nome": "Seattle Seahawks",
           "avversario": "NYG",
-          "attacco": 0.223,
+          "attacco": 0.224,
           "difesa": 0.064,
-          "netto": 0.287,
+          "netto": 0.288,
           "epaAzione": 0.261,
           "epaConcesso": -0.039,
           "partita": "2026_14_NYG_SEA"
@@ -148699,18 +148865,29 @@
           "avversario": "PHI",
           "attacco": 0.097,
           "difesa": 0.392,
-          "netto": 0.489,
+          "netto": 0.49,
           "epaAzione": 0.128,
           "epaConcesso": -0.423,
           "partita": "2026_14_IND_PHI"
         },
         {
+          "squadra": "JAX",
+          "nome": "Jacksonville Jaguars",
+          "avversario": "PIT",
+          "attacco": -0.002,
+          "difesa": 0.295,
+          "netto": 0.292,
+          "epaAzione": -0.001,
+          "epaConcesso": -0.301,
+          "partita": "2026_14_PIT_JAX"
+        },
+        {
           "squadra": "MIN",
           "nome": "Minnesota Vikings",
           "avversario": "NE",
-          "attacco": -0.131,
-          "difesa": 0.271,
-          "netto": 0.141,
+          "attacco": -0.13,
+          "difesa": 0.272,
+          "netto": 0.142,
           "epaAzione": -0.128,
           "epaConcesso": -0.233,
           "partita": "2026_14_MIN_NE"
@@ -148720,8 +148897,8 @@
           "nome": "San Francisco 49ers",
           "avversario": "LA",
           "attacco": 0.163,
-          "difesa": 0.148,
-          "netto": 0.311,
+          "difesa": 0.147,
+          "netto": 0.31,
           "epaAzione": 0.149,
           "epaConcesso": -0.096,
           "partita": "2026_14_LA_SF"
@@ -148732,21 +148909,10 @@
           "avversario": "MIN",
           "attacco": -0.19,
           "difesa": 0.105,
-          "netto": -0.086,
+          "netto": -0.085,
           "epaAzione": -0.233,
           "epaConcesso": -0.128,
           "partita": "2026_14_MIN_NE"
-        },
-        {
-          "squadra": "CIN",
-          "nome": "Cincinnati Bengals",
-          "avversario": "KC",
-          "attacco": 0.065,
-          "difesa": 0.066,
-          "netto": 0.131,
-          "epaAzione": 0.05,
-          "epaConcesso": -0.017,
-          "partita": "2026_14_KC_CIN"
         }
       ],
       "migliori": [
@@ -148756,7 +148922,7 @@
           "avversario": "PHI",
           "attacco": 0.097,
           "difesa": 0.392,
-          "netto": 0.489,
+          "netto": 0.49,
           "epaAzione": 0.128,
           "epaConcesso": -0.423,
           "partita": "2026_14_IND_PHI"
@@ -148766,8 +148932,8 @@
           "nome": "San Francisco 49ers",
           "avversario": "LA",
           "attacco": 0.163,
-          "difesa": 0.148,
-          "netto": 0.311,
+          "difesa": 0.147,
+          "netto": 0.31,
           "epaAzione": 0.149,
           "epaConcesso": -0.096,
           "partita": "2026_14_LA_SF"
@@ -148776,7 +148942,7 @@
           "squadra": "LAC",
           "nome": "Los Angeles Chargers",
           "avversario": "LV",
-          "attacco": 0.241,
+          "attacco": 0.242,
           "difesa": 0.061,
           "netto": 0.302,
           "epaAzione": 0.303,
@@ -148800,17 +148966,6 @@
           "netto": 3.69
         },
         {
-          "squadra": "PIT",
-          "nome": "Pittsburgh Steelers",
-          "partite": 12,
-          "fatti1": 3.75,
-          "fatti2": 2.0,
-          "subiti1": 2.83,
-          "subiti2": 0.5,
-          "quota": 27.2,
-          "netto": 2.42
-        },
-        {
           "squadra": "BUF",
           "nome": "Buffalo Bills",
           "partite": 13,
@@ -148822,6 +148977,28 @@
           "netto": 1.08
         },
         {
+          "squadra": "PIT",
+          "nome": "Pittsburgh Steelers",
+          "partite": 13,
+          "fatti1": 3.46,
+          "fatti2": 1.85,
+          "subiti1": 3.15,
+          "subiti2": 0.46,
+          "quota": 26.2,
+          "netto": 1.69
+        },
+        {
+          "squadra": "JAX",
+          "nome": "Jacksonville Jaguars",
+          "partite": 13,
+          "fatti1": 4.23,
+          "fatti2": 1.0,
+          "subiti1": 1.54,
+          "subiti2": 1.0,
+          "quota": 18.9,
+          "netto": 2.69
+        },
+        {
           "squadra": "CIN",
           "nome": "Cincinnati Bengals",
           "partite": 13,
@@ -148831,17 +149008,6 @@
           "subiti2": 1.15,
           "quota": 18.8,
           "netto": 1.46
-        },
-        {
-          "squadra": "JAX",
-          "nome": "Jacksonville Jaguars",
-          "partite": 12,
-          "fatti1": 4.0,
-          "fatti2": 1.08,
-          "subiti1": 1.67,
-          "subiti2": 1.08,
-          "quota": 18.3,
-          "netto": 2.33
         },
         {
           "squadra": "LA",
@@ -149142,8 +149308,8 @@
         }
       ],
       "media": {
-        "fatti1": 2.45,
-        "fatti2": 1.36
+        "fatti1": 2.46,
+        "fatti2": 1.35
       },
       "nota": "Punti a partita segnati e subiti dopo il two-minute warning (ultimi 2 minuti) del primo e del secondo tempo; quota = parte dei punti della squadra fatta in quei minuti. Sono pochi minuti a partita: come segnale per giocare va ancora misurata."
     },
@@ -149370,28 +149536,6 @@
           ]
         },
         {
-          "squadra": "JAX",
-          "nome": "Jacksonville Jaguars",
-          "partite": 12,
-          "flag": 7.08,
-          "yard": 57.5,
-          "subite": 7.5,
-          "tipi": [
-            [
-              "falsa partenza",
-              22
-            ],
-            [
-              "holding in attacco",
-              19
-            ],
-            [
-              "interferenza in difesa",
-              7
-            ]
-          ]
-        },
-        {
           "squadra": "HOU",
           "nome": "Houston Texans",
           "partite": 13,
@@ -149498,6 +149642,28 @@
             [
               "holding in attacco",
               11
+            ]
+          ]
+        },
+        {
+          "squadra": "JAX",
+          "nome": "Jacksonville Jaguars",
+          "partite": 13,
+          "flag": 6.85,
+          "yard": 54.6,
+          "subite": 7.46,
+          "tipi": [
+            [
+              "falsa partenza",
+              23
+            ],
+            [
+              "holding in attacco",
+              19
+            ],
+            [
+              "interferenza in difesa",
+              7
             ]
           ]
         },
@@ -149766,6 +149932,28 @@
           ]
         },
         {
+          "squadra": "PIT",
+          "nome": "Pittsburgh Steelers",
+          "partite": 13,
+          "flag": 5.69,
+          "yard": 49.2,
+          "subite": 6.69,
+          "tipi": [
+            [
+              "holding in attacco",
+              16
+            ],
+            [
+              "gioco violento",
+              7
+            ],
+            [
+              "falsa partenza",
+              7
+            ]
+          ]
+        },
+        {
           "squadra": "LV",
           "nome": "Las Vegas Raiders",
           "partite": 13,
@@ -149810,28 +149998,6 @@
           ]
         },
         {
-          "squadra": "PIT",
-          "nome": "Pittsburgh Steelers",
-          "partite": 12,
-          "flag": 5.58,
-          "yard": 48.1,
-          "subite": 6.92,
-          "tipi": [
-            [
-              "holding in attacco",
-              15
-            ],
-            [
-              "falsa partenza",
-              7
-            ],
-            [
-              "fuorigioco in difesa",
-              7
-            ]
-          ]
-        },
-        {
           "squadra": "MIN",
           "nome": "Minnesota Vikings",
           "partite": 13,
@@ -149854,7 +150020,7 @@
           ]
         }
       ],
-      "media": 6.77,
+      "media": 6.76,
       "nota": "Penalità accettate a partita (le rifiutate non contano). Se in un'azione ci sono più flag, nflverse ne registra una sola.",
       "arbitri": [
         {
