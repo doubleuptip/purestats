@@ -901,6 +901,16 @@
   .tv.incl{background:#F8FC00;color:#0C161C;margin-left:5px}
   .tv.incl.mini{margin-left:2px;font-size:10px;padding:1px 5px}
   /* barra delle partite (01/12/2026, Valerio): bollino DAZN leggibile (scritta scura sul giallo) e icone meteo/stadio più grandi */
+  /* tabellone dei playoff college (15/12/2026) */
+  .cf-lista{list-style:none;margin:0;padding:0}
+  .cf-riga{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--fb-border)} .cf-riga:first-child{border-top:0}
+  .cf-quando b{display:block;font:800 19px/1.1 var(--f-tit);color:var(--fb-acc)} .cf-quando small{display:block;font:600 11.5px/1.3 var(--f-testo);color:var(--fb-muted)}
+  .cf-sqs{min-width:0;display:flex;flex-direction:column;gap:3px} .cf-sqs>small{font:500 11.5px var(--f-testo);color:var(--fb-muted)} .cf-sqs>.cf-bowl{font-weight:700;color:var(--fb-text);letter-spacing:.02em}
+  .cf-sq{display:flex;align-items:center;gap:7px;min-width:0;color:var(--fb-text);font-size:14px} .cf-sq i{font:700 11.5px var(--f-testo);font-style:normal;color:var(--fb-muted);width:16px;text-align:right;flex:none}
+  .cf-sq b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .cf-sq em{margin-left:auto;font:800 17px var(--f-tit)} .cf-sq.perde,.cf-sq.attesa{color:var(--fb-muted)} .cf-sq.vince b{font-weight:800}
+  .cf-sq .st,.cf-sq .fb-logo.s,.cf-sq .fb-badge.s{width:19px;height:19px;flex:none}
+  .cf-tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} .cf-fine{display:flex;flex-direction:column;gap:16px} .cf-sotto{margin-top:16px}
+  @media (max-width:900px){.cf-tab{grid-template-columns:1fr}}
   .h-tk .tk-ev{font:700 11.5px var(--f-testo);color:var(--fb-acc);white-space:nowrap}
   .h-tk .tv{font-style:normal}
   .h-tk .tv.incl{color:#0C161C}
@@ -3945,12 +3955,12 @@ function collegeCorsaH(H){
   const cl=c?cardH(`${esc(c.titolo).toUpperCase()}${c.settimana?` · WEEK ${esc(c.settimana)}`:""}`, `<ol class="h-lista due">${c.squadre.map(s=>{
       const mv=s.prec==null?"":s.prec>s.pos?`<span class="h-mov su">▲${s.prec-s.pos}</span>`:s.prec<s.pos?`<span class="h-mov giu">▼${s.pos-s.prec}</span>`:`<span class="h-mov">=</span>`;
       return `<li><span class="h-pos">${s.pos}</span>${stemma(s.nome,true)}<b>${esc(s.nome)}<small>${esc(s.bilancio||"")}${s.conference?" · "+esc(s.conference):""}</small></b>${mv}</li>`;
-    }).join("")}</ol><p class="h-nota">${c.tipo==="cfp"?"La classifica del comitato del College Football Playoff: le prime 12 squadre del tabellone vengono da qui (con i posti garantiti ai campioni di conference).":"Prima della classifica del comitato: il sondaggio AP."}</p>`):"";
-  const fp=f&&f.squadre?cardH("PROBABILITÀ DI PLAYOFF · FPI ESPN", `<ol class="h-lista">${f.squadre.slice(0, homeTutte?25:13).map((s,i)=>`
-      <li><span class="h-pos">${i+1}</span>${stemma(s.nome,true)}<b>${esc(s.nome)}<small>finale ${s.finale==null?"–":numIt(s.finale)+"%"}</small></b>
-        <span class="h-bar"><i style="width:${Math.round(s.playoff)}%"></i></span><em>${numIt(s.playoff)}%</em></li>`).join("")}</ol>
-      <p class="h-nota">Stime di ESPN (Football Power Index) sul resto della stagione: probabilità di entrare nei 12 dei playoff e di arrivare alla finale.</p>`):"";
-  return sezioneH("La corsa ai playoff", `<div class="h-g11">${cl}${fp}</div>`, `<a href="#" onclick="homeTutteRank();return false">${homeTutte?"Mostra meno":"Mostra tutte"} →</a>`, "grafico");
+    }).join("")}</ol><p class="h-nota">${c.tipo==="cfp"?"L'ultima classifica del comitato. Il tabellone riserva posti ai campioni di conference, quindi non coincide per forza con le prime 12.":"Prima della classifica del comitato: il sondaggio AP."}</p>`):"";
+  const fp=f&&f.squadre?cardH("CHI PUÒ ARRIVARE IN FINALE · FPI ESPN", `<ol class="h-lista">${f.squadre.filter(s=>s.finale!=null&&s.finale>0).sort((a,b)=>b.finale-a.finale).slice(0,12).map((s,i)=>`
+      <li><span class="h-pos">${i+1}</span>${stemma(s.nome,true)}<b>${esc(s.nome)}<small>${esc(s.conference||"")}</small></b>
+        <span class="h-bar"><i style="width:${Math.round(s.finale)}%"></i></span><em>${numIt(s.finale)}%</em></li>`).join("")}</ol>
+      <p class="h-nota">Stime di ESPN (Football Power Index): probabilità di giocare la finale del 25 gennaio a Las Vegas.</p>`):"";
+  return sezioneH("I playoff", `${tabelloneCfpH()}<div class="h-g11 cf-sotto">${cl}${fp}</div>`, linkH("Tutte le partite nel Calendario","vai('partite')"), "grafico");
 }
 /* Nome breve del bowl, senza sponsor (15/12/2026): «Radiance Technologies Independence Bowl» → «Independence Bowl» */
 const BOWL_BREVE=/(Salute to Veterans|San Juan|Boca Raton|Gasparilla|Myrtle Beach|Potato|Puerto Rico|Cure|Independence|New Orleans|Armed Forces|Poinsettia|New Mexico|Hawai.?i|Pinstripe|Fenway|Mayo|Military|Holiday|Birmingham|Alamo|Gator|Music City|Sun|Texas|Citrus|First Responder|Arizona|Liberty) Bowl/;
@@ -3969,11 +3979,57 @@ function strisciaCollege(wk, H){
   if(wk.partite.length<=16) return strisciaH(wk);
   return strisciaH({...wk, partite:P.length?P:wk.partite.slice(0,16)});
 }
-function cfpOggiH(H){
-  const c=H.classifica; if(!c) return cardH("COLLEGE FOOTBALL PLAYOFF", `<p class="h-nota">La classifica arriva a breve.</p>`);
-  return cardH(c.tipo==="cfp"?"SE I PLAYOFF INIZIASSERO OGGI · PRIME 4":"AP TOP 25 · PRIME 4", `<ol class="h-lista">${c.squadre.slice(0,4).map(s=>`
-    <li><span class="h-pos">${s.pos}</span>${stemma(s.nome,true)}<b>${esc(s.nome)}<small>${esc(s.bilancio||"")}${s.conference?" · "+esc(s.conference):""}</small></b></li>`).join("")}</ol>
-    <p class="h-nota">Aggiornata ${esc(giornoIt(c.data))}.</p>`, "h-ultima");
+/* Tabellone dei playoff college (15/12/2026, Valerio: via «se i playoff iniziassero oggi»). Teste di serie, sedi e orari
+   dal sito ufficiale collegefootballplayoff.com (orari già in ora italiana); risultati e qualificate da soli, dalle
+   partite ESPN di data_college.json. «v» = vincente di quella partita. Da rifare ogni dicembre. */
+const CFP_TAB={stagione:"2026", turni:[
+  {nome:"Primo turno", partite:[
+    {id:"p1", dataIt:"2026-12-19", oraIt:"02:00", dove:"Provo, Utah", a:{n:9,s:"Indiana"}, b:{n:8,s:"BYU"}},
+    {id:"p2", dataIt:"2026-12-19", oraIt:"18:00", dove:"Knoxville, Tennessee", a:{n:11,s:"Iowa"}, b:{n:6,s:"Tennessee"}},
+    {id:"p3", dataIt:"2026-12-19", oraIt:"21:30", dove:"Austin, Texas", a:{n:12,s:"Boise State"}, b:{n:5,s:"Texas"}},
+    {id:"p4", dataIt:"2026-12-20", oraIt:"01:30", dove:"Miami Gardens, Florida", a:{n:10,s:"Texas Tech"}, b:{n:7,s:"Miami"}}]},
+  {nome:"Quarti di finale", partite:[
+    {id:"q1", bowl:"Fiesta Bowl", dataIt:"2026-12-31", oraIt:"01:30", dove:"Glendale, Arizona", a:{v:"p4"}, b:{n:2,s:"Utah"}},
+    {id:"q2", bowl:"Cotton Bowl", dataIt:"2027-01-01", oraIt:"18:00", dove:"Arlington, Texas", a:{v:"p2"}, b:{n:3,s:"Notre Dame"}},
+    {id:"q3", bowl:"Peach Bowl", dataIt:"2027-01-01", oraIt:"22:00", dove:"Atlanta, Georgia", a:{v:"p1"}, b:{n:1,s:"Georgia"}},
+    {id:"q4", bowl:"Rose Bowl", dataIt:"2027-01-02", oraIt:"02:00", dove:"Pasadena, California", a:{v:"p3"}, b:{n:4,s:"Wake Forest"}}]},
+  {nome:"Semifinali", partite:[
+    {id:"s1", bowl:"Orange Bowl", dataIt:"2027-01-15", oraIt:"01:30", dove:"Miami Gardens, Florida", a:{v:"q4"}, b:{v:"q3"}},
+    {id:"s2", bowl:"Sugar Bowl", dataIt:"2027-01-16", oraIt:"01:30", dove:"New Orleans, Louisiana", a:{v:"q2"}, b:{v:"q1"}}]},
+  {nome:"Finale", partite:[
+    {id:"f", bowl:"Finale nazionale", dataIt:"2027-01-26", oraIt:"01:30", dove:"Las Vegas, Nevada", a:{v:"s1"}, b:{v:"s2"}}]}]};
+/* Partite del tabellone con squadre qualificate e punteggi: {…partita, A, B, pa, pb, finita, vince} (A/B nulle = da decidere) */
+function cfpPartite(){
+  const G=(D.ultimePartite||[]).filter(p=>p.tipo==="postseason"&&String(p.stagione)===CFP_TAB.stagione);
+  const fatte={}, bowl={};
+  CFP_TAB.turni.forEach(t=>t.partite.forEach(x=>{
+    const lato=l=>l.s?l:(fatte[l.v]&&fatte[l.v].vince)||null;
+    const A=lato(x.a), B=lato(x.b), y={...x, turno:t.nome, A, B};
+    const g=A&&B?G.find(p=>(p.ospite===A.s&&p.casa===B.s)||(p.ospite===B.s&&p.casa===A.s)):null;
+    if(g){
+      if(g.dataIt) y.dataIt=g.dataIt; if(g.oraIt) y.oraIt=g.oraIt;
+      if(finitaP(g)){ const inv=g.casa===A.s; y.pa=inv?g.pc:g.po; y.pb=inv?g.po:g.pc; y.finita=true; y.vince=y.pa>y.pb?A:B; }
+    }
+    fatte[x.id]=y;
+  }));
+  return Object.values(fatte);
+}
+function cfpRiga(x, tutte){
+  const attesa=l=>{ const p=tutte.find(z=>z.id===l.v); return p.A&&p.B?`Vincente ${breve(p.A.s)}–${breve(p.B.s)}`:`Vincente ${p.bowl}`; };
+  const sq=(S,l,pt)=>`<span class="cf-sq${x.finita?(x.vince===S?" vince":" perde"):S?"":" attesa"}">${S?`<i>${S.n}</i>${stemma(S.s,true)}<b>${esc(breve(S.s))}</b>`:`<i></i><b>${esc(attesa(l))}</b>`}${x.finita?`<em>${pt}</em>`:""}</span>`;
+  return `<li class="cf-riga"><div class="cf-quando"><b>${x.finita?"FINALE":esc(x.oraIt)}</b><small>${esc(quandoBreve(x).split(" · ")[0])}</small></div>
+    <div class="cf-sqs">${x.bowl?`<small class="cf-bowl">${esc(x.bowl)}</small>`:""}${sq(x.A,x.a,x.pa)}${sq(x.B,x.b,x.pb)}<small>${esc(x.dove)}</small></div></li>`;
+}
+/* Riquadro accanto al carosello: il turno in corso (il primo con partite da giocare) */
+function cfpOggiH(){
+  const T=cfpPartite(), t=CFP_TAB.turni.map(x=>x.nome).find(n=>T.some(x=>x.turno===n&&!x.finita))||"Finale";
+  return cardH(`COLLEGE FOOTBALL PLAYOFF · ${t.toUpperCase()}`, `<ul class="cf-lista">${T.filter(x=>x.turno===t).map(x=>cfpRiga(x,T)).join("")}</ul>
+    <p class="h-nota">Ora italiana${t==="Primo turno"?": si comincia nella notte tra venerdì 18 e sabato 19":""}. Il numero è la testa di serie.</p>`, "h-ultima");
+}
+function tabelloneCfpH(){
+  const T=cfpPartite();
+  const col=(n,nota)=>cardH(n.toUpperCase(), `<ul class="cf-lista">${T.filter(x=>x.turno===n).map(x=>cfpRiga(x,T)).join("")}</ul>${nota?`<p class="h-nota">${nota}</p>`:""}`);
+  return `<div class="cf-tab">${col("Primo turno","In casa della testa di serie migliore.")}${col("Quarti di finale","Le prime quattro teste di serie entrano qui.")}<div class="cf-fine">${col("Semifinali")}${col("Finale")}</div></div>`;
 }
 
 /* «Segui PureStats» nella Home (28/11/2026, scelta di Valerio): dove trovare cosa; YouTube aggiunto il 05/12/2026 */
@@ -4024,7 +4080,7 @@ function vHome(){
   const H=HOME_D[legaAttiva]||{}, wk=weekCorrente(D), lega=legaAttiva;
   if(lega==="college"){   /* 15/12/2026 (Valerio): carosello come nella NFL, «Da leggere» tolta */
     return `<div class="h">${strisciaCollege(wk,H)}
-      <div class="h-hero">${caroselloH(lega)}${cfpOggiH(H)}</div>
+      <div class="h-hero">${caroselloH(lega)}${cfpOggiH()}</div>
       ${charlieH()}${seguiH()}${collegeCorsaH(H)}${meglioCollegeH()}${altroH(lega)}</div>`;
   }
   return `<div class="h">${strisciaH(wk)}
