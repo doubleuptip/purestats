@@ -909,7 +909,8 @@
   .cf-sq{display:flex;align-items:center;gap:7px;min-width:0;color:var(--fb-text);font-size:14px} .cf-sq i{font:700 11.5px var(--f-testo);font-style:normal;color:var(--fb-muted);width:16px;text-align:right;flex:none}
   .cf-sq b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .cf-sq em{margin-left:auto;font:800 17px var(--f-tit)} .cf-sq.perde,.cf-sq.attesa{color:var(--fb-muted)} .cf-sq.vince b{font-weight:800}
   .cf-sq .st,.cf-sq .fb-logo.s,.cf-sq .fb-badge.s{width:19px;height:19px;flex:none}
-  .cf-tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} .cf-fine{display:flex;flex-direction:column;gap:16px} .cf-sotto{margin-top:16px}
+  .cf-quando small{white-space:nowrap}
+  .cf-tab{display:grid;grid-template-columns:repeat(var(--cf-n,3),minmax(0,1fr));gap:16px} .cf-fine{display:flex;flex-direction:column;gap:16px} .cf-sotto{margin-top:16px}
   @media (max-width:900px){.cf-tab{grid-template-columns:1fr}}
   .h-tk .tk-ev{font:700 11.5px var(--f-testo);color:var(--fb-acc);white-space:nowrap}
   .h-tk .tv{font-style:normal}
@@ -4021,15 +4022,19 @@ function cfpRiga(x, tutte){
     <div class="cf-sqs">${x.bowl?`<small class="cf-bowl">${esc(x.bowl)}</small>`:""}${sq(x.A,x.a,x.pa)}${sq(x.B,x.b,x.pb)}<small>${esc(x.dove)}</small></div></li>`;
 }
 /* Riquadro accanto al carosello: il turno in corso (il primo con partite da giocare) */
+function cfpTurno(T){ return CFP_TAB.turni.map(x=>x.nome).find(n=>T.some(x=>x.turno===n&&!x.finita))||"Finale"; }
 function cfpOggiH(){
-  const T=cfpPartite(), t=CFP_TAB.turni.map(x=>x.nome).find(n=>T.some(x=>x.turno===n&&!x.finita))||"Finale";
+  const T=cfpPartite(), t=cfpTurno(T);
   return cardH(`COLLEGE FOOTBALL PLAYOFF · ${t.toUpperCase()}`, `<ul class="cf-lista">${T.filter(x=>x.turno===t).map(x=>cfpRiga(x,T)).join("")}</ul>
     <p class="h-nota">Ora italiana${t==="Primo turno"?": si comincia nella notte tra venerdì 18 e sabato 19":""}. Il numero è la testa di serie.</p>`, "h-ultima");
 }
+/* il turno in corso è già accanto al carosello (cfpOggiH): qui solo gli altri, mai due volte */
 function tabelloneCfpH(){
-  const T=cfpPartite();
+  const T=cfpPartite(), ora=cfpTurno(T);
   const col=(n,nota)=>cardH(n.toUpperCase(), `<ul class="cf-lista">${T.filter(x=>x.turno===n).map(x=>cfpRiga(x,T)).join("")}</ul>${nota?`<p class="h-nota">${nota}</p>`:""}`);
-  return `<div class="cf-tab">${col("Primo turno","In casa della testa di serie migliore.")}${col("Quarti di finale","Le prime quattro teste di serie entrano qui.")}<div class="cf-fine">${col("Semifinali")}${col("Finale")}</div></div>`;
+  const fine=["Semifinali","Finale"].filter(n=>n!==ora).map(n=>col(n)).join("");
+  const colonne=[ora!=="Primo turno"&&col("Primo turno","In casa della testa di serie migliore."), ora!=="Quarti di finale"&&col("Quarti di finale","Le prime quattro teste di serie entrano qui."), `<div class="cf-fine">${fine}</div>`].filter(Boolean);
+  return `<div class="cf-tab" style="--cf-n:${colonne.length}">${colonne.join("")}</div>`;
 }
 
 /* «Segui PureStats» nella Home (28/11/2026, scelta di Valerio): dove trovare cosa; YouTube aggiunto il 05/12/2026 */
