@@ -164,5 +164,190 @@
  "colori": {
   "ospite": "#005bbb",
   "casa": "#00853e"
+ },
+ "partitaGiocata": {
+  "risultato": "Buffalo 35 - North Texas 44",
+  "puntiOspite": 35,
+  "puntiCasa": 44,
+  "vincitore": "North Texas",
+  "scarto": 9,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "1:55",
+    "squadra": "Buffalo",
+    "azione": "T.Jackson intercettato da Z.Bergmann",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Buffalo da 25% a 32%",
+    "giocatori": [
+     "Tayven Jackson",
+     "Zach Bergmann"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "1:34",
+    "squadra": "North Texas",
+    "azione": "J.Wright intercettato da D.Onuoha",
+    "evento": "intercetto",
+    "probabilitaVittoria": "North Texas da 64% a 73%",
+    "giocatori": [
+     "Jason Wright",
+     "David Onuoha"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "1:02",
+    "squadra": "North Texas",
+    "azione": "T.Jackson lancia lungo a sinistra per B.Tipton, 46 yard",
+    "evento": "",
+    "probabilitaVittoria": "North Texas da 74% a 81%",
+    "giocatori": [
+     "Tayven Jackson",
+     "Baron Tipton"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "0:05",
+    "squadra": "North Texas",
+    "azione": "B.Haygood corre al centro, 5 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "North Texas da 81% a 88%",
+    "giocatori": [
+     "Brendon Haygood"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "13:16",
+    "squadra": "North Texas",
+    "azione": "T.Jackson lancia lungo a destra per B.Tipton, 34 yard",
+    "evento": "",
+    "probabilitaVittoria": "North Texas da 69% a 81%",
+    "giocatori": [
+     "Tayven Jackson",
+     "Baron Tipton"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "6:54",
+    "squadra": "North Texas",
+    "azione": "J.Wright subisce un sack, −15 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "North Texas da 89% a 96%",
+    "giocatori": [
+     "Jason Wright"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 428,
+    "azioni": 74,
+    "palle perse": 3,
+    "penalita": 6,
+    "yardPenalita": 25
+   },
+   "padroniDiCasa": {
+    "yardTotali": 502,
+    "azioni": 69,
+    "palle perse": 3,
+    "penalita": 3,
+    "yardPenalita": 45
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Jason Wright",
+     "completiTentati": "17/30",
+     "yardLanciate": 250,
+     "tdLancio": 3,
+     "intercettiSubiti": 3
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Terrance Shelton Jr.",
+     "corse": 22,
+     "yardCorsa": 92,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Phillip Folmar",
+     "ricezioni": 4,
+     "yardRicevute": 80,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jasaiah Gathings",
+     "ricezioni": 2,
+     "yardRicevute": 52,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Will Clark",
+     "placcaggi": 2,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Tayven Jackson",
+     "completiTentati": "24/40",
+     "yardLanciate": 331,
+     "tdLancio": 2,
+     "intercettiSubiti": 3
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jahiem White",
+     "corse": 16,
+     "yardCorsa": 152,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Baron Tipton",
+     "ricezioni": 6,
+     "yardRicevute": 138,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Kyle Koch",
+     "ricezioni": 9,
+     "yardRicevute": 92,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Brenden Reese",
+     "placcaggi": 6,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "9-5",
+   "padroniDiCasa": "9-5"
+  },
+  "video": ""
  }
 }

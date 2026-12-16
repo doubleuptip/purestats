@@ -868,8 +868,7 @@ def fatti_partita_college(stagione: int, settimana: int, ospite: str, casa: str,
         persi = sum(_box(sq.get(t) or {}, et, "fumbles", "LOST", r) for r in (sq.get(t) or {}).get("fumbles") or [])
         intercetti = sum(_box(sq.get(t) or {}, et, "passing", "INT", r) for r in (sq.get(t) or {}).get("passing") or [])
         numeri[chiave] = {"yardTotali": ya[0], "azioni": ya[1], "palle perse": int(persi + intercetti),
-                          "penalita": fl[0], "yardPenalita": fl[1],
-                          "puntiUltimiDueMinuti": ((az.get("due") or {}).get(t) or [None])[0]}
+                          "penalita": fl[0], "yardPenalita": fl[1]}
     righe = _college_righe()
     bil = _college_bilanci(righe, stagione)
     lin = json.loads((RADICE / "data" / "college_linee.json").read_text()).get(eid) or {}

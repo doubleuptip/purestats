@@ -162,5 +162,185 @@
  "colori": {
   "ospite": "#fdbb30",
   "casa": "#003595"
+ },
+ "partitaGiocata": {
+  "risultato": "Kennesaw State 23 - Tulsa 29",
+  "puntiOspite": 23,
+  "puntiCasa": 29,
+  "vincitore": "Tulsa",
+  "scarto": 6,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "4:56",
+    "squadra": "Tulsa",
+    "azione": "L.Varnes subisce un sack, −8 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Tulsa da 62% a 67%",
+    "giocatori": [
+     "Landon Varnes"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "9:22",
+    "squadra": "Tulsa",
+    "azione": "Dexter Williams II lancia per Jimmy Calloway, 70 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Tulsa da 45% a 66%",
+    "giocatori": []
+   },
+   {
+    "quarto": "4",
+    "tempo": "6:24",
+    "squadra": "Kennesaw State",
+    "azione": "D.Williams II: lancio incompleto per O.Singleton thrown to KSU14, TURNOVER ON DOWNS, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "Kennesaw State da 33% a 40%",
+    "giocatori": [
+     "Ty Williams"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "2:00",
+    "squadra": "Tulsa",
+    "azione": "D.Williams II lancia corto al centro per J.Ross, 18 yard",
+    "evento": "",
+    "probabilitaVittoria": "Tulsa da 6% a 29%",
+    "giocatori": [
+     "Ty Williams",
+     "Javon Ross"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "0:36",
+    "squadra": "Tulsa",
+    "azione": "D.Williams II lancia corto a destra per O.Singleton, 9 yard",
+    "evento": "",
+    "probabilitaVittoria": "Tulsa da 37% a 57%",
+    "giocatori": [
+     "Ty Williams"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "0:14",
+    "squadra": "Tulsa",
+    "azione": "D.Williams II lancia lungo a sinistra per O.Singleton, 31 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Tulsa da 57% a 99%",
+    "giocatori": [
+     "Ty Williams"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 439,
+    "azioni": 70,
+    "palle perse": 1,
+    "penalita": 12,
+    "yardPenalita": 121
+   },
+   "padroniDiCasa": {
+    "yardTotali": 397,
+    "azioni": 71,
+    "palle perse": 0,
+    "penalita": 6,
+    "yardPenalita": 55
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Landon Varnes",
+     "completiTentati": "38/47",
+     "yardLanciate": 383,
+     "tdLancio": 2,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Boogie Woods III",
+     "corse": 13,
+     "yardCorsa": 34,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Dylan Gary",
+     "ricezioni": 11,
+     "yardRicevute": 121,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Navelle Dean",
+     "ricezioni": 4,
+     "yardRicevute": 63,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Baron Hopson",
+     "placcaggi": 9,
+     "sack": 0.5,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Dexter Williams II",
+     "completiTentati": "17/31",
+     "yardLanciate": 249,
+     "tdLancio": 2,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Damari Alston",
+     "corse": 14,
+     "yardCorsa": 78,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jimmy Calloway",
+     "ricezioni": 4,
+     "yardRicevute": 100,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Oran Singleton Jr.",
+     "ricezioni": 6,
+     "yardRicevute": 88,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Zane Woodham",
+     "placcaggi": 7,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "6-7",
+   "padroniDiCasa": "8-5"
+  },
+  "video": ""
  }
 }
