@@ -814,7 +814,12 @@ def _box(cats: dict, et: dict, cat: str, col: str, riga: list) -> float:
 def fatti_partita_college(stagione: int, settimana: int, ospite: str, casa: str, riga: dict) -> dict | None:
     """Cronaca del college: punteggio (college.csv), tabellino e azioni ESPN già in archivio (giocate decisive
     per probabilità di vittoria, flag, yard e azioni, punti negli ultimi due minuti), video ufficiale se c'è."""
-    tab = json.loads((RADICE / "data" / f"college_tabellini_{stagione}.json").read_text())
+    # bowl e playoff stanno in un archivio a parte (le settimane ripartono da 1)
+    coda = "_postseason" if riga.get("Tipo") == "postseason" else ""
+    f_tab = RADICE / "data" / f"college_tabellini_{stagione}{coda}.json"
+    if not f_tab.exists():
+        return None
+    tab = json.loads(f_tab.read_text())
     eid, v = next(((k, x) for k, x in tab.items() if x.get("casa") == casa and x.get("ospite") == ospite
                    and str(x.get("settimana")) == str(settimana)), (None, None))
     if not v:

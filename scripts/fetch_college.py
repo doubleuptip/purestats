@@ -356,6 +356,39 @@ def carica_giocatori(stagioni, forzate=(), partite_espn=None):
     return per_partita
 
 
+def carica_tabellini_postseason(partite_espn):
+    """Bowl e playoff della stagione in corso (16/12/2026): tabellini completi e azioni per le cronache.
+
+    Stanno in un file a parte, data/college_tabellini_<stagione>_postseason.json, perché ESPN riparte da «settimana 1»:
+    nell'archivio della stagione regolare si confonderebbero con la prima giornata e falserebbero medie e classifiche.
+    Lo legge solo articoli.py. Una richiesta per partita finita che manca o finita da meno di 3 giorni (gratis)."""
+    if not partite_espn:
+        return
+    stagione = max(partite_espn)
+    nome = f"{stagione}_postseason"
+    finite = [g for g in partite_espn[stagione] if g.get("finita") and g.get("Tipo") == "postseason"]
+    if not finite:
+        return
+    tabellini, adesso, letti, falliti = carica_tabellini(nome), datetime.now(timezone.utc), 0, 0
+    for g in finite:
+        try:
+            recente = adesso - datetime.fromisoformat(g["inizio"].replace("Z", "+00:00")) < timedelta(days=3)
+        except ValueError:
+            recente = False
+        if not recente and str(g["id"]) in tabellini:
+            continue
+        completo = espn_college.tabellino_completo(g["id"])
+        if not completo or not completo.get("squadre"):
+            falliti += 1                        # non ancora pubblicato: si riprova al prossimo giro
+            continue
+        tabellini[str(g["id"])] = scheda_tabellino(g, completo)
+        letti += 1
+    if letti:
+        salva_tabellini(nome, tabellini)
+    print(f"    postseason {stagione}: {len(finite)} partite finite, {letti} tabellini letti, {len(tabellini)} in archivio"
+          + (f", {falliti} non ancora disponibili (si riprovano al prossimo giro)" if falliti else ""))
+
+
 def carica_archivio():
     """Legge l'archivio applicando anche a esso il filtro sulle conference.
 
@@ -717,6 +750,10 @@ def main():
 
     print("\nGiocatori di riferimento")
     giocatori = carica_giocatori(stagioni, forzate, partite_espn)
+    try:                                      # serve solo alle cronache: un errore qui non ferma l'aggiornamento
+        carica_tabellini_postseason(partite_espn)
+    except (Exception, SystemExit) as e:
+        print(f"  ATTENZIONE: tabellini del postseason non aggiornati ({type(e).__name__}: {e}); le cronache aspettano")
     salva_archivio_giocatori(giocatori)
 
     # orario non ancora fissato: resta solo la data (della costa est), la pagina scrive «orario da definire»

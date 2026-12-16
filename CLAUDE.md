@@ -84,6 +84,8 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   (partite mancanti e finite da meno di 3 giorni); le passate si scaricano una volta con
   `scripts/storico_tabellini.py 2019-2025` (workflow College lanciato a mano, campo «tabellini_storico»:
   circa 800 richieste ESPN a stagione, gratis). Servono allo storico delle assenze (chi sparisce dal tabellino)
+- Bowl e playoff (16/12/2026): tabellini in `data/college_tabellini_<stagione>_postseason.json`, a parte perché ESPN riparte
+  da «settimana 1»; li legge solo articoli.py per le cronache. Prima si scartavano: le cronache dei primi due bowl sono saltate
 
 ## Charlie Quote (scheda nella pagina Matchup, dal 15/11/2026)
 
