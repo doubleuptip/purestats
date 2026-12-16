@@ -828,6 +828,16 @@ davvero che si veda quello che deve vedersi.
   di 6 ore (IG_PAUSA_BLOCCO_ORE); prima di pubblicare e dopo un errore `gia_pubblicato` guarda gli ultimi 12 post (stessa
   didascalia negli ultimi 3 giorni) perché Meta a volte dà errore ma il post esce: mai doppioni.
 
+  16/12/2026 (Valerio), caroselli «Prima pagina»: `scripts/caroselli.py` (slide) usato da social.py per accadde, anteprime, cronache
+  e speciali. Copertina con foto dello stadio virata nei colori PureStats (solo se è lo stadio della partita, `STADI_STORICI` per i
+  nomi di allora; altrimenti colori e stemmi delle due squadre), numero gigante, marcature, protagonista, numeri, tabellone finale.
+  Il QUIZ (domanda con tre risposte, risposta nella slide dopo) c'è SOLO in Accadde oggi: mai in articoli, cronache e bowl.
+  Nessuno spazio sponsor. Niente carosello nella Home: Valerio non lo vuole. Al massimo 10 immagini; se un dato manca la slide
+  salta. Le marcature delle cronache NFL vengono da data/articoli/fatti_<id>.json (una non riconosciuta = niente lista); college =
+  momenti decisivi ESPN. Guida TV, risultati, corsa, Leggende e carte restano con la grafica di prima. accadde.py versione 3:
+  marcature, punto più basso (home_wp nflverse, non le linee), prestazione per il quiz, 6 candidate, supplementari da 100 a 20
+  punti e penalità se il motivo è quello del giorno prima; sigle di oggi nel play-by-play (LAC, LV, LA) riportate a quelle di allora.
+
 - Dicembre 2026, rinunce ai bowl: i titolari si contano sull'intera stagione (Protocollo 12), quindi una squadra
   che ha cambiato QB a metà anno ha ancora il vecchio come titolare (Rice: Jacurri Brown, ora ricevitore; gioca
   Gael Ochoa). Prima di spuntare le rinunce, controllare a mano le squadre che hanno cambiato QB.

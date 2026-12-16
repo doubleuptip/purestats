@@ -33,6 +33,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagine_statiche import Stemmi, VIETATE_NUOVE  # noqa: E402
+import caroselli as K  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = os.path.join(RADICE, "docs")
@@ -52,6 +53,7 @@ LOGO = ('<svg class="logo" viewBox="84 96 350 272"><g fill="#F5F7FB"><rect x="11
         '<rect x="238" y="208" width="44" height="128" rx="5"/><rect x="366" y="104" width="44" height="232" rx="5"/>'
         '<polyline points="95,172 133,172 150,147 170,190 190,116 210,186 228,162 258,162" fill="none" stroke-width="13" '
         'stroke-linejoin="round" stroke-linecap="round"/><circle cx="262" cy="163" r="13"/></g></svg>')
+K.LOGO = LOGO
 e = lambda x: html.escape(str(x))
 
 
@@ -175,6 +177,11 @@ class Voce:
         self.chiave, self.tipo, self.titolo, self.scade, self.didascalia, self.ai = chiave, tipo, titolo, scade, didascalia, ai
         self.slide = []          # (css, corpo)
         self.video = None        # funzione(destinazione)
+
+    def aggiungi(self, s):
+        """Una slide dei caroselli: None = dati mancanti, la slide salta. Instagram accetta al massimo 10 immagini."""
+        if s and len(self.slide) < 9:
+            self.slide.append(s)
 
     def cartella(self):
         return re.sub(r"[^A-Za-z0-9_-]+", "_", self.chiave)
@@ -374,10 +381,122 @@ def articoli():
     return out
 
 
+def foto_di(a):
+    return f"file://{R}/{a['foto']}" if a.get("foto") and os.path.exists(os.path.join(R, a["foto"])) else ""
+
+
+def ai(a):
+    cr = a.get("fotoCrediti")
+    return isinstance(cr, dict) and bool(cr.get("ai"))
+
+
+def partita_giocata(gid):
+    """Fatti verificati della partita (scripts/articoli.py): marcature NFL dal play-by-play, momenti decisivi nel college."""
+    return (leggi(f"../data/articoli/fatti_{gid}.json", {}) or {}).get("partitaGiocata") or {}
+
+
+def marcature_articolo(fatti, _nome, casa_vince):
+    """Marcature NFL dei fatti nello stesso formato di accadde.marcature. Lista vuota se qualcosa non si riconosce."""
+    out, casa, osp = [], 0, 0
+    for m in fatti.get("marcature") or []:
+        pt = re.findall(r" (\d+)(?= - |$)", m.get("punteggioDopo") or "")
+        if len(pt) != 2:
+            return []
+        o2, c2 = int(pt[0]), int(pt[1])
+        sq = "c" if c2 > casa else "o"
+        yd = re.search(r"(\d+) yard", m["azione"])
+        chi, az = m.get("chi") or [], m["azione"].lower()
+        cognome = lambda n: re.sub(r"^\S+\s+", "", n)
+        ripreso = re.search(r"recuperato da ([^(:,]+?) \(", m["azione"])
+        inglese = re.search(r"(?:up the middle|(?:left|right) (?:guard|tackle|end)) for (\d+) yard", m["azione"])
+        if m["tipo"] == "safety":
+            tipo, nm, come = "safety", "Safety", "Due punti alla difesa"
+        elif m["tipo"] == "touchdown" and ripreso:
+            tipo, nm, come = "td", ripreso[1], "Fumble riportato in touchdown"
+        elif m["tipo"] == "touchdown" and inglese and m.get("giocatori"):        # snap diretto, che il racconto non traduce
+            tipo, nm, come = "td", cognome(m["giocatori"][-1]), f"Corsa da {inglese[1]} yard"
+        elif not chi:
+            return []
+        elif m["tipo"] == "field goal":
+            tipo, nm, come = "fg", chi[0], f"Field goal da {yd[1]} yard" if yd else "Field goal"
+        elif "intercett" in az:
+            tipo, nm, come = "td", chi[-1], "Intercetto riportato in touchdown"
+        elif "lancia" in az and len(chi) > 1 and yd:
+            tipo, nm, come = "td", chi[1], f"Passaggio da {yd[1]} yard"
+        elif "corre" in az and yd:
+            tipo, nm, come = "td", chi[0], f"Corsa da {yd[1]} yard"
+        else:
+            return []                         # marcatura non riconosciuta: meglio nessuna lista che un nome sbagliato
+        if tipo == "td" and (c2 - casa if sq == "c" else o2 - osp) == 8:
+            come += " più due punti"
+        mm, ss = (m.get("tempo") or "0:0").split(":")
+        out.append({"q": int(re.sub(r"\D", "", str(m["quarto"])) or 5), "sec": int(mm) * 60 + int(ss), "squadra": sq, "tipo": tipo, "chi": nm,
+                    "come": come, "pc": c2, "po": o2})
+        casa, osp = c2, o2
+    return out
+
+
+def momenti(fatti, stemmi):
+    """College: i momenti decisivi (probabilità di vittoria ESPN) al posto delle marcature, che i tabellini non danno."""
+    out = []
+    for m in fatti.get("momentiDecisivi") or []:
+        g = m.get("giocatori") or []
+        if not g:
+            continue
+        az = re.sub(r"\b[A-Z][\w'’.-]*\.\s?(?=[A-Z])", "", m["azione"])
+        cog = [re.sub(r"^\S+\s+", "", x) for x in g]
+        yd = re.search(r"(\d+) yard", az)
+        td = " da touchdown" if "touchdown" in az else ""
+        if "stop al quarto down" in (m.get("evento") or ""):
+            nm, come = "Difesa", "Stop al quarto down"
+        elif "sack" in az:
+            nm, come = "Difesa", f"Sack su {cog[0]}"
+        elif "intercett" in az:
+            nm, come = cog[-1], "Intercetto"
+        elif "fumble" in az:
+            nm, come = cog[-1], "Fumble"
+        elif "field goal" in az and yd:
+            nm, come = cog[0], f"Field goal da {yd[1]} yard"
+        elif "lancia" in az and len(cog) > 1 and yd:
+            nm, come = cog[1], f"Ricezione da {yd[1]} yard{td}"
+        elif "corre" in az and yd:
+            nm, come = cog[0], f"Corsa da {yd[1]} yard{td}"
+        else:
+            continue
+        out.append((f"{re.sub(chr(92) + 'D', '', str(m['quarto']))}º", nm, f"{come}, a {m['tempo'].lstrip('0') if not m['tempo'].startswith('0:') else m['tempo']} dalla fine del quarto",
+                    stemmi.get(m["squadra"], "")))
+    return out[-5:]
+
+
+def migliore(s):
+    """Il giocatore più incisivo di chi ha vinto, dal riquadro dell'articolo."""
+    cand = []
+    for g in (s or {}).get("giocatori") or []:
+        d = {t: x for x, t in g["dati"]}
+        n = lambda k: float(str(d.get(k) or 0).replace(".", "").replace(",", "."))
+        if g["ruolo"] == "QB":
+            det = [[d.get("completi", ""), "Passaggi completati"], [d.get("intercetti", "0"), "Intercetto" if d.get("intercetti") == "1" else "Intercetti"]]
+            cand.append((n("yard lanciate") / 300, {"n": d.get("yard lanciate"), "cosa": "Yard lanciate", "dettagli": [det[0], [d.get("TD", "0"), "Touchdown"], det[1]]}, g))
+            cand.append((n("TD") / 3, {"n": d.get("TD"), "cosa": "Touchdown lanciati", "dettagli": [det[0], [d.get("yard lanciate"), "Yard lanciate"], det[1]]}, g))
+        elif g["ruolo"] in ("Corse", "Ricezioni"):
+            occ, et = ("corse", "Corse") if g["ruolo"] == "Corse" else ("ricezioni", "Prese")
+            media = f"{n('yard') / n(occ):.1f}".replace(".", ",") if n(occ) else "–"
+            cand.append((n("yard") / 105, {"n": d.get("yard"), "cosa": "Yard di corsa" if occ == "corse" else "Yard ricevute",
+                                           "dettagli": [[d.get(occ, ""), et], [media, "Yard di media"], [d.get("TD", "0"), "Touchdown"]]}, g))
+        elif g["ruolo"] == "Difesa" and n("sack") >= 2:
+            cand.append((n("sack") / 2.4, {"n": d["sack"], "cosa": "Sack", "dettagli": [[x, t[:1].upper() + t[1:]] for x, t in g["dati"] if t != "sack"]}, g))
+    if not cand:
+        return None
+    _, m, g = max(cand, key=lambda c: c[0])
+    return {**m, "nome": g["nome"]}
+
+
 def credito(x):
     cr = x.get("fotoCrediti") or {}
     if isinstance(cr, dict) and cr.get("ai"):
         return "Grafica PureStats · immagine creata con AI"
+    if isinstance(cr, str):                   # articoli più vecchi: credito già scritto come testo
+        return cr if cr.startswith("Foto") else f"Foto: {cr}"
     return f'Foto: {cr.get("autore", "")} · {cr.get("licenza", "")} · Wikimedia Commons' if cr else ""
 
 
@@ -388,26 +507,10 @@ def speciale(a):
     v = Voce(f"speciale|{a['id']}{ver}", "speciale", a["titolo"], ADESSO + timedelta(days=2),
              f"🏈 {a['titolo']}.\n{a.get('sommario', '')}\n\nStoria, regole e calendario completo in ora italiana su purestats.it "
              f"(link in bio).\n\n{tag('CollegeFootball', 'BowlSeason', 'FootballAmericano', 'PureStats')}", ai=True)
-    css1 = f""".img{{position:absolute;inset:0;background:#0B0F1A url('file://{R}/{a["foto"]}') 50% 0/auto 1120px no-repeat}}
-.vel{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.5) 0,rgba(11,15,26,0) 25%,rgba(11,15,26,.25) 50%,#0B0F1A 78%)}}
-.k{{position:absolute;left:64px;right:64px;bottom:150px}}.k .q{{font:800 26px Inter;letter-spacing:4px;color:#EF4444;text-transform:uppercase}}
-.k h1{{font-size:104px;margin:14px 0 22px}}.k .w{{font:700 28px/1.35 Inter;color:#C9D1E0}}
-.cr{{position:absolute;right:64px;top:118px;font:500 15px Inter;color:rgba(255,255,255,.75)}}"""
-    v.slide.append((css1, '<div class="img"></div><div class="vel"></div>' + testata("College · Bowl Game") +
-                    f'<div class="cr">Immagine creata con AI</div><div class="k"><div class="q">Speciale</div><h1>{e(a["titolo"])}</h1>'
-                    f'<div class="w">{e(a.get("sommario", ""))}</div></div>' + piede(1, 3)))
-    css2 = """.tit{position:absolute;top:150px;left:64px}.tit h1{font-size:96px}
-.l{position:absolute;top:400px;left:64px;right:64px}.n{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:center;border-top:1px solid #232C42;padding:30px 0}
-.n b{font:800 112px/1 'Barlow Condensed';color:#fff}.n span{font:600 29px/1.35 Inter;color:#C9D1E0}"""
-    righe = "".join(f'<div class="n"><b>{e(x)}</b><span>{e(t)}</span></div>' for x, t in a.get("numeri") or [])
-    v.slide.append((css2, testata("College · Bowl Game") + '<div class="tit"><h1>I bowl<br><span class="rosso">in cinque numeri</span></h1></div>'
-                    f'<div class="l">{righe}</div>' + piede(2, 3)))
-    css3 = """.cop{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#1B2338 0,#0B0F1A 62%)}
-.c{position:absolute;left:64px;right:64px;top:420px;text-align:center}.c h1{font-size:112px}.c p{font:600 30px/1.4 Inter;color:#C9D1E0;margin:30px 0 0}
-.btn{display:inline-block;margin-top:56px;background:#EF4444;color:#fff;font:800 40px 'Barlow Condensed';letter-spacing:2px;padding:24px 54px;border-radius:18px}"""
-    v.slide.append((css3, '<div class="cop"></div>' + testata("College · Bowl Game") +
-                    '<div class="c"><h1>Il calendario<br><span class="rosso">completo</span></h1><p>Ogni bowl con l\'ora italiana.<br>Anteprima e cronaca di ogni partita.</p>'
-                    '<div class="btn">PURESTATS.IT · LINK IN BIO</div></div>' + piede(3, 3)))
+    et = "Bowl Game" if a.get("turno") == "Bowl Game" else "Speciale"
+    v.slide.append(K.copertina(et, "Speciale college", [], f"file://{R}/{a['foto']}", "Immagine creata con AI", titolo=a["titolo"], viraggio=False))
+    v.aggiungi(K.lista(et, ["I numeri"], [(x, "", t[:1].upper() + t[1:], "") for x, t in a.get("numeri") or []], K.PAP))
+    v.slide.append(K.chiusura(et, ["Tutte le", "partite"], "Il calendario con l’ora italiana, anteprima e cronaca di ogni bowl.", "purestats.it, link in bio"))
     return v
 
 
@@ -421,55 +524,32 @@ def anteprima(a, via):
              f"🏈 L'anteprima · {nome(o)} @ {nome(c)}\n{a['titolo']}.\n{quando(a['dataIt'])} alle {a['oraIt']} (ora italiana), "
              f"{a['stadio']}.\n\nL'anteprima completa su purestats.it (link in bio).\n\n"
              f"{tag(*etichette, *(re.sub('[^A-Za-z0-9]', '', nome(x)) for x in (o, c)), 'PureStats')}")
-    foto = f"file://{R}/{a['foto']}" if a.get("foto") else ""
-    css1 = f""".img{{position:absolute;inset:0;background:{"url('" + foto + "') center/cover" if foto else f"linear-gradient(150deg,{a['colori']['ospite']},#0B0F1A 55%,{a['colori']['casa']})"}}}
-.vel{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.55) 0,rgba(11,15,26,.2) 30%,rgba(11,15,26,.92) 62%,#0B0F1A 100%)}}
-.sq{{position:absolute;left:64px;right:64px;top:470px;display:flex;align-items:center;gap:22px;background:rgba(11,15,26,.78);border-radius:26px;padding:22px 28px}}
-.sq .vs{{font:800 46px 'Barlow Condensed';color:#A3ADC2}}.sq .b{{font:800 40px/1.05 'Barlow Condensed';text-transform:uppercase}}
-.sq .b span{{display:block;font:700 22px Inter;color:#C9D1E0;text-transform:none}}
-.k{{position:absolute;left:64px;right:64px;top:690px}}.k .q{{font:800 26px Inter;letter-spacing:4px;color:#EF4444;text-transform:uppercase}}
-.k h1{{font-size:84px;margin:14px 0 22px}}.k .w{{font:700 28px Inter;color:#C9D1E0}}
-.cr{{position:absolute;right:64px;top:118px;font:500 15px Inter;color:rgba(255,255,255,.75)}}"""
-    bil = a.get("bilanci") or {}
-    v.slide.append((css1, '<div class="img"></div><div class="vel"></div>' + testata(f"Anteprima · {turno}") +
-                    f'<div class="cr">{e(credito(a))}</div><div class="sq">{stemma(o, 120, lega)}<div class="b">{e(nome(o))}<span>{e(bil.get("ospite", ""))}</span></div>'
-                    f'<div class="vs">@</div>{stemma(c, 120, lega)}<div class="b">{e(nome(c))}<span>{e(bil.get("casa", ""))}</span></div></div>'
-                    f'<div class="k"><div class="q">L\'anteprima</div><h1>{e(a["titolo"])}</h1>'
-                    f'<div class="w">{e(quando(a["dataIt"]))} · {e(a["oraIt"])} · {e(a["stadio"])}</div></div>' + piede(1, 3)))
-    col = ""
-    for s in (a.get("riquadro") or {}).get("squadre") or []:
-        gg = "".join(f'<div class="g{" fuori" if g.get("stato") and "dubbio" not in g["stato"] and "valutare" not in g["stato"] else ""}"><div class="r">{e(g["ruolo"])}'
-                     f'{" · <b>" + e(g["stato"]) + "</b>" if g.get("stato") else ""}</div><div class="nm">{e(g["nome"])}</div>'
-                     f'<div class="d">{" · ".join(e(x) + " " + e(t) for x, t in g["dati"])}</div></div>' for g in s["giocatori"][:3])
-        pt = s.get("punti") or {}
-        col += (f'<div class="col"><div class="tt">{stemma(s["sigla"], 64, lega)}<div><b>{e(s["nome"])}</b><span>{e(s.get("bilancio", ""))}'
-                f'{" · " + e(pt["fatti"]) + " punti fatti, " + e(pt["subiti"]) + " subiti a partita" if pt else ""}</span></div></div>{gg}</div>')
-    css2 = """.tit{position:absolute;top:150px;left:64px}.tit h1{font-size:88px}
-.due{position:absolute;top:390px;left:64px;right:64px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.col{background:#131A2B;border:1px solid #232C42;border-radius:24px;padding:28px}
-.tt{display:flex;gap:16px;align-items:center;margin-bottom:12px}.tt b{display:block;font:800 40px 'Barlow Condensed';text-transform:uppercase}
-.tt span{font:600 17px/1.3 Inter;color:#A3ADC2}
-.g{border-top:1px solid #232C42;padding:18px 0}.r{font:700 16px Inter;letter-spacing:2px;color:#A3ADC2;text-transform:uppercase}
-.r b{color:#fff;background:#EF4444;padding:2px 8px;border-radius:6px}.g.fuori .nm{text-decoration:line-through;text-decoration-color:#EF4444}
-.nm{font:800 36px/1.1 'Barlow Condensed';text-transform:uppercase;margin:4px 0}.d{font:600 19px/1.35 Inter;color:#C9D1E0}"""
-    v.slide.append((css2, testata(f"{o} @ {c}") + '<div class="tit"><h1>Chi c\'è<br><span class="rosso">in campo</span></h1></div>'
-                    f'<div class="due">{col}</div>' + piede(2, 3)))
-    m = a.get("meteo") or {}
-    css3 = """.cop{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#1B2338 0,#0B0F1A 62%)}
-.met{position:absolute;top:220px;left:64px;right:64px;background:#131A2B;border:1px solid #232C42;border-radius:26px;padding:40px 44px}
-.met .q{font:800 24px Inter;letter-spacing:4px;color:#EF4444;text-transform:uppercase}.met .v{display:flex;gap:56px;margin-top:20px}
-.met b{display:block;font:800 76px 'Barlow Condensed'}.met span{font:700 18px Inter;letter-spacing:2px;color:#A3ADC2;text-transform:uppercase}
-.c{position:absolute;left:64px;right:64px;top:700px;text-align:center}.c h1{font-size:110px}
-.btn{display:inline-block;margin-top:50px;background:#EF4444;color:#fff;font:800 40px 'Barlow Condensed';letter-spacing:2px;padding:24px 54px;border-radius:18px}"""
-    if a.get("coperto"):
-        met = f'<div class="met"><div class="q">{e(a["stadio"])}</div><div class="v"><div><b>Coperto</b><span>si gioca al chiuso</span></div></div></div>'
-    elif m.get("tempC") is not None:
-        met = (f'<div class="met"><div class="q">Il meteo a {e(a["stadio"])}</div><div class="v"><div><b>{e(m["tempC"])}°</b><span>gradi</span></div>'
-               f'<div><b>{e(m.get("ventoKmh", "–"))}</b><span>km/h di vento</span></div><div><b>{e(m.get("pioggia", "–"))}%</b><span>pioggia</span></div></div></div>')
-    else:
-        met = ""
-    v.slide.append((css3, '<div class="cop"></div>' + testata("Meteo e anteprima" if met else "Anteprima") + met +
-                    '<div class="c"><h1>L\'anteprima<br><span class="rosso">completa</span></h1><div class="btn">PURESTATS.IT · LINK IN BIO</div></div>' + piede(3, 3)))
+    et = f"Anteprima, {turno[:1].lower() + turno[1:] if turno.startswith('Week') else turno}"
+    so, sc = stemma(o, 100, lega), stemma(c, 100, lega)
+    ora = a["oraIt"].lstrip("0") if not a["oraIt"].startswith("00") else a["oraIt"][1:]
+    v.slide.append(K.copertina(et, f"{quando(a['dataIt'])}, {ora}", [so, sc], foto_di(a), credito(a), titolo=a["titolo"],
+                               colori=(a["colori"]["ospite"], a["colori"]["casa"]), viraggio=not ai(a)))
+    sq = (a.get("riquadro") or {}).get("squadre") or []
+    for s, fondo in zip(sq, (K.INK, K.PAP)):
+        voci = [("", g["nome"], {"QB": "Quarterback", "RB": "Running back"}.get(g["ruolo"], g["ruolo"][:1].upper() + g["ruolo"][1:]), *(g["dati"][0] if g.get("dati") else ("", "")), g.get("stato") or "")
+                for g in s["giocatori"][:4]]
+        v.aggiungi(K.giocatori(et, s["nome"], voci, fondo, f"Bilancio {s['bilancio']}" if s.get("bilancio") else ""))
+    if len(sq) == 2:
+        val = lambda t: float(str(t).replace(".", "").replace(",", "."))
+        righe = []
+        for lab, k in (("Punti segnati a partita", "fatti"), ("Punti subiti a partita", "subiti")):
+            p1, p2 = [(x.get("punti") or {}).get(k) for x in sq]
+            if p1 and p2:
+                righe.append((lab, p1, p2, val(p1), val(p2)))
+        bil = [re.match(r"(\d+)-(\d+)", x.get("bilancio") or "") for x in sq]
+        if all(bil):
+            righe.insert(0, ("Vittorie", bil[0][1], bil[1][1], int(bil[0][1]), int(bil[1][1])))
+        v.aggiungi(K.numeri(et, "A confronto", so, sc, righe))
+    if not a.get("coperto"):
+        v.aggiungi(K.meteo(et, a["stadio"], a.get("meteo") or {}))
+    gg = quando(a["dataIt"]).split()
+    v.slide.append(K.chiusura(et, [f"{gg[0]}", f"alle {ora}"], f"{nome(o)} contro {nome(c)}, ora italiana. L’anteprima completa è sul sito.",
+                              "purestats.it, link in bio"))
     return v
 
 
@@ -483,33 +563,45 @@ def cronaca(a):
     v = Voce(f"cronaca|{a['id']}", "cronaca", a["titolo"], ADESSO + timedelta(days=2),
              f"🏁 Finale · {nome(o)} {p['ospite']}, {nome(c)} {p['casa']}\n{a['titolo']}.\n\nLa cronaca completa{' e i numeri' if college else ', i numeri e gli highlights'} "
              f"su purestats.it (link in bio).\n\n{tag(*etichette)}")
-    foto = f"file://{R}/{a['foto']}" if a.get("foto") else ""
-    css1 = f""".img{{position:absolute;inset:0;background:{"url('" + foto + "') center/cover" if foto else "#131A2B"}}}
-.vel{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.7) 0,rgba(11,15,26,.6) 30%,rgba(11,15,26,.96) 58%,#0B0F1A 100%)}}
-.ris{{position:absolute;left:64px;right:64px;top:350px;background:rgba(11,15,26,.8);border-radius:30px;padding:30px 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}}
-.lato{{display:flex;flex-direction:column;align-items:center;gap:14px;font:800 34px 'Barlow Condensed';text-transform:uppercase;color:#A3ADC2}}.lato.v{{color:#fff}}
-.pt{{font:800 190px/1 'Barlow Condensed';display:flex;gap:30px}}.pt .p{{color:#6B7690}}.pt .v{{color:#fff}}.pt i{{font-style:normal;color:#4B5563}}
-.fin{{position:absolute;left:0;right:0;top:262px;text-align:center;font:800 26px Inter;letter-spacing:5px;color:#EF4444}}
-.k{{position:absolute;left:64px;right:64px;top:720px}}.k h1{{font-size:80px}}.k .w{{font:700 26px Inter;color:#C9D1E0;margin-top:20px}}
-.cr{{position:absolute;right:64px;top:118px;font:500 15px Inter;color:rgba(255,255,255,.75)}}"""
-    v.slide.append((css1, '<div class="img"></div><div class="vel"></div>' + testata(f"Cronaca · {a.get('turno') or 'College'}" if college else f"Cronaca · Week {a['settimana']}") +
-                    f'<div class="cr">{e(credito(a))}</div><div class="fin">FINALE</div>'
-                    f'<div class="ris"><div class="lato{" v" if vo else ""}">{stemma(o, 130, lega)}{e(nome(o))}</div>'
-                    f'<div class="pt"><span class="{"v" if vo else "p"}">{p["ospite"]}</span><i>–</i><span class="{"p" if vo else "v"}">{p["casa"]}</span></div>'
-                    f'<div class="lato{"" if vo else " v"}">{stemma(c, 130, lega)}{e(nome(c))}</div></div>'
-                    f'<div class="k"><h1>{e(a["titolo"]).replace("-", "‑")}</h1><div class="w">{e(quando(a["dataIt"]))} · {e(a["stadio"])}</div></div>' + piede(1, 2)))
-    righe = ""
-    for s in (a.get("riquadro") or {}).get("squadre") or []:
-        for g in s["giocatori"][:3]:
-            righe += (f'<div class="g">{stemma(s["sigla"], 56, lega)}<div class="t"><div class="nm">{e(g["nome"])}</div><div class="r">{e(g["ruolo"])}</div></div>'
-                      f'<div class="d">{"".join(f"<div><b>{e(x)}</b><span>{e(t)}</span></div>" for x, t in g["dati"][:3])}</div></div>')
-    css2 = """.tit{position:absolute;top:150px;left:64px}.tit h1{font-size:88px}
-.lista{position:absolute;top:390px;left:64px;right:64px}
-.g{display:flex;align-items:center;gap:20px;border-top:1px solid #232C42;padding:18px 0}.t{flex:1}
-.nm{font:800 34px/1.05 'Barlow Condensed';text-transform:uppercase}.r{font:700 15px Inter;letter-spacing:2px;color:#A3ADC2;text-transform:uppercase;margin-top:4px}
-.d{display:flex;gap:26px;text-align:right}.d b{display:block;font:800 40px/1 'Barlow Condensed'}.d span{font:600 14px Inter;color:#A3ADC2;text-transform:uppercase;letter-spacing:1px}"""
-    v.slide.append((css2, testata(f"{o} {p['ospite']} – {p['casa']} {c}") +
-                    '<div class="tit"><h1>I protagonisti<br><span class="rosso">della partita</span></h1></div>' + f'<div class="lista">{righe}</div>' + piede(2, 2)))
+    turno = a.get("turno") or ("College" if college else f"week {a['settimana']}")
+    et, vc = f"Cronaca, {turno}", p["casa"] > p["ospite"]
+    so, sc = stemma(o, 100, lega), stemma(c, 100, lega)
+    (sv, nv, pv), (sp, np_, pp) = ((sc, nome(c), p["casa"]), (so, nome(o), p["ospite"])) if vc else ((so, nome(o), p["ospite"]), (sc, nome(c), p["casa"]))
+    # il risultato sta già nella scheda sopra la foto: si toglie dalla coda del titolo («…: Bills-Packers 40-37»)
+    titolo = re.sub(r":\s[^:]*\b\d+-\d+$", "", a["titolo"])
+    titolo = re.sub(rf"\s(?:{pv}-{pp}|{pp}-{pv})(?=:|$)", "", titolo)
+    v.slide.append(K.copertina(et, f"{nv} {pv}, {np_} {pp}", [sv, sp], foto_di(a), credito(a), titolo=titolo,
+                               colori=(a["colori"]["casa" if vc else "ospite"], a["colori"]["ospite" if vc else "casa"]), viraggio=not ai(a)))
+    fatti = partita_giocata(a["id"].rsplit("_", 1)[0])
+    marc = marcature_articolo(fatti, nv if college else "", vc)
+    v.aggiungi(K.numero_chiave(et, marc, vc, nv, np_, pv, pp, ot=len(fatti.get("parziali") or []) > 4))
+    if marc:
+        v.aggiungi(K.marcature(et, marc, vc, {"c": sc, "o": so}))
+    else:
+        v.aggiungi(K.lista(et, ["I momenti", "decisivi"], momenti(fatti, {o: so, c: sc})))
+    sq = {s["sigla"]: s for s in (a.get("riquadro") or {}).get("squadre") or []}
+    m = migliore(sq.get(c if vc else o))
+    if m:
+        v.slide.append(K.protagonista(et, m["n"], m["cosa"], m["nome"], sv, m["dettagli"]))
+    altri = []
+    for sig in ((c, o) if vc else (o, c)):
+        for g in (sq.get(sig) or {}).get("giocatori") or []:
+            if g["ruolo"] in ("QB", "Corse", "Ricezioni") and not (m and g["nome"] == m["nome"]):
+                n, u = next(((x, t) for x, t in g["dati"] if "yard" in t), g["dati"][0])
+                ruolo = {"QB": "Quarterback", "Corse": "Corse", "Ricezioni": "Ricezioni"}[g["ruolo"]]
+                altri.append((sc if sig == c else so, g["nome"], ruolo, n, {"QB": "yard lanciate", "Corse": "yard di corsa", "Ricezioni": "yard ricevute"}[g["ruolo"]]
+                              if "yard" in u else u, ""))
+    righe = []
+    for lab, t1, t2 in (a.get("riquadro") or {}).get("righeSquadra") or []:
+        if re.fullmatch(r"\d+", str(t1)) and re.fullmatch(r"\d+", str(t2)):
+            x1, x2 = (t2, t1) if vc else (t1, t2)
+            righe.append(({"Yard totali": "Yard guadagnate", "Yard su lancio": "Yard lanciate"}.get(lab, lab), x1, x2, int(x1), int(x2)))
+    v.aggiungi(K.numeri(et, "I numeri", sv, sp, righe))
+    v.aggiungi(K.giocatori(et, "I protagonisti", altri))
+    bil = a.get("bilanci") or {}
+    bv, bp = (bil.get("casa"), bil.get("ospite")) if vc else (bil.get("ospite"), bil.get("casa"))
+    v.slide.append(K.finale(et, [(sv, nv, pv), (sp, np_, pp)], (f"{nv} {bv}, {np_} {bp} in stagione. " if bv and bp else "") +
+                            "La cronaca completa, quarto per quarto, è sul sito.", "purestats.it, link in bio"))
     return v
 
 
@@ -582,105 +674,100 @@ def risultati():
 
 def accadde():
     """Accadde oggi (12/12/2026, Valerio: «non solo il risultato»): carosello di 3 slide con il perché, i protagonisti,
-    i numeri e l'azione decisiva, tutti da scripts/accadde.py (nflverse). Le voci vecchie senza «versione» restano a 1 slide."""
+    i numeri e l'azione decisiva, tutti da scripts/accadde.py (nflverse). Dal 16/12/2026 carosello «Prima pagina» con quiz
+    (scripts/caroselli.py); le voci di versioni vecchie restano a 1 slide finché il giro NFL non le rifà."""
     x = (H.get("accadde") or {}).get(f"{OGGI:%m-%d}")
     if not x:
         return []
-    if not x.get("versione"):
+    if int(x.get("versione") or 0) < 3:
         return accadde_semplice(x)
     a, m, g = x["data"].split("-")
     vc = x["pc"] > x["po"]
     nv, np_ = (x["nomeCasa"], x["nomeOspite"]) if vc else (x["nomeOspite"], x["nomeCasa"])
     turno = {"SB": "nel Super Bowl", "CON": "nella finale di conference", "DIV": "nel turno di division",
              "WC": "nella wild card"}.get(x["tipo"], f"nella week {x['settimana']} della stagione {x['stagione']}")
-    etichetta = ("ACCADDE OGGI · " + turno.replace("nel ", "").replace("nella ", "").upper() if x["tipo"] in ("SB", "CON", "DIV", "WC")
-                 else f"ACCADDE OGGI · WEEK {x['settimana']} · STAGIONE {x['stagione']}")
-    perche = x.get("perche") or []
-    prot = x.get("protagonisti") or []
-    dec = x.get("decisiva") or {}
-    fin = x.get("finale") or {}
-    nu = x.get("numeri") or {}
-    quarto = lambda q: "ai supplementari" if q >= 5 else f"nel {q}º quarto"
-    # didascalia: solo fatti presenti nei dati
-    righe = [f"📅 Accadde oggi, {int(g)} {MESI[int(m) - 1]} {a}, {turno}: {x['nomeOspite']} {x['po']}, {x['nomeCasa']} {x['pc']}"
-             + (" dopo i supplementari." if x.get("supplementari") else ".")]
-    if x.get("rimonta", 0) >= 10:
-        righe.append(f"I {nv} erano sotto di {x['rimonta']} punti e l'hanno ribaltata.")
-    if fin:
-        quando_f = ("Ai supplementari decide" if fin["quarto"] >= 5 else "A " + (f"{fin['secondi']} secondi" if fin.get("secondi", 99) < 60
-                    else fin["tempo"]) + " dalla fine il sorpasso")
-        righe.append(f"{quando_f}: {fin['testo'].replace(': ', ', ', 1)}.")
-    elif dec:
-        righe.append(f"L'azione che la decide, {quarto(dec['quarto'])}: {dec['testo'].replace(': ', ', ', 1)}.")
-    if prot:
-        righe.append("Protagonisti: " + "; ".join(f"{p['nome']} ({p['riga']})" for p in prot[:3]) + ".")
+    casa, osp = x["casa"], x["ospite"]
+    sc, so = stemma(casa, 100), stemma(osp, 100)
+    corto = lambda n: n.split()[-1] if n != "Washington Football Team" else "Washington"
+    kv, kp = corto(nv), corto(np_)
+    (sv, pv), (sp, pp) = ((sc, x["pc"]), (so, x["po"])) if vc else ((so, x["po"]), (sc, x["pc"]))
+    et, marc, ot, pr = "Accadde oggi", x.get("marcature") or [], bool(x.get("supplementari")), x.get("prestazione")
+    data_l = f"{int(g)} {MESI[int(m) - 1]} {a}"
+    rim, u = x.get("rimonta") or 0, K.sorpasso(marc, vc)
+    tardi = u and not ot and u["q"] == 4 and u["sec"] <= 120
+    # titolo della copertina: dal motivo più forte, mai il numero che il quiz chiede di indovinare
+    if rim >= 33:
+        righe = ["La rimonta", "più grande", "*di sempre"]
+    elif x["tipo"] == "SB":
+        righe = ["Il Super Bowl", "*dei " + kv]
+    elif rim >= 10:
+        righe = [f"Sotto di {rim}", "e poi vincono", "*i " + kv]
+    elif tardi:
+        righe = ["Decisa a", f"*{u['sec']} secondi" if u["sec"] < 60 else f"*{u['sec'] // 60}:{u['sec'] % 60:02d}", "dalla fine"]
+    elif ot:
+        righe = ["Un’ora di gioco", "*non basta"]
+    elif x["tipo"] in ("CON", "DIV", "WC"):
+        righe = [{"CON": "La finale", "DIV": "Il turno", "WC": "La notte"}[x["tipo"]], {"CON": "*di conference", "DIV": "*di division", "WC": "*di wild card"}[x["tipo"]]]
+    elif pv - pp <= 3:
+        righe = ["Finisce", "*per un punto" if pv - pp == 1 else f"*per {K.NUMERI[pv - pp]} punti"]
+    else:
+        righe = [f"{pv + pp} punti", "*in una partita"]
+    foto, cred = foto_stadio(x.get("stadio"))
+    col = [(_STEMMI.get("nfl") or {}).get(s_, {}).get("c1") or "#1B2338" for s_ in ((casa, osp) if vc else (osp, casa))]
+    # didascalia: solo fatti presenti nei dati, senza la risposta del quiz
+    testo = [f"📅 Accadde oggi, {data_l}, {turno}: {x['nomeOspite']} {x['po']}, {x['nomeCasa']} {x['pc']}" + (" dopo i supplementari." if ot else ".")]
+    if rim >= 10:
+        testo.append(f"I {nv} erano sotto di {rim} punti e l'hanno ribaltata.")
+    if u and (tardi or ot):
+        testo.append(f"Decide {u['chi']}: {u['come'][:1].lower() + u['come'][1:]}, {K.momento(u)}.")
     v = Voce(f"accadde|{OGGI.isoformat()}", "accadde", f"Accadde oggi {OGGI:%d/%m}",
-             datetime(OGGI.year, OGGI.month, OGGI.day, 23, 59, tzinfo=ROMA),
-             "\n".join(righe) + "\n\nOgni giorno una partita dalla storia della NFL su purestats.it (link in bio)."
-             f"\n\n{tag('NFL', 'StoriaNFL', 'AccaddeOggi', 'PureStats')}")
-    base = """.cop{position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,#3A1618 0,#0B0F1A 55%)}
-.data{position:absolute;top:140px;left:64px;right:64px}.data .q{font:800 26px Inter;letter-spacing:5px;color:#EF4444}
-.data h1{font-size:112px;margin-top:8px}.data .an{font:700 28px Inter;color:#A3ADC2;margin-top:6px}"""
-    # 1 · risultato e perché
-    css1 = base + """.ris{position:absolute;left:64px;right:64px;top:480px;background:#131A2B;border:1px solid #232C42;border-radius:28px;padding:34px 44px}
-.r{display:flex;align-items:center;gap:24px;padding:12px 0}.r .n{flex:1;font:800 48px 'Barlow Condensed';text-transform:uppercase;color:#A3ADC2}
-.r .p{font:800 96px/1 'Barlow Condensed';color:#6B7690}.r.v .n,.r.v .p{color:#fff}.r .qb{font:600 19px Inter;color:#8A93A8;text-transform:none}
-.ot{font:800 22px Inter;letter-spacing:3px;color:#EF4444;text-align:right;margin-top:6px}
-.pq{position:absolute;left:64px;right:64px;top:860px}.pq .t{font:800 24px Inter;letter-spacing:4px;color:#EF4444;margin-bottom:16px}
-.pq div.i{font:700 33px/1.28 Inter;color:#E6EAF2;padding:10px 0 10px 26px;border-left:6px solid #EF4444;margin-bottom:14px}"""
-    riga = lambda s, n, qb, pt, vv: (f'<div class="r{" v" if vv else ""}">{stemma(s, 90)}<div class="n">{e(n)}'
-                                     f'{"<div class=qb>QB " + e(qb) + "</div>" if qb else ""}</div><div class="p">{pt}</div></div>')
-    v.slide.append((css1, '<div class="cop"></div>' + testata("Accadde oggi") +
-                    f'<div class="data"><div class="q">{e(etichetta)}</div><h1>{int(g)} {MESI[int(m) - 1]} {a}</h1>'
-                    f'<div class="an">{x["anni"]} ann{"o" if x["anni"] == 1 else "i"} fa{" · " + e(x["stadio"]) if x.get("stadio") else ""}</div></div>'
-                    f'<div class="ris">{riga(x["ospite"], x["nomeOspite"], x.get("qbOspite"), x["po"], not vc)}'
-                    f'{riga(x["casa"], x["nomeCasa"], x.get("qbCasa"), x["pc"], vc)}'
-                    f'{"<div class=ot>DOPO I SUPPLEMENTARI</div>" if x.get("supplementari") else ""}</div>'
-                    '<div class="pq"><div class="t">PERCHÉ SI RICORDA</div>' +
-                    "".join(f'<div class="i">{e(t)}</div>' for t in perche[:4]) + '</div>' + '@@PIEDE@@'))
-    # 2 · protagonisti
-    if prot:
-        css2 = base + """.lista{position:absolute;top:350px;left:64px;right:64px;display:flex;flex-direction:column;gap:14px}
-.sc{display:flex;align-items:center;gap:26px;background:#131A2B;border:1px solid #232C42;border-radius:24px;padding:16px 32px}
-.t{flex:1}.ti{font:800 24px 'Barlow Condensed';letter-spacing:3px;color:#EF4444;text-transform:uppercase}
-.nm{font:800 44px/1.05 'Barlow Condensed';text-transform:uppercase;margin-top:2px}.dt{font:600 25px Inter;color:#C9D1E0;margin-top:6px}"""
-        schede = "".join(f'<div class="sc">{stemma(p["squadra"], 80)}<div class="t"><div class="ti">{e(p["ruolo"])}</div>'
-                         f'<div class="nm">{e(p["nome"])}</div><div class="dt">{e(p["riga"])}</div></div></div>' for p in prot[:5])
-        v.slide.append((css2, '<div class="cop"></div>' + testata("Accadde oggi") +
-                        f'<div class="data"><div class="q">{int(g)} {MESI[int(m) - 1].upper()} {a}</div><h1>I protagonisti</h1></div>'
-                        f'<div class="lista">{schede}</div>' + '@@PIEDE@@'))
-    # 3 · numeri e azione decisiva
+             datetime(OGGI.year, OGGI.month, OGGI.day, 23, 59, tzinfo=ROMA), "")
+    v.slide.append(K.copertina(et, data_l, [sv, sp], foto, cred, righe=righe, colori=col))
+    v.aggiungi(K.numero_chiave(et, marc, vc, kv, kp, pv, pp, ot))
+    b = x.get("basso")
+    if b:
+        stato = f"avanti {b['vince']}–{b['perde']}" if b["vince"] > b["perde"] else f"in parità, {b['vince']}–{b['perde']}" if b["vince"] == b["perde"] else f"sotto {b['vince']}–{b['perde']}"
+        v.aggiungi(K.possibilita(et, b["p"], f"Le possibilità dei {kv} {stato}, a {b['tempo']} dalla fine {'del' if b['quarto'] != 4 else 'dell’'}{' ' if b['quarto'] != 4 else ''}{K.QUARTO[b['quarto']]}."))
+    v.aggiungi(K.marcature(et, marc, vc, {"c": sc, "o": so}))
+    if pr:
+        chi = pr["nome"]
+        dom, cosa, un = {"lancio": (f"Quante yard ha lanciato {chi}?", "Yard lanciate", "yard"), "corsa": (f"Quante yard ha corso {chi}?", "Yard di corsa", "yard"),
+                         "ricezione": (f"Quante yard ha ricevuto {chi}?", "Yard ricevute", "yard"), "sack": (f"Quanti sack ha fatto {chi}?", "Sack", "sack")}[pr["stat"]]
+        val, giusta = K.risposte(pr["valore"], x["data"], {"lancio": 530, "corsa": 280, "ricezione": 300}.get(pr["stat"], 99))
+        v.aggiungi(K.domanda(et, dom, val, un))
+        v.aggiungi(K.protagonista(et, pr["valore"], cosa, chi, stemma(pr["squadra"], 100), pr["dettagli"], giusta))
+        testo.append(f"\n{dom} {', '.join(f'{l}) {n}' for l, n in zip('ABC', val))}. Scrivi la lettera nei commenti, poi scorri.")
+    nu = x.get("numeri") or {}
     if nu.get("casa") and nu.get("ospite"):
-        css3 = base + """.tab{position:absolute;top:420px;left:64px;right:64px;background:#131A2B;border:1px solid #232C42;border-radius:28px;padding:26px 40px}
-.h,.l{display:flex;align-items:center}.h{padding-bottom:14px;border-bottom:1px solid #232C42}.h .c{flex:1;display:flex;justify-content:center}
-.h .m{flex:1.4}.l{padding:11px 0;border-bottom:1px solid #1B2335}.l:last-child{border:0}
-.l .c{flex:1;text-align:center;font:800 56px/1 'Barlow Condensed'}.l .m{flex:1.4;text-align:center;font:700 22px Inter;letter-spacing:2px;color:#A3ADC2;text-transform:uppercase}
-.l .c.mg{color:#fff}.l .c.mn{color:#6B7690}
-.dec{position:absolute;left:64px;right:64px;top:1000px;background:linear-gradient(135deg,#3A1618,#131A2B);border:1px solid #5A2226;border-radius:28px;padding:32px 40px}
-.dec .t{font:800 24px Inter;letter-spacing:4px;color:#EF4444}.dec .w{font:700 24px Inter;color:#A3ADC2;margin-top:6px}
-.dec p{font:700 31px/1.3 Inter;color:#fff;margin-top:14px}"""
-        vo, vcs = nu["ospite"], nu["casa"]
-        def linea(et, k, meno=False):
-            a1, b1 = vo[k], vcs[k]
-            mo = (a1 < b1) if meno else (a1 > b1)
-            mc = (b1 < a1) if meno else (b1 > a1)
-            return (f'<div class="l"><div class="c {"mg" if mo else "mn"}">{a1}</div><div class="m">{et}</div>'
-                    f'<div class="c {"mg" if mc else "mn"}">{b1}</div></div>')
-        az = fin or dec
-        dec_html = ""
-        if az and az.get("testo"):
-            dec_html = (f'<div class="dec"><div class="t">{"IL SORPASSO DECISIVO" if fin else "L&#39;AZIONE DECISIVA"}</div>'
-                        f'<div class="w">{e(quarto(az["quarto"]).capitalize())} · {e(az["tempo"])} sul cronometro</div>'
-                        f'<p>{e(az["testo"][:260])}</p></div>')
-        v.slide.append((css3, '<div class="cop"></div>' + testata("Accadde oggi") +
-                        f'<div class="data"><div class="q">{int(g)} {MESI[int(m) - 1].upper()} {a}</div><h1>I numeri</h1></div>'
-                        f'<div class="tab"><div class="h"><div class="c">{stemma(x["ospite"], 80)}</div><div class="m"></div>'
-                        f'<div class="c">{stemma(x["casa"], 80)}</div></div>'
-                        + linea("Yard guadagnate", "yard") + linea("Yard lanciate", "yardLancio") + linea("Yard di corsa", "yardCorsa")
-                        + linea("Primi down", "primiDown") + linea("Palle perse", "pallePerse", True) + '</div>'
-                        + dec_html + '@@PIEDE@@'))
-    v.slide = [(c, h.replace("@@PIEDE@@", piede(i, len(v.slide)))) for i, (c, h) in enumerate(v.slide, 1)]
+        n1, n2 = (nu["casa"], nu["ospite"]) if vc else (nu["ospite"], nu["casa"])
+        v.aggiungi(K.numeri(et, "I numeri", sv, sp, [(l, n1[k], n2[k], n1[k], n2[k]) for l, k in (
+            ("Yard guadagnate", "yard"), ("Yard lanciate", "yardLancio"), ("Yard di corsa", "yardCorsa"), ("Primi down", "primiDown"), ("Palle perse", "pallePerse"))]))
+    fine = (f"Ai supplementari, con {u['chi']}. " if ot and u and u["q"] >= 5 else "Ai supplementari. " if ot else f"Decide {u['chi']}, {K.momento(u)}. " if tardi else "")
+    v.slide.append(K.finale(et, [(sv, kv, pv), (sp, kp, pp)], fine + ("Avevi indovinato? " if pr else "") + "Domani un’altra partita, un’altra domanda.", "Segui @purestats1"))
+    v.didascalia = " ".join(testo) + f"\n\nOgni giorno una partita dalla storia della NFL. Segui @purestats1\n\n{tag('NFL', 'StoriaNFL', 'AccaddeOggi', 'NFLItalia', 'PureStats')}"
     return [v]
+
+
+def foto_stadio(stadio):
+    """Foto già usata dagli articoli, solo se è lo stesso impianto (anche con un nome di allora); altrimenti i colori delle squadre."""
+    n = STADI_STORICI.get(stadio or "", stadio or "")
+    f = re.sub(r"[^A-Za-z0-9]+", "_", n).strip("_") + ".jpg"
+    cr = (leggi("articoli/stadi/crediti.json", {}) or {}).get(f)
+    if not n or not isinstance(cr, dict) or not os.path.exists(os.path.join(R, "articoli/stadi", f)):
+        return "", ""
+    return f"file://{R}/articoli/stadi/{f}", credito({"fotoCrediti": cr})
+
+
+# stadi che hanno cambiato nome restando lo stesso impianto
+STADI_STORICI = {"Heinz Field": "Acrisure Stadium", "FedExField": "Northwest Stadium", "FedEx Field": "Northwest Stadium", "Paul Brown Stadium": "Paycor Stadium",
+                 "CenturyLink Field": "Lumen Field", "Qwest Field": "Lumen Field", "Seahawks Stadium": "Lumen Field",
+                 "Sports Authority Field at Mile High": "Empower Field at Mile High", "INVESCO Field at Mile High": "Empower Field at Mile High",
+                 "Invesco Field at Mile High": "Empower Field at Mile High", "Broncos Stadium at Mile High": "Empower Field at Mile High",
+                 "University of Phoenix Stadium": "State Farm Stadium", "Mercedes-Benz Superdome": "Caesars Superdome", "Louisiana Superdome": "Caesars Superdome",
+                 "Reliant Stadium": "NRG Stadium", "Arrowhead Stadium": "GEHA Field at Arrowhead Stadium", "Cowboys Stadium": "AT&T Stadium",
+                 "TIAA Bank Stadium": "EverBank Stadium", "TIAA Bank Field": "EverBank Stadium", "EverBank Field": "EverBank Stadium", "Alltel Stadium": "EverBank Stadium",
+                 "Sun Life Stadium": "Hard Rock Stadium", "Dolphin Stadium": "Hard Rock Stadium", "Pro Player Stadium": "Hard Rock Stadium",
+                 "Ericsson Stadium": "Bank of America Stadium", "New Meadowlands Stadium": "MetLife Stadium", "PSINet Stadium": "M&T Bank Stadium"}
 
 
 def accadde_semplice(x):
