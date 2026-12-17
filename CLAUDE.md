@@ -864,6 +864,12 @@ davvero che si veda quello che deve vedersi.
   docs/stats per le yard, e dalla bozza i campi «assenze» e «posta» (ARTICOLI_GUIDA). Chrome va lanciato con
   --run-all-compositor-stages-before-draw: senza, una foto su due poteva avere un pezzo nero in basso.
 
+  17/12/2026 (Valerio), didascalie: sempre il link DIRETTO al contenuto (`SITO` in social.py: /a/<id>.html, /l/<id>.html, /nfl/week/<st>-<N>.html,
+  #carta=<n>), mai più «link in bio»; nelle slide «link nella descrizione». Unica eccezione la guida TV, che resta com'era. Accadde oggi
+  non ha un articolo sul sito: resta l'invito a seguire il profilo. Corsa ai playoff: la Home. Su Instagram il link nella didascalia non si può toccare.
+  Facebook: da settembre 2026 Meta limita ALCUNE Pagine a 2 post con link al mese (Meta One a pagamento per averne di più): se su Telegram
+  Facebook risulta «non riuscito» per i link, la causa è questa.
+
 - Dicembre 2026, rinunce ai bowl: i titolari si contano sull'intera stagione (Protocollo 12), quindi una squadra
   che ha cambiato QB a metà anno ha ancora il vecchio come titolare (Rice: Jacurri Brown, ora ricevitore; gioca
   Gael Ochoa). Prima di spuntare le rinunce, controllare a mano le squadre che hanno cambiato QB.

@@ -11,7 +11,7 @@ it = lambda x: f"{x:.1f}".replace(".", ",")
 
 
 def sito(y=1262):
-    return box(64, y, 952, f'<div style="{IN}font-weight:700;font-size:28px;color:{PAP}">purestats.it <span style="color:{GR}">· link in bio</span></div>')
+    return box(64, y, 952, f'<div style="{IN}font-weight:700;font-size:28px;color:{PAP}">purestats.it <span style="color:{GR}">· link nella descrizione</span></div>')
 
 
 def copertina(et, foto, credito, sopra, squadre, centro, titolo, colori, finale=False):

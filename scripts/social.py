@@ -43,6 +43,7 @@ ADESSO = (datetime.fromisoformat(os.environ["SOCIAL_ADESSO"]) if os.environ.get(
           else datetime.now(timezone.utc))
 OGGI = ADESSO.astimezone(ROMA).date()
 GIORNI_TENUTI = 7                         # file sul ramo «social»; le chiavi in «fatti» restano 60 giorni
+SITO = "https://purestats.it"           # didascalie: sempre il link diretto al contenuto (17/12/2026, Valerio), mai «link in bio» tranne la guida TV
 FIRMA_AI = "Personaggio immaginario · immagine creata con AI"
 ORO = "#E8B64C"
 GIORNI = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
@@ -119,7 +120,7 @@ def testata(etichetta, colore=""):
 
 def piede(n, tot):
     pag = "".join(f'<span class="{"on" if i == n else ""}"></span>' for i in range(1, tot + 1)) if tot > 1 else ""
-    return f'<div class="piede"><div><b>purestats.it</b> · link in bio</div><div class="pag">{pag}</div></div>'
+    return f'<div class="piede"><div><b>purestats.it</b> · link nella descrizione</div><div class="pag">{pag}</div></div>'
 
 
 def chrome():
@@ -328,8 +329,8 @@ def carte():
     nomi = ", ".join(f'{c["nome"]} ({c["ruolo"]}, {c["squadra"]})' for c in oggi)
     v = Voce(f"carte|{OGGI.isoformat()}", "carte", f"Carte 2187 del {OGGI:%d/%m}", ADESSO + timedelta(days=2),
              f"⭐ 2187 · Lega della Terra Unita: {'la nuova carta' if len(oggi) == 1 else 'le nuove carte'} di oggi.\n{nomi}.\n\n"
-             f"Il campionato di football del 2187 corre insieme alla stagione NFL: storie, Doni e carte su purestats.it "
-             f"(link in bio).\n\n{FIRMA_AI}.\n\n{tag('2187', 'PureStats', 'FootballAmericano', 'Fantascienza', 'NFLItalia')}", ai=True)
+             f"Il campionato di football del 2187 corre insieme alla stagione NFL: storie, Doni e carte qui:\n"
+             f"👉 {SITO}/#{f'carta={oggi[0]["n"]}' if len(oggi) == 1 else 'vista=lega'}\n\n{FIRMA_AI}.\n\n{tag('2187', 'PureStats', 'FootballAmericano', 'Fantascienza', 'NFLItalia')}", ai=True)
     tot = 2 * len(oggi)
     for c in oggi:
         for lato in ("fronte", "retro"):
@@ -342,7 +343,7 @@ def carte():
     c = oggi[0]
     r = Voce(f"reel|carta|{c['n']}", "reel", f"Reel carta Nº {c['n']:03d}", ADESSO + timedelta(days=2),
              f"⭐ Nuova carta 2187 · Nº {c['n']:03d}: {c['nome']}, {c['ruolo']} dei {c['squadra']}.\n{c.get('sintesi') or ''}\n\n"
-             f"Tutte le carte su purestats.it (link in bio).\n\n{FIRMA_AI}.\n\n{tag('2187', 'PureStats', 'FootballAmericano', 'Fantascienza')}", ai=True)
+             f"La carta sul sito:\n👉 {SITO}/#carta={c['n']}\n\n{FIRMA_AI}.\n\n{tag('2187', 'PureStats', 'FootballAmericano', 'Fantascienza')}", ai=True)
     r.video = lambda dest, c=c: reel_carta(c, dest)
     return [v, r]
 
@@ -359,7 +360,7 @@ def reel_carta(c, dest):
 .ai{{position:absolute;bottom:190px;left:0;right:0;text-align:center;font:600 24px Inter;color:#8A93A8}}
 body{{background:radial-gradient(circle at 50% 45%,#3B2A0C 0,#0B0F1A 60%)}}"""
         fotografa(fondo, css, f'<div class="t">Nuova carta <span>2187</span></div><div class="s">Nº {c["n"]:03d} · {e(c["nome"])}</div>'
-                              f'<div class="p">PURE<i>STATS</i>.IT · LINK IN BIO</div><div class="ai">{FIRMA_AI}</div>', 1080, 1920)
+                              f'<div class="p">PURE<i>STATS</i>.IT · LINK NELLA DESCRIZIONE</div><div class="ai">{FIRMA_AI}</div>', 1080, 1920)
         fr, rt = (os.path.join(R, c[k].split("?")[0]) for k in ("fronte", "retro"))
         ch, cw = 1180, 843                              # carta 1125×1575 portata a 1180 di altezza
         giro = "abs(cos((t-3.4)*PI))"
@@ -388,8 +389,8 @@ def leggende():
         c1, c2 = (r.get("colori") or ["#1B2338", "#EF4444"])[:2]
         lega = "College" if r.get("lega") == "college" else "NFL"
         v = Voce(f"leggenda|{r['id']}", "leggenda", r["titolo"], ADESSO + timedelta(days=3),
-                 f"📖 Leggende · {r['titolo']}.\n{r.get('occhiello') or ''}\n\nIl racconto completo, con il grafico e il video, "
-                 f"su purestats.it (link in bio).\n\n{tag(lega, 'Leggende', 'StoriaNFL' if lega == 'NFL' else 'CollegeFootball', 'FootballAmericano', 'PureStats')}")
+                 f"📖 Leggende · {r['titolo']}.\n{r.get('occhiello') or ''}\n\nIl racconto completo, con il grafico e il video:\n"
+                 f"👉 {SITO}/l/{r['id']}.html\n\n{tag(lega, 'Leggende', 'StoriaNFL' if lega == 'NFL' else 'CollegeFootball', 'FootballAmericano', 'PureStats')}")
         tot = 4 if r.get("grafico", {}).get("tipo") == "stagione" else 3
         css1 = f""".cop{{position:absolute;inset:0;background:linear-gradient(150deg,{c1} 0%,#0B1E2A 62%,{c2} 140%)}}
 .big{{position:absolute;right:-20px;top:90px;font:800 900px/0.8 'Barlow Condensed';color:transparent;-webkit-text-stroke:5px rgba(255,255,255,.35)}}
@@ -427,7 +428,7 @@ def leggende():
 .c{{position:absolute;left:64px;right:64px;top:380px;text-align:center}}.c h1{{font-size:120px}}
 .btn{{display:inline-block;margin-top:70px;background:#EF4444;color:#fff;font:800 40px 'Barlow Condensed';letter-spacing:2px;padding:24px 54px;border-radius:18px;box-shadow:0 14px 40px rgba(239,68,68,.35)}}"""
         v.slide.append((css4, '<div class="cop"></div>' + testata("Leggende") + '<div class="c"><h1>La storia<br><span class="rosso">completa</span></h1>'
-                        '<div class="btn">PURESTATS.IT · LINK IN BIO</div></div>' + piede(tot, tot)))
+                        '<div class="btn">PURESTATS.IT · LINK NELLA DESCRIZIONE</div></div>' + piede(tot, tot)))
         out.append(v)
     return out
 
@@ -592,12 +593,12 @@ def speciale(a):
     # «socialVersione» nell'articolo: rifà il post quando la grafica cambia dopo la prima uscita (15/12/2026)
     ver = f"|v{a['socialVersione']}" if a.get("socialVersione") else ""
     v = Voce(f"speciale|{a['id']}{ver}", "speciale", a["titolo"], ADESSO + timedelta(days=2),
-             f"🏈 {a['titolo']}.\n{a.get('sommario', '')}\n\nStoria, regole e calendario completo in ora italiana su purestats.it "
-             f"(link in bio).\n\n{tag('CollegeFootball', 'BowlSeason', 'FootballAmericano', 'PureStats')}", ai=True)
+             f"🏈 {a['titolo']}.\n{a.get('sommario', '')}\n\nStoria, regole e calendario completo in ora italiana:\n"
+             f"👉 {SITO}/a/{a['id']}.html\n\n{tag('CollegeFootball', 'BowlSeason', 'FootballAmericano', 'PureStats')}", ai=True)
     et = "Bowl Game" if a.get("turno") == "Bowl Game" else "Speciale"
     v.slide.append(K.copertina(et, "Speciale college", [], f"file://{R}/{a['foto']}", "Immagine creata con AI", titolo=a["titolo"], viraggio=False))
     v.aggiungi(K.lista(et, ["I numeri"], [(x, "", t[:1].upper() + t[1:], "") for x, t in a.get("numeri") or []], K.PAP))
-    v.slide.append(K.chiusura(et, ["Tutte le", "partite"], "Il calendario con l’ora italiana, anteprima e cronaca di ogni bowl.", "purestats.it, link in bio"))
+    v.slide.append(K.chiusura(et, ["Tutte le", "partite"], "Il calendario con l’ora italiana, anteprima e cronaca di ogni bowl.", "Link nella descrizione"))
     return v
 
 
@@ -684,7 +685,7 @@ def anteprima_nfl(a, v):
         v.aggiungi(N.infortunati(et, [(ST.svg(s), nome(s), (ass.get(s) or {}).get("fuori") or [], (ass.get(s) or {}).get("dubbio") or []) for s in (o, c)],
                                  f"{giorno} alle {ora}", f"Ora italiana, {a['stadio']}"))
     else:
-        v.slide.append(K.chiusura(et, [giorno, f"alle {ora}"], f"{nome(o)} contro {nome(c)}, ora italiana. L’anteprima completa è sul sito.", "purestats.it, link in bio"))
+        v.slide.append(K.chiusura(et, [giorno, f"alle {ora}"], f"{nome(o)} contro {nome(c)}, ora italiana. L’anteprima completa è sul sito.", "Link nella descrizione"))
     return v
 
 
@@ -696,7 +697,7 @@ def anteprima(a, via):
     turno = a.get("turno") or f"Week {a['settimana']}"
     v = Voce(f"anteprima|{a['id']}", "anteprima", a["titolo"], via - timedelta(minutes=30),
              f"🏈 L'anteprima · {nome(o)} @ {nome(c)}\n{a['titolo']}.\n{quando(a['dataIt'])} alle {a['oraIt']} (ora italiana), "
-             f"{a['stadio']}.\n\nL'anteprima completa su purestats.it (link in bio).\n\n"
+             f"{a['stadio']}.\n\nL'anteprima completa:\n👉 {SITO}/a/{a['id']}.html\n\n"
              f"{tag(*etichette, *(re.sub('[^A-Za-z0-9]', '', nome(x)) for x in (o, c)), 'PureStats')}")
     if not college:
         return anteprima_nfl(a, v)
@@ -725,7 +726,7 @@ def anteprima(a, via):
         v.aggiungi(K.meteo(et, a["stadio"], a.get("meteo") or {}))
     gg = quando(a["dataIt"]).split()
     v.slide.append(K.chiusura(et, [f"{gg[0]}", f"alle {ora}"], f"{nome(o)} contro {nome(c)}, ora italiana. L’anteprima completa è sul sito.",
-                              "purestats.it, link in bio"))
+                              "Link nella descrizione"))
     return v
 
 
@@ -737,8 +738,8 @@ def cronaca(a):
     etichette = (("CollegeFootball",) if college else ("NFL", "NFLItalia")) + tuple(re.sub("[^A-Za-z0-9]", "", nome(x)) for x in (o, c))
     etichette += ("FootballAmericano", "PureStats") if college else ("PureStats",)
     v = Voce(f"cronaca|{a['id']}", "cronaca", a["titolo"], ADESSO + timedelta(days=2),
-             f"🏁 Finale · {nome(o)} {p['ospite']}, {nome(c)} {p['casa']}\n{a['titolo']}.\n\nLa cronaca completa{' e i numeri' if college else ', i numeri e gli highlights'} "
-             f"su purestats.it (link in bio).\n\n{tag(*etichette)}")
+             f"🏁 Finale · {nome(o)} {p['ospite']}, {nome(c)} {p['casa']}\n{a['titolo']}.\n\nLa cronaca completa{' e i numeri' if college else ', i numeri e gli highlights'}:\n"
+             f"👉 {SITO}/a/{a['id']}.html\n\n{tag(*etichette)}")
     turno = a.get("turno") or ("College" if college else f"week {a['settimana']}")
     et, vc = f"Cronaca, {turno}", p["casa"] > p["ospite"]
     so, sc = stemma(o, 100, lega), stemma(c, 100, lega)
@@ -783,7 +784,7 @@ def cronaca(a):
     bil = a.get("bilanci") or {}
     bv, bp = (bil.get("casa"), bil.get("ospite")) if vc else (bil.get("ospite"), bil.get("casa"))
     v.slide.append(K.finale(et, [(sv, nv, pv), (sp, np_, pp)], (f"{nv} {bv}, {np_} {bp} in stagione. " if bv and bp else "") +
-                            "La cronaca completa, quarto per quarto, è sul sito.", "purestats.it, link in bio"))
+                            "La cronaca completa, quarto per quarto, è sul sito.", "Link nella descrizione"))
     return v
 
 
@@ -803,8 +804,8 @@ def risultati():
         tot = sum(p["pc"] + p["po"] for p in ps)
         vicine = sum(1 for p in ps if abs(p["pc"] - p["po"]) <= 8)
         v = Voce(f"risultati|{st}|{w}", "risultati", f"Risultati week {w}", ADESSO + timedelta(days=3),
-                 f"🏈 NFL, week {w}: tutti i risultati e i migliori della settimana.\n\nClassifica, statistiche e cronache su "
-                 f"purestats.it (link in bio).\n\n{tag('NFL', 'NFLItalia', 'FootballAmericano', 'PureStats')}")
+                 f"🏈 NFL, week {w}: tutti i risultati e i migliori della settimana.\n\nClassifica, statistiche e cronache:\n"
+                 f"👉 {SITO}/nfl/week/{st}-{w}.html\n\n{tag('NFL', 'NFLItalia', 'FootballAmericano', 'PureStats')}")
         css1 = """.cop{position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,#3A1618 0,#0B0F1A 60%)}
 .big{position:absolute;right:-30px;top:120px;font:800 760px/0.8 'Barlow Condensed';color:transparent;-webkit-text-stroke:3px #232C42}
 .tit{position:absolute;left:64px;right:64px;bottom:250px}.tit h1{font-size:150px}
@@ -961,8 +962,8 @@ def accadde_semplice(x):
     v = Voce(f"accadde|{OGGI.isoformat()}", "accadde", f"Accadde oggi {OGGI:%d/%m}",
              datetime(OGGI.year, OGGI.month, OGGI.day, 23, 59, tzinfo=ROMA),
              f"📅 Accadde oggi, {int(g)} {MESI[int(m) - 1]} {a}: {x['nomeOspite']} {x['po']}, {x['nomeCasa']} {x['pc']}.\n"
-             f"{nota[:1].upper() + nota[1:] + '.' if nota else ''}\n\nOgni giorno una partita dalla storia della NFL su purestats.it "
-             f"(link in bio).\n\n{tag('NFL', 'StoriaNFL', 'AccaddeOggi', 'PureStats')}")
+             f"{nota[:1].upper() + nota[1:] + '.' if nota else ''}\n\nOgni giorno una partita dalla storia della NFL:\n"
+             f"👉 {SITO}\n\n{tag('NFL', 'StoriaNFL', 'AccaddeOggi', 'PureStats')}")
     css = """.cop{position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,#3A1618 0,#0B0F1A 55%)}
 .data{position:absolute;top:150px;left:64px;right:64px}.data .q{font:800 26px Inter;letter-spacing:5px;color:#EF4444}
 .data h1{font-size:124px;margin-top:8px}.data .an{font:700 30px Inter;color:#A3ADC2;margin-top:6px}
@@ -989,7 +990,7 @@ def corsa():
     v = Voce(f"corsa|{cs['stagione']}|{w}", "corsa", f"Corsa ai playoff week {w}", ADESSO + timedelta(days=3),
              f"📈 La corsa ai playoff dopo la week {w}: la probabilità di ogni squadra di entrare, da "
              f"{cs.get('simulazioni', 4000):,} simulazioni del resto della stagione.".replace(",", ".") +
-             f"\n\nClassifiche e partite decisive su purestats.it (link in bio).\n\n{tag('NFL', 'NFLPlayoffs', 'NFLItalia', 'PureStats')}")
+             f"\n\nClassifiche e partite decisive:\n👉 {SITO}\n\n{tag('NFL', 'NFLPlayoffs', 'NFLItalia', 'PureStats')}")
     for i, conf in enumerate(("AFC", "NFC"), 1):
         sq = sorted([s for s in cs["squadre"] if s["conference"] == conf], key=lambda s: -s["p"])
         righe = ""
@@ -1036,7 +1037,7 @@ def main():
     except (OSError, ValueError):
         coda = {"voci": [], "fatti": {}}
     fatti = coda.get("fatti") or {}
-    voci_nuove, saltati = [], []
+    voci_nuove, saltati, ritoccate = [], [], 0
     for produttore in (guida, carte, leggende, articoli, risultati, accadde, corsa):
         try:
             candidati = produttore()
@@ -1047,6 +1048,11 @@ def main():
             vecchia = next((x for x in coda.get("voci") or [] if x["chiave"] == v.chiave), None)
             rifai = bool(vecchia) and v.grafica > (vecchia.get("grafica") or 1)   # il server pubblica una volta sola per chiave
             if v.chiave in fatti and not prova and not rifai:
+                # già in coda con «link in bio»: solo la didascalia passa al link diretto (il server la rilegge all'uscita)
+                if vecchia and v.tipo != "guida" and "link in bio" in vecchia["didascalia"] and "link in bio" not in v.didascalia and not controlla(v):
+                    vecchia["didascalia"] = v.didascalia
+                    ritoccate += 1
+                    print(f"{v.chiave}: didascalia aggiornata con il link diretto")
                 continue
             if v.scade <= ADESSO:
                 continue
@@ -1089,7 +1095,7 @@ def main():
         if os.path.isdir(p) and nome_c not in cartelle and not nome_c.startswith("."):
             shutil.rmtree(p)
     fatti = {k: t for k, t in fatti.items() if datetime.fromisoformat(t) >= ADESSO - timedelta(days=60)}
-    if not voci_nuove and len(tenute) == len(coda.get("voci") or []) and coda.get("voci") is not None:
+    if not voci_nuove and not ritoccate and len(tenute) == len(coda.get("voci") or []) and coda.get("voci") is not None:
         print("Nessuna novità: il ramo «social» resta com'è")
         return
     open(os.environ.get("SOCIAL_SEGNALE", os.path.join(tempfile.gettempdir(), "social_cambiato")), "w").close()
