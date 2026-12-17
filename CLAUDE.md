@@ -484,6 +484,10 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   indizio, mai citati); fuori senza motivo comunicato = «Non gioca». Dati in `data/bowl_assenze.json`, si cambiano SOLO con
   `scripts/bowl_assenze.py` (elenco / aggiorna), che data anche lo speciale e l'indice. Bottone rosso nello speciale (campo
   «assenze»). La aggiorna ogni giorno l'attività dei bowl (11:46); i bowl giocati scendono in fondo.
+- Sintesi dei bowl e dei playoff (17/12/2026, Valerio): `college_indici.video_bowl`, a ogni giro del workflow College cerca su
+  YouTube le partite finite del postseason (prima non si cercavano: la Giornata è solo stagione regolare). SOLO canali di
+  CANALI_VERIFICATI, mai non ufficiali; nuovo tentativo dopo 3 ore; 100 unità a ricerca, dentro il tetto di 30 per giro. Il video ufficiale va in
+  `ultimePartite[].video` (bottone «▶ Highlights» nel Calendario college, `videoPartita`) e nelle cronache dei bowl senza video.
 - Speciale fissato (17/12/2026, Valerio): campo `fissoFino` (data) nello speciale e nell'indice = sempre primo nel carosello della
   Home del suo campionato fino a quel giorno, con «Aggiornato <giorno>»; lo speciale dei bowl fino al 3/1/2027.
 - Sito: menu ARTICOLI, articolo con impaginazione B (testo a sinistra, colonna con meteo e numeri), collegamento

@@ -103,6 +103,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/college.csv docs/data_college.json data/college_squadre.json data/college_video.json
           [ -f docs/home_college.json ] && git add docs/home_college.json
+          git add docs/articoli/*_cronaca.json     # video ufficiale aggiunto alle cronache dei bowl (17/12/2026)
           # archivi che evitano di richiedere di nuovo ciò che non cambia (tabellini, linee chiuse, SP+)
           for f in data/college_giocatori.json data/college_linee.json data/college_sp.json data/college_linee_bowl.json; do
             [ -f "$f" ] && git add "$f"

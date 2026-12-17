@@ -882,7 +882,7 @@ def fatti_partita_college(stagione: int, settimana: int, ospite: str, casa: str,
     if lin.get("totale") is not None:
         esito["totale"] = f"{pc + po} punti in tutto contro un totale di {n_it(float(lin['totale']))}: " + \
             ("sopra" if pc + po > float(lin["totale"]) else "sotto")
-    vid = json.loads((RADICE / "data" / "college_video.json").read_text()).get(f"{stagione}_{settimana}_{ospite}_{casa}") or {}
+    vid = json.loads((RADICE / "data" / "college_video.json").read_text()).get(f"{stagione}_{int(settimana):02d}_{ospite}_{casa}") or {}
     return {"risultato": f"{ospite} {po} - {casa} {pc}", "puntiOspite": po, "puntiCasa": pc,
             "vincitore": casa if pc > po else ospite, "scarto": abs(pc - po), "parziali": [], "marcature": [],
             "momentiDecisivi": momenti, "numeri": numeri,

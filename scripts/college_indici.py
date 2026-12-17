@@ -47,7 +47,7 @@ CANALI_VERIFICATI = ("espn", "espn college football", "cbs sports", "cbs sports 
                      "fox college football", "nbc sports", "peacock", "big ten network", "sec network",
                      "acc digital network", "acc network", "big 12 conference", "mountain west",
                      "sun belt conference", "conference usa", "mac sports", "mid american conference",
-                     "american athletic conference", "pac 12", "cw sports")
+                     "american athletic conference", "pac 12", "cw sports", "the cw sports", "cbs sports network")
 
 
 def _linea(gioco):
@@ -372,10 +372,17 @@ def _nomina(testo, nomi):
     return False
 
 
-def video_college(giornata, loghi, massimo=MAX_RICERCHE_VIDEO):
+def _canale_verificato(canale):
+    c = _norm(canale)
+    return any(c == v or c.startswith(v + " ") for v in CANALI_VERIFICATI)
+
+
+def video_college(giornata, loghi, massimo=MAX_RICERCHE_VIDEO, bowl=False):
     """Highlights su YouTube per ogni partita giocata della giornata. Prima i canali verificati (network,
     conference, canali delle due squadre); se nessuno ha il video, un video il cui titolo nomina entrambe le
-    squadre, segnato come non ufficiale. Altrimenti resta il link di ricerca. Senza chiave non fa nulla."""
+    squadre, segnato come non ufficiale. Altrimenti resta il link di ricerca. Senza chiave non fa nulla.
+    Con bowl=True (17/12/2026, Valerio) valgono solo i canali di CANALI_VERIFICATI, mai un video non ufficiale, e si
+    riprova dopo 3 ore invece di 12."""
     chiave = os.environ.get("YOUTUBE_API_KEY", "").strip()
     archivio = {}
     if ARCHIVIO_VIDEO.exists():
@@ -402,7 +409,7 @@ def video_college(giornata, loghi, massimo=MAX_RICERCHE_VIDEO):
         if not chiave or fatte >= massimo or not fbs(g):
             continue
         # ricerca senza risultato: si riprova al giro successivo, ma non prima di 12 ore
-        if voce and voce.get("cercato") and adesso - datetime.fromisoformat(voce["cercato"]) < timedelta(hours=12):
+        if voce and voce.get("cercato") and adesso - datetime.fromisoformat(voce["cercato"]) < timedelta(hours=3 if bowl else 12):
             continue
         nomi_o, nomi_c = _nomi(g["ospite"], loghi), _nomi(g["casa"], loghi)
         params = {"part": "snippet", "type": "video", "maxResults": 10, "order": "relevance",
@@ -429,11 +436,15 @@ def video_college(giornata, loghi, massimo=MAX_RICERCHE_VIDEO):
             titolo, canale = html.unescape(sn.get("title") or ""), html.unescape(sn.get("channelTitle") or "")
             vid = (it.get("id") or {}).get("videoId")
             # entrambe le squadre nel titolo ed è un video di highlights (non conferenze stampa o anteprime)
-            if not vid or "highlight" not in titolo.lower() or not (_nomina(titolo, nomi_o) and _nomina(titolo, nomi_c)):
+            rete = _canale_verificato(canale)
+            # le reti a volte scrivono «highlights» solo nella descrizione (ESPN, Salute to Veterans Bowl 2026)
+            testo = titolo + (" " + (sn.get("description") or "")[:160] if rete else "")
+            if not vid or not re.search(r"highlight|condensed game", testo, re.I) \
+                    or not (_nomina(titolo, nomi_o) and _nomina(titolo, nomi_c)):
                 continue
-            c = _norm(canale)
-            ufficiale = any(c == v or c.startswith(v + " ") for v in CANALI_VERIFICATI) \
-                or _nomina(canale, nomi_o) or _nomina(canale, nomi_c)
+            if bowl and not rete:
+                continue
+            ufficiale = rete or _nomina(canale, nomi_o) or _nomina(canale, nomi_c)
             voce = {"id": vid, "titolo": titolo, "canale": canale, "ufficiale": ufficiale}
             if ufficiale and not verificato:
                 verificato = voce
@@ -457,6 +468,37 @@ def video_college(giornata, loghi, massimo=MAX_RICERCHE_VIDEO):
     tmp.write_text(json.dumps(archivio, ensure_ascii=False, indent=1), encoding="utf-8")
     os.replace(tmp, ARCHIVIO_VIDEO)
     return fatte
+
+
+def video_bowl(ultime, stagione, loghi, massimo=MAX_RICERCHE_VIDEO):
+    """Bowl e playoff (17/12/2026): la Giornata si ferma alla stagione regolare, quindi i loro video non si cercavano.
+    Sintesi ufficiali per le partite finite (stesso archivio, chiave <stagione>_01_<ospite>_<casa> come gli articoli);
+    poi il video ufficiale in archivio va su tutte le partite della stagione nel Calendario e sulle cronache senza video."""
+    finite = [p for p in ultime if p.get("tipo") == "postseason" and str(p.get("stagione")) == str(stagione)
+              and p.get("pc") is not None]
+    if finite and massimo > 0:
+        video_college({"stagione": stagione, "settimana": 1, "partite": [dict(p) for p in finite]}, loghi, massimo, bowl=True)
+    archivio = _carica(ARCHIVIO_VIDEO)
+    messi = 0
+    for p in ultime:
+        if str(p.get("stagione")) != str(stagione) or p.get("pc") is None or not str(p.get("settimana", "")).isdigit():
+            continue
+        gid = f"{stagione}_{int(p['settimana']):02d}_{p['ospite']}_{p['casa']}"
+        v = archivio.get(gid) or {}
+        if not v.get("id") or not v.get("ufficiale"):
+            continue
+        p["video"] = {"id": v["id"], "titolo": v.get("titolo") or ""}
+        messi += 1
+        if p.get("tipo") == "postseason":
+            nome = re.sub(r"[^A-Za-z0-9_]+", "-", gid)
+            f = RADICE / "docs" / "articoli" / f"{nome}_cronaca.json"
+            if f.exists():
+                a = json.loads(f.read_text(encoding="utf-8"))
+                if not a.get("video"):
+                    a["video"] = v["id"]
+                    f.write_text(json.dumps(a, ensure_ascii=False, indent=1), encoding="utf-8")
+                    print(f"  Video ufficiale aggiunto alla cronaca {nome}")
+    print(f"  Calendario college: {messi} partite con la sintesi ufficiale ({len(finite)} bowl e playoff finiti)")
 
 
 def canale_breve(c):
@@ -604,6 +646,10 @@ def calcola(chiama, stats, stagione, partite_espn=None):
                 print(f"  Video college della week {w + 1} non cercati: {e!r}. Restano i link di ricerca.")
             out["giornata"]["iniziata"] = iniz
             print(f"  Week {w + 1} già iniziata: {len(giocate_n)} partite giocate su {len(righe_n)}")
+    try:
+        video_bowl(ultime, stagione, out["loghi"] or {}, max(0, MAX_RICERCHE_VIDEO - fatte_video))
+    except (KeyError, TypeError, ValueError, OSError) as e:
+        print(f"  Video dei bowl non cercati: {e!r}")
     if partite_espn:
         _salva(LINEE, linee)
     if prossime:
