@@ -163,5 +163,185 @@
  "colori": {
   "ospite": "#00205b",
   "casa": "#c41230"
+ },
+ "partitaGiocata": {
+  "risultato": "South Alabama 7 - Fresno State 38",
+  "puntiOspite": 7,
+  "puntiCasa": 38,
+  "vincitore": "Fresno State",
+  "scarto": 31,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "11:47",
+    "squadra": "Fresno State",
+    "azione": "R.Luke corre al centro, 13 yard",
+    "evento": "",
+    "probabilitaVittoria": "Fresno State da 72% a 75%",
+    "giocatori": [
+     "Rayshon Luke"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "9:41",
+    "squadra": "Fresno State",
+    "azione": "B.Donelson corre al centro, 25 yard",
+    "evento": "",
+    "probabilitaVittoria": "Fresno State da 75% a 79%",
+    "giocatori": [
+     "Bryson Donelson"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "7:55",
+    "squadra": "Fresno State",
+    "azione": "K.Martin lancia corto a sinistra per J.Freeman, 9 yard",
+    "evento": "",
+    "probabilitaVittoria": "Fresno State da 77% a 81%",
+    "giocatori": [
+     "Khristian Martin",
+     "Josiah Freeman"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "6:26",
+    "squadra": "Fresno State",
+    "azione": "Khristian Martin lancia per Bryson Donelson, 6 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Fresno State da 78% a 83%",
+    "giocatori": []
+   },
+   {
+    "quarto": "1",
+    "tempo": "2:52",
+    "squadra": "Fresno State",
+    "azione": "B.Davenport subisce un sack, −6 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Fresno State da 80% a 82%",
+    "giocatori": [
+     "Bishop Davenport"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "12:32",
+    "squadra": "Fresno State",
+    "azione": "B.Davenport corre al centro, −1 yard, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "Fresno State da 85% a 88%",
+    "giocatori": [
+     "Bishop Davenport"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 347,
+    "azioni": 64,
+    "palle perse": 2,
+    "penalita": 3,
+    "yardPenalita": 25
+   },
+   "padroniDiCasa": {
+    "yardTotali": 394,
+    "azioni": 70,
+    "palle perse": 0,
+    "penalita": 6,
+    "yardPenalita": 49
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Bishop Davenport",
+     "completiTentati": "19/37",
+     "yardLanciate": 263,
+     "tdLancio": 1,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Keenan Phillips",
+     "corse": 6,
+     "yardCorsa": 19,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Anthony Eager",
+     "ricezioni": 5,
+     "yardRicevute": 124,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Trae Stevenson",
+     "ricezioni": 5,
+     "yardRicevute": 73,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Seidrion Langston",
+     "placcaggi": 15,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Khristian Martin",
+     "completiTentati": "16/23",
+     "yardLanciate": 195,
+     "tdLancio": 2,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Bryson Donelson",
+     "corse": 18,
+     "yardCorsa": 95,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Josiah Freeman",
+     "ricezioni": 8,
+     "yardRicevute": 97,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Harold Duvall",
+     "ricezioni": 2,
+     "yardRicevute": 46,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Dylan Hampsten",
+     "placcaggi": 6,
+     "sack": 3.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "7-6",
+   "padroniDiCasa": "7-6"
+  },
+  "video": "mnYwSg2moSI"
  }
 }
