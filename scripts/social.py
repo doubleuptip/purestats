@@ -34,6 +34,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagine_statiche import Stemmi, VIETATE_NUOVE  # noqa: E402
 import caroselli as K  # noqa: E402
+import caroselli_nfl as N  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = os.path.join(RADICE, "docs")
@@ -153,7 +154,7 @@ def fotografa(destinazione, css, corpo, larghezza=1080, altezza=1350):
         r = subprocess.run([chrome(), "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
                             "--allow-file-access-from-files", f"--window-size={larghezza},{altezza}",
                             f"--force-device-scale-factor={2 if doppio else 1}",
-                            "--virtual-time-budget=4000", "--screenshot=" + png, "file://" + sorgente],
+                            "--run-all-compositor-stages-before-draw", "--virtual-time-budget=4000", "--screenshot=" + png, "file://" + sorgente],
                            capture_output=True, text=True, timeout=120)
         if not os.path.exists(png) or os.path.getsize(png) < 15000:
             raise RuntimeError(f"Chrome non ha prodotto {os.path.basename(destinazione)}: {r.stderr[-300:]}")
@@ -451,10 +452,14 @@ def articoli():
             via = datetime.fromisoformat(x["inizioUtc"])
         except (KeyError, ValueError):
             via = ADESSO + timedelta(days=1)
-        if x["tipo"] == "anteprima" and via > ADESSO + timedelta(hours=1):
-            out.append(anteprima(x, via))
-        elif x["tipo"] == "cronaca" and x.get("punti"):
-            out.append(cronaca(x))
+        K.TEMA_SCURO = (x.get("lega") or "nfl") == "nfl"       # NFL nera; bowl, college e «Accadde oggi» chiari (17/12/2026, Valerio)
+        try:
+            if x["tipo"] == "anteprima" and via > ADESSO + timedelta(hours=1):
+                out.append(anteprima(x, via))
+            elif x["tipo"] == "cronaca" and x.get("punti"):
+                out.append(cronaca(x))
+        finally:
+            K.TEMA_SCURO = False
     return out
 
 
@@ -591,6 +596,93 @@ def speciale(a):
     return v
 
 
+def ultime(s, n=5):
+    """Le ultime n partite giocate in stagione: (punti suoi, punti loro, stemma avversaria, in casa)."""
+    g = sorted((p for p in D.get("ultimePartite") or [] if str(p["stagione"]) == str(D_STAGIONE()) and s in (p["casa"], p["ospite"]) and p.get("pc") is not None),
+               key=lambda p: p["data"])[-n:]
+    return [(p["pc"], p["po"], ST.svg(p["ospite"]), True) if p["casa"] == s else (p["po"], p["pc"], ST.svg(p["casa"]), False) for p in g]
+
+
+def D_STAGIONE():
+    return max((str(p["stagione"]) for p in D.get("ultimePartite") or []), default="")
+
+
+def medie_squadre():
+    """{sigla: [punti, yard su lancio, yard di corsa, e le stesse tre concesse]} a partita, con la posizione tra le 32 squadre."""
+    st_, giocate, tot = D_STAGIONE(), {}, {}
+    for i, (cat, col) in enumerate((("passaggi", "passing_yards"), ("corse", "rushing_yards"))):
+        d = leggi(f"stats/nfl_{st_}_{cat}.json")
+        if not d:
+            return {}, {}
+        k, sq = 4 + d["basi"].index(col), d["squadre"]
+        for r in d["righe"]:
+            x, y = sq[r[2]], sq[r[3]]
+            giocate.setdefault(x, set()).add(r[1])
+            tot.setdefault(x, [0] * 4)[i] += r[k] or 0
+            tot.setdefault(y, [0] * 4)[i + 2] += r[k] or 0
+    m = {}
+    for s in D.get("squadre") or []:
+        q, x = next((z for z in s["perStagione"] if z["stagione"] == st_), None), s["nome"]
+        if q and giocate.get(x):
+            t_ = [v / len(giocate[x]) for v in tot[x]]
+            m[x] = [q["mediaFatti"], t_[0], t_[1], q["mediaSubiti"], t_[2], t_[3]]
+    return m, {a: [1 + sum((m[b][i] > m[a][i]) if i < 3 else (m[b][i] < m[a][i]) for b in m) for i in range(6)] for a in m}
+
+
+ORDINALI = ("", "primi", "secondi", "terzi", "quarti")
+
+
+def anteprima_nfl(a, v):
+    """Le 6 slide nere dell'anteprima NFL (17/12/2026, Valerio): mai quiz, mai la tv."""
+    o, c = a["ospite"], a["casa"]
+    et, so, sc = f"Anteprima, week {a['settimana']}", ST.svg(o), ST.svg(c)
+    ora = f"{int(a['oraIt'][:2])}:{a['oraIt'][3:]}"
+    bil = {o: a["bilanci"]["ospite"].replace("-", "–"), c: a["bilanci"]["casa"].replace("-", "–")}
+    v.slide.append(N.copertina(et, foto_di(a), credito(a), quando(a["dataIt"]), [(so, nome(o), bil[o], None), (sc, nome(c), bil[c], None)], ora, a["titolo"],
+                               (a["colori"]["ospite"], a["colori"]["casa"])))
+    corsa_ = H.get("corsa") or {}
+    esiti = next((x for x in corsa_.get("turno") or [] if x["ospite"] == o and x["casa"] == c and x["settimana"] == a["settimana"]), {})
+    div = {x["squadra"]: x["division"] for x in corsa_.get("squadre") or []}
+    perc = {s["nome"]: next((z["percVittorie"] for z in s["perStagione"] if z["stagione"] == D_STAGIONE()), 0) for s in D.get("squadre") or []}
+    sq = []
+    for s, k in ((o, "esitoOspite"), (c, "esitoCasa")):
+        # a pari percentuale la posizione dipende dagli spareggi ufficiali, che non calcoliamo: non si scrive
+        pari = [x for x in div if div[x] == div.get(s) and x != s and perc.get(x) == perc.get(s)]
+        pos = 1 + sum(perc.get(x, 0) > perc.get(s, 0) for x in div if div[x] == div.get(s))
+        riga = bil[s] + (f", alla pari con i {' e i '.join(nome(x) for x in pari)} nella {div[s]}" if len(pari) == 1 else f", {ORDINALI[pos]} nella {div[s]}" if s in div and not pari else "")
+        x = esiti.get(k) or {}
+        sq.append((ST.svg(s), nome(s), riga, x.get("ora"), x.get("seVince"), x.get("sePerde"), (a.get("posta") or {}).get(s)))
+    v.aggiungi(N.posta(et, sq))
+    v.aggiungi(N.arrivano(et, [(ST.svg(s), nome(s), ultime(s)) for s in (o, c)]))
+    gioc = {x["sigla"]: x["giocatori"] for x in (a.get("riquadro") or {}).get("squadre") or []}
+    righe = []
+    for et_r, unita, prova in (("Quarterback", "yard su lancio", "quarterback"), ("Running back", "yard di corsa", "miglior corridore"),
+                               ("Ricevitore", "yard ricevute", "ricevitore più produttivo"), ("Pass rusher", "sack", "miglior pass rusher")):
+        coppia = []
+        for s in (o, c):
+            g = next((g for g in gioc.get(s) or [] if g["ruolo"].startswith(prova) and g.get("dati")), None)
+            if g:
+                n = g["dati"][0][0]
+                det = ", ".join(f"{x} {'intercetto' if t == 'intercetti' and x == '1' else 'TD' if t == 'touchdown' else t}" for x, t in g["dati"][1:3])
+                coppia.append((g["nome"], float(n.replace(".", "").replace(",", ".")), n, det or ("" if g.get("stato") else "in stagione"), g.get("stato") or ""))
+        if len(coppia) == 2:
+            righe.append((et_r, unita, *coppia))
+    v.aggiungi(N.confronto(et, so, sc, righe))
+    m, pos = medie_squadre()
+    if o in m and c in m:
+        val = lambda s, i: N.it(m[s][i]) if i % 3 == 0 else str(round(m[s][i]))
+        v.aggiungi(N.scontro(et, [(ST.svg(x), nome(x), ST.svg(y), nome(y), [(lab, val(x, i), pos[x][i], val(y, i + 3), pos[y][i + 3])
+                                                                          for i, lab in enumerate(("Punti", "Yard su lancio", "Yard di corsa"))]) for x, y in ((o, c), (c, o))]))
+    ass = a.get("assenze") or {}
+    giorno = quando(a["dataIt"]).split()[0]
+    if ass:
+        v.aggiungi(N.infortunati(et, [(ST.svg(s), nome(s), (ass.get(s) or {}).get("fuori") or [], (ass.get(s) or {}).get("dubbio") or []) for s in (o, c)],
+                                 f"{giorno} alle {ora}", f"Ora italiana, {a['stadio']}"))
+    else:
+        v.slide.append(K.chiusura(et, [giorno, f"alle {ora}"], f"{nome(o)} contro {nome(c)}, ora italiana. L’anteprima completa è sul sito.", "purestats.it, link in bio"))
+    return v
+
+
 def anteprima(a, via):
     o, c = a["ospite"], a["casa"]
     lega = a.get("lega") or "nfl"
@@ -601,6 +693,8 @@ def anteprima(a, via):
              f"🏈 L'anteprima · {nome(o)} @ {nome(c)}\n{a['titolo']}.\n{quando(a['dataIt'])} alle {a['oraIt']} (ora italiana), "
              f"{a['stadio']}.\n\nL'anteprima completa su purestats.it (link in bio).\n\n"
              f"{tag(*etichette, *(re.sub('[^A-Za-z0-9]', '', nome(x)) for x in (o, c)), 'PureStats')}")
+    if not college:
+        return anteprima_nfl(a, v)
     et = f"Anteprima, {turno[:1].lower() + turno[1:] if turno.startswith('Week') else turno}"
     so, sc = stemma(o, 100, lega), stemma(c, 100, lega)
     ora = a["oraIt"].lstrip("0") if not a["oraIt"].startswith("00") else a["oraIt"][1:]
@@ -647,8 +741,14 @@ def cronaca(a):
     # il risultato sta già nella scheda sopra la foto: si toglie dalla coda del titolo («…: Bills-Packers 40-37»)
     titolo = re.sub(r":\s[^:]*\b\d+-\d+$", "", a["titolo"])
     titolo = re.sub(rf"\s(?:{pv}-{pp}|{pp}-{pv})(?=:|$)", "", titolo)
-    v.slide.append(K.copertina(et, f"{nv} {pv}, {np_} {pp}", [sv, sp], foto_di(a), credito(a), titolo=titolo,
-                               colori=(a["colori"]["casa" if vc else "ospite"], a["colori"]["ospite" if vc else "casa"]), viraggio=not ai(a)))
+    if college:
+        v.slide.append(K.copertina(et, f"{nv} {pv}, {np_} {pp}", [sv, sp], foto_di(a), credito(a), titolo=titolo,
+                                   colori=(a["colori"]["casa" if vc else "ospite"], a["colori"]["ospite" if vc else "casa"]), viraggio=not ai(a)))
+    else:
+        b = a.get("bilanci") or {}
+        v.slide.append(N.copertina(et, foto_di(a), credito(a), "Finale", [(so, nome(o), (b.get("ospite") or "").replace("-", "–"), p["ospite"]),
+                                                                        (sc, nome(c), (b.get("casa") or "").replace("-", "–"), p["casa"])], "", titolo,
+                                   (a["colori"]["ospite"], a["colori"]["casa"]), finale=True))
     fatti = partita_giocata(a["id"].rsplit("_", 1)[0])
     marc = marcature_articolo(fatti, nv if college else "", vc)
     v.aggiungi(K.numero_chiave(et, marc, vc, nv, np_, pv, pp, ot=len(fatti.get("parziali") or []) > 4))

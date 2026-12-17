@@ -74,6 +74,10 @@ Ogni settimana: 3 partite NFL e 3 college, anteprima prima del via e cronaca dop
   tra 470 e 550 parole. Anteprima: quando e dove; momento delle due squadre; quarterback e protagonisti di una squadra e
   dell'altra; assenze ufficiali; confronto tra reparti dal play-by-play (calcolo PureStats in notizie_<id>.json con fonte
   nflverse); precedenti e cosa si gioca; chi parte favorito a parole comuni.
+- Anteprime NFL (17/12/2026, Valerio, dalla week 15): corpo di circa 800 parole (780-820) in 10-12 paragrafi, con notizie e infortuni
+  confermati e la posta in gioco nei playoff. Per il carosello la bozza porta anche `"assenze"` (dal rapporto ufficiale, aggiornate a
+  ogni controllo): `{"SF": {"fuori": [["Nome", "Ruolo, infortunio"]], "dubbio": [...]}, "LAC": {...}}`, al massimo 5-6 nomi per squadra, i
+  più importanti prima; e, solo per chi è già qualificato o eliminato, `"posta": {"SF": ["Già ai playoff", "una frase"]}`.
 - Cronaca: si scrive dal blocco «partitaGiocata» dei fatti (marcature, momenti decisivi, protagonisti, numeri) e dal
   contesto della vigilia (assenze, scambi, andata). Apertura sul risultato e su cosa significa; poi come si è decisa,
   con i protagonisti per nome e cognome alla prima citazione; le assenze solo se hanno pesato; in chiusura dove lascia

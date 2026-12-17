@@ -90,7 +90,8 @@ def corsa(partite: str, squadre: str, stagione_righe: list[dict]) -> dict:
                          **_ora_italiana(g["data"], g["ora"]), "pCasa": g["pCasa"], "peso": round(peso, 4), **lati})
     decisive.sort(key=lambda x: -x["peso"])
     return {"stagione": c["stagione"], "settimana": c["settimana"], "simulazioni": c["simulazioni"],
-            "squadre": lista, "decisive": decisive[:N_DECISIVE]}
+            "squadre": lista, "decisive": decisive[:N_DECISIVE],
+            "turno": [x for x in decisive if x["settimana"] == c["settimana"]]}      # tutte le partite della week, per i caroselli
 
 
 # ---------------------------------------------------------------------------------------------- ranking

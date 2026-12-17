@@ -21,6 +21,8 @@ FRECCIA = ('<svg width="96" height="36" viewBox="0 0 84 36" fill="none" stroke="
            'stroke-linejoin="round" style="flex:none"><path d="M4 18H78M62 4l16 14-16 14"/></svg>')
 e = lambda x: html.escape(str(x), quote=False)
 
+TEMA_SCURO = False   # True solo mentre social.py prepara anteprime e cronache NFL (17/12/2026, Valerio: NFL nera, college/bowl/accadde oggi chiari)
+T = lambda chiaro, scuro: scuro if TEMA_SCURO else chiaro
 LOGO = ""            # lo imposta social.py (stesso disegno del sito)
 
 
@@ -154,7 +156,7 @@ def evidenzia(t, dentro=False):
 
 
 def bottone(t, y=1130):
-    return box(64, y, 952, f'<div style="background:{INK};color:{PAP};padding:0 48px;height:124px;display:flex;align-items:center;{BC}'
+    return box(64, y, 952, f'<div style="background:{T(INK, RED)};color:{T(PAP, INK)};padding:0 48px;height:124px;display:flex;align-items:center;{BC}'
                f'font-size:60px">{e(t)}</div>', "display:flex;")
 
 
@@ -209,8 +211,8 @@ def numero(et, n, t, p):
     y = 140 + (720 - alto) // 2 + 20 if alto < 600 else 150
     pt = adatta_testo(t.split(), 112, 952, 210)
     yt = 905 if largo(t, pt) > 952 else 975
-    return slide(PAP, et, box(50, y, 1030, f'<div style="{BC}font-size:{px}px;line-height:.8;letter-spacing:-.012em;color:{RED}">{e(n)}</div>')
-                 + box(64, yt, 952, H(e(t), pt, INK, .94) + P(e(p), 42, "#2B3448", extra="margin-top:26px")))
+    return slide(T(PAP, INK), et, box(50, y, 1030, f'<div style="{BC}font-size:{px}px;line-height:.8;letter-spacing:-.012em;color:{RED}">{e(n)}</div>')
+                 + box(64, yt, 952, H(e(t), pt, T(INK, PAP), .94) + P(e(p), 42, T("#2B3448", CHIARO), extra="margin-top:26px")))
 
 
 def possibilita(et, wp, p):
@@ -234,17 +236,18 @@ def lista(et, righe_titolo, voci, fondo=RED):
     """voci = [(grande, nome, dettaglio, stemma o '')]."""
     if not voci:
         return None
+    fondo = T(fondo, INK)
     px = min(adatta(r, 124, 952) for r in righe_titolo)
     w = min(330, max(largo(str(v[0]), 88) for v in voci) + 34)
     r = ""
     for a, b, q, s in voci:
         lato = 952 - w - 30 - (130 if s else 0)
-        r += (f'<div style="display:flex;align-items:center;gap:30px;flex:1;max-height:250px;border-top:4px solid {INK}"><div style="{BC}font-size:88px;line-height:1;'
+        r += (f'<div style="display:flex;align-items:center;gap:30px;flex:1;max-height:250px;border-top:4px solid {T(INK, LN)}"><div style="{BC}font-size:88px;line-height:1;color:{T(INK, RED)};'
               f'width:{w:.0f}px;white-space:nowrap;flex:none">{e(a)}</div><div style="flex:1">'
               + (f'<div style="{BC}font-size:{adatta(b, 62, lato)}px;line-height:1;text-transform:uppercase">{e(b)}</div>' if b else "") +
               f'<div style="{IN}font-weight:700;font-size:{30 if b else 38}px;line-height:1.25;margin-top:{8 if b else 0}px">{unito(e(q))}</div></div>'
               f'{stemma(s, 96) if s else ""}</div>')
-    c = box(64, 160, 952, H("<br>".join(e(x) for x in righe_titolo), px, INK, .9))
+    c = box(64, 160, 952, H("<br>".join(e(x) for x in righe_titolo), px, T(INK, PAP), .9))
     return slide(fondo, et, c + box(64, 190 + int(len(righe_titolo) * px * .9) + 20, 952, r, "display:flex;flex-direction:column;",
                                     1290 - 210 - int(len(righe_titolo) * px * .9)))
 
@@ -263,23 +266,24 @@ def domanda(et, testo, valori, unita):
 def protagonista(et, n, cosa, nome, st, dettagli, risposta=""):
     """Il numero di un giocatore, enorme, con tre dettagli. «risposta» = lettera giusta del quiz (solo Accadde oggi)."""
     px = adatta(str(n), 600, 900 if not risposta else 780)
-    c = box(0, 150, 1080, "", f"background:{INK};", 700)
+    c = box(0, 150, 1080, "", f"background:{T(INK, PAN)};", 700)
     c += box(60, 190 + (520 - int(px * .86)) // 2 + 10, 1000, f'<div style="{BC}font-size:{px}px;line-height:.86;letter-spacing:-.01em;color:{PAP}">{e(n)}</div>')
     c += box(64, 752, 952, P(e(cosa), 46, PAP, 700))
-    c += box(64, 908, 952, f'<div style="display:flex;align-items:center;gap:28px">{stemma(st, 120)}{H(e(nome), adatta(nome, 124, 800), INK, .9)}</div>')
+    c += box(64, 908, 952, f'<div style="display:flex;align-items:center;gap:28px">{stemma(st, 120)}{H(e(nome), adatta(nome, 124, 800), T(INK, PAP), .9)}</div>')
     c += box(64, 1084, 952, "".join(f'<div style="flex:1;border-top:6px solid {RED};padding-top:18px"><div style="{BC}font-size:96px;line-height:1;'
-                                    f'color:{INK}">{e(a)}</div>{P(e(b), 30, "#2B3448")}</div>' for a, b in dettagli[:3]), "display:flex;gap:28px;")
+                                    f'color:{T(INK, PAP)}">{e(a)}</div>{P(e(b), 30, T("#2B3448", CHIARO))}</div>' for a, b in dettagli[:3]), "display:flex;gap:28px;")
     if risposta:
         c += box(716, 178, 300, f'<div style="{IN}font-weight:700;font-size:34px;color:{PAP}">Risposta</div><div style="width:92px;height:92px;border-radius:50%;'
                  f'background:{RED};color:{INK};display:flex;align-items:center;justify-content:center;{BC}font-size:64px">{risposta}</div>',
                  "display:flex;align-items:center;justify-content:flex-end;gap:20px;")
-    return slide(PAP, et, c)
+    return slide(T(PAP, INK), et, c)
 
 
 def giocatori(et, titolo, voci, fondo=PAP, sotto=""):
     """voci = [(stemma o '', nome, ruolo, numero, unità, stato)]."""
     if not voci:
         return None
+    fondo = T(fondo, INK)
     fg, sec, filo = (INK, "#2B3448", "#C5CCDA") if fondo == PAP else (PAP, GR, LN)
     r = ""
     for s, nm, ruolo, n, u, stato in voci[:6]:
@@ -322,7 +326,7 @@ def meteo(et, stadio, m):
 
 
 def palette(n):
-    cifre = "".join(f'<div style="position:relative;width:150px;height:234px;background:{INK};display:flex;align-items:center;justify-content:center;border-radius:14px">'
+    cifre = "".join(f'<div style="position:relative;width:150px;height:234px;background:{T(INK, "#1E2740")};display:flex;align-items:center;justify-content:center;border-radius:14px">'
                     f'<div style="{BC}font-size:230px;line-height:1;color:{PAP}">{x}</div><div style="position:absolute;left:0;right:0;top:50%;height:5px;background:{RED}"></div></div>'
                     for x in str(n))
     return f'<div style="display:flex;gap:12px;flex:none">{cifre}</div>'
@@ -332,8 +336,8 @@ def finale(et, squadre, testo, azione):
     """Tabellone a palette con il risultato. squadre = [(stemma, nome, punti)] con chi vince sopra."""
     r = "".join(f'<div style="display:flex;align-items:center;gap:26px">{stemma(s, 120)}<div style="flex:1;{BC}font-size:{adatta(n, 84, 460)}px;line-height:1;'
                 f'text-transform:uppercase">{e(n)}</div>{palette(p)}</div>' for s, n, p in squadre)
-    c = box(64, 160, 952, H("Finisce così", 150, INK, .88)) + box(64, 340, 952, r, "display:flex;flex-direction:column;gap:22px;")
-    return slide(RED, et, c + box(64, 900, 952, P(e(testo), 42, INK, 700)) + bottone(azione))
+    c = box(64, 160, 952, H("Finisce così", 150, T(INK, PAP), .88)) + box(64, 340, 952, r, "display:flex;flex-direction:column;gap:22px;")
+    return slide(T(RED, INK), et, c + box(64, 900, 952, P(e(testo), 42, T(INK, CHIARO), 700)) + bottone(azione))
 
 
 def chiusura(et, righe, testo, azione):

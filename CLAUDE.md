@@ -845,6 +845,13 @@ davvero che si veda quello che deve vedersi.
   schede alte; in giallo quelle incluse negli abbonamenti). Nessun logo DAZN, solo il nome. DAZN sta solo qui: mai nelle slide di
   articoli e cronache. `Voce.grafica`: se cresce, un contenuto già in coda e non uscito si rifà con la stessa chiave.
 
+  17/12/2026 (Valerio), colori dei caroselli: NFL (anteprime e cronache) SEMPRE nera, college, bowl e «Accadde oggi» chiari, guida TV nero e giallo.
+  `scripts/caroselli_nfl.py` = le 6 slide dell'anteprima (copertina con foto a tutta pagina, posta in gioco, come arrivano, protagonisti,
+  attacco contro difesa, infortunati con l'ora) e la copertina della cronaca; le altre slide della cronaca sono quelle di caroselli.py con
+  `K.TEMA_SCURO`. Mai quiz né nome della tv. Dati: home_nfl.json `corsa.turno` (probabilità oggi/se vince/se perde, mai 0% o 100%),
+  docs/stats per le yard, e dalla bozza i campi «assenze» e «posta» (ARTICOLI_GUIDA). Chrome va lanciato con
+  --run-all-compositor-stages-before-draw: senza, una foto su due poteva avere un pezzo nero in basso.
+
 - Dicembre 2026, rinunce ai bowl: i titolari si contano sull'intera stagione (Protocollo 12), quindi una squadra
   che ha cambiato QB a metà anno ha ancora il vecchio come titolare (Rice: Jacurri Brown, ora ricevitore; gioca
   Gael Ochoa). Prima di spuntare le rinunce, controllare a mano le squadre che hanno cambiato QB.

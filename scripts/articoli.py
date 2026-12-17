@@ -1324,7 +1324,11 @@ def pubblica(gid: str, tipo: str, file_testo: str) -> None:
     if nota and len(nota) > 300:
         print("NON pubblicato: la nota «aggiornamento» deve stare in 300 caratteri.")
         sys.exit(1)
-    problemi = controlla(dict(testo, paragrafi=list(testo["paragrafi"]) + ([nota] if nota else [])), f)
+    # per il carosello (17/12/2026): «assenze» = {"SF": {"fuori": [["Nome", "Ruolo, infortunio"]], "dubbio": [...]}, ...} dal rapporto
+    # ufficiale; «posta» = {"SF": ["Già ai playoff", "una frase"]} solo quando le percentuali non servono (qualificata o eliminata)
+    extra = [f"Assente {n}, {d}" for s in (testo.get("assenze") or {}).values() for g in ("fuori", "dubbio") for n, d in s.get(g) or []]
+    extra += [x for v in (testo.get("posta") or {}).values() for x in v]
+    problemi = controlla(dict(testo, paragrafi=list(testo["paragrafi"]) + ([nota] if nota else []) + extra), f)
     if problemi:
         print("NON pubblicato, da correggere:\n  " + "\n  ".join(problemi))
         sys.exit(1)
@@ -1344,6 +1348,9 @@ def pubblica(gid: str, tipo: str, file_testo: str) -> None:
            "riquadro": riquadro_cronaca(f) if tipo == "cronaca" else riquadro_college(f) if f["lega"] == "college" else riquadro(f),
            "foto": foto, "fotoCrediti": credito, **({"locandina": True} if locandina else {}), "pubblicato": dt.datetime.now(ROMA).isoformat(timespec="minutes")}
     _correggi_riquadro(art["riquadro"], testo.get("riquadro"))
+    for k in ("assenze", "posta"):
+        if testo.get(k) or (prima and prima.get(k)):
+            art[k] = testo.get(k) or prima[k]
     if tipo == "cronaca":
         p = f["partitaGiocata"]
         art["punti"] = {"ospite": p["puntiOspite"], "casa": p["puntiCasa"]}
