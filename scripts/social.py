@@ -193,6 +193,11 @@ def tag(*t):
     return " ".join("#" + x for x in t[:5])          # Instagram: al massimo 5 hashtag
 
 
+# Contenuti che Valerio ha scartato su Telegram e poi ha voluto di nuovo, rifatti: il server non ripropone mai una chiave già
+# scartata, quindi serve una chiave nuova (chiave → coda da aggiungere).
+RIPROPOSTI = {"guida|2026-12-17": "|b"}
+
+
 # Guida TV: nero e giallo (17/12/2026, Valerio), diversa da tutti gli altri post. Nessun logo del canale, solo il nome scritto.
 NERO_TV, GIALLO_TV = "#0A0A0A", "#F7FF1A"
 
@@ -287,7 +292,7 @@ def guida():
         return []
     tv = (leggi("tv_italia.json", {}) or {}).get("settimane") or {}
     sett = int(ps[0][1]["settimana"])
-    v = Voce(f"guida|{OGGI.isoformat()}", "guida", f"Guida TV {quando(OGGI.isoformat())}", ps[0][0],
+    v = Voce(f"guida|{OGGI.isoformat()}" + RIPROPOSTI.get(f"guida|{OGGI.isoformat()}", ""), "guida", f"Guida TV {quando(OGGI.isoformat())}", ps[0][0],
              f"📺 La NFL in TV in Italia: {quando(OGGI.isoformat()).lower()}, week {sett}.\n"
              f"Tutte su DAZN con NFL Game Pass; in giallo quelle incluse anche negli abbonamenti DAZN. Orari italiani.\n\n"
              f"Statistiche, anteprime e cronache su purestats.it (link in bio)\n\n{tag('NFL', 'NFLItalia', 'DAZN', 'FootballAmericano', 'PureStats')}")
