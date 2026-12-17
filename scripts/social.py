@@ -192,48 +192,90 @@ def tag(*t):
     return " ".join("#" + x for x in t[:5])          # Instagram: al massimo 5 hashtag
 
 
+# Guida TV: nero e giallo (17/12/2026, Valerio), diversa da tutti gli altri post. Nessun logo del canale, solo il nome scritto.
+NERO_TV, GIALLO_TV = "#0A0A0A", "#F7FF1A"
+
+
+def testata_tv(et):
+    logo = LOGO.replace("#F5F7FB", "#FFFFFF").replace("#EF4444", GIALLO_TV).replace('class="logo"', 'style="width:66px;height:51px"')
+    return K.box(64, 48, 952, f'<div style="display:flex;align-items:center;gap:16px">{logo}<div style="{K.BC}font-size:38px;letter-spacing:1px;color:#fff">'
+                 f'PURE<span style="color:{GIALLO_TV}">STATS</span></div></div><div style="{K.BC}font-size:38px;color:#fff">{e(et)}</div>',
+                 "display:flex;align-items:center;justify-content:space-between;")
+
+
 def guida_una(p, t, inclusa):
-    """Guida TV con una sola partita (17/12/2026, Valerio: il quadrato nero con la scritta piccola non andava): stadio a
-    tutta larghezza nei colori delle due squadre, stemmi giganti, ora enorme e fascia rossa del canale."""
+    """Guida TV con una sola partita: tutta la grafica è la partita. Stemmi giganti, nomi, ora enorme su fondo giallo."""
     o, c = p["ospite"], p["casa"]
-    loc = t.astimezone(ROMA)
-    est = t.astimezone(EST)
-    notte = loc.hour < 6
+    loc, est = t.astimezone(ROMA), t.astimezone(EST)
     fascia = ({3: "Thursday Night Football", 6: "Sunday Night Football", 0: "Monday Night Football"}.get(est.weekday())
               if est.hour >= 19 else "") or f"NFL, week {int(p['settimana'])}"
-    col = [((_STEMMI.get("nfl") or {}).get(x) or {}).get("c1") or "#1B2338" for x in (o, c)]
     foto, cred = foto_stadio(p.get("stadio"))
-    bil = {}
-    for x in ((H.get("corsa") or {}).get("squadre") or []):
-        bil[x["squadra"]] = x.get("bilancio") or ""
+    bil = {x["squadra"]: x.get("bilancio") or "" for x in ((H.get("corsa") or {}).get("squadre") or [])}
     BC, IN = K.BC, K.IN
-    alto = 812
-    f = (f'<div style="position:absolute;left:0;top:0;width:1080px;height:{alto}px;background:#0B0F1A;overflow:hidden">'
-         + (f'<div style="position:absolute;inset:0;background:url(\'{foto}\') center/cover;filter:grayscale(1) contrast(1.15) brightness(1.15)"></div>' if foto else "")
-         + "".join(f'<div style="position:absolute;inset:0;clip-path:polygon({pol});background:{k};{"mix-blend-mode:multiply;" if foto else ""}"></div>'
-                   f'<div style="position:absolute;inset:0;clip-path:polygon({pol});background:{k};opacity:.38"></div>'
-                   for k, pol in ((col[0], "0 0,620px 0,460px 100%,0 100%"), (col[1], "620px 0,100% 0,100% 100%,460px 100%")))
-         + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.72) 0,rgba(11,15,26,.05) 24%,rgba(11,15,26,.05) 50%,rgba(11,15,26,.78) 100%)"></div>'
-         f'<svg style="position:absolute;inset:0" width="1080" height="{alto}"><path d="M620 0L460 {alto}" stroke="#0B0F1A" stroke-width="14"/></svg></div>')
+    px_n = min(K.adatta(nome(s), 150, 452) for s in (o, c))
+
     def lato(sq, x):
-        n = nome(sq)
-        return K.box(x, 226, 500, K.stemma(ST.svg(sq), 316) + f'<div style="{BC}font-size:{K.adatta(n, 118, 470)}px;line-height:1;margin-top:26px;'
-                     f'text-transform:uppercase;color:#F5F7FB">{e(n)}</div><div style="{IN}font-weight:700;font-size:34px;color:#F5F7FB;margin-top:6px">{e(bil.get(sq, ""))}</div>',
+        return K.box(x, 178, 476, K.stemma(ST.svg(sq), 330) + f'<div style="{BC}font-size:{px_n}px;line-height:1;margin-top:22px;text-transform:uppercase;'
+                     f'color:#fff">{e(nome(sq))}</div><div style="{BC}font-size:52px;line-height:1;color:{GIALLO_TV};margin-top:4px">{e(bil.get(sq, "").replace("-", "–"))}</div>',
                      "display:flex;flex-direction:column;align-items:center;")
     ora = f"{loc.hour}:{loc:%M}"
-    px = K.adatta(ora, 380, 520)
-    quando_ = "Stanotte" if notte else ("Stasera" if loc.hour >= 18 else "Oggi")
-    corpo = (f + lato(o, 24) + lato(c, 556) + K.testata(fascia, K.INK)
-             + K.box(0, alto, 1080, "", "background:#F5F7FB;", 1350 - alto)
-             + K.box(52, alto + 22, 560, f'<div style="{BC}font-size:{px}px;line-height:.84;letter-spacing:-.015em;color:#0B0F1A">{ora}</div>')
-             + K.box(640, alto + 44, 400, f'<div style="display:inline-block;background:#EF4444;color:#0B0F1A;padding:0 22px 4px;{BC}font-size:84px;line-height:1.08;'
-                     f'text-transform:uppercase">{quando_}</div><div style="{IN}font-weight:700;font-size:36px;line-height:1.3;color:#0B0F1A;margin-top:20px">'
-                     f'{e(quando(loc.date().isoformat()))}<br>ora italiana</div><div style="{IN}font-weight:600;font-size:28px;line-height:1.3;color:#4A5468;margin-top:10px">{e(p.get("stadio") or "")}</div>')
-             + K.box(0, 1162, 1080, f'<div style="{BC}font-size:104px;line-height:1;text-transform:uppercase;color:#0B0F1A">In diretta su DAZN</div>'
-                     f'<div style="{IN}font-weight:700;font-size:31px;color:#0B0F1A;margin-top:4px">{"Inclusa negli abbonamenti DAZN e nel NFL Game Pass" if inclusa else "Con NFL Game Pass"}</div>',
-                     "background:#EF4444;display:flex;flex-direction:column;justify-content:center;padding:0 64px;", 188)
-             + (f'<div style="position:absolute;right:20px;top:{alto - 34}px;{IN}font-weight:500;font-size:17px;color:#C9D1E0">{e(cred)}</div>' if cred else ""))
-    return K.CSS, f'<div style="position:absolute;inset:0;overflow:hidden">{corpo}</div>'
+    quando_ = "Stanotte" if loc.hour < 6 else ("Stasera" if loc.hour >= 18 else "Oggi")
+    px = K.adatta(ora, 430, 560)
+    fondo = (f'<div style="position:absolute;left:0;top:0;width:1080px;height:800px;background:url(\'{foto}\') center/cover;filter:grayscale(1) contrast(1.1) brightness(.5)"></div>'
+             f'<div style="position:absolute;left:0;top:0;width:1080px;height:800px;background:linear-gradient(180deg,{NERO_TV} 0,{NERO_TV} 11%,rgba(10,10,10,.25) 34%,'
+             f'rgba(10,10,10,.45) 62%,{NERO_TV} 100%)"></div>' if foto else "")
+    corpo = (fondo + testata_tv(fascia) + lato(o, 40) + lato(c, 564)
+             + K.box(490, 290, 100, f'<div style="{BC}font-size:110px;line-height:1;color:{GIALLO_TV};text-align:center">@</div>')
+             + K.box(0, 792, 1080, "", f"background:{GIALLO_TV};", 386)
+             + K.box(50, 792 + (386 - int(px * .74)) // 2 - int(px * .055), 600, f'<div style="{BC}font-size:{px}px;line-height:.84;letter-spacing:-.015em;color:{NERO_TV}">{ora}</div>')
+             + K.box(660, 832, 380, f'<div style="{BC}font-size:{K.adatta(quando_, 110, 356)}px;line-height:.95;text-transform:uppercase;color:{NERO_TV}">{quando_}</div>'
+                     f'<div style="{BC}font-size:60px;line-height:1.05;color:{NERO_TV};margin-top:16px">{e(quando(loc.date().isoformat()))}</div>'
+                     f'<div style="{IN}font-weight:700;font-size:32px;line-height:1.35;color:{NERO_TV};margin-top:14px">Ora italiana</div>')
+             + K.box(64, 1204, 952, f'<div style="{BC}font-size:92px;line-height:1;text-transform:uppercase;color:#fff">In diretta su <span style="color:{GIALLO_TV}">DAZN</span></div>')
+             + K.box(64, 1296, 952, f'<div style="{IN}font-weight:600;font-size:28px;white-space:nowrap;color:#D6D6D6">{"Inclusa negli abbonamenti e nel NFL Game Pass" if inclusa else "Con NFL Game Pass"}</div>')
+             + K.box(64, 752, 952, f'<div style="display:flex;justify-content:space-between;align-items:flex-end;white-space:nowrap"><div style="{IN}font-weight:600;font-size:24px;color:#D6D6D6">'
+                     f'{e(p.get("stadio") or "")}</div><div style="{IN}font-weight:500;font-size:16px;color:#9A9A9A">{e(cred)}</div></div>'))
+    return K.CSS, f'<div style="position:absolute;inset:0;overflow:hidden;background:{NERO_TV}">{corpo}</div>'
+
+
+def guida_lista(ps, incluse, sett):
+    """Guida TV con più partite: righe alte quanto lo spazio permette; in giallo quelle incluse negli abbonamenti DAZN."""
+    BC, IN = K.BC, K.IN
+    giorni = []
+    for t, p in ps:
+        g = t.astimezone(ROMA).date()
+        if not giorni or giorni[-1][0] != g:
+            giorni.append((g, []))
+        giorni[-1][1].append((t.astimezone(ROMA), p))
+    pochi = len(ps) <= 4                                         # poche partite: ognuna è una scheda alta, le squadre una sotto l'altra
+    alto_g = 70 if pochi else 62
+    h = min(400, (940 - alto_g * len(giorni)) // len(ps))
+    largo = [max(K.largo(nome(p[k]), 1) for _, p in ps) for k in ("ospite", "casa")]
+    if pochi:
+        st_, px = min(150, int(h * .40)), min(230, int(h * .62), int(430 / 1.9))
+        pn = min(int(st_ * .86), int((952 - 2.2 * px - st_ - 60) / max(largo)))
+    else:
+        st_, px = int(h * .78), int(h * .76)
+        pn = min(px, int((952 - 2.4 * px - 2 * st_ - 28 - 80) / sum(largo)))
+    r = ""
+    for g, voci in giorni:
+        r += (f'<div style="height:{alto_g}px;display:flex;align-items:flex-end;padding-bottom:8px;{BC}font-size:42px;line-height:1;color:{GIALLO_TV}">'
+              f'{e(quando(g.isoformat()))}{", notte" if voci[0][0].hour < 6 else ""}</div>')
+        for loc, p in voci:
+            inc = f'{p["ospite"]}@{p["casa"]}' in incluse
+            sq = [f'<div style="display:flex;align-items:center;gap:{26 if pochi else 14}px;{"" if pochi or k else f"width:{st_ + 14 + int(largo[0] * pn) + 6}px"}">{K.stemma(ST.svg(s), st_)}'
+                  f'<span style="{BC}font-size:{pn}px;line-height:1;text-transform:uppercase;white-space:nowrap">{e(nome(s))}</span></div>' for k, s in enumerate((p["ospite"], p["casa"]))]
+            corpo = (f'<div style="display:flex;flex-direction:column;gap:{int(h * .06)}px">{"".join(sq)}</div>' if pochi else
+                     f'<div style="{BC}font-size:{pn}px;line-height:1;width:72px;text-align:center;color:{NERO_TV if inc else GIALLO_TV}">@</div>'.join(sq))
+            r += (f'<div style="height:{h}px;display:flex;align-items:center;border-top:2px solid {GIALLO_TV if inc else "#383838"};background:{GIALLO_TV if inc else "none"};'
+                  f'color:{NERO_TV if inc else "#fff"};margin:0 -24px;padding:0 24px"><div style="{BC}font-size:{px}px;line-height:1;width:{(2.2 if pochi else 2.4) * px:.0f}px;flex:none">'
+                  f'{loc.hour}:{loc:%M}</div>{corpo}</div>')
+    c = (testata_tv(f"Week {sett}") + K.box(0, 128, 1080, f'<div style="{BC}font-size:132px;line-height:1;text-transform:uppercase;white-space:nowrap;color:{NERO_TV}">'
+                                            f'La NFL su DAZN</div>', f"background:{GIALLO_TV};padding:0 64px;display:flex;align-items:center;", 146)
+         + K.box(64, 288, 952, r)
+         + K.box(64, 1262, 952, f'<span style="width:44px;height:44px;background:{GIALLO_TV};flex:none"></span><div style="{IN}font-weight:700;font-size:27px;line-height:1.35;color:#fff">'
+                 f'Inclusa negli abbonamenti DAZN. Orari italiani.<br><span style="color:#B8B8B8">Tutte le partite sono visibili con NFL Game Pass.</span></div>', "display:flex;align-items:center;gap:20px;"))
+    return K.CSS, f'<div style="position:absolute;inset:0;overflow:hidden;background:{NERO_TV}">{c}</div>'
 
 
 def guida():
@@ -243,30 +285,12 @@ def guida():
     if not ps or ADESSO >= ps[0][0]:
         return []
     tv = (leggi("tv_italia.json", {}) or {}).get("settimane") or {}
-    righe, giorno = "", None
-    for t, p in ps:
-        loc = t.astimezone(ROMA)
-        if loc.date() != giorno:
-            giorno = loc.date()
-            righe += f'<div class="gg">{e(quando(giorno.isoformat()))}{" · notte" if loc.hour < 6 else ""}</div>'
-        inc = f'{p["ospite"]}@{p["casa"]}' in ((tv.get(f'{p["stagione"]}|{int(p["settimana"])}') or {}).get("incluse") or {})
-        righe += (f'<div class="r"><div class="ora">{loc:%H:%M}</div><div class="sq">{ST.svg(p["ospite"])}<span class="n">'
-                  f'{e(nome(p["ospite"]))}</span><span class="at">@</span>{ST.svg(p["casa"])}<span class="n">{e(nome(p["casa"]))}'
-                  f'</span></div><span class="bol{" in" if inc else ""}">{"✓ Inclusa in DAZN" if inc else "NFL Game Pass"}</span></div>')
-    alto = 67 if len(ps) > 8 else 82
-    css = f""".tit{{position:absolute;top:140px;left:64px;right:64px}}.tit h1{{font-size:92px}}
-.lista{{position:absolute;top:305px;left:64px;right:64px}}
-.gg{{font:800 28px 'Barlow Condensed';letter-spacing:3px;color:#EF4444;text-transform:uppercase;margin:10px 0 6px}}
-.r{{display:flex;align-items:center;gap:22px;height:{alto}px;border-top:1px solid #232C42}}
-.ora{{font:800 40px 'Barlow Condensed';width:100px}}.sq{{display:flex;align-items:center;gap:12px;flex:1}}
-.sq .st{{width:48px;height:48px}}.n{{font:700 28px Inter}}.at{{color:#A3ADC2;font:600 24px Inter;margin:0 4px}}
-.bol{{font:700 18px Inter;letter-spacing:1px;padding:9px 14px;border-radius:10px;background:#1B2338;color:#A3ADC2;white-space:nowrap}}
-.bol.in{{background:#EF4444;color:#fff}}"""
     sett = int(ps[0][1]["settimana"])
     v = Voce(f"guida|{OGGI.isoformat()}", "guida", f"Guida TV {quando(OGGI.isoformat())}", ps[0][0],
              f"📺 La NFL in TV in Italia: {quando(OGGI.isoformat()).lower()}, week {sett}.\n"
-             f"Tutte su DAZN con NFL Game Pass; in rosso quelle incluse anche negli abbonamenti DAZN. Orari italiani.\n\n"
+             f"Tutte su DAZN con NFL Game Pass; in giallo quelle incluse anche negli abbonamenti DAZN. Orari italiani.\n\n"
              f"Statistiche, anteprime e cronache su purestats.it (link in bio)\n\n{tag('NFL', 'NFLItalia', 'DAZN', 'FootballAmericano', 'PureStats')}")
+    v.grafica = 3
     if len(ps) == 1:
         t, p = ps[0]
         inc = f'{p["ospite"]}@{p["casa"]}' in ((tv.get(f'{p["stagione"]}|{int(p["settimana"])}') or {}).get("incluse") or {})
@@ -275,11 +299,9 @@ def guida():
                         + ("In diretta su DAZN: inclusa negli abbonamenti e nel NFL Game Pass.\n\n" if inc else "In diretta su DAZN con NFL Game Pass.\n\n")
                         + f"Statistiche, anteprime e cronache su purestats.it (link in bio)\n\n{tag('NFL', 'NFLItalia', 'DAZN', 'FootballAmericano', 'PureStats')}")
         v.slide.append(guida_una(p, t, inc))
-        v.grafica = 2
         return [v]
-    v.slide.append((css, testata(f"Guida TV · Week {sett}") + '<div class="tit"><h1>La NFL in TV <span class="rosso">in Italia</span></h1>'
-                    '<div class="sotto" style="margin-top:14px">Tutte su DAZN con NFL Game Pass · orari italiani</div></div>'
-                    f'<div class="lista">{righe}</div>' + piede(1, 1)))
+    incluse = {x for _, p in ps for x in ((tv.get(f'{p["stagione"]}|{int(p["settimana"])}') or {}).get("incluse") or {})}
+    v.slide.append(guida_lista(ps, incluse, sett))
     return [v]
 
 

@@ -840,9 +840,10 @@ davvero che si veda quello che deve vedersi.
   marcature, punto più basso (home_wp nflverse, non le linee), prestazione per il quiz, 6 candidate, supplementari da 100 a 20
   punti e penalità se il motivo è quello del giorno prima; sigle di oggi nel play-by-play (LAC, LV, LA) riportate a quelle di allora.
 
-  17/12/2026 (Valerio), guida TV con UNA sola partita (giovedì e lunedì notte): `social.guida_una`, stadio a tutta larghezza nei
-  colori delle due squadre, stemmi giganti, ora enorme, fascia rossa «In diretta su DAZN». Con più partite resta l'elenco.
-  `Voce.grafica`: se cresce, un contenuto già in coda e non uscito si rifà con la stessa chiave (il server pubblica una volta sola).
+  17/12/2026 (Valerio), guida TV in nero e GIALLO (`NERO_TV`, `GIALLO_TV`), diversa da tutti gli altri post: `social.guida_una` con una
+  sola partita (giovedì e lunedì notte: stemmi giganti, ora enorme su fondo giallo), `social.guida_lista` con più partite (fino a 4 =
+  schede alte; in giallo quelle incluse negli abbonamenti). Nessun logo DAZN, solo il nome. DAZN sta solo qui: mai nelle slide di
+  articoli e cronache. `Voce.grafica`: se cresce, un contenuto già in coda e non uscito si rifà con la stessa chiave.
 
 - Dicembre 2026, rinunce ai bowl: i titolari si contano sull'intera stagione (Protocollo 12), quindi una squadra
   che ha cambiato QB a metà anno ha ancora il vecchio come titolare (Rice: Jacurri Brown, ora ricevitore; gioca
