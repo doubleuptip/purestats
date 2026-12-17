@@ -37,7 +37,7 @@ import re
 import shutil
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(RADICE, "docs")
@@ -336,6 +336,8 @@ article.ar{margin-top:18px;background:none;border:0;border-radius:0;overflow:vis
 .sp-scritta b{font:800 clamp(34px,7vw,76px)/.95 var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:#fff}
 .sp-scritta span{font:700 clamp(12px,1.7vw,18px)/1.4 var(--f-testo);color:#E5E7EB}
 .sp-cal{grid-column:1/-1;margin:22px 0 8px}
+.sp-ass{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 0;padding:16px 18px;border-radius:12px;background:var(--fb-acc);color:#fff!important;text-decoration:none}
+.sp-ass b{display:block;font:700 18px/1.25 var(--f-testo)}.sp-ass small{display:block;font:500 14px/1.4 var(--f-testo);margin-top:3px;color:#fff}.sp-ass i{font:700 24px var(--f-testo)}
 .sp-cal h2{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:0 0 4px}
 .sp-cal>p{font:500 14px var(--f-testo);color:var(--fb-muted);margin:0 0 14px}
 .sp-giorni{columns:3 280px;column-gap:14px}
@@ -474,6 +476,10 @@ def pagina_articolo(base, a, nomi, stemmi=None):
                 f'<small>{e(p["bowl"])}{" · notte" if p.get("notte") else ""}</small></div></div>' for p in g["partite"]) + "</div>"
                 for g in giorni)
             + f'</div><label for="spApri">Mostra tutti i {n_p} bowl</label></section>')
+        ass = a.get("assenze") or {}
+        assenze = "" if not ass else (
+            f'<a class="sp-ass" href="../{e(ass["pagina"])}"><span><b>Chi non gioca: la lista aggiornata</b>'
+            f'<small>{e(ass["quante"])} assenze confermate · {e(_quando_it(agg))}</small></span><i>→</i></a>')
         corpo = f"""<article class="ar ar-spec">
 {torna}
 <div class="ar-cop" style="background-image:url({e(foto)});background-position:center top"><div class="ar-cop-in" style="justify-content:flex-end">{scritta}
@@ -481,7 +487,7 @@ def pagina_articolo(base, a, nomi, stemmi=None):
 <div class="ar-titolo"><div class="ar-occhiello">Speciale · {campionato} · {e(a.get("occhiello") or "")}</div>
 <h1>{e(a.get("titolo"))}</h1>
 {firma}</div>
-{cal}
+{assenze}{cal}
 <div class="ar-testo">{note}{chr(10).join(par)}</div>
 <aside class="ar-lato"><div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati {"ESPN" if lega == "college" else "nflverse (CC BY 4.0)"} elaborati da PureStats, verificati prima della pubblicazione. Immagine di copertina creata con AI.</div></aside>
 </article>"""
@@ -1255,6 +1261,78 @@ href="https://www.facebook.com/purestats" rel="noopener">Facebook</a><a href="ht
                             tipo_og="website", apri="")
 
 
+# ---------- «Chi non gioca i bowl» (17/12/2026, Valerio): assenze confermate, aggiornate ogni giorno ----------
+ASSENZE_STILE = """<style>
+.as-testa{padding-top:18px}.as-testa .ar-torna{display:inline-block;font:600 14px Inter,sans-serif;color:var(--tenue);text-decoration:none;margin:0 0 14px}.as-testa h1{font:800 36px/1.05 "Barlow Condensed",sans-serif;margin:4px 0 10px}.as-int{font-size:16px;color:var(--tenue);margin:0 0 14px}.as-agg{font-size:14px;color:var(--tenue);margin:0 0 16px}
+.as-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.as-f button{font:600 14px Inter,sans-serif;padding:9px 14px;border:0;border-radius:10px;background:color-mix(in srgb,var(--tenue) 16%,transparent);color:var(--testo);cursor:pointer}
+.as-f button[aria-pressed=true]{background:#C8102E;color:#fff}
+.as-b{background:var(--carta);border:1px solid var(--bordo);border-radius:14px;padding:16px 16px 4px;margin:0 0 16px}
+.as-b h2{font:800 24px/1.1 "Barlow Condensed",sans-serif;margin:0}.as-q{font-size:14px;color:var(--tenue);margin:4px 0 12px}
+.as-s{display:flex;align-items:center;gap:10px;font:700 16px Inter,sans-serif;border-top:1px solid var(--bordo);padding:12px 0 4px}.as-s .st,.as-s .st svg{width:30px;height:30px;display:block}
+.as-r{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 0 7px 40px}.as-t:last-child .as-r:last-child{padding-bottom:14px}
+.as-r b{display:block;font-size:16px;line-height:1.3;font-weight:600}.as-r small{display:block;font-size:13.5px;line-height:1.35;color:var(--tenue)}
+.as-m{font:700 12px/1.2 Inter,sans-serif;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.as-m.inf{background:#B4232F;color:#fff}.as-m.portal{background:#E5A50A;color:#1B1400}.as-m.draft{background:#2563EB;color:#fff}.as-m.altro{background:#5B6476;color:#fff}
+.as-fatti{font:800 26px "Barlow Condensed",sans-serif;margin:28px 0 12px}.as-fine{font-size:14px;color:var(--tenue)}[hidden]{display:none!important}
+</style>"""
+ASSENZE_SCRIPT = """<script>(function(){var b=[].slice.call(document.querySelectorAll(".as-f button"));b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.setAttribute("aria-pressed",y===x)});var k=x.dataset.m;document.querySelectorAll(".as-b").forEach(function(s){var v=0;s.querySelectorAll(".as-r").forEach(function(r){r.hidden=!!k&&r.dataset.m!==k;if(!r.hidden)v++});s.querySelectorAll(".as-t").forEach(function(t){t.hidden=![].some.call(t.querySelectorAll(".as-r"),function(r){return !r.hidden})});s.hidden=!v});document.querySelectorAll(".as-gruppo").forEach(function(g){g.hidden=![].some.call(g.querySelectorAll(".as-b"),function(s){return !s.hidden})})}})})();</script>"""
+
+
+def _quando_bowl(p):
+    d, o = datetime.strptime(p["dataIt"], "%Y-%m-%d"), p.get("oraIt") or ""
+    if o and o < "07:00":       # la notte italiana: si dicono tutti e due i giorni
+        a = d - timedelta(days=1)
+        return (f"Notte tra {GIORNI[a.weekday()]} {a.day} e {GIORNI[d.weekday()]} {d.day} {MESI[d.month - 1]}, "
+                f"ore {int(o[:2])}{o[2:]}")
+    return f"{GIORNI[d.weekday()].capitalize()} {d.day} {MESI[d.month - 1]}" + (f", ore {o}" if o else "")
+
+
+def pagina_assenze(base):
+    """docs/bowl-assenze.html da data/bowl_assenze.json; i bowl già giocati vanno in fondo. Le fonti non si mostrano."""
+    import bowl_assenze as BA
+    d = leggi_json(str(BA.DATI))
+    st = Stemmi(leggi_json(os.path.join(DOCS, "stemmi.json")).get("college"))
+    ordine = {"inf": 0, "draft": 1, "portal": 2, "altro": 3}
+    gruppi, n, usate = {False: "", True: ""}, 0, set()
+    for p in BA.bowl():
+        sezione = ""
+        for s in (p["ospite"], p["casa"]):
+            voci = sorted(d["squadre"].get(s, []), key=lambda x: (x["ruolo"] != "Quarterback", ordine[x["motivo"]]))
+            if not voci:
+                continue
+            usate.add(s)
+            n += len(voci)
+            righe = "".join(
+                f'<div class="as-r" data-m="{x["motivo"]}"><div><b>{e(x["nome"])}</b><small>{e(x["ruolo"])}'
+                + (f" · {e(x['dettaglio'])}" if x.get("dettaglio") else "")
+                + f'</small></div><span class="as-m {x["motivo"]}">{BA.MOTIVI[x["motivo"]]}</span></div>' for x in voci)
+            sezione += f'<div class="as-t"><div class="as-s">{st.svg(s)}{e(s)}</div>{righe}</div>'
+        if sezione:
+            gruppi[p["giocato"]] += (f'<section class="as-b"><h2>{e(p["nomeBowl"])}</h2><p class="as-q">{e(p["ospite"])} - '
+                                     f'{e(p["casa"])}<br>{_quando_bowl(p)}</p>{sezione}</section>')
+    for s in set(d["squadre"]) - usate:
+        print(f"Avviso: {s} è in bowl_assenze.json ma non ha un bowl in data_college.json: saltata.")
+    q = datetime.fromisoformat(d["aggiornato"])
+    filtri = "".join(f'<button type="button" data-m="{k}" aria-pressed="{"false" if k else "true"}">{v}</button>'
+                     for k, v in (("", "Tutti"), ("inf", "Infortunio"), ("draft", "Draft NFL"), ("portal", "Cambio università")))
+    titolo = "Chi non gioca i bowl 2026"
+    desc = ("I giocatori che saltano i bowl del college football 2026: infortuni, Draft NFL e cambio università. "
+            "Lista aggiornata ogni giorno.")
+    corpo = f"""{ASSENZE_STILE}<div class="as-testa"><a class="ar-torna" href="./#articolo=2026_bowl_speciale">← Speciale Bowl Game</a>
+<p class="occhiello">Bowl Game 2026</p><h1>Chi non gioca i bowl</h1>
+<p class="as-int">Titolari e riserve che saltano il bowl della loro squadra: perché sono infortunati, perché si preparano al Draft NFL o perché cambiano università.</p>
+<p class="as-agg">Aggiornato {GIORNI[q.weekday()]} {q.day} {MESI[q.month - 1]} · {n} assenze confermate</p></div>
+<div class="as-f" role="group" aria-label="Motivo">{filtri}</div>
+<div class="as-gruppo">{gruppi[False]}</div>
+{f'<div class="as-gruppo"><h2 class="as-fatti">Già giocati</h2>{gruppi[True]}</div>' if gruppi[True] else ""}
+<p class="as-fine">Ci sono solo assenze confermate da squadre, allenatori o giocatori; «Non gioca» vuol dire che il motivo non è stato comunicato. Chi è in dubbio non è in elenco. La lista si aggiorna ogni giorno.</p>
+{ASSENZE_SCRIPT}"""
+    return "bowl-assenze.html", pagina(base, "bowl-assenze.html", titolo, desc, corpo,
+                                       ld_pagina(base, "bowl-assenze.html", "WebPage", titolo, desc),
+                                       base + "articoli/speciali/bowl_2026_v2.jpg", "website",
+                                       apri="#vista=articoli&lega=college")
+
+
 def con_data(percorso, testo, oggi):
     """Mette la data di modifica: quella del file già scritto se il contenuto è identico, altrimenti oggi."""
     vecchio_file = os.path.join(DOCS, percorso)
@@ -1285,6 +1363,8 @@ def metti_data(testo, data):
 def pagine_nuove(base, indice, racconti, nomi):
     """Tutte le pagine nuove come lista (percorso, testo con segnaposto della data)."""
     pagine = [pagina_archivio(base, indice, racconti, nomi), pagina_chi_siamo(base), pagina_charlie(base)]
+    if os.path.exists(os.path.join(os.path.dirname(DOCS), "data", "bowl_assenze.json")):
+        pagine.append(pagina_assenze(base))
     try:
         n = DatiNFL(indice)
     except (FileNotFoundError, json.JSONDecodeError) as err:
@@ -1371,8 +1451,9 @@ def main():
             if os.path.isdir(dest):
                 shutil.rmtree(dest)
             shutil.move(os.path.join(tmp, cartella), dest)
-        for nome in ("sitemap.xml", "robots.txt", "404.html", "archivio.html", "chi-siamo.html", "charlie.html"):
-            shutil.move(os.path.join(tmp, nome), os.path.join(DOCS, nome))
+        for nome in ("sitemap.xml", "robots.txt", "404.html", "archivio.html", "chi-siamo.html", "charlie.html", "bowl-assenze.html"):
+            if os.path.exists(os.path.join(tmp, nome)):
+                shutil.move(os.path.join(tmp, nome), os.path.join(DOCS, nome))
         cambiate = sum(1 for _, d in url_sitemap[1:] if d == oggi)
         print(f"Pagine statiche: {len(url_sitemap) - 1} ({len(indice)} articoli in indice, {len(racconti)} racconti, "
               f"{len(nuove)} pagine nuove di cui {sum(1 for p, _ in nuove if p.startswith('nfl/'))} NFL), base {base}. "

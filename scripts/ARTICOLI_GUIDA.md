@@ -92,6 +92,7 @@ Ogni settimana: 3 partite NFL e 3 college, anteprima prima del via e cronaca dop
   draft, chi è nel transfer portal, allenatori partiti o sostituiti. Nel college non si dice «fine contratto». Almeno due
   fonti concordi (sito della squadra o giornalista che la segue, più un'agenzia); se si contraddicono, si scrive «in dubbio»
   o si lascia fuori, e lo si segnala a Valerio. I tracker elencano anche uscite solo possibili: non sono assenze.
+- Prima delle anteprime si aggiorna la lista «Chi non gioca i bowl» (`scripts/bowl_assenze.py`): l'anteprima non può contraddirla.
 - Niente Charlie per i bowl. I playoff non passano da qui: le partite le sceglie Valerio.
 - Articolo e indice portano «turno» («Bowl Game», «Playoff»), mostrato al posto della week.
 - Riquadro dei giocatori: se un protagonista non gioca, nella bozza il campo `"riquadro"` lo segna (`{"Nome": {"stato": "fuori"}}`)

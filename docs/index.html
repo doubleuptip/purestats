@@ -598,6 +598,8 @@
   .sp-scritta b{font:800 clamp(34px,7vw,76px)/.95 var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:#fff}
   .sp-scritta span{font:700 clamp(12px,1.7vw,18px)/1.4 var(--f-testo);color:#E5E7EB}
   .sp-cal{grid-column:1/-1;margin:22px 0 8px}
+  .sp-ass{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;margin:22px 0 0;padding:16px 18px;border-radius:12px;background:var(--fb-acc);color:#fff!important;text-decoration:none}
+  .sp-ass b{display:block;font:700 18px/1.25 var(--f-testo)}.sp-ass small{display:block;font:500 14px/1.4 var(--f-testo);margin-top:3px;color:#fff}.sp-ass i{font:700 24px var(--f-testo)}
   .sp-cal h2{font:800 26px var(--f-tit);text-transform:uppercase;letter-spacing:1px;color:var(--fb-acc);margin:0 0 4px}
   .sp-cal>p{font:500 14px var(--f-testo);color:var(--fb-muted);margin:0 0 14px}
   .sp-giorni{columns:3 280px;column-gap:14px}
@@ -3659,7 +3661,7 @@ function copertinaH(a, lega, nelCarosello){
   if(a.tipo==="speciale"){ /* 04/12/2026: articolo speciale su più partite (Championship Weekend), immagine propria */
     const pi=articoloPieno(a.id)||{};
     return `<a class="h-cover h-spec" style="background-image:linear-gradient(180deg,rgba(6,10,20,0) 40%,rgba(6,10,20,.92)),url(${esc(pi.foto||"")})" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false">
-    <span class="h-tag luce">SPECIALE · ${a.lega==="college"?"COLLEGE":"NFL"}</span><b>${esc(a.titolo)}</b><small>${esc(a.occhiello||"")}</small>
+    <span class="h-tag luce">SPECIALE · ${a.lega==="college"?"COLLEGE":"NFL"}${a.aggiornato?" · AGGIORNATO "+esc(dataLungaIt(a.aggiornato.slice(0,10))).toUpperCase():""}</span><b>${esc(a.titolo)}</b><small>${esc(a.occhiello||"")}${pi.assenze?` · chi non gioca: ${esc(pi.assenze.quante)} assenze`:""}</small>
     <span class="h-cred">Immagine creata con AI</span></a>`;
   }
   const pieno=articoloPieno(a.id)||{};
@@ -3683,7 +3685,11 @@ function caroselloVoci(lega){
   /* gli speciali (più partite) compaiono nel carosello di entrambi i campionati */
   const A=(ART||[]).filter(a=>a.lega===lega||a.tipo==="speciale").map(a=>({t:"a",x:a,d:String(a.pubblicato||"")}));
   const R=(LEG_RAC||[]).filter(r=>(r.lega||"nfl")===lega).map(r=>({t:"r",x:r,d:String(r.pubblicato||"")}));
-  return A.concat(R).sort((p,q)=>q.d.localeCompare(p.d)).slice(0,8);
+  const V=A.concat(R).sort((p,q)=>q.d.localeCompare(p.d));
+  /* 17/12/2026 (Valerio): uno speciale con «fissoFino» resta sempre al primo posto nel suo campionato fino a quel giorno,
+     con la data dell'ultimo aggiornamento; gli altri 7 posti vanno ai contenuti più recenti */
+  const oggi=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"}), fisso=v=>v.t==="a"&&v.x.lega===lega&&v.x.fissoFino>=oggi;
+  return V.filter(fisso).concat(V.filter(v=>!fisso(v))).slice(0,8);
 }
 function slideLeggenda(r){
   const c1=(r.colori||[])[0]||"#1F2937", c2=(r.colori||[])[1]||"#64748B";
@@ -4364,7 +4370,8 @@ function vSpeciale(a){
       <div class="ar-cop-basso"><span></span><small>Immagine creata con AI</small></div></div></div>
     <div class="ar-titolo"><div class="ar-occhiello">Speciale · ${a.lega==="college"?"College":"NFL"} · ${esc(a.occhiello||"")}</div>
       <h1>${esc(a.titolo)}</h1>
-      <div class="ar-firma">PureStats · Pubblicato ${esc(quandoIt(a.pubblicato))} · lettura ${minuti} minut${minuti===1?"o":"i"}</div></div>
+      <div class="ar-firma">PureStats · Pubblicato ${esc(quandoIt(a.pubblicato))} ${a.aggiornato?`· <b class="ar-agg-firma">Aggiornato ${esc(quandoIt(a.aggiornato))}</b> `:""}· lettura ${minuti} minut${minuti===1?"o":"i"}</div></div>
+    ${a.assenze?`<a class="sp-ass" href="${esc(a.assenze.pagina)}"><span><b>Chi non gioca: la lista aggiornata</b><small>${esc(a.assenze.quante)} assenze confermate · ${esc(quandoIt(a.aggiornato))}</small></span><i>→</i></a>`:""}
     ${calendarioSpeciale(a)}
     <div class="ar-testo">${par.join("")}</div>
     <aside class="ar-lato"><div class="ar-crediti">Articolo scritto con l'aiuto di Claude (Anthropic) su dati ${a.lega==="college"?"ESPN":"nflverse (CC-BY 4.0)"} elaborati da PureStats, verificati prima della pubblicazione. Immagine di copertina creata con AI.</div></aside>

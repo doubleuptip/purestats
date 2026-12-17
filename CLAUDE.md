@@ -479,6 +479,13 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
   fuori dai playoff (`articoli.py bowl`, regole in ARTICOLI_GUIDA), attività programmata di mezzogiorno fino al 3/1/2027.
   Home college: carosello come la NFL, «Da leggere» tolta. Grafica unica per partita in `docs/articoli/bowl/`, con il
   tabellone (ora o risultato) messo dal sito e da social.py. Campo «turno» al posto della week (`settArt` nel sito); in campo neutro la foto si cerca col solo nome dello stadio.
+- «Chi non gioca i bowl» (17/12/2026, Valerio): pagina statica `docs/bowl-assenze.html` (`pagine_statiche.pagina_assenze`), solo
+  bowl, titolari e riserve, solo assenze CONFERMATE da squadra, allenatore o giocatore (elenchi e siti di scommesse solo come
+  indizio, mai citati); fuori senza motivo comunicato = «Non gioca». Dati in `data/bowl_assenze.json`, si cambiano SOLO con
+  `scripts/bowl_assenze.py` (elenco / aggiorna), che data anche lo speciale e l'indice. Bottone rosso nello speciale (campo
+  «assenze»). La aggiorna ogni giorno l'attività dei bowl (11:46); i bowl giocati scendono in fondo.
+- Speciale fissato (17/12/2026, Valerio): campo `fissoFino` (data) nello speciale e nell'indice = sempre primo nel carosello della
+  Home del suo campionato fino a quel giorno, con «Aggiornato <giorno>»; lo speciale dei bowl fino al 3/1/2027.
 - Sito: menu ARTICOLI, articolo con impaginazione B (testo a sinistra, colonna con meteo e numeri), collegamento
   «Leggi l'anteprima/la cronaca» dalle schede partita, indirizzo diretto `#articolo=<id>`.
 

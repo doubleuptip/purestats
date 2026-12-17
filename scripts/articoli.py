@@ -1380,6 +1380,8 @@ def aggiorna_indice() -> None:
             v["turno"] = a["turno"]
         if a.get("tipo") == "speciale":   # 04/12/2026: articolo su più partite (scritto a mano, senza squadre)
             v["occhiello"] = a.get("occhiello")
+            if a.get("fissoFino"):         # 17/12/2026: primo nel carosello della Home fino a quel giorno
+                v["fissoFino"] = a["fissoFino"]
         voci.append(v)
     voci.sort(key=lambda v: v["pubblicato"] or "", reverse=True)
     (USCITA / "indice.json").write_text(json.dumps(voci, ensure_ascii=False, indent=1))
