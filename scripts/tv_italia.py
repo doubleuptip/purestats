@@ -7,7 +7,8 @@ Monday Night (conferma di Valerio, abbonato, 21/11/2026).
 
 Da dove si sa quali:
   · le partite in prima serata americana (via tra l'01:00 e le 04:30 italiane: Thursday, Sunday e Monday Night) sono
-    incluse per regola, senza bisogno di leggere niente («regola»);
+    incluse per regola, senza bisogno di leggere niente («regola»). NON quelle del sabato sera americano (in Italia la
+    notte tra sabato e domenica): solo NFL Game Pass (Bears-Bills della week 15, Valerio, 17/12/2026);
   · le due della domenica pomeriggio le annuncia DAZN Italia ogni settimana nelle sue notizie NFL, nell'articolo
     «... le cinque partite da non perdere della Week N in ogni fascia oraria» («articolo»); se manca, valgono le
     anteprime della singola partita «... diretta su DAZN» / «... come guardarlo su DAZN» («anteprima»); le stesse
@@ -89,8 +90,9 @@ def chiave(p: dict) -> str:
 
 
 def in_notte(p: dict) -> bool:
+    """Prima serata americana inclusa per regola: giovedì, domenica e lunedì; il sabato no (in Italia è già domenica)."""
     o = p.get("oraIt") or ""
-    return bool(o) and NOTTE[0] <= o <= NOTTE[1]
+    return bool(o) and NOTTE[0] <= o <= NOTTE[1] and not domenica(p)
 
 
 def domenica(p: dict) -> bool:
