@@ -177,6 +177,7 @@ class Voce:
         self.chiave, self.tipo, self.titolo, self.scade, self.didascalia, self.ai = chiave, tipo, titolo, scade, didascalia, ai
         self.slide = []          # (css, corpo)
         self.video = None        # funzione(destinazione)
+        self.grafica = 1         # se cresce, un contenuto già in coda e non scaduto si rifà con la stessa chiave
 
     def aggiungi(self, s):
         """Una slide dei caroselli: None = dati mancanti, la slide salta. Instagram accetta al massimo 10 immagini."""
@@ -184,11 +185,55 @@ class Voce:
             self.slide.append(s)
 
     def cartella(self):
-        return re.sub(r"[^A-Za-z0-9_-]+", "_", self.chiave)
+        return re.sub(r"[^A-Za-z0-9_-]+", "_", self.chiave) + (f"_g{self.grafica}" if self.grafica > 1 else "")
 
 
 def tag(*t):
     return " ".join("#" + x for x in t[:5])          # Instagram: al massimo 5 hashtag
+
+
+def guida_una(p, t, inclusa):
+    """Guida TV con una sola partita (17/12/2026, Valerio: il quadrato nero con la scritta piccola non andava): stadio a
+    tutta larghezza nei colori delle due squadre, stemmi giganti, ora enorme e fascia rossa del canale."""
+    o, c = p["ospite"], p["casa"]
+    loc = t.astimezone(ROMA)
+    est = t.astimezone(EST)
+    notte = loc.hour < 6
+    fascia = ({3: "Thursday Night Football", 6: "Sunday Night Football", 0: "Monday Night Football"}.get(est.weekday())
+              if est.hour >= 19 else "") or f"NFL, week {int(p['settimana'])}"
+    col = [((_STEMMI.get("nfl") or {}).get(x) or {}).get("c1") or "#1B2338" for x in (o, c)]
+    foto, cred = foto_stadio(p.get("stadio"))
+    bil = {}
+    for x in ((H.get("corsa") or {}).get("squadre") or []):
+        bil[x["squadra"]] = x.get("bilancio") or ""
+    BC, IN = K.BC, K.IN
+    alto = 812
+    f = (f'<div style="position:absolute;left:0;top:0;width:1080px;height:{alto}px;background:#0B0F1A;overflow:hidden">'
+         + (f'<div style="position:absolute;inset:0;background:url(\'{foto}\') center/cover;filter:grayscale(1) contrast(1.15) brightness(1.15)"></div>' if foto else "")
+         + "".join(f'<div style="position:absolute;inset:0;clip-path:polygon({pol});background:{k};{"mix-blend-mode:multiply;" if foto else ""}"></div>'
+                   f'<div style="position:absolute;inset:0;clip-path:polygon({pol});background:{k};opacity:.38"></div>'
+                   for k, pol in ((col[0], "0 0,620px 0,460px 100%,0 100%"), (col[1], "620px 0,100% 0,100% 100%,460px 100%")))
+         + '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,26,.72) 0,rgba(11,15,26,.05) 24%,rgba(11,15,26,.05) 50%,rgba(11,15,26,.78) 100%)"></div>'
+         f'<svg style="position:absolute;inset:0" width="1080" height="{alto}"><path d="M620 0L460 {alto}" stroke="#0B0F1A" stroke-width="14"/></svg></div>')
+    def lato(sq, x):
+        n = nome(sq)
+        return K.box(x, 226, 500, K.stemma(ST.svg(sq), 316) + f'<div style="{BC}font-size:{K.adatta(n, 118, 470)}px;line-height:1;margin-top:26px;'
+                     f'text-transform:uppercase;color:#F5F7FB">{e(n)}</div><div style="{IN}font-weight:700;font-size:34px;color:#F5F7FB;margin-top:6px">{e(bil.get(sq, ""))}</div>',
+                     "display:flex;flex-direction:column;align-items:center;")
+    ora = f"{loc.hour}:{loc:%M}"
+    px = K.adatta(ora, 380, 520)
+    quando_ = "Stanotte" if notte else ("Stasera" if loc.hour >= 18 else "Oggi")
+    corpo = (f + lato(o, 24) + lato(c, 556) + K.testata(fascia, K.INK)
+             + K.box(0, alto, 1080, "", "background:#F5F7FB;", 1350 - alto)
+             + K.box(52, alto + 22, 560, f'<div style="{BC}font-size:{px}px;line-height:.84;letter-spacing:-.015em;color:#0B0F1A">{ora}</div>')
+             + K.box(640, alto + 44, 400, f'<div style="display:inline-block;background:#EF4444;color:#0B0F1A;padding:0 22px 4px;{BC}font-size:84px;line-height:1.08;'
+                     f'text-transform:uppercase">{quando_}</div><div style="{IN}font-weight:700;font-size:36px;line-height:1.3;color:#0B0F1A;margin-top:20px">'
+                     f'{e(quando(loc.date().isoformat()))}<br>ora italiana</div><div style="{IN}font-weight:600;font-size:28px;line-height:1.3;color:#4A5468;margin-top:10px">{e(p.get("stadio") or "")}</div>')
+             + K.box(0, 1162, 1080, f'<div style="{BC}font-size:104px;line-height:1;text-transform:uppercase;color:#0B0F1A">In diretta su DAZN</div>'
+                     f'<div style="{IN}font-weight:700;font-size:31px;color:#0B0F1A;margin-top:4px">{"Inclusa negli abbonamenti DAZN e nel NFL Game Pass" if inclusa else "Con NFL Game Pass"}</div>',
+                     "background:#EF4444;display:flex;flex-direction:column;justify-content:center;padding:0 64px;", 188)
+             + (f'<div style="position:absolute;right:20px;top:{alto - 34}px;{IN}font-weight:500;font-size:17px;color:#C9D1E0">{e(cred)}</div>' if cred else ""))
+    return K.CSS, f'<div style="position:absolute;inset:0;overflow:hidden">{corpo}</div>'
 
 
 def guida():
@@ -222,6 +267,16 @@ def guida():
              f"📺 La NFL in TV in Italia: {quando(OGGI.isoformat()).lower()}, week {sett}.\n"
              f"Tutte su DAZN con NFL Game Pass; in rosso quelle incluse anche negli abbonamenti DAZN. Orari italiani.\n\n"
              f"Statistiche, anteprime e cronache su purestats.it (link in bio)\n\n{tag('NFL', 'NFLItalia', 'DAZN', 'FootballAmericano', 'PureStats')}")
+    if len(ps) == 1:
+        t, p = ps[0]
+        inc = f'{p["ospite"]}@{p["casa"]}' in ((tv.get(f'{p["stagione"]}|{int(p["settimana"])}') or {}).get("incluse") or {})
+        v.didascalia = (f"📺 {nome(p['ospite'])} @ {nome(p['casa'])}, week {sett}: {quando(t.astimezone(ROMA).date().isoformat()).lower()} alle "
+                        f"{t.astimezone(ROMA).hour}:{t.astimezone(ROMA):%M}, ora italiana.\n"
+                        + ("In diretta su DAZN: inclusa negli abbonamenti e nel NFL Game Pass.\n\n" if inc else "In diretta su DAZN con NFL Game Pass.\n\n")
+                        + f"Statistiche, anteprime e cronache su purestats.it (link in bio)\n\n{tag('NFL', 'NFLItalia', 'DAZN', 'FootballAmericano', 'PureStats')}")
+        v.slide.append(guida_una(p, t, inc))
+        v.grafica = 2
+        return [v]
     v.slide.append((css, testata(f"Guida TV · Week {sett}") + '<div class="tit"><h1>La NFL in TV <span class="rosso">in Italia</span></h1>'
                     '<div class="sotto" style="margin-top:14px">Tutte su DAZN con NFL Game Pass · orari italiani</div></div>'
                     f'<div class="lista">{righe}</div>' + piede(1, 1)))
@@ -862,7 +917,9 @@ def main():
             print(f"{produttore.__name__}: dati non leggibili ({type(x).__name__}: {x}), salto questo tipo")
             continue
         for v in candidati:
-            if v.chiave in fatti and not prova:
+            vecchia = next((x for x in coda.get("voci") or [] if x["chiave"] == v.chiave), None)
+            rifai = bool(vecchia) and v.grafica > (vecchia.get("grafica") or 1)   # il server pubblica una volta sola per chiave
+            if v.chiave in fatti and not prova and not rifai:
                 continue
             if v.scade <= ADESSO:
                 continue
@@ -888,7 +945,7 @@ def main():
                 print(f"{v.chiave}: immagini non riuscite ({x}), riprovo al prossimo giro")
                 continue
             voci_nuove.append({"chiave": v.chiave, "tipo": v.tipo, "titolo": v.titolo, "immagini": immagini, "video": video,
-                               "didascalia": v.didascalia, "ai": v.ai, "creato": ADESSO.isoformat(timespec="minutes"),
+                               "didascalia": v.didascalia, "ai": v.ai, "grafica": v.grafica, "creato": ADESSO.isoformat(timespec="minutes"),
                                "scade": v.scade.astimezone(timezone.utc).isoformat(timespec="minutes")})
             fatti[v.chiave] = ADESSO.isoformat(timespec="minutes")
             print(f"{v.chiave}: pronto ({len(immagini)} immagini{', reel' if video else ''})")
@@ -897,7 +954,8 @@ def main():
         return
     # pulizia: via le voci (e i loro file) più vecchie di GIORNI_TENUTI, «fatti» tenuti 60 giorni
     limite = ADESSO - timedelta(days=GIORNI_TENUTI)
-    tenute = [x for x in coda.get("voci") or [] if datetime.fromisoformat(x["creato"]) >= limite] + voci_nuove
+    nuove = {x["chiave"] for x in voci_nuove}
+    tenute = [x for x in coda.get("voci") or [] if datetime.fromisoformat(x["creato"]) >= limite and x["chiave"] not in nuove] + voci_nuove
     cartelle = {x["immagini"][0].split("/")[0] if x["immagini"] else (x["video"] or "/").split("/")[0] for x in tenute}
     for nome_c in os.listdir(ramo):
         p = os.path.join(ramo, nome_c)
