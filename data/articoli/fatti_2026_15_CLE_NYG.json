@@ -127,7 +127,12 @@
     "stagione": "522 yard di corsa, 4 TD",
     "posizioneNellaLega": 27,
     "eta": 23,
-    "rispettoAllAnnoScorso": "sugli stessi livelli"
+    "rispettoAllAnnoScorso": "sugli stessi livelli",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Did Not Participate In Practice",
+     "infortunio": "Concussion"
+    }
    },
    {
     "nome": "Harold Fannin Jr.",
@@ -136,7 +141,12 @@
     "stagione": "702 yard ricevute, 61 ricezioni, 5 TD",
     "posizioneNellaLega": 31,
     "eta": 22,
-    "rispettoAllAnnoScorso": "sugli stessi livelli"
+    "rispettoAllAnnoScorso": "sugli stessi livelli",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Groin"
+    }
    },
    {
     "nome": "KC Concepcion",
@@ -153,7 +163,12 @@
     "stagione": "5,5 sack",
     "posizioneNellaLega": 38,
     "eta": 31,
-    "rispettoAllAnnoScorso": "in netto calo"
+    "rispettoAllAnnoScorso": "in netto calo",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Did Not Participate In Practice",
+     "infortunio": "Elbow"
+    }
    }
   ],
   "cedutiInStagione": [
@@ -169,7 +184,56 @@
    }
   ],
   "arrivatiInStagione": [],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Maliek Collins",
+    "ruolo": "DT",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Elbow",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Isaiah McGuire",
+    "ruolo": "DE",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Finger",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Jared Verse",
+    "ruolo": "DE",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Illness",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Harold Fannin Jr.",
+    "ruolo": "TE",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Groin",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Quinshon Judkins",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Concussion",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Denzel Boston",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Concussion",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "padroniDiCasa": {
   "squadra": "New York Giants",
@@ -279,7 +343,12 @@
     "stagione": "763 yard ricevute, 71 ricezioni, 9 TD",
     "posizioneNellaLega": 22,
     "eta": 26,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Calf"
+    }
    },
    {
     "nome": "Arvell Reese",
@@ -298,7 +367,40 @@
     "daSquadra": "Dallas Cowboys"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Darnell Mooney",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Jevon Holland",
+    "ruolo": "S",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Shoulder",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Isaiah Likely",
+    "ruolo": "TE",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Calf",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Malachi Fields",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Quadricep",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "colori": {
   "ospite": "#FF3C00",
