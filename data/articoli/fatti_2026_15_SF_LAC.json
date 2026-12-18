@@ -17,7 +17,7 @@
  "sfidaDiDivision": false,
  "mercato": {
   "favorita": "San Francisco 49ers",
-  "vantaggio": 10.5,
+  "vantaggio": 9.5,
   "totale": 50.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
@@ -141,7 +141,7 @@
     "eta": 33,
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
-     "stato": "",
+     "stato": "Questionable",
      "allenamento": "Limited Participation in Practice",
      "infortunio": "Achilles"
     }
@@ -184,7 +184,7 @@
    {
     "nome": "Mike Evans",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
+    "stato": "Questionable",
     "allenamento": "Limited Participation in Practice",
     "infortunio": "Achilles",
     "giocatoreImportante": true
@@ -192,7 +192,7 @@
    {
     "nome": "Dre Greenlaw",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Questionable",
     "allenamento": "Limited Participation in Practice",
     "infortunio": "Neck",
     "giocatoreImportante": true
@@ -200,7 +200,7 @@
    {
     "nome": "Deebo Samuel Sr.",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
+    "stato": "Questionable",
     "allenamento": "Limited Participation in Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
@@ -208,7 +208,7 @@
    {
     "nome": "Deommodore Lenoir",
     "ruolo": "CB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
@@ -359,7 +359,7 @@
    {
     "nome": "Daiyan Henley",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
@@ -367,7 +367,7 @@
    {
     "nome": "Kimani Vidal",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
@@ -375,8 +375,8 @@
    {
     "nome": "Tre Harris",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "stato": "Questionable",
+    "allenamento": "Did Not Participate In Practice",
     "infortunio": "Back",
     "giocatoreImportante": true
    }
@@ -385,5 +385,377 @@
  "colori": {
   "ospite": "#AA0000",
   "casa": "#007BC7"
+ },
+ "partitaGiocata": {
+  "risultato": "San Francisco 49ers 31 - Los Angeles Chargers 21",
+  "puntiOspite": 31,
+  "puntiCasa": 21,
+  "vincitore": "San Francisco 49ers",
+  "scarto": 10,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 14,
+    "casa": 7
+   },
+   {
+    "quarto": "2°",
+    "ospite": 7,
+    "casa": 0
+   },
+   {
+    "quarto": "3°",
+    "ospite": 7,
+    "casa": 0
+   },
+   {
+    "quarto": "4°",
+    "ospite": 3,
+    "casa": 14
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "10:46",
+    "squadra": "San Francisco 49ers",
+    "tipo": "touchdown",
+    "azione": "Purdy lancia corto a destra per McCaffrey, 50 yard: touchdown",
+    "chi": [
+     "Purdy",
+     "McCaffrey"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "Christian McCaffrey"
+    ],
+    "punteggioDopo": "San Francisco 49ers 7 - Los Angeles Chargers 0"
+   },
+   {
+    "quarto": "1",
+    "tempo": "05:14",
+    "squadra": "Los Angeles Chargers",
+    "tipo": "touchdown",
+    "azione": "Herbert lancia corto a destra per Kolar, 1 yard: touchdown",
+    "chi": [
+     "Herbert",
+     "Kolar"
+    ],
+    "giocatori": [
+     "Justin Herbert",
+     "Charlie Kolar"
+    ],
+    "punteggioDopo": "San Francisco 49ers 7 - Los Angeles Chargers 7"
+   },
+   {
+    "quarto": "1",
+    "tempo": "01:44",
+    "squadra": "San Francisco 49ers",
+    "tipo": "touchdown",
+    "azione": "Black corre centralmente, 8 yard: touchdown",
+    "chi": [
+     "Black"
+    ],
+    "giocatori": [
+     "Kaelon Black"
+    ],
+    "punteggioDopo": "San Francisco 49ers 14 - Los Angeles Chargers 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "10:01",
+    "squadra": "San Francisco 49ers",
+    "tipo": "touchdown",
+    "azione": "Purdy lancia corto a destra per Kittle, 6 yard: touchdown",
+    "chi": [
+     "Purdy",
+     "Kittle"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "George Kittle"
+    ],
+    "punteggioDopo": "San Francisco 49ers 21 - Los Angeles Chargers 7"
+   },
+   {
+    "quarto": "3",
+    "tempo": "11:38",
+    "squadra": "San Francisco 49ers",
+    "tipo": "touchdown",
+    "azione": "Purdy lancia corto al centro per Juszczyk, 6 yard: touchdown",
+    "chi": [
+     "Purdy",
+     "Juszczyk"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "Kyle Juszczyk"
+    ],
+    "punteggioDopo": "San Francisco 49ers 28 - Los Angeles Chargers 7"
+   },
+   {
+    "quarto": "4",
+    "tempo": "04:55",
+    "squadra": "San Francisco 49ers",
+    "tipo": "field goal",
+    "azione": "Pineiro: field goal da 25 yard riuscito",
+    "chi": [
+     "Pineiro"
+    ],
+    "giocatori": [
+     "Eddy Pineiro"
+    ],
+    "punteggioDopo": "San Francisco 49ers 31 - Los Angeles Chargers 7"
+   },
+   {
+    "quarto": "4",
+    "tempo": "01:55",
+    "squadra": "Los Angeles Chargers",
+    "tipo": "touchdown",
+    "azione": "Herbert lancia corto al centro per Davis, 14 yard: touchdown",
+    "chi": [
+     "Herbert",
+     "Davis"
+    ],
+    "giocatori": [
+     "Justin Herbert",
+     "Derius Davis"
+    ],
+    "punteggioDopo": "San Francisco 49ers 31 - Los Angeles Chargers 15"
+   },
+   {
+    "quarto": "4",
+    "tempo": "01:29",
+    "squadra": "Los Angeles Chargers",
+    "tipo": "touchdown",
+    "azione": "Pineiro: field goal da 40 yard bloccato",
+    "chi": [
+     "Pineiro"
+    ],
+    "giocatori": [
+     "Eddy Pineiro",
+     "Avery Smith",
+     "Donte Jackson"
+    ],
+    "punteggioDopo": "San Francisco 49ers 31 - Los Angeles Chargers 21"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "11:56",
+    "squadra": "Los Angeles Chargers",
+    "azione": "Hampton corre centralmente, 4 yard, fumble, recuperato da Bosa (SF)",
+    "chi": [
+     "Hampton"
+    ],
+    "giocatori": [
+     "Omarion Hampton",
+     "Nick Bosa"
+    ],
+    "probabilitaVittoria": "Los Angeles Chargers da 21% a 17%"
+   },
+   {
+    "quarto": "1",
+    "tempo": "10:46",
+    "squadra": "San Francisco 49ers",
+    "azione": "Purdy lancia corto a destra per McCaffrey, 50 yard: touchdown",
+    "chi": [
+     "Purdy",
+     "McCaffrey"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "Christian McCaffrey"
+    ],
+    "probabilitaVittoria": "Los Angeles Chargers da 18% a 10%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "10:01",
+    "squadra": "San Francisco 49ers",
+    "azione": "Purdy lancia corto a destra per Kittle, 6 yard: touchdown",
+    "chi": [
+     "Purdy",
+     "Kittle"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "George Kittle"
+    ],
+    "probabilitaVittoria": "Los Angeles Chargers da 5% a 3%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "02:56",
+    "squadra": "San Francisco 49ers",
+    "azione": "Purdy intercettato da Hart",
+    "chi": [
+     "Purdy",
+     "Hart"
+    ],
+    "giocatori": [
+     "Brock Purdy",
+     "Demarcus Robinson",
+     "Cam Hart"
+    ],
+    "probabilitaVittoria": "Los Angeles Chargers da 2% a 3%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "11:23",
+    "squadra": "Los Angeles Chargers",
+    "azione": "Herbert lancia lungo al centro per McConkey, 20 yard, fumble, recuperato da Brown (SF)",
+    "chi": [
+     "Herbert",
+     "McConkey"
+    ],
+    "giocatori": [
+     "Justin Herbert",
+     "Ladd McConkey",
+     "Ji'Ayir Brown"
+    ],
+    "probabilitaVittoria": "Los Angeles Chargers da 1% a 0%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 436,
+    "yardLancio": 327,
+    "yardCorsa": 123,
+    "azioni": 68,
+    "primiDown": 24,
+    "terziDown": "5/12",
+    "quartiDown": "0/0",
+    "palle perse": 2,
+    "sackSubiti": 2,
+    "penalita": 5,
+    "possesso": "33:05"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 321,
+    "yardLancio": 291,
+    "yardCorsa": 58,
+    "azioni": 66,
+    "primiDown": 19,
+    "terziDown": "1/13",
+    "quartiDown": "3/5",
+    "palle perse": 2,
+    "sackSubiti": 4,
+    "penalita": 9,
+    "possesso": "26:55"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Brock Purdy",
+     "completiTentati": "24/33",
+     "yardLanciate": 327,
+     "tdLancio": 3,
+     "intercettiSubiti": 1,
+     "sackSubiti": 2,
+     "yardCorsa": 15
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Christian McCaffrey",
+     "posizione": "RB",
+     "corse": 15,
+     "yardCorsa": 39,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Mike Evans",
+     "posizione": "WR",
+     "ricezioni": 5,
+     "bersagli": 7,
+     "yardRicevute": 106,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Deebo Samuel Sr.",
+     "posizione": "WR",
+     "ricezioni": 4,
+     "bersagli": 5,
+     "yardRicevute": 51,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Marques Sigle",
+     "posizione": "SAF",
+     "placcaggi": 8,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 1,
+     "passaggiDeviati": 1
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Justin Herbert",
+     "completiTentati": "29/45",
+     "yardLanciate": 291,
+     "tdLancio": 2,
+     "intercettiSubiti": 0,
+     "sackSubiti": 4,
+     "yardCorsa": 8
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Omarion Hampton",
+     "posizione": "RB",
+     "corse": 12,
+     "yardCorsa": 44,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Quentin Johnston",
+     "posizione": "WR",
+     "ricezioni": 6,
+     "bersagli": 9,
+     "yardRicevute": 62,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Charlie Kolar",
+     "posizione": "TE",
+     "ricezioni": 5,
+     "bersagli": 6,
+     "yardRicevute": 52,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Khalil Mack",
+     "posizione": "OLB",
+     "placcaggi": 3,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 1,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "San Francisco 49ers favoriti di 9,5: hanno vinto con un margine più largo",
+   "totale": "52 punti in tutto contro un totale di 50,5: sopra"
+  },
+  "bilancioDopo": {
+   "ospiti": "13-1",
+   "padroniDiCasa": "2-12"
+  },
+  "serieDopo": {
+   "ospiti": "7 vittorie di fila",
+   "padroniDiCasa": ""
+  },
+  "video": ""
  }
 }
