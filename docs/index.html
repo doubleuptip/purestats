@@ -801,6 +801,10 @@
   .h-card{background:var(--fb-card);border:1px solid var(--fb-border);border-radius:14px;padding:16px;min-width:0;display:flex;flex-direction:column;color:var(--fb-text);text-decoration:none}
   .h-tag{font:700 11px var(--f-testo);letter-spacing:.09em;color:var(--fb-muted);margin-bottom:10px;text-transform:uppercase}
   .h-tag.rosso{color:var(--fb-acc)} .h-tag.luce{color:#fff;opacity:.92}
+  /* Playoff college (18/12/2026, Valerio): tema «viola notte, lavanda e ghiaccio» */
+  .h-tag.cfp{color:#fff!important;opacity:1;background:linear-gradient(90deg,#7C3AED,#A78BFA);padding:3px 8px;border-radius:5px;display:inline-block}
+  .ar.cfp .ar-cop{box-shadow:inset 0 5px 0 #8B5CF6} .ar.cfp .ar-cop-alto b{background:linear-gradient(90deg,#7C3AED,#A78BFA);color:#fff}
+  .ar.cfp .ar-cop-alto span{color:#C4B5FD}
   .h-nota{font-size:12.5px;line-height:1.45;color:var(--fb-muted);margin:auto 0 0;padding-top:10px}
   .h-nota a{color:var(--fb-acc)}
   .h-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -3678,7 +3682,7 @@ function copertinaH(a, lega, nelCarosello){
   const fin=a.tipo==="cronaca"&&pieno.punti, ora=pieno.oraIt?`${parseInt(pieno.oraIt)}:${pieno.oraIt.slice(3)}`:"";
   const tab=nelCarosello&&pieno.turno?`<span class="h-tab">${stemma(a.ospite)}<b>${fin?`${esc(pieno.punti.ospite)}–${esc(pieno.punti.casa)}`:esc(ora)}</b>${stemma(a.casa)}</span>`:"";
   return `<a class="h-cover" style="${sfondo}" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false">${tab}
-    <span class="h-tag luce">${nelCarosello?`${a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · ${esc(settArt(a).toUpperCase())}`:(a.tipo==="cronaca"?"LA CRONACA":"LA PARTITA DELLA SETTIMANA · ANTEPRIMA")}</span>
+    <span class="h-tag luce${pieno.turno==="Playoff"?" cfp":""}">${nelCarosello?`${a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · ${esc(settArt(a).toUpperCase())}`:(a.tipo==="cronaca"?"LA CRONACA":"LA PARTITA DELLA SETTIMANA · ANTEPRIMA")}</span>
     <b>${esc(a.titolo)}</b>
     <small>${esc(breve(a.ospite))}–${esc(breve(a.casa))} · ${esc(quandoBreve(a))}${pieno.stadio?" · "+esc(pieno.stadio):""}</small>
     ${pieno.foto&&pieno.fotoCrediti?`<span class="h-cred">${creditoFoto(pieno.fotoCrediti,false)}</span>`:""}</a>`;
@@ -3899,11 +3903,11 @@ function leggereH(lega){
     const pieno=articoloPieno(a.id)||{}, col=pieno.colori||[];
     const img=pieno.foto?`background-image:url(${esc(pieno.foto)})`:`background:linear-gradient(135deg,${esc(col[0]||"#1F2937")},${esc(col[1]||"#0B0F1A")})`;
     return `<a class="h-card h-art" href="#articolo=${esc(a.id)}" onclick="apriArticolo('${esc(a.id)}');return false"><span class="h-img" style="${img}">${pieno.foto&&pieno.fotoCrediti?`<span class="h-cred">${creditoFoto(pieno.fotoCrediti,false)}</span>`:""}</span>
-      <span class="h-art-t"><span class="h-tag rosso">${a.tipo==="speciale"?"SPECIALE":a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · ${esc(settArt(a).toUpperCase())}</span><b>${esc(a.titolo)}</b></span></a>`;
+      <span class="h-art-t"><span class="h-tag rosso${pieno.turno==="Playoff"?" cfp":""}">${a.tipo==="speciale"?"SPECIALE":a.tipo==="cronaca"?"CRONACA":"ANTEPRIMA"} · ${esc(settArt(a).toUpperCase())}</span><b>${esc(a.titolo)}</b></span></a>`;
   };
   const rc=r?`<a class="h-card h-art" href="#leggenda=${esc(r.id)}" onclick="apriLeggenda('${esc(r.id)}');return false">
       ${legCopertina(r,"carta")}
-      <span class="h-art-t"><span class="h-tag rosso">LEGGENDE · RACCONTO</span><b>${esc(r.titolo)}</b></span></a>`:"";
+      <span class="h-art-t"><span class="h-tag rosso${pieno.turno==="Playoff"?" cfp":""}">LEGGENDE · RACCONTO</span><b>${esc(r.titolo)}</b></span></a>`:"";
   const n=L.length+(r?1:0);
   return sezioneH("Da leggere", `<div class="h-g4" style="--n:${n}">${prima.map(cartaA).join("")}${rc}${dopo.map(cartaA).join("")}</div>`, linkH("Tutti gli articoli","ART_APERTO=null;vai('articoli')"), "giornale");
 }
@@ -4420,11 +4424,11 @@ function vArticolo(id){
     </figure>` : "";
   const par=(a.paragrafi||[]).map(p=>`<p>${esc(p).replace(/(\d+)-(\d+)/g,'<span class="ar-nw">$1-$2</span>')}</p>`);
   if(video) par.splice(Math.min(par.length, Math.max(2, Math.floor(par.length/2))), 0, video);
-  return `<article class="ar">
+  return `<article class="ar${a.turno==="Playoff"?" cfp":""}">
     <a class="ar-torna" href="#" onclick="chiudiArticolo();return false">← Tutti gli articoli</a>
     ${a.locandina?`<div class="ar-cop" style="${sfondo}"><div class="ar-cop-in" style="justify-content:flex-end"><div class="ar-cop-basso"><span></span><small>Locandina PureStats</small></div></div></div>`:
     `<div class="ar-cop" style="${sfondo}"><div class="ar-sfuma" style="background:${a.foto&&(a.fotoCrediti||{}).ai?"linear-gradient(180deg,rgba(6,10,20,.3),rgba(6,10,20,.15) 50%,rgba(6,10,20,.6))":sfuma}"></div><div class="ar-cop-in">
-      <div class="ar-cop-alto"><b>${cronaca?"Finale":"Anteprima"}</b><span>${a.lega==="college"?"College":"NFL"} · ${esc(settArt(a))}</span></div>
+      <div class="ar-cop-alto"><b>${cronaca?"Finale":"Anteprima"}</b><span>${a.turno==="Playoff"?"College Football Playoff":(a.lega==="college"?"College":"NFL")+" · "+esc(settArt(a))}</span></div>
       <div class="ar-cop-mezzo">
         <div class="ar-sq">${stemma(a.ospite)}<span>${esc(breve(a.ospite))}</span>${!cronaca&&a.bilanci?`<small>${esc(a.bilanci.ospite)}</small>`:""}</div>
         ${mezzo}

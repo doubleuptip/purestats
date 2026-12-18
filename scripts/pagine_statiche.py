@@ -313,6 +313,7 @@ article.ar{margin-top:18px;background:none;border:0;border-radius:0;overflow:vis
 .ar-cop-in{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px}
 .ar-cop-alto{display:flex;justify-content:space-between;font:700 12px var(--f-testo);letter-spacing:.08em;text-transform:uppercase}
 .ar-cop-alto b{background:rgba(255,255,255,.18);padding:4px 8px;border-radius:6px}
+.ar.cfp .ar-cop{box-shadow:inset 0 5px 0 #8B5CF6} .ar.cfp .ar-cop-alto b{background:linear-gradient(90deg,#7C3AED,#A78BFA);color:#fff} .ar.cfp .ar-cop-alto span{color:#C4B5FD}
 .ar-cop-mezzo{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,44px)}
 .ar-sq{display:flex;flex-direction:column;align-items:center;gap:6px;font:800 clamp(14px,2.6vw,20px) var(--f-tit);text-transform:uppercase;text-align:center}
 .ar-sq small{font:600 12px var(--f-testo);opacity:.85}
@@ -518,16 +519,17 @@ def pagina_articolo(base, a, nomi, stemmi=None):
         scheda = (f'<div class="ar-scheda"><h2>La partita</h2><div><span>Squadre</span>{e(nome(ospite))} @ {e(nome(casa))}</div>'
                   + (f"<div><span>Quando</span>{quando}</div>" if quando else "")
                   + (f"<div><span>Dove</span>{stadio}</div>" if stadio else "") + "</div>")
+        playoff = a.get("lega") == "college" and a.get("turno") == "Playoff"     # playoff college: tema viola (18/12/2026, Valerio)
         if a.get("locandina"):      # 12/12/2026: la locandina prende il posto della foto dello stadio (solo l'immagine)
             cop = (f'<div class="ar-cop" style="{sfondo}"><div class="ar-cop-in" style="justify-content:flex-end">'
                    '<div class="ar-cop-basso"><span></span><small>Locandina PureStats</small></div></div></div>')
         else:
             cop = f'''<div class="ar-cop" style="{sfondo}"><div class="ar-sfuma" style="background:{sfuma}"></div><div class="ar-cop-in">
-<div class="ar-cop-alto"><b>{"Finale" if cronaca else "Anteprima"}</b><span>{campionato} · {e(a.get("turno") or f"Week {a.get('settimana')}")}</span></div>
+<div class="ar-cop-alto"><b>{"Finale" if cronaca else "Anteprima"}</b><span>{"College Football Playoff" if playoff else f"{campionato} · " + e(a.get("turno") or f"Week {a.get('settimana')}")}</span></div>
 <div class="ar-cop-mezzo">{lato_sq(ospite, "ospite")}{mezzo}{lato_sq(casa, "casa")}</div>
 <div class="ar-cop-basso"><span>{stadio}</span><small>{("Grafica PureStats · immagine creata con AI" if ai else credito_foto(a.get("fotoCrediti"))) if a.get("foto") else ""}</small></div>
 </div></div>'''
-        corpo = f"""<article class="ar">
+        corpo = f"""<article class="ar{' cfp' if playoff else ''}">
 {torna}
 {cop}
 <div class="ar-titolo"><div class="ar-occhiello">{"Cronaca" if cronaca else "Anteprima"} · {e(nome(ospite))}–{e(nome(casa))}</div>

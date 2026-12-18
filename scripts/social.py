@@ -448,7 +448,8 @@ def articoli():
         # college solo se l'articolo lo chiede («social»: true, 13/12/2026, Valerio, cronaca di Army-Navy)
         # e sempre per la rubrica Bowl Game (15/12/2026, Valerio): presentazione, anteprime e cronache
         bowl = bool(x) and x.get("turno") == "Bowl Game"
-        if not x or (a.get("lega") != "nfl" and not bowl and not (x.get("social") and x.get("tipo") == "cronaca")):
+        playoff = bool(x) and x.get("lega") == "college" and x.get("turno") == "Playoff"     # playoff college (18/12/2026, Valerio)
+        if not x or (a.get("lega") != "nfl" and not bowl and not playoff and not (x.get("social") and x.get("tipo") == "cronaca")):
             continue
         if x["tipo"] == "speciale":
             if bowl:
@@ -458,14 +459,20 @@ def articoli():
             via = datetime.fromisoformat(x["inizioUtc"])
         except (KeyError, ValueError):
             via = ADESSO + timedelta(days=1)
-        K.TEMA_SCURO = (x.get("lega") or "nfl") == "nfl"       # NFL nera; bowl, college e «Accadde oggi» chiari (17/12/2026, Valerio)
+        K.TEMA_SCURO = (x.get("lega") or "nfl") == "nfl" or playoff   # NFL nera; bowl, college e «Accadde oggi» chiari (17/12/2026, Valerio)
+        K.TEMA_PLAYOFF = playoff                                       # playoff college: tema scuro ricolorato in viola (18/12/2026)
         try:
+            v = None
             if x["tipo"] == "anteprima" and via > ADESSO + timedelta(hours=1):
-                out.append(anteprima(x, via))
+                v = anteprima(x, via)
             elif x["tipo"] == "cronaca" and x.get("punti"):
-                out.append(cronaca(x))
+                v = cronaca(x)
+            if v:
+                if playoff:
+                    v.slide = [K.viola(sl) for sl in v.slide]
+                out.append(v)
         finally:
-            K.TEMA_SCURO = False
+            K.TEMA_SCURO = K.TEMA_PLAYOFF = False
     return out
 
 
@@ -693,8 +700,8 @@ def anteprima(a, via):
     o, c = a["ospite"], a["casa"]
     lega = a.get("lega") or "nfl"
     college = lega == "college"
-    etichette = ("CollegeFootball", "BowlSeason") if college else ("NFL", "NFLItalia")
     turno = a.get("turno") or f"Week {a['settimana']}"
+    etichette = (("CollegeFootball", "CFBPlayoff") if turno == "Playoff" else ("CollegeFootball", "BowlSeason")) if college else ("NFL", "NFLItalia")
     v = Voce(f"anteprima|{a['id']}", "anteprima", a["titolo"], via - timedelta(minutes=30),
              f"🏈 L'anteprima · {nome(o)} @ {nome(c)}\n{a['titolo']}.\n{quando(a['dataIt'])} alle {a['oraIt']} (ora italiana), "
              f"{a['stadio']}.\n\nL'anteprima completa:\n👉 {SITO}/a/{a['id']}.html\n\n"

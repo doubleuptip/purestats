@@ -25,6 +25,28 @@ TEMA_SCURO = False   # True solo mentre social.py prepara anteprime e cronache N
 T = lambda chiaro, scuro: scuro if TEMA_SCURO else chiaro
 LOGO = ""            # lo imposta social.py (stesso disegno del sito)
 
+# Playoff college (18/12/2026, Valerio): tema proprio «viola notte, lavanda e ghiaccio», diverso da NFL (nero), bowl/college
+# (chiaro), Attacco contro Difesa (blu notte e rosso), Play of the Week (rosso) e guida TV (nero e giallo). social.py prepara le
+# slide col tema scuro e poi le passa a viola(): i colori del tema scuro diventano quelli viola; il rosso resta solo nel logo.
+TEMA_PLAYOFF = False
+ROSSO_LOGO = "#EF4445"      # rosso del logo nei playoff: uguale a vista, ma viola() non lo tocca
+VIOLA = {"#0B0F1A": "#0D0720", "#131A2B": "#1E1240", "#232C42": "#3B2A6B", "#A3ADC2": "#B9ADE6", "#C9D1E0": "#DDD6FE",
+         "#EF4444": "#8B5CF6", "#C81E1E": "#6D28D9", "#F5F7FB": "#F3F0FF", "#4A5468": "#5B4E86", "#1E2740": "#2A1660",
+         "#3A4663": "#4C3A85", "#2B3448": "#4B3F72", "#1B2338": "#24124F", "#2B3650": "#3B1E7A", "#C5CCDA": "#CFC5F2"}
+FILO_PLAYOFF = ('<div style="position:absolute;left:0;right:0;top:0;height:10px;z-index:9;'
+                'background:linear-gradient(90deg,#7C3AED,#C4B5FD,#67E8F9)"></div>')
+
+
+def viola(sl):
+    """Slide (css, corpo) nei colori dei playoff college, con il filo viola-ghiaccio in alto."""
+    if not sl:
+        return sl
+    css, corpo = sl
+    sostituisci = lambda t: re.sub("|".join(VIOLA), lambda m: VIOLA[m.group(0).upper()], t, flags=re.I)
+    corpo = sostituisci(corpo)
+    i = corpo.find(">") + 1                 # dentro il primo riquadro della slide, sopra tutto
+    return sostituisci(css), corpo[:i] + FILO_PLAYOFF + corpo[i:]
+
 
 # ------------------------------------------------------------------ mattoni
 def stemma(st, px):
@@ -139,6 +161,8 @@ def adatta_testo(parole, px, w, h, lh=.94):
 
 def testata(et, fondo):
     fg, acc, sec = {INK: (PAP, RED, GR), PAP: (INK, ROSSO2, SCURO), RED: (INK, PAP, INK)}[fondo]
+    if TEMA_PLAYOFF and acc in (RED, ROSSO2):
+        acc = ROSSO_LOGO                    # nei playoff il rosso resta solo nel logo
     logo = LOGO.replace("#F5F7FB", "@@").replace("#EF4444", acc).replace("@@", fg).replace('class="logo"', 'style="width:66px;height:51px"')
     return box(64, 52, 952, f'<div style="display:flex;align-items:center;gap:16px">{logo}<div style="{BC}font-size:38px;letter-spacing:1px;'
                f'color:{fg}">PURE<span style="color:{acc}">STATS</span></div></div><div style="{IN}font-weight:700;font-size:26px;color:{sec}">'
@@ -178,7 +202,10 @@ def copertina(et, scheda, stemmi, foto="", credito="", righe=None, titolo="", co
         alto = (f'<svg style="position:absolute;left:0;top:148px" width="1080" height="652" viewBox="0 0 1080 652"><rect width="1080" height="652" '
                 f'fill="{c1}"/><path d="M640 0H1080V652H440Z" fill="{c2}"/><path d="M640 0L440 652" stroke="{INK}" stroke-width="14"/></svg>'
                 + box(130, 300, 300, stemma(stemmi[0], 290)) + box(650, 300, 300, stemma(stemmi[1], 290)))
-    c = box(0, 0, 1080, "", f"background:{INK};", 148) + alto + box(0, 800, 1080, "", f"background:{PAP};", 550)
+    # playoff college: parte bassa scura (viola notte) con il titolo chiaro, come la proposta approvata il 18/12/2026
+    basso, tit_col, fr_col, cr_col = (("background:radial-gradient(900px 500px at 50% 0%,#2A1660 0%,#0D0720 80%);", "#FFFFFE", "#67E8F9", "#B9ADE7")
+                                      if TEMA_PLAYOFF else (f"background:{PAP};", INK, INK, SCURO))
+    c = box(0, 0, 1080, "", f"background:{INK};", 148) + alto + box(0, 800, 1080, "", basso, 550)
     c += testata(et, INK)
     pxs = min(50, int(50 * 600 / max(largo(scheda, 50) * .93, 1)))
     c += box(64, 706, 760, f'<div style="background:{PAP};color:{INK};padding:0 30px;height:96px;display:flex;align-items:center;{BC}'
@@ -197,10 +224,10 @@ def copertina(et, scheda, stemmi, foto="", credito="", righe=None, titolo="", co
         px = adatta_testo(parole, 130, 940, 385, 1.0)
         prima, dopo = (re.sub(r"(\d+)-(\d+)", "\\1\u2011\\2", z) for z in (prima, dopo))
         t = e(prima) + (evidenzia(e(dentro + coda), True) if dentro else "") + e(dopo[len(coda):])
-    c += box(64, 826, 952, H(t, px, INK, .96, "text-wrap:wrap;" if not righe else ""))
+    c += box(64, 826, 952, H(t, px, tit_col, .96, "text-wrap:wrap;" if not righe else ""))
     if credito:
-        c += f'<div style="position:absolute;left:64px;bottom:34px;width:830px">{P(e(credito), max(17, min(22, int(22 * 72 / len(credito)))), SCURO, 500, "white-space:nowrap")}</div>'
-    c += box(916, 1272, 100, FRECCIA % INK)
+        c += f'<div style="position:absolute;left:64px;bottom:34px;width:830px">{P(e(credito), max(17, min(22, int(22 * 72 / len(credito)))), cr_col, 500, "white-space:nowrap")}</div>'
+    c += box(916, 1272, 100, FRECCIA % fr_col)
     return slide(INK, et, c, testa=False)
 
 
