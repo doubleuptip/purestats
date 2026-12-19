@@ -867,6 +867,10 @@ davvero che si veda quello che deve vedersi.
   17/12/2026 (Valerio), didascalie: sempre il link DIRETTO al contenuto (`SITO` in social.py: /a/<id>.html, /l/<id>.html, /nfl/week/<st>-<N>.html,
   #carta=<n>), mai più «link in bio»; nelle slide «link nella descrizione». Unica eccezione la guida TV, che resta com'era. Accadde oggi
   non ha un articolo sul sito: resta l'invito a seguire il profilo. Corsa ai playoff: la Home. Su Instagram il link nella didascalia non si può toccare.
+  19/12/2026 (Valerio): su INSTAGRAM il link della didascalia diventa «link in bio» (`purestats_social.didascalia_ig`, solo sul server: Facebook tiene
+  il link diretto) e nelle slide «purestats.it · link in bio». La bio di @purestats1 punta a https://purestats.it/ig.html: `scripts/pagina_ig.py`
+  (passo di social.yml dopo social.py, commit su main) tiene gli ultimi 24 post con una miniatura 360 px della prima slide in docs/ig/ e
+  l'indirizzo preso dalla didascalia (docs/ig/elenco.json). Elenca i post preparati, anche se poi annullati da Telegram.
   Facebook: da settembre 2026 Meta limita ALCUNE Pagine a 2 post con link al mese (Meta One a pagamento per averne di più): se su Telegram
   Facebook risulta «non riuscito» per i link, la causa è questa.
 

@@ -32,6 +32,7 @@ Instagram e Facebook («⚠️ Pubblicato solo su Facebook» con il bottone «Ri
 fino a 2 volte quando il limite si libera; registro con il codice d'errore di Meta e l'uso del limite.
 """
 import json
+import re
 import sys
 import time
 import tomllib
@@ -97,6 +98,12 @@ def _leggi_uso(intestazioni):
 
 def e_blocco(x):
     return getattr(x, "sottocodice", None) == BLOCCO_SPAM
+
+
+def didascalia_ig(voce):
+    """19/12/2026 (Valerio): su Instagram i link nella didascalia non si toccano; al loro posto «link in bio», che porta a
+    purestats.it/ig (la griglia dei post con il collegamento a ognuno). Facebook tiene il link diretto."""
+    return re.sub(r"https://purestats\.it[^\s)]*", "link in bio", voce["didascalia"])
 
 
 def chiave_testo(t):
@@ -271,7 +278,7 @@ class Meta:
     def gia_pubblicato(self, voce):
         """Collegamento al post Instagram con la stessa didascalia uscito negli ultimi 3 giorni, se c'è. Meta a volte
         risponde con un errore a media_publish ma il post esce lo stesso: senza questo controllo si rischia il doppione."""
-        k = chiave_testo(voce["didascalia"])
+        k = chiave_testo(didascalia_ig(voce))
         for m in self.g(f"{self.ig}/media", fields="caption,permalink,timestamp", limit="12").get("data") or []:
             try:
                 recente = (ADESSO - datetime.strptime(m.get("timestamp", ""), "%Y-%m-%dT%H:%M:%S%z")).days < 3
@@ -295,14 +302,14 @@ class Meta:
             file_pronto(f"{RAMO}/{x}")
         if voce.get("video"):
             dati = http(f"{RAMO}/{voce['video']}", attesa=120)
-            c = self.p(f"{self.ig}/media", media_type="REELS", upload_type="resumable", caption=voce["didascalia"],
+            c = self.p(f"{self.ig}/media", media_type="REELS", upload_type="resumable", caption=didascalia_ig(voce),
                        share_to_feed="true", **ai)
             http(c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v25.0/{c['id']}", corpo=dati, attesa=300,
                  intestazioni={"Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(len(dati))})
             contenitore = c["id"]
             self.aspetta(contenitore, video=True)
         elif len(voce["immagini"]) == 1:
-            contenitore = self.p(f"{self.ig}/media", image_url=f"{RAMO}/{voce['immagini'][0]}", caption=voce["didascalia"], **ai)["id"]
+            contenitore = self.p(f"{self.ig}/media", image_url=f"{RAMO}/{voce['immagini'][0]}", caption=didascalia_ig(voce), **ai)["id"]
             self.aspetta(contenitore)
         else:
             figli = []
@@ -312,7 +319,7 @@ class Meta:
             for f in figli:
                 self.aspetta(f, prima=0, controlli=4)
             contenitore = self.p(f"{self.ig}/media", media_type="CAROUSEL", children=",".join(figli),
-                                 caption=voce["didascalia"], **ai)["id"]
+                                 caption=didascalia_ig(voce), **ai)["id"]
             self.aspetta(contenitore)
         mid = self.p(f"{self.ig}/media_publish", creation_id=contenitore)["id"]
         try:

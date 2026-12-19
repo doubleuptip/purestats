@@ -38,6 +38,17 @@ jobs:
         env:
           SOCIAL_SEGNALE: ${{ runner.temp }}/social_cambiato
         run: python scripts/social.py ramo
+      - name: Pagina «Dal nostro Instagram» (docs/ig.html, link della bio)
+        continue-on-error: true
+        run: |
+          python scripts/pagina_ig.py ramo
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs/ig docs/ig.html
+          if git diff --staged --quiet; then echo "Pagina Instagram invariata."; exit 0; fi
+          git commit -q -m "Pagina Instagram aggiornata $(date -u '+%Y-%m-%d %H:%M UTC')"
+          for t in 1 2 3 4; do git push -q && exit 0; git pull -q --rebase origin main; done
+          exit 1
       - name: Ripubblica il ramo social
         env:
           SOCIAL_SEGNALE: ${{ runner.temp }}/social_cambiato

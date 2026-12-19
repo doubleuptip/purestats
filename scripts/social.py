@@ -43,7 +43,7 @@ ADESSO = (datetime.fromisoformat(os.environ["SOCIAL_ADESSO"]) if os.environ.get(
           else datetime.now(timezone.utc))
 OGGI = ADESSO.astimezone(ROMA).date()
 GIORNI_TENUTI = 7                         # file sul ramo «social»; le chiavi in «fatti» restano 60 giorni
-SITO = "https://purestats.it"           # didascalie: sempre il link diretto al contenuto (17/12/2026, Valerio), mai «link in bio» tranne la guida TV
+SITO = "https://purestats.it"           # didascalie: link diretto (Facebook); su Instagram il server lo cambia in «link in bio» (19/12/2026)
 FIRMA_AI = "Personaggio immaginario · immagine creata con AI"
 ORO = "#E8B64C"
 GIORNI = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"]
@@ -120,7 +120,7 @@ def testata(etichetta, colore=""):
 
 def piede(n, tot):
     pag = "".join(f'<span class="{"on" if i == n else ""}"></span>' for i in range(1, tot + 1)) if tot > 1 else ""
-    return f'<div class="piede"><div><b>purestats.it</b> · link nella descrizione</div><div class="pag">{pag}</div></div>'
+    return f'<div class="piede"><div><b>purestats.it</b> · link in bio</div><div class="pag">{pag}</div></div>'
 
 
 def chrome():
