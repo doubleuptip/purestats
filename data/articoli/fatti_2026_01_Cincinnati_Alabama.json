@@ -164,5 +164,187 @@
  "colori": {
   "ospite": "#000000",
   "casa": "#9e1b32"
+ },
+ "partitaGiocata": {
+  "risultato": "Cincinnati 27 - Alabama 37",
+  "puntiOspite": 27,
+  "puntiCasa": 37,
+  "vincitore": "Alabama",
+  "scarto": 10,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "12:17",
+    "squadra": "Alabama",
+    "azione": "J.French IV: lancio incompleto per L.Fenner thrown to ALA20, TURNOVER ON DOWNS, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "Alabama da 92% a 93%",
+    "giocatori": [
+     "Larenzo Fenner"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "11:30",
+    "squadra": "Alabama",
+    "azione": "K.Russell lancia lungo al centro per R.Scott, 55 yard",
+    "evento": "",
+    "probabilitaVittoria": "Alabama da 92% a 95%",
+    "giocatori": [
+     "Keelon Russell",
+     "Rico Scott"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "7:30",
+    "squadra": "Cincinnati",
+    "azione": "C.Tabb corre al centro, 69 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Cincinnati da 2% a 5%",
+    "giocatori": [
+     "Cole Tabb"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "1:00",
+    "squadra": "Cincinnati",
+    "azione": "Z.Perry corre al centro, 52 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Cincinnati da 1% a 4%",
+    "giocatori": [
+     "Zylan Perry"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "0:44",
+    "squadra": "Cincinnati",
+    "azione": "K.Russell subisce un sack, −6 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Cincinnati da 4% a 5%",
+    "giocatori": [
+     "Keelon Russell"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "0:11",
+    "squadra": "Alabama",
+    "azione": "T.Brown corre a destra, 32 yard",
+    "evento": "",
+    "probabilitaVittoria": "Alabama da 95% a 97%",
+    "giocatori": [
+     "Trae'shawn Brown"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 436,
+    "azioni": 59,
+    "palle perse": 0,
+    "penalita": 6,
+    "yardPenalita": 53
+   },
+   "padroniDiCasa": {
+    "yardTotali": 435,
+    "azioni": 73,
+    "palle perse": 1,
+    "penalita": 5,
+    "yardPenalita": 40
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "JC French IV",
+     "completiTentati": "19/30",
+     "yardLanciate": 166,
+     "tdLancio": 0,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Cole Tabb",
+     "corse": 20,
+     "yardCorsa": 146,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Larenzo Fenner",
+     "ricezioni": 3,
+     "yardRicevute": 45,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Gavin Grover",
+     "ricezioni": 4,
+     "yardRicevute": 34,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Keegan Horn",
+     "placcaggi": 1,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Keelon Russell",
+     "completiTentati": "23/33",
+     "yardLanciate": 263,
+     "tdLancio": 4,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Trae'shawn Brown",
+     "corse": 21,
+     "yardCorsa": 112,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Rico Scott",
+     "ricezioni": 8,
+     "yardRicevute": 142,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Cederian Morgan",
+     "ricezioni": 2,
+     "yardRicevute": 28,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Ivan Taylor",
+     "placcaggi": 8,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "6-7",
+   "padroniDiCasa": "10-3"
+  },
+  "video": "HpUG_bdvyck"
  }
 }
