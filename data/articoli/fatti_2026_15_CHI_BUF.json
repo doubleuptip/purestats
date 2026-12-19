@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Buffalo Bills",
   "vantaggio": 3.0,
-  "totale": 56.5,
+  "totale": 55.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -185,7 +185,7 @@
    {
     "nome": "Cam Lewis",
     "ruolo": "S",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
@@ -199,20 +199,36 @@
     "giocatoreImportante": true
    },
    {
+    "nome": "Clark Phillips III",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Austin Booker",
     "ruolo": "DE",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
     "infortunio": "Oblique",
     "giocatoreImportante": true
    },
    {
     "nome": "Colston Loveland",
     "ruolo": "TE",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Ozzy Trapilo",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Foot",
+    "giocatoreImportante": false
    }
   ]
  },
@@ -315,7 +331,12 @@
     "stagione": "614 yard ricevute, 44 ricezioni, 5 TD",
     "posizioneNellaLega": 36,
     "eta": 29,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Knee"
+    }
    },
    {
     "nome": "Greg Rousseau",
@@ -326,7 +347,7 @@
     "eta": 26,
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
-     "stato": "",
+     "stato": "Questionable",
      "allenamento": "Limited Participation in Practice",
      "infortunio": "Knee"
     }
@@ -342,12 +363,44 @@
   ],
   "rapportoInfortuni": [
    {
-    "nome": "Greg Rousseau",
-    "ruolo": "LB",
+    "nome": "DJ Moore",
+    "ruolo": "WR",
     "stato": "(stato non ancora dato)",
     "allenamento": "Limited Participation in Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Ed Oliver",
+    "ruolo": "DE",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Greg Rousseau",
+    "ruolo": "LB",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Terrel Bernard",
+    "ruolo": "DT",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Keleki Latu",
+    "ruolo": "TE",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Thumb",
+    "giocatoreImportante": false
    }
   ]
  },
