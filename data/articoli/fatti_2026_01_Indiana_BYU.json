@@ -163,5 +163,180 @@
  "colori": {
   "ospite": "#990000",
   "casa": "#003da5"
+ },
+ "partitaGiocata": {
+  "risultato": "Indiana 21 - BYU 31",
+  "puntiOspite": 21,
+  "puntiCasa": 31,
+  "vincitore": "BYU",
+  "scarto": 10,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "9:08",
+    "squadra": "Indiana",
+    "azione": "J.Hoover lancia corto a sinistra per T.Morris, 13 yard",
+    "evento": "",
+    "probabilitaVittoria": "Indiana da 51% a 60%",
+    "giocatori": [
+     "Josh Hoover",
+     "Tyler Morris"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "6:13",
+    "squadra": "BYU",
+    "azione": "Intercetto di Faletau Satuala riportato per 100 yard: touchdown",
+    "evento": "intercetto",
+    "probabilitaVittoria": "BYU da 41% a 69%",
+    "giocatori": []
+   },
+   {
+    "quarto": "1",
+    "tempo": "0:12",
+    "squadra": "BYU",
+    "azione": "Bear Bachmeier lancia per Kyler Kasper, 13 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "BYU da 77% a 84%",
+    "giocatori": []
+   },
+   {
+    "quarto": "2",
+    "tempo": "13:03",
+    "squadra": "Indiana",
+    "azione": "Josh Hoover lancia per Charlie Becker, 61 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Indiana da 17% a 29%",
+    "giocatori": []
+   },
+   {
+    "quarto": "2",
+    "tempo": "0:19",
+    "squadra": "BYU",
+    "azione": "Bear Bachmeier lancia per Noah Moeaki, 1 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "BYU da 82% a 89%",
+    "giocatori": []
+   },
+   {
+    "quarto": "3",
+    "tempo": "9:00",
+    "squadra": "Indiana",
+    "azione": "B.Bachmeier intercettato da I.Jones",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Indiana da 6% a 12%",
+    "giocatori": [
+     "Bear Bachmeier",
+     "Isaiah Jones"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 353,
+    "azioni": 55,
+    "palle perse": 2,
+    "penalita": 5,
+    "yardPenalita": 50
+   },
+   "padroniDiCasa": {
+    "yardTotali": 332,
+    "azioni": 65,
+    "palle perse": 1,
+    "penalita": 3,
+    "yardPenalita": 15
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Josh Hoover",
+     "completiTentati": "16/24",
+     "yardLanciate": 224,
+     "tdLancio": 2,
+     "intercettiSubiti": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Lee Beebe Jr.",
+     "corse": 17,
+     "yardCorsa": 81,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Charlie Becker",
+     "ricezioni": 6,
+     "yardRicevute": 116,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Tyler Morris",
+     "ricezioni": 3,
+     "yardRicevute": 68,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Kellan Wyatt",
+     "placcaggi": 2,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Bear Bachmeier",
+     "completiTentati": "15/20",
+     "yardLanciate": 169,
+     "tdLancio": 3,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "LJ Martin",
+     "corse": 17,
+     "yardCorsa": 43,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Kyler Kasper",
+     "ricezioni": 3,
+     "yardRicevute": 71,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Walker Lyons",
+     "ricezioni": 4,
+     "yardRicevute": 46,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Nusi Taumoepeau",
+     "placcaggi": 3,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "11-3",
+   "padroniDiCasa": "11-2"
+  },
+  "video": "L8Ce4FYElf8"
  }
 }
