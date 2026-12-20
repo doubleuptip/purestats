@@ -122,7 +122,12 @@
     "stagione": "1.337 yard di corsa, 17 TD",
     "posizioneNellaLega": 1,
     "eta": 24,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Ankle"
+    }
    },
    {
     "nome": "Amon-Ra St. Brown",
@@ -170,7 +175,72 @@
     "daSquadra": "Dallas Cowboys"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Isiah Pacheco",
+    "ruolo": "RB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Devin Cochran",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Tyler Lacy",
+    "ruolo": "DE",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Shoulder",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Jahmyr Gibbs",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Giovanni Manu",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Achilles",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Sione Vaki",
+    "ruolo": "RB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Concussion",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Thomas Harper",
+    "ruolo": "S",
+    "stato": "Out",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Blake Miller",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   }
+  ]
  },
  "padroniDiCasa": {
   "squadra": "Minnesota Vikings",
@@ -272,7 +342,12 @@
     "stagione": "929 yard ricevute, 75 ricezioni, 5 TD",
     "posizioneNellaLega": 11,
     "eta": 27,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Not injury related - resting player"
+    }
    },
    {
     "nome": "T.J. Hockenson",
@@ -281,7 +356,12 @@
     "stagione": "572 yard ricevute, 55 ricezioni, 4 TD",
     "posizioneNellaLega": 44,
     "eta": 29,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "Questionable",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Chest"
+    }
    },
    {
     "nome": "Andrew Van Ginkel",
@@ -306,7 +386,40 @@
     "daSquadra": "Las Vegas Raiders"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Kyle Van Noy",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "T.J. Hockenson",
+    "ruolo": "TE",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Chest",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Justin Jefferson",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Myles Price",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Groin",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "colori": {
   "ospite": "#0076B6",

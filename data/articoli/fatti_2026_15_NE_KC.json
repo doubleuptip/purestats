@@ -117,7 +117,12 @@
     "posizione": "QB",
     "stagione": "748 yard su lancio, 5 TD, 4 intercetti in 6 partite",
     "posizioneNellaLega": 38,
-    "eta": 28
+    "eta": 28,
+    "rapportoInfortuni": {
+     "stato": "Questionable",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Chest"
+    }
    },
    {
     "nome": "Rhamondre Stevenson",
@@ -126,7 +131,12 @@
     "stagione": "638 yard di corsa, 5 TD",
     "posizioneNellaLega": 21,
     "eta": 28,
-    "rispettoAllAnnoScorso": "sugli stessi livelli"
+    "rispettoAllAnnoScorso": "sugli stessi livelli",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Knee"
+    }
    },
    {
     "nome": "DeMario Douglas",
@@ -135,7 +145,12 @@
     "stagione": "583 yard ricevute, 42 ricezioni, 4 TD",
     "posizioneNellaLega": 40,
     "eta": 26,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "Questionable",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Ankle"
+    }
    },
    {
     "nome": "Hunter Henry",
@@ -164,7 +179,56 @@
    }
   ],
   "arrivatiInStagione": [],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Rhamondre Stevenson",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Tommy DeVito",
+    "ruolo": "QB",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Chest",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "DeMario Douglas",
+    "ruolo": "WR",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Drake Maye",
+    "ruolo": "QB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Fibula",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "TreVeyon Henderson",
+    "ruolo": "RB",
+    "stato": "Questionable",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Illness",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Caleb Lomu",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   }
+  ]
  },
  "padroniDiCasa": {
   "squadra": "Kansas City Chiefs",
@@ -238,7 +302,12 @@
     "stagione": "3.441 yard su lancio, 24 TD, 8 intercetti in 13 partite",
     "posizioneNellaLega": 8,
     "eta": 31,
-    "rispettoAllAnnoScorso": "sugli stessi livelli"
+    "rispettoAllAnnoScorso": "sugli stessi livelli",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Knee"
+    }
    },
    {
     "nome": "Kenneth Walker III",
@@ -265,7 +334,12 @@
     "stagione": "523 yard ricevute, 45 ricezioni, 2 TD",
     "posizioneNellaLega": 55,
     "eta": 26,
-    "rispettoAllAnnoScorso": "in netto calo"
+    "rispettoAllAnnoScorso": "in netto calo",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Knee"
+    }
    },
    {
     "nome": "George Karlaftis",
@@ -291,7 +365,32 @@
     "daSquadra": "Indianapolis Colts"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Patrick Mahomes",
+    "ruolo": "QB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Josh Downs",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Hip",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Rashee Rice",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "colori": {
   "ospite": "#002244",

@@ -17,7 +17,7 @@
  "sfidaDiDivision": false,
  "mercato": {
   "favorita": "New York Giants",
-  "vantaggio": 3.0,
+  "vantaggio": 2.5,
   "totale": 41.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
@@ -129,7 +129,7 @@
     "eta": 23,
     "rispettoAllAnnoScorso": "sugli stessi livelli",
     "rapportoInfortuni": {
-     "stato": "",
+     "stato": "Out",
      "allenamento": "Did Not Participate In Practice",
      "infortunio": "Concussion"
     }
@@ -144,7 +144,7 @@
     "rispettoAllAnnoScorso": "sugli stessi livelli",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Limited Participation in Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Groin"
     }
    },
@@ -166,7 +166,7 @@
     "rispettoAllAnnoScorso": "in netto calo",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Did Not Participate In Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Elbow"
     }
    }
@@ -189,7 +189,7 @@
     "nome": "Maliek Collins",
     "ruolo": "DT",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Elbow",
     "giocatoreImportante": true
    },
@@ -197,7 +197,7 @@
     "nome": "Isaiah McGuire",
     "ruolo": "DE",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Finger",
     "giocatoreImportante": true
    },
@@ -205,22 +205,30 @@
     "nome": "Jared Verse",
     "ruolo": "DE",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Illness",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Mike Hall Jr.",
+    "ruolo": "DT",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Concussion",
+    "giocatoreImportante": false
    },
    {
     "nome": "Harold Fannin Jr.",
     "ruolo": "TE",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Groin",
     "giocatoreImportante": true
    },
    {
     "nome": "Quinshon Judkins",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Concussion",
     "giocatoreImportante": true
@@ -228,8 +236,8 @@
    {
     "nome": "Denzel Boston",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
     "infortunio": "Concussion",
     "giocatoreImportante": true
    }
@@ -371,7 +379,7 @@
    {
     "nome": "Darnell Mooney",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
@@ -380,7 +388,7 @@
     "nome": "Jevon Holland",
     "ruolo": "S",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
    },
@@ -399,6 +407,14 @@
     "allenamento": "Full Participation in Practice",
     "infortunio": "Quadricep",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Francis Mauigoa",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Shoulder",
+    "giocatoreImportante": false
    }
   ]
  },
