@@ -167,5 +167,187 @@
  "colori": {
   "ospite": "#000000",
   "casa": "#ff8200"
+ },
+ "partitaGiocata": {
+  "risultato": "Iowa 25 - Tennessee 24",
+  "puntiOspite": 25,
+  "puntiCasa": 24,
+  "vincitore": "Iowa",
+  "scarto": 1,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "3",
+    "tempo": "4:08",
+    "squadra": "Tennessee",
+    "azione": "L.Phillips Jr. corre a destra, −3 yard, fumble perso",
+    "evento": "fumble recuperato",
+    "probabilitaVittoria": "Tennessee da 29% a 38%",
+    "giocatori": []
+   },
+   {
+    "quarto": "3",
+    "tempo": "1:33",
+    "squadra": "Tennessee",
+    "azione": "H.Brown intercettato da D.Lane",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Tennessee da 60% a 71%",
+    "giocatori": [
+     "Hank Brown",
+     "Dejuan Lane"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "8:12",
+    "squadra": "Tennessee",
+    "azione": "J.Gordon corre a sinistra, 14 yard",
+    "evento": "",
+    "probabilitaVittoria": "Tennessee da 50% a 63%",
+    "giocatori": [
+     "Javin Gordon"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "7:39",
+    "squadra": "Tennessee",
+    "azione": "G.MacIntyre lancia lungo a sinistra per B.Staley, 22 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Tennessee da 63% a 77%",
+    "giocatori": [
+     "George MacIntyre",
+     "Braylon Staley"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "3:56",
+    "squadra": "Iowa",
+    "azione": "H.Brown lancia corto a destra per B.Jackson, 34 yard",
+    "evento": "",
+    "probabilitaVittoria": "Iowa da 20% a 38%",
+    "giocatori": [
+     "Hank Brown",
+     "Radarious Jackson"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "2:35",
+    "squadra": "Iowa",
+    "azione": "H.Brown corre al centro, 17 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Iowa da 37% a 56%",
+    "giocatori": [
+     "Hank Brown"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 328,
+    "azioni": 64,
+    "palle perse": 2,
+    "penalita": 5,
+    "yardPenalita": 50
+   },
+   "padroniDiCasa": {
+    "yardTotali": 397,
+    "azioni": 77,
+    "palle perse": 3,
+    "penalita": 3,
+    "yardPenalita": 28
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Hank Brown",
+     "completiTentati": "12/24",
+     "yardLanciate": 177,
+     "tdLancio": 1,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "L.J. Phillips Jr.",
+     "corse": 22,
+     "yardCorsa": 109,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Reece Vander Zee",
+     "ricezioni": 3,
+     "yardRicevute": 49,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Tony Diaz",
+     "ricezioni": 3,
+     "yardRicevute": 47,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Cam Buffington",
+     "placcaggi": 18,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "George MacIntyre",
+     "completiTentati": "27/46",
+     "yardLanciate": 245,
+     "tdLancio": 2,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Javin Gordon",
+     "corse": 23,
+     "yardCorsa": 114,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Radarious Jackson",
+     "ricezioni": 5,
+     "yardRicevute": 84,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Braylon Staley",
+     "ricezioni": 9,
+     "yardRicevute": 79,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Arion Carter",
+     "placcaggi": 9,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "11-2",
+   "padroniDiCasa": "10-3"
+  },
+  "video": "3N5b6E5J_Bk"
  }
 }

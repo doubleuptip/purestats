@@ -163,5 +163,187 @@
  "colori": {
   "ospite": "#0033a0",
   "casa": "#bf5700"
+ },
+ "partitaGiocata": {
+  "risultato": "Boise State 18 - Texas 44",
+  "puntiOspite": 18,
+  "puntiCasa": 44,
+  "vincitore": "Texas",
+  "scarto": 26,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "7:10",
+    "squadra": "Boise State",
+    "azione": "M.Madsen lancia corto al centro per A.Wright, 14 yard",
+    "evento": "",
+    "probabilitaVittoria": "Boise State da 15% a 17%",
+    "giocatori": [
+     "Maddux Madsen",
+     "Akeem Wright"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "2:53",
+    "squadra": "Texas",
+    "azione": "A.Manning corre al centro, 12 yard",
+    "evento": "",
+    "probabilitaVittoria": "Texas da 83% a 85%",
+    "giocatori": [
+     "Arch Manning"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "1:52",
+    "squadra": "Texas",
+    "azione": "A.Manning lancia lungo al centro per R.Wingo, 39 yard",
+    "evento": "",
+    "probabilitaVittoria": "Texas da 84% a 88%",
+    "giocatori": [
+     "Arch Manning",
+     "Ryan Wingo"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "0:39",
+    "squadra": "Texas",
+    "azione": "A.Manning lancia corto a sinistra per R.Wingo, 22 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Texas da 88% a 91%",
+    "giocatori": [
+     "Arch Manning",
+     "Ryan Wingo"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "0:25",
+    "squadra": "Texas",
+    "azione": "M.Cutforth subisce un sack, −15 yard, fumble perso",
+    "evento": "fumble recuperato",
+    "probabilitaVittoria": "Texas da 99% a 99%",
+    "giocatori": [
+     "Max Cutforth"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "6:46",
+    "squadra": "Boise State",
+    "azione": "Fumble riportato da Boen Phelps per 53 yard: touchdown",
+    "evento": "fumble recuperato",
+    "probabilitaVittoria": "Boise State da 0% a 2%",
+    "giocatori": []
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 323,
+    "azioni": 71,
+    "palle perse": 1,
+    "penalita": 7,
+    "yardPenalita": 50
+   },
+   "padroniDiCasa": {
+    "yardTotali": 455,
+    "azioni": 71,
+    "palle perse": 2,
+    "penalita": 4,
+    "yardPenalita": 26
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Max Cutforth",
+     "completiTentati": "17/35",
+     "yardLanciate": 185,
+     "tdLancio": 2,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Dylan Riley",
+     "corse": 6,
+     "yardCorsa": 16,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Rasean Jones",
+     "ricezioni": 7,
+     "yardRicevute": 78,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Qumonte Williams Jr.",
+     "ricezioni": 3,
+     "yardRicevute": 71,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Max Stege",
+     "placcaggi": 6,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Arch Manning",
+     "completiTentati": "22/31",
+     "yardLanciate": 248,
+     "tdLancio": 3,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Derrek Cooper",
+     "corse": 20,
+     "yardCorsa": 143,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Ryan Wingo",
+     "ricezioni": 7,
+     "yardRicevute": 105,
+     "tdRicezione": 3
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Emmett Mosley V",
+     "ricezioni": 4,
+     "yardRicevute": 52,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Zina Umeozulu",
+     "placcaggi": 3,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "11-3",
+   "padroniDiCasa": "11-3"
+  },
+  "video": "VnzV4nHVhYM"
  }
 }

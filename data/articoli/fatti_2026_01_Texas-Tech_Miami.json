@@ -163,5 +163,188 @@
  "colori": {
   "ospite": "#c30020",
   "casa": "#f47321"
+ },
+ "partitaGiocata": {
+  "risultato": "Texas Tech 33 - Miami 35",
+  "puntiOspite": 33,
+  "puntiCasa": 35,
+  "vincitore": "Miami",
+  "scarto": 2,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "3",
+    "tempo": "2:50",
+    "squadra": "Texas Tech",
+    "azione": "T.Castellanos corre a destra, 38 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Texas Tech da 28% a 47%",
+    "giocatori": [
+     "Thomas Castellanos"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "9:07",
+    "squadra": "Miami",
+    "azione": "D.Mensah lancia corto a sinistra per M.Fletcher Jr., 4 yard",
+    "evento": "",
+    "probabilitaVittoria": "Miami da 40% a 56%",
+    "giocatori": [
+     "Darian Mensah"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "3:55",
+    "squadra": "Texas Tech",
+    "azione": "T.Castellanos lancia corto a sinistra per C.Eakin, 17 yard",
+    "evento": "",
+    "probabilitaVittoria": "Texas Tech da 61% a 77%",
+    "giocatori": [
+     "Thomas Castellanos",
+     "Coy Eakin"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "2:28",
+    "squadra": "Miami",
+    "azione": "T.Castellanos subisce un sack, −10 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Miami da 27% a 42%",
+    "giocatori": [
+     "Thomas Castellanos"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "1:38",
+    "squadra": "Texas Tech",
+    "azione": "D.Mensah subisce un sack, −2 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Texas Tech da 72% a 80%",
+    "giocatori": [
+     "Darian Mensah"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "0:14",
+    "squadra": "Miami",
+    "azione": "D.Mensah lancia corto a destra per J.Mallory, 26 yard",
+    "evento": "",
+    "probabilitaVittoria": "Miami da 20% a 40%",
+    "giocatori": [
+     "Darian Mensah",
+     "Javian Mallory"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 405,
+    "azioni": 74,
+    "palle perse": 2,
+    "penalita": 8,
+    "yardPenalita": 86
+   },
+   "padroniDiCasa": {
+    "yardTotali": 388,
+    "azioni": 88,
+    "palle perse": 0,
+    "penalita": 8,
+    "yardPenalita": 67
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Thomas Castellanos",
+     "completiTentati": "18/36",
+     "yardLanciate": 240,
+     "tdLancio": 3,
+     "intercettiSubiti": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Cameron Dickey",
+     "corse": 13,
+     "yardCorsa": 69,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Kenny Johnson",
+     "ricezioni": 7,
+     "yardRicevute": 105,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Micah Hudson",
+     "ricezioni": 3,
+     "yardRicevute": 56,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "John Curry",
+     "placcaggi": 7,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Darian Mensah",
+     "completiTentati": "41/52",
+     "yardLanciate": 360,
+     "tdLancio": 2,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Mark Fletcher Jr.",
+     "corse": 12,
+     "yardCorsa": 28,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Malachi Toney",
+     "ricezioni": 12,
+     "yardRicevute": 90,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Javian Mallory",
+     "ricezioni": 4,
+     "yardRicevute": 56,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Marquise Lightfoot",
+     "placcaggi": 9,
+     "sack": 2.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "11-3",
+   "padroniDiCasa": "12-2"
+  },
+  "video": "JeQHkcBmn4I"
  }
 }
