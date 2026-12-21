@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "New York Giants",
   "vantaggio": 2.5,
-  "totale": 41.5,
+  "totale": 40.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -421,5 +421,337 @@
  "colori": {
   "ospite": "#FF3C00",
   "casa": "#0B2265"
+ },
+ "partitaGiocata": {
+  "risultato": "Cleveland Browns 13 - New York Giants 21",
+  "puntiOspite": 13,
+  "puntiCasa": 21,
+  "vincitore": "New York Giants",
+  "scarto": 8,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 3,
+    "casa": 0
+   },
+   {
+    "quarto": "2°",
+    "ospite": 7,
+    "casa": 0
+   },
+   {
+    "quarto": "3°",
+    "ospite": 0,
+    "casa": 7
+   },
+   {
+    "quarto": "4°",
+    "ospite": 3,
+    "casa": 14
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "11:15",
+    "squadra": "Cleveland Browns",
+    "tipo": "field goal",
+    "azione": "Szmyt: field goal da 27 yard riuscito",
+    "chi": [
+     "Szmyt"
+    ],
+    "giocatori": [
+     "Andre Szmyt"
+    ],
+    "punteggioDopo": "Cleveland Browns 3 - New York Giants 0"
+   },
+   {
+    "quarto": "2",
+    "tempo": "08:37",
+    "squadra": "Cleveland Browns",
+    "tipo": "touchdown",
+    "azione": "Sanders corre a sinistra, in mezzo, 1 yard: touchdown",
+    "chi": [
+     "Sanders"
+    ],
+    "giocatori": [
+     "Raheim Sanders"
+    ],
+    "punteggioDopo": "Cleveland Browns 10 - New York Giants 0"
+   },
+   {
+    "quarto": "3",
+    "tempo": "05:58",
+    "squadra": "New York Giants",
+    "tipo": "touchdown",
+    "azione": "Skattebo corre a sinistra, 4 yard: touchdown",
+    "chi": [
+     "Skattebo"
+    ],
+    "giocatori": [
+     "Cam Skattebo"
+    ],
+    "punteggioDopo": "Cleveland Browns 10 - New York Giants 7"
+   },
+   {
+    "quarto": "4",
+    "tempo": "12:53",
+    "squadra": "New York Giants",
+    "tipo": "touchdown",
+    "azione": "Tracy corre a sinistra, 13 yard: touchdown",
+    "chi": [
+     "Tracy"
+    ],
+    "giocatori": [
+     "Tyrone Tracy Jr."
+    ],
+    "punteggioDopo": "Cleveland Browns 10 - New York Giants 14"
+   },
+   {
+    "quarto": "4",
+    "tempo": "03:40",
+    "squadra": "New York Giants",
+    "tipo": "touchdown",
+    "azione": "McCarthy lancia lungo a destra per Nabers, 18 yard: touchdown",
+    "chi": [
+     "McCarthy",
+     "Nabers"
+    ],
+    "giocatori": [
+     "J.J. McCarthy",
+     "Malik Nabers"
+    ],
+    "punteggioDopo": "Cleveland Browns 10 - New York Giants 21"
+   },
+   {
+    "quarto": "4",
+    "tempo": "01:49",
+    "squadra": "Cleveland Browns",
+    "tipo": "field goal",
+    "azione": "Szmyt: field goal da 32 yard riuscito",
+    "chi": [
+     "Szmyt"
+    ],
+    "giocatori": [
+     "Andre Szmyt"
+    ],
+    "punteggioDopo": "Cleveland Browns 13 - New York Giants 21"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "01:17",
+    "squadra": "Cleveland Browns",
+    "azione": "Sanders esce dalla tasca e corre centralmente, 6 yard, fumble, recuperato da Nubin (NYG)",
+    "chi": [
+     "Sanders"
+    ],
+    "giocatori": [
+     "Shedeur Sanders",
+     "Tyler Nubin"
+    ],
+    "probabilitaVittoria": "New York Giants da 17% a 24%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:43",
+    "squadra": "Cleveland Browns",
+    "azione": "Sanders intercettato da Reese",
+    "chi": [
+     "Sanders",
+     "Reese"
+    ],
+    "giocatori": [
+     "Shedeur Sanders",
+     "Denzel Boston",
+     "Arvell Reese"
+    ],
+    "probabilitaVittoria": "New York Giants da 20% a 31%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "00:54",
+    "squadra": "New York Giants",
+    "azione": "McCarthy lancia lungo a sinistra per Nabers, 32 yard",
+    "chi": [
+     "McCarthy",
+     "Nabers"
+    ],
+    "giocatori": [
+     "J.J. McCarthy",
+     "Malik Nabers"
+    ],
+    "probabilitaVittoria": "New York Giants da 41% a 54%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "12:53",
+    "squadra": "New York Giants",
+    "azione": "Tracy corre a sinistra, 13 yard: touchdown",
+    "chi": [
+     "Tracy"
+    ],
+    "giocatori": [
+     "Tyrone Tracy Jr."
+    ],
+    "probabilitaVittoria": "New York Giants da 53% a 65%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "09:13",
+    "squadra": "Cleveland Browns",
+    "azione": "Sanders intercettato da Hood",
+    "chi": [
+     "Sanders",
+     "Hood"
+    ],
+    "giocatori": [
+     "Shedeur Sanders",
+     "Denzel Boston",
+     "Colton Hood"
+    ],
+    "probabilitaVittoria": "New York Giants da 65% a 77%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 291,
+    "yardLancio": 208,
+    "yardCorsa": 98,
+    "azioni": 55,
+    "primiDown": 21,
+    "terziDown": "2/7",
+    "quartiDown": "1/1",
+    "palle perse": 3,
+    "sackSubiti": 2,
+    "penalita": 8,
+    "possesso": "30:07"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 304,
+    "yardLancio": 133,
+    "yardCorsa": 178,
+    "azioni": 53,
+    "primiDown": 16,
+    "terziDown": "6/14",
+    "quartiDown": "2/3",
+    "palle perse": 0,
+    "sackSubiti": 1,
+    "penalita": 6,
+    "possesso": "29:53"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Shedeur Sanders",
+     "completiTentati": "15/25",
+     "yardLanciate": 208,
+     "tdLancio": 0,
+     "intercettiSubiti": 2,
+     "sackSubiti": 2,
+     "yardCorsa": 22
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Dylan Sampson",
+     "posizione": "RB",
+     "corse": 9,
+     "yardCorsa": 48,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Harold Fannin Jr.",
+     "posizione": "TE",
+     "ricezioni": 7,
+     "bersagli": 7,
+     "yardRicevute": 114,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "KC Concepcion",
+     "posizione": "WR",
+     "ricezioni": 2,
+     "bersagli": 3,
+     "yardRicevute": 36,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Mason Graham",
+     "posizione": "DT",
+     "placcaggi": 2,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "J.J. McCarthy",
+     "completiTentati": "11/18",
+     "yardLanciate": 133,
+     "tdLancio": 1,
+     "intercettiSubiti": 0,
+     "sackSubiti": 1,
+     "yardCorsa": -8
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Cam Skattebo",
+     "posizione": "RB",
+     "corse": 18,
+     "yardCorsa": 117,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Malik Nabers",
+     "posizione": "WR",
+     "ricezioni": 6,
+     "bersagli": 8,
+     "yardRicevute": 94,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Isaiah Likely",
+     "posizione": "TE",
+     "ricezioni": 2,
+     "bersagli": 5,
+     "yardRicevute": 20,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Abdul Carter",
+     "posizione": "LB",
+     "placcaggi": 10,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 1,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "New York Giants favoriti di 2,5: hanno vinto con un margine più largo",
+   "totale": "34 punti in tutto contro un totale di 40,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "8-6",
+   "padroniDiCasa": "8-5-1"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": ""
+  },
+  "video": "qI6R5ZwvhF0"
  }
 }

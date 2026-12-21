@@ -17,8 +17,8 @@
  "sfidaDiDivision": true,
  "mercato": {
   "favorita": "Minnesota Vikings",
-  "vantaggio": 4.5,
-  "totale": 44.5,
+  "vantaggio": 3.5,
+  "totale": 47.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -424,5 +424,384 @@
  "colori": {
   "ospite": "#0076B6",
   "casa": "#4F2683"
+ },
+ "partitaGiocata": {
+  "risultato": "Detroit Lions 27 - Minnesota Vikings 24",
+  "puntiOspite": 27,
+  "puntiCasa": 24,
+  "vincitore": "Detroit Lions",
+  "scarto": 3,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 3,
+    "casa": 7
+   },
+   {
+    "quarto": "2°",
+    "ospite": 7,
+    "casa": 3
+   },
+   {
+    "quarto": "3°",
+    "ospite": 7,
+    "casa": 7
+   },
+   {
+    "quarto": "4°",
+    "ospite": 10,
+    "casa": 7
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "08:30",
+    "squadra": "Detroit Lions",
+    "tipo": "field goal",
+    "azione": "Bates: field goal da 36 yard riuscito",
+    "chi": [
+     "Bates"
+    ],
+    "giocatori": [
+     "Jake Bates"
+    ],
+    "punteggioDopo": "Detroit Lions 3 - Minnesota Vikings 0"
+   },
+   {
+    "quarto": "1",
+    "tempo": "03:33",
+    "squadra": "Minnesota Vikings",
+    "tipo": "touchdown",
+    "azione": "Cousins lancia lungo a sinistra per Addison, 28 yard: touchdown",
+    "chi": [
+     "Cousins",
+     "Addison"
+    ],
+    "giocatori": [
+     "Kirk Cousins",
+     "Jordan Addison"
+    ],
+    "punteggioDopo": "Detroit Lions 3 - Minnesota Vikings 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "13:42",
+    "squadra": "Detroit Lions",
+    "tipo": "touchdown",
+    "azione": "Gibbs corre centralmente, 14 yard: touchdown",
+    "chi": [
+     "Gibbs"
+    ],
+    "giocatori": [
+     "Jahmyr Gibbs"
+    ],
+    "punteggioDopo": "Detroit Lions 10 - Minnesota Vikings 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:01",
+    "squadra": "Minnesota Vikings",
+    "tipo": "field goal",
+    "azione": "Reichard: field goal da 49 yard riuscito",
+    "chi": [
+     "Reichard"
+    ],
+    "giocatori": [
+     "Will Reichard"
+    ],
+    "punteggioDopo": "Detroit Lions 10 - Minnesota Vikings 10"
+   },
+   {
+    "quarto": "3",
+    "tempo": "11:03",
+    "squadra": "Detroit Lions",
+    "tipo": "touchdown",
+    "azione": "Gibbs corre a sinistra, in mezzo, 57 yard: touchdown",
+    "chi": [
+     "Gibbs"
+    ],
+    "giocatori": [
+     "Jahmyr Gibbs"
+    ],
+    "punteggioDopo": "Detroit Lions 17 - Minnesota Vikings 10"
+   },
+   {
+    "quarto": "3",
+    "tempo": "02:21",
+    "squadra": "Minnesota Vikings",
+    "tipo": "touchdown",
+    "azione": "Cousins lancia corto a sinistra per Jefferson, 7 yard: touchdown",
+    "chi": [
+     "Cousins",
+     "Jefferson"
+    ],
+    "giocatori": [
+     "Kirk Cousins",
+     "Justin Jefferson"
+    ],
+    "punteggioDopo": "Detroit Lions 17 - Minnesota Vikings 17"
+   },
+   {
+    "quarto": "4",
+    "tempo": "14:18",
+    "squadra": "Detroit Lions",
+    "tipo": "touchdown",
+    "azione": "Cousins intercettato da Reed: touchdown",
+    "chi": [
+     "Cousins",
+     "Reed"
+    ],
+    "giocatori": [
+     "Kirk Cousins",
+     "Justin Jefferson",
+     "D.J. Reed"
+    ],
+    "punteggioDopo": "Detroit Lions 24 - Minnesota Vikings 17"
+   },
+   {
+    "quarto": "4",
+    "tempo": "06:56",
+    "squadra": "Detroit Lions",
+    "tipo": "field goal",
+    "azione": "Bates: field goal da 53 yard riuscito",
+    "chi": [
+     "Bates"
+    ],
+    "giocatori": [
+     "Jake Bates"
+    ],
+    "punteggioDopo": "Detroit Lions 27 - Minnesota Vikings 17"
+   },
+   {
+    "quarto": "4",
+    "tempo": "02:08",
+    "squadra": "Minnesota Vikings",
+    "tipo": "touchdown",
+    "azione": "Cousins lancia corto a sinistra per Hockenson, 1 yard: touchdown",
+    "chi": [
+     "Cousins",
+     "Hockenson"
+    ],
+    "giocatori": [
+     "Kirk Cousins",
+     "T.J. Hockenson"
+    ],
+    "punteggioDopo": "Detroit Lions 27 - Minnesota Vikings 24"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "13:42",
+    "squadra": "Detroit Lions",
+    "azione": "Gibbs corre centralmente, 14 yard: touchdown",
+    "chi": [
+     "Gibbs"
+    ],
+    "giocatori": [
+     "Jahmyr Gibbs"
+    ],
+    "probabilitaVittoria": "Minnesota Vikings da 62% a 56%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "14:14",
+    "squadra": "Minnesota Vikings",
+    "azione": "Cousins subisce un sack, -11 yard (perdita)",
+    "chi": [
+     "Cousins"
+    ],
+    "giocatori": [
+     "Kirk Cousins",
+     "Derrick Barnes"
+    ],
+    "probabilitaVittoria": "Minnesota Vikings da 55% a 47%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "11:03",
+    "squadra": "Detroit Lions",
+    "azione": "Gibbs corre a sinistra, in mezzo, 57 yard: touchdown",
+    "chi": [
+     "Gibbs"
+    ],
+    "giocatori": [
+     "Jahmyr Gibbs"
+    ],
+    "probabilitaVittoria": "Minnesota Vikings da 53% a 36%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "14:18",
+    "squadra": "Minnesota Vikings",
+    "azione": "Cousins intercettato da Reed: touchdown",
+    "chi": [
+     "Cousins",
+     "Reed"
+    ],
+    "giocatori": [
+     "Kirk Cousins",
+     "Justin Jefferson",
+     "D.J. Reed"
+    ],
+    "probabilitaVittoria": "Minnesota Vikings da 50% a 30%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "00:39",
+    "squadra": "Minnesota Vikings",
+    "azione": "Cousins intercettato da Cisco",
+    "chi": [
+     "Cousins",
+     "Cisco"
+    ],
+    "giocatori": [
+     "Kirk Cousins",
+     "Jordan Addison",
+     "Andre Cisco"
+    ],
+    "probabilitaVittoria": "Minnesota Vikings da 14% a 0%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 294,
+    "yardLancio": 167,
+    "yardCorsa": 136,
+    "azioni": 55,
+    "primiDown": 14,
+    "terziDown": "6/14",
+    "quartiDown": "0/0",
+    "palle perse": 0,
+    "sackSubiti": 1,
+    "penalita": 3,
+    "possesso": "29:26"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 278,
+    "yardLancio": 262,
+    "yardCorsa": 76,
+    "azioni": 68,
+    "primiDown": 23,
+    "terziDown": "5/13",
+    "quartiDown": "1/1",
+    "palle perse": 2,
+    "sackSubiti": 7,
+    "penalita": 4,
+    "possesso": "30:34"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Jared Goff",
+     "completiTentati": "19/26",
+     "yardLanciate": 167,
+     "tdLancio": 0,
+     "intercettiSubiti": 0,
+     "sackSubiti": 1,
+     "yardCorsa": -1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jahmyr Gibbs",
+     "posizione": "RB",
+     "corse": 26,
+     "yardCorsa": 133,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jameson Williams",
+     "posizione": "WR",
+     "ricezioni": 6,
+     "bersagli": 8,
+     "yardRicevute": 78,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Amon-Ra St. Brown",
+     "posizione": "WR",
+     "ricezioni": 3,
+     "bersagli": 3,
+     "yardRicevute": 34,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Derrick Barnes",
+     "posizione": "LB",
+     "placcaggi": 7,
+     "sack": 2.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Kirk Cousins",
+     "completiTentati": "35/44",
+     "yardLanciate": 262,
+     "tdLancio": 3,
+     "intercettiSubiti": 2,
+     "sackSubiti": 7,
+     "yardCorsa": 3
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Aaron Jones",
+     "posizione": "RB",
+     "corse": 8,
+     "yardCorsa": 32,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jordan Addison",
+     "posizione": "WR",
+     "ricezioni": 7,
+     "bersagli": 9,
+     "yardRicevute": 91,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Justin Jefferson",
+     "posizione": "WR",
+     "ricezioni": 8,
+     "bersagli": 10,
+     "yardRicevute": 54,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Blake Cashman",
+     "posizione": "LB",
+     "placcaggi": 10,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Minnesota Vikings favoriti di 3,5: hanno perso",
+   "totale": "51 punti in tutto contro un totale di 47,5: sopra"
+  },
+  "bilancioDopo": {
+   "ospiti": "11-3",
+   "padroniDiCasa": "10-4"
+  },
+  "serieDopo": {
+   "ospiti": "3 vittorie di fila",
+   "padroniDiCasa": ""
+  },
+  "video": "y_EQCXt68iE"
  }
 }
