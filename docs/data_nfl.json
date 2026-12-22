@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-21T20:04:27.238226+00:00",
+  "aggiornato": "2026-12-22T05:34:53.078859+00:00",
   "campionato": "NFL",
   "fonte": "nflverse (CC BY 4.0)",
   "stagioni": [
@@ -10,7 +10,7 @@
     "2022"
   ],
   "totalePartite": 1411,
-  "partiteGiocate": 1362,
+  "partiteGiocate": 1363,
   "squadre": [
     {
       "nome": "BUF",
@@ -118,29 +118,29 @@
       "nomeCompleto": "Kansas City Chiefs",
       "conference": "AFC",
       "division": "AFC West",
-      "partite": 91,
+      "partite": 92,
       "vittorie": 64,
-      "sconfitte": 27,
+      "sconfitte": 28,
       "pareggi": 0,
-      "percVittorie": 70.3,
-      "mediaFatti": 24.1,
+      "percVittorie": 69.6,
+      "mediaFatti": 24.0,
       "mediaSubiti": 19.3,
-      "differenza": 438,
+      "differenza": 435,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 13,
+          "partite": 14,
           "vittorie": 9,
-          "sconfitte": 4,
+          "sconfitte": 5,
           "pareggi": 0,
-          "percVittorie": 69.2,
-          "puntiFatti": 318,
-          "puntiSubiti": 216,
-          "mediaFatti": 24.5,
-          "mediaSubiti": 16.6,
-          "differenza": 102,
+          "percVittorie": 64.3,
+          "puntiFatti": 338,
+          "puntiSubiti": 239,
+          "mediaFatti": 24.1,
+          "mediaSubiti": 17.1,
+          "differenza": 99,
           "vittorieCasa": 5,
-          "partiteCasa": 5,
+          "partiteCasa": 6,
           "vittorieFuori": 4,
           "partiteFuori": 8
         },
@@ -1629,6 +1629,107 @@
       ]
     },
     {
+      "nome": "NE",
+      "nomeCompleto": "New England Patriots",
+      "conference": "AFC",
+      "division": "AFC East",
+      "partite": 86,
+      "vittorie": 41,
+      "sconfitte": 45,
+      "pareggi": 0,
+      "percVittorie": 47.7,
+      "mediaFatti": 20.5,
+      "mediaSubiti": 21.1,
+      "differenza": -51,
+      "perStagione": [
+        {
+          "stagione": "2026",
+          "partite": 14,
+          "vittorie": 8,
+          "sconfitte": 6,
+          "pareggi": 0,
+          "percVittorie": 57.1,
+          "puntiFatti": 314,
+          "puntiSubiti": 306,
+          "mediaFatti": 22.4,
+          "mediaSubiti": 21.9,
+          "differenza": 8,
+          "vittorieCasa": 4,
+          "partiteCasa": 6,
+          "vittorieFuori": 4,
+          "partiteFuori": 8
+        },
+        {
+          "stagione": "2025",
+          "partite": 21,
+          "vittorie": 17,
+          "sconfitte": 4,
+          "pareggi": 0,
+          "percVittorie": 81.0,
+          "puntiFatti": 557,
+          "puntiSubiti": 375,
+          "mediaFatti": 26.5,
+          "mediaSubiti": 17.9,
+          "differenza": 182,
+          "vittorieCasa": 8,
+          "partiteCasa": 12,
+          "vittorieFuori": 9,
+          "partiteFuori": 9
+        },
+        {
+          "stagione": "2024",
+          "partite": 17,
+          "vittorie": 4,
+          "sconfitte": 13,
+          "pareggi": 0,
+          "percVittorie": 23.5,
+          "puntiFatti": 289,
+          "puntiSubiti": 417,
+          "mediaFatti": 17.0,
+          "mediaSubiti": 24.5,
+          "differenza": -128,
+          "vittorieCasa": 2,
+          "partiteCasa": 8,
+          "vittorieFuori": 2,
+          "partiteFuori": 9
+        },
+        {
+          "stagione": "2023",
+          "partite": 17,
+          "vittorie": 4,
+          "sconfitte": 13,
+          "pareggi": 0,
+          "percVittorie": 23.5,
+          "puntiFatti": 236,
+          "puntiSubiti": 366,
+          "mediaFatti": 13.9,
+          "mediaSubiti": 21.5,
+          "differenza": -130,
+          "vittorieCasa": 1,
+          "partiteCasa": 9,
+          "vittorieFuori": 3,
+          "partiteFuori": 8
+        },
+        {
+          "stagione": "2022",
+          "partite": 17,
+          "vittorie": 8,
+          "sconfitte": 9,
+          "pareggi": 0,
+          "percVittorie": 47.1,
+          "puntiFatti": 364,
+          "puntiSubiti": 347,
+          "mediaFatti": 21.4,
+          "mediaSubiti": 20.4,
+          "differenza": 17,
+          "vittorieCasa": 4,
+          "partiteCasa": 8,
+          "vittorieFuori": 4,
+          "partiteFuori": 9
+        }
+      ]
+    },
+    {
       "nome": "TB",
       "nomeCompleto": "Tampa Bay Buccaneers",
       "conference": "NFC",
@@ -1726,107 +1827,6 @@
           "partiteCasa": 10,
           "vittorieFuori": 3,
           "partiteFuori": 8
-        }
-      ]
-    },
-    {
-      "nome": "NE",
-      "nomeCompleto": "New England Patriots",
-      "conference": "AFC",
-      "division": "AFC East",
-      "partite": 85,
-      "vittorie": 40,
-      "sconfitte": 45,
-      "pareggi": 0,
-      "percVittorie": 47.1,
-      "mediaFatti": 20.4,
-      "mediaSubiti": 21.1,
-      "differenza": -54,
-      "perStagione": [
-        {
-          "stagione": "2026",
-          "partite": 13,
-          "vittorie": 7,
-          "sconfitte": 6,
-          "pareggi": 0,
-          "percVittorie": 53.8,
-          "puntiFatti": 291,
-          "puntiSubiti": 286,
-          "mediaFatti": 22.4,
-          "mediaSubiti": 22.0,
-          "differenza": 5,
-          "vittorieCasa": 4,
-          "partiteCasa": 6,
-          "vittorieFuori": 3,
-          "partiteFuori": 7
-        },
-        {
-          "stagione": "2025",
-          "partite": 21,
-          "vittorie": 17,
-          "sconfitte": 4,
-          "pareggi": 0,
-          "percVittorie": 81.0,
-          "puntiFatti": 557,
-          "puntiSubiti": 375,
-          "mediaFatti": 26.5,
-          "mediaSubiti": 17.9,
-          "differenza": 182,
-          "vittorieCasa": 8,
-          "partiteCasa": 12,
-          "vittorieFuori": 9,
-          "partiteFuori": 9
-        },
-        {
-          "stagione": "2024",
-          "partite": 17,
-          "vittorie": 4,
-          "sconfitte": 13,
-          "pareggi": 0,
-          "percVittorie": 23.5,
-          "puntiFatti": 289,
-          "puntiSubiti": 417,
-          "mediaFatti": 17.0,
-          "mediaSubiti": 24.5,
-          "differenza": -128,
-          "vittorieCasa": 2,
-          "partiteCasa": 8,
-          "vittorieFuori": 2,
-          "partiteFuori": 9
-        },
-        {
-          "stagione": "2023",
-          "partite": 17,
-          "vittorie": 4,
-          "sconfitte": 13,
-          "pareggi": 0,
-          "percVittorie": 23.5,
-          "puntiFatti": 236,
-          "puntiSubiti": 366,
-          "mediaFatti": 13.9,
-          "mediaSubiti": 21.5,
-          "differenza": -130,
-          "vittorieCasa": 1,
-          "partiteCasa": 9,
-          "vittorieFuori": 3,
-          "partiteFuori": 8
-        },
-        {
-          "stagione": "2022",
-          "partite": 17,
-          "vittorie": 8,
-          "sconfitte": 9,
-          "pareggi": 0,
-          "percVittorie": 47.1,
-          "puntiFatti": 364,
-          "puntiSubiti": 347,
-          "mediaFatti": 21.4,
-          "mediaSubiti": 20.4,
-          "differenza": 17,
-          "vittorieCasa": 4,
-          "partiteCasa": 8,
-          "vittorieFuori": 4,
-          "partiteFuori": 9
         }
       ]
     },
@@ -147368,11 +147368,100 @@
       "oraIt": "02:15",
       "casa": "KC",
       "ospite": "NE",
-      "pc": null,
-      "po": null,
+      "pc": 20,
+      "po": 23,
       "stadio": "GEHA Field at Arrowhead Stadium",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Patrick Mahomes",
+          "ruolo": "QB",
+          "valore": 109,
+          "misura": "yard passate",
+          "dettagli": []
+        },
+        {
+          "nome": "Kenneth Walker III",
+          "ruolo": "RB",
+          "valore": 113,
+          "misura": "yard corse",
+          "dettagli": [
+            "2 TD"
+          ]
+        },
+        {
+          "nome": "Xavier Worthy",
+          "ruolo": "WR",
+          "valore": 10,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "1 ric."
+          ]
+        },
+        {
+          "nome": "Cyrus Allen",
+          "ruolo": "WR",
+          "valore": 9,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "1 ric."
+          ]
+        },
+        {
+          "nome": "Travis Kelce",
+          "ruolo": "TE",
+          "valore": 62,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "Tommy DeVito",
+          "ruolo": "QB",
+          "valore": 255,
+          "misura": "yard passate",
+          "dettagli": [
+            "2 TD"
+          ]
+        },
+        {
+          "nome": "Rhamondre Stevenson",
+          "ruolo": "RB",
+          "valore": 81,
+          "misura": "yard corse",
+          "dettagli": []
+        },
+        {
+          "nome": "Mack Hollins",
+          "ruolo": "WR",
+          "valore": 33,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        },
+        {
+          "nome": "Romeo Doubs",
+          "ruolo": "WR",
+          "valore": 27,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        },
+        {
+          "nome": "Eli Raridon",
+          "ruolo": "TE",
+          "valore": 75,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric.",
+            "1 TD"
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -149632,15 +149721,100 @@
         "oraIt": "02:15",
         "casa": "KC",
         "ospite": "NE",
-        "pc": null,
-        "po": null,
+        "pc": 20,
+        "po": 23,
         "favorita": "KC",
         "linea": 10.5,
         "totaleLinea": 36.5,
-        "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "GEHA Field at Arrowhead Stadium"
+        "battutaDa": "NE",
+        "totaleEsito": "over",
+        "scartoLinea": 13.5,
+        "stadio": "GEHA Field at Arrowhead Stadium",
+        "highlights": "https://www.youtube.com/results?search_query=New+England+Patriots+vs.+Kansas+City+Chiefs+highlights+December+21%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "09:57",
+            "squadra": "NE",
+            "descrizione": "16-T.DeVito pass short left to 82-E.Raridon for 49 yards, TOUCHDOWN.",
+            "testo": "DeVito lancia corto a sinistra per Raridon, 49 yard: touchdown",
+            "chi": [
+              "DeVito",
+              "Raridon"
+            ],
+            "yard": 49.0,
+            "touchdown": true,
+            "casaPrima": 79,
+            "casaDopo": 68,
+            "clip": {
+              "id": "h8LGWqFpbXE",
+              "titolo": "First TD of the night belongs to Raridon! 💪"
+            }
+          },
+          {
+            "quarto": "1",
+            "tempo": "05:54",
+            "squadra": "NE",
+            "descrizione": "16-T.DeVito FUMBLES (Aborted) at NE 34, touched at NE 34, RECOVERED by KC-23-D.Tranquill at NE 35. 23-D.Tranquill to NE 11 for 24 yards (55-J.Wilson).",
+            "testo": "T.DeVito FUMBLES at NE 34, touched at NE 34, RECOVERED by KC-D.Tranquill at NE 35. D.Tranquill to NE 11 for 24 yards.",
+            "chi": [],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 58,
+            "casaDopo": 73
+          },
+          {
+            "quarto": "3",
+            "tempo": "04:39",
+            "squadra": "NE",
+            "descrizione": "16-T.DeVito sacked at NE 35 for -13 yards (95-C.Jones).",
+            "testo": "DeVito subisce un sack, -13 yard (perdita)",
+            "chi": [
+              "DeVito"
+            ],
+            "yard": -13.0,
+            "touchdown": false,
+            "casaPrima": 82,
+            "casaDopo": 89
+          },
+          {
+            "quarto": "4",
+            "tempo": "01:34",
+            "squadra": "KC",
+            "descrizione": "15-P.Mahomes pass incomplete short middle to 87-T.Kelce (54-D.Muasau).",
+            "testo": "Mahomes: lancio corto al centro per Kelce incompleto",
+            "chi": [
+              "Mahomes"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 96,
+            "casaDopo": 81
+          },
+          {
+            "quarto": "4",
+            "tempo": "00:13",
+            "squadra": "NE",
+            "descrizione": "(:13) 16-T.DeVito pass short right to 85-H.Henry for 9 yards, TOUCHDOWN.",
+            "testo": "DeVito lancia corto a destra per Henry, 9 yard: touchdown",
+            "chi": [
+              "DeVito",
+              "Henry"
+            ],
+            "yard": 9.0,
+            "touchdown": true,
+            "casaPrima": 62,
+            "casaDopo": 3,
+            "clip": {
+              "id": "wpc8wZu8Y6E",
+              "titolo": "GAME WINNING TD BY HUNTER HENRY!!"
+            }
+          }
+        ],
+        "video": {
+          "id": "twapPFezhe0",
+          "titolo": "New England Patriots vs Kansas City Chiefs Game Highlights | 2026 NFL Season Week 15"
+        }
       }
     ],
     "sorprese": [
@@ -149663,11 +149837,11 @@
         "battutaDa": "NYJ"
       }
     ],
-    "completa": false,
+    "completa": true,
     "riepilogo": {
-      "partite": 15,
+      "partite": 16,
       "favoriteCoperte": 7,
-      "over": 9,
+      "over": 10,
       "under": 6
     },
     "prestazioni": {
@@ -149807,6 +149981,14 @@
           "dettagli": "4 colpi al QB · 3 placcaggi con perdita"
         },
         {
+          "nome": "Chris Jones",
+          "ruolo": "DE",
+          "squadra": "KC",
+          "avversario": "NE",
+          "valore": 2.5,
+          "dettagli": "5 colpi al QB · 2 placcaggi con perdita"
+        },
+        {
           "nome": "Myles Garrett",
           "ruolo": "LB",
           "squadra": "LA",
@@ -149827,14 +150009,6 @@
           "ruolo": "LB",
           "squadra": "MIA",
           "avversario": "GB",
-          "valore": 2,
-          "dettagli": "2 colpi al QB · 2 placcaggi con perdita"
-        },
-        {
-          "nome": "Derrick Barnes",
-          "ruolo": "LB",
-          "squadra": "DET",
-          "avversario": "MIN",
           "valore": 2,
           "dettagli": "2 colpi al QB · 2 placcaggi con perdita"
         }
@@ -150011,6 +150185,20 @@
     "giocate": {
       "attacco": [
         {
+          "squadra": "NE",
+          "avversario": "KC",
+          "quarto": "4",
+          "tempo": "00:13",
+          "testo": "DeVito lancia corto a destra per Henry, 9 yard: touchdown",
+          "yard": 9.0,
+          "touchdown": true,
+          "evento": "",
+          "valore": 30.7,
+          "prima": 51,
+          "dopo": 81,
+          "partita": "2026_15_NE_KC"
+        },
+        {
           "squadra": "NO",
           "avversario": "TB",
           "quarto": "3",
@@ -150023,6 +150211,20 @@
           "prima": 25,
           "dopo": 51,
           "partita": "2026_15_NO_TB"
+        },
+        {
+          "squadra": "NE",
+          "avversario": "KC",
+          "quarto": "4",
+          "tempo": "00:52",
+          "testo": "DeVito lancia corto a sinistra per Douglas, 14 yard",
+          "yard": 14.0,
+          "touchdown": false,
+          "evento": "",
+          "valore": 25.3,
+          "prima": 19,
+          "dopo": 45,
+          "partita": "2026_15_NE_KC"
         },
         {
           "squadra": "DET",
@@ -150050,34 +150252,6 @@
           "valore": 23.1,
           "prima": 32,
           "dopo": 55,
-          "partita": "2026_15_ATL_WAS"
-        },
-        {
-          "squadra": "BAL",
-          "avversario": "PIT",
-          "quarto": "4",
-          "tempo": "01:26",
-          "testo": "Brissett lancia lungo a destra per Lane, 23 yard",
-          "yard": 23.0,
-          "touchdown": false,
-          "evento": "",
-          "valore": 23.1,
-          "prima": 25,
-          "dopo": 48,
-          "partita": "2026_15_BAL_PIT"
-        },
-        {
-          "squadra": "ATL",
-          "avversario": "WAS",
-          "quarto": "4",
-          "tempo": "00:31",
-          "testo": "Dalton lancia lungo a sinistra per Branch, 29 yard: touchdown",
-          "yard": 29.0,
-          "touchdown": true,
-          "evento": "",
-          "valore": 22.4,
-          "prima": 10,
-          "dopo": 32,
           "partita": "2026_15_ATL_WAS"
         }
       ],
@@ -150139,18 +150313,18 @@
           "partita": "2026_15_DET_MIN"
         },
         {
-          "squadra": "WAS",
-          "avversario": "ATL",
-          "quarto": "3",
-          "tempo": "04:40",
-          "testo": "Dalton lancia corto a destra per Robinson, 9 yard, fumble, recuperato da Styles (WAS): touchdown",
-          "yard": 9.0,
-          "touchdown": true,
-          "evento": "fumble recuperato",
-          "valore": 20.4,
-          "prima": 58,
-          "dopo": 78,
-          "partita": "2026_15_ATL_WAS"
+          "squadra": "NE",
+          "avversario": "KC",
+          "quarto": "4",
+          "tempo": "01:34",
+          "testo": "Mahomes: lancio corto al centro per Kelce incompleto",
+          "yard": 0.0,
+          "touchdown": false,
+          "evento": "stop al quarto down",
+          "valore": 21.6,
+          "prima": 6,
+          "dopo": 28,
+          "partita": "2026_15_NE_KC"
         }
       ]
     },
@@ -150173,7 +150347,7 @@
           "avversario": "CHI",
           "attacco": 0.254,
           "difesa": -0.148,
-          "netto": 0.106,
+          "netto": 0.107,
           "epaAzione": 0.26,
           "epaConcesso": 0.197,
           "partita": "2026_15_CHI_BUF"
@@ -150193,9 +150367,9 @@
           "squadra": "CHI",
           "nome": "Chicago Bears",
           "avversario": "BUF",
-          "attacco": 0.178,
-          "difesa": -0.178,
-          "netto": 0.0,
+          "attacco": 0.179,
+          "difesa": -0.177,
+          "netto": 0.001,
           "epaAzione": 0.197,
           "epaConcesso": 0.26,
           "partita": "2026_15_CHI_BUF"
@@ -150204,9 +150378,9 @@
           "squadra": "DAL",
           "nome": "Dallas Cowboys",
           "avversario": "LA",
-          "attacco": 0.173,
+          "attacco": 0.172,
           "difesa": -0.172,
-          "netto": 0.001,
+          "netto": 0.0,
           "epaAzione": 0.162,
           "epaConcesso": 0.226,
           "partita": "2026_15_DAL_LA"
@@ -150217,7 +150391,7 @@
           "squadra": "JAX",
           "nome": "Jacksonville Jaguars",
           "avversario": "HOU",
-          "attacco": -0.185,
+          "attacco": -0.184,
           "difesa": 0.379,
           "netto": 0.194,
           "epaAzione": -0.191,
@@ -150229,7 +150403,7 @@
           "nome": "Houston Texans",
           "avversario": "JAX",
           "attacco": -0.316,
-          "difesa": 0.222,
+          "difesa": 0.221,
           "netto": -0.094,
           "epaAzione": -0.357,
           "epaConcesso": -0.191,
@@ -150239,7 +150413,7 @@
           "squadra": "PIT",
           "nome": "Pittsburgh Steelers",
           "avversario": "BAL",
-          "attacco": -0.178,
+          "attacco": -0.177,
           "difesa": 0.193,
           "netto": 0.016,
           "epaAzione": -0.152,
@@ -150262,7 +150436,7 @@
           "nome": "Baltimore Ravens",
           "avversario": "PIT",
           "attacco": -0.183,
-          "difesa": 0.14,
+          "difesa": 0.139,
           "netto": -0.044,
           "epaAzione": -0.187,
           "epaConcesso": -0.152,
@@ -150286,8 +150460,8 @@
           "nome": "Green Bay Packers",
           "avversario": "MIA",
           "attacco": 0.161,
-          "difesa": 0.089,
-          "netto": 0.25,
+          "difesa": 0.09,
+          "netto": 0.251,
           "epaAzione": 0.217,
           "epaConcesso": -0.116,
           "partita": "2026_15_MIA_GB"
@@ -150463,6 +150637,17 @@
           "netto": 0.36
         },
         {
+          "squadra": "NE",
+          "nome": "New England Patriots",
+          "partite": 14,
+          "fatti1": 2.43,
+          "fatti2": 1.5,
+          "subiti1": 2.14,
+          "subiti2": 0.43,
+          "quota": 17.5,
+          "netto": 1.36
+        },
+        {
           "squadra": "LV",
           "nome": "Las Vegas Raiders",
           "partite": 14,
@@ -150483,17 +150668,6 @@
           "subiti2": 2.14,
           "quota": 17.1,
           "netto": -1.0
-        },
-        {
-          "squadra": "KC",
-          "nome": "Kansas City Chiefs",
-          "partite": 13,
-          "fatti1": 3.77,
-          "fatti2": 0.0,
-          "subiti1": 2.08,
-          "subiti2": 1.92,
-          "quota": 15.4,
-          "netto": -0.23
         },
         {
           "squadra": "DET",
@@ -150518,15 +150692,15 @@
           "netto": -0.07
         },
         {
-          "squadra": "NE",
-          "nome": "New England Patriots",
-          "partite": 13,
-          "fatti1": 2.38,
-          "fatti2": 1.08,
-          "subiti1": 2.31,
-          "subiti2": 0.46,
-          "quota": 15.5,
-          "netto": 0.69
+          "squadra": "KC",
+          "nome": "Kansas City Chiefs",
+          "partite": 14,
+          "fatti1": 3.5,
+          "fatti2": 0.0,
+          "subiti1": 2.14,
+          "subiti2": 2.29,
+          "quota": 14.5,
+          "netto": -0.93
         },
         {
           "squadra": "CAR",
@@ -150663,7 +150837,7 @@
       ],
       "media": {
         "fatti1": 2.43,
-        "fatti2": 1.36
+        "fatti2": 1.37
       },
       "nota": "Punti a partita segnati e subiti dopo il two-minute warning (ultimi 2 minuti) del primo e del secondo tempo; quota = parte dei punti della squadra fatta in quei minuti. Sono pochi minuti a partita: come segnale per giocare va ancora misurata."
     },
@@ -150868,28 +151042,6 @@
           ]
         },
         {
-          "squadra": "KC",
-          "nome": "Kansas City Chiefs",
-          "partite": 13,
-          "flag": 7.0,
-          "yard": 63.1,
-          "subite": 6.08,
-          "tipi": [
-            [
-              "holding in attacco",
-              22
-            ],
-            [
-              "interferenza in difesa",
-              11
-            ],
-            [
-              "falsa partenza",
-              8
-            ]
-          ]
-        },
-        {
           "squadra": "CIN",
           "nome": "Cincinnati Bengals",
           "partite": 14,
@@ -151002,21 +151154,21 @@
         {
           "squadra": "NE",
           "nome": "New England Patriots",
-          "partite": 13,
-          "flag": 6.69,
-          "yard": 51.2,
-          "subite": 6.62,
+          "partite": 14,
+          "flag": 6.71,
+          "yard": 51.5,
+          "subite": 6.29,
           "tipi": [
             [
               "falsa partenza",
-              15
+              16
             ],
             [
               "holding in attacco",
-              14
+              15
             ],
             [
-              "interferenza in difesa",
+              "blocco illegale",
               7
             ]
           ]
@@ -151040,6 +151192,28 @@
             [
               "interferenza in difesa",
               7
+            ]
+          ]
+        },
+        {
+          "squadra": "KC",
+          "nome": "Kansas City Chiefs",
+          "partite": 14,
+          "flag": 6.64,
+          "yard": 59.6,
+          "subite": 6.14,
+          "tipi": [
+            [
+              "holding in attacco",
+              23
+            ],
+            [
+              "interferenza in difesa",
+              11
+            ],
+            [
+              "falsa partenza",
+              8
             ]
           ]
         },
@@ -151374,7 +151548,7 @@
           ]
         }
       ],
-      "media": 6.66,
+      "media": 6.65,
       "nota": "Penalità accettate a partita (le rifiutate non contano). Se in un'azione ci sono più flag, nflverse ne registra una sola.",
       "arbitri": [
         {
