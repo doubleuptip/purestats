@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Kansas City Chiefs",
   "vantaggio": 10.5,
-  "totale": 37.5,
+  "totale": 36.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -395,5 +395,368 @@
  "colori": {
   "ospite": "#002244",
   "casa": "#E31837"
+ },
+ "partitaGiocata": {
+  "risultato": "New England Patriots 23 - Kansas City Chiefs 20",
+  "puntiOspite": 23,
+  "puntiCasa": 20,
+  "vincitore": "New England Patriots",
+  "scarto": 3,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 7,
+    "casa": 7
+   },
+   {
+    "quarto": "2°",
+    "ospite": 6,
+    "casa": 7
+   },
+   {
+    "quarto": "3°",
+    "ospite": 0,
+    "casa": 6
+   },
+   {
+    "quarto": "4°",
+    "ospite": 10,
+    "casa": 0
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "09:57",
+    "squadra": "New England Patriots",
+    "tipo": "touchdown",
+    "azione": "DeVito lancia corto a sinistra per Raridon, 49 yard: touchdown",
+    "chi": [
+     "DeVito",
+     "Raridon"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Eli Raridon"
+    ],
+    "punteggioDopo": "New England Patriots 7 - Kansas City Chiefs 0"
+   },
+   {
+    "quarto": "1",
+    "tempo": "04:12",
+    "squadra": "Kansas City Chiefs",
+    "tipo": "touchdown",
+    "azione": "Walker corre sull'esterno destro, 2 yard: touchdown",
+    "chi": [
+     "Walker"
+    ],
+    "giocatori": [
+     "Kenneth Walker III"
+    ],
+    "punteggioDopo": "New England Patriots 7 - Kansas City Chiefs 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "13:33",
+    "squadra": "New England Patriots",
+    "tipo": "field goal",
+    "azione": "Borregales: field goal da 45 yard riuscito",
+    "chi": [
+     "Borregales"
+    ],
+    "giocatori": [
+     "Andy Borregales"
+    ],
+    "punteggioDopo": "New England Patriots 10 - Kansas City Chiefs 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "08:55",
+    "squadra": "Kansas City Chiefs",
+    "tipo": "touchdown",
+    "azione": "Walker corre centralmente, 10 yard: touchdown",
+    "chi": [
+     "Walker"
+    ],
+    "giocatori": [
+     "Kenneth Walker III"
+    ],
+    "punteggioDopo": "New England Patriots 10 - Kansas City Chiefs 14"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:05",
+    "squadra": "New England Patriots",
+    "tipo": "field goal",
+    "azione": "Borregales: field goal da 35 yard riuscito",
+    "chi": [
+     "Borregales"
+    ],
+    "giocatori": [
+     "Andy Borregales"
+    ],
+    "punteggioDopo": "New England Patriots 13 - Kansas City Chiefs 14"
+   },
+   {
+    "quarto": "3",
+    "tempo": "06:12",
+    "squadra": "Kansas City Chiefs",
+    "tipo": "field goal",
+    "azione": "Tucker: field goal da 27 yard riuscito",
+    "chi": [
+     "Tucker"
+    ],
+    "giocatori": [
+     "Justin Tucker"
+    ],
+    "punteggioDopo": "New England Patriots 13 - Kansas City Chiefs 17"
+   },
+   {
+    "quarto": "3",
+    "tempo": "03:11",
+    "squadra": "Kansas City Chiefs",
+    "tipo": "field goal",
+    "azione": "Tucker: field goal da 48 yard riuscito",
+    "chi": [
+     "Tucker"
+    ],
+    "giocatori": [
+     "Justin Tucker"
+    ],
+    "punteggioDopo": "New England Patriots 13 - Kansas City Chiefs 20"
+   },
+   {
+    "quarto": "4",
+    "tempo": "02:14",
+    "squadra": "New England Patriots",
+    "tipo": "field goal",
+    "azione": "Borregales: field goal da 56 yard riuscito",
+    "chi": [
+     "Borregales"
+    ],
+    "giocatori": [
+     "Andy Borregales"
+    ],
+    "punteggioDopo": "New England Patriots 16 - Kansas City Chiefs 20"
+   },
+   {
+    "quarto": "4",
+    "tempo": "00:13",
+    "squadra": "New England Patriots",
+    "tipo": "touchdown",
+    "azione": "DeVito lancia corto a destra per Henry, 9 yard: touchdown",
+    "chi": [
+     "DeVito",
+     "Henry"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Hunter Henry"
+    ],
+    "punteggioDopo": "New England Patriots 23 - Kansas City Chiefs 20"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "09:57",
+    "squadra": "New England Patriots",
+    "azione": "DeVito lancia corto a sinistra per Raridon, 49 yard: touchdown",
+    "chi": [
+     "DeVito",
+     "Raridon"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Eli Raridon"
+    ],
+    "probabilitaVittoria": "Kansas City Chiefs da 79% a 68%"
+   },
+   {
+    "quarto": "1",
+    "tempo": "05:54",
+    "squadra": "New England Patriots",
+    "azione": "T.DeVito FUMBLES at NE 34, touched at NE 34, RECOVERED by KC-D.Tranquill at NE 35. D.Tranquill to NE 11 for 24 yards.",
+    "chi": [],
+    "giocatori": [
+     "Tommy DeVito",
+     "Drue Tranquill"
+    ],
+    "probabilitaVittoria": "Kansas City Chiefs da 58% a 73%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "04:39",
+    "squadra": "New England Patriots",
+    "azione": "DeVito subisce un sack, -13 yard (perdita)",
+    "chi": [
+     "DeVito"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Chris Jones"
+    ],
+    "probabilitaVittoria": "Kansas City Chiefs da 82% a 89%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "01:34",
+    "squadra": "Kansas City Chiefs",
+    "azione": "Mahomes: lancio corto al centro per Kelce incompleto",
+    "chi": [
+     "Mahomes"
+    ],
+    "giocatori": [
+     "Patrick Mahomes",
+     "Travis Kelce"
+    ],
+    "probabilitaVittoria": "Kansas City Chiefs da 96% a 81%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "00:13",
+    "squadra": "New England Patriots",
+    "azione": "DeVito lancia corto a destra per Henry, 9 yard: touchdown",
+    "chi": [
+     "DeVito",
+     "Henry"
+    ],
+    "giocatori": [
+     "Tommy DeVito",
+     "Hunter Henry"
+    ],
+    "probabilitaVittoria": "Kansas City Chiefs da 62% a 3%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 336,
+    "yardLancio": 255,
+    "yardCorsa": 117,
+    "azioni": 73,
+    "primiDown": 21,
+    "terziDown": "9/17",
+    "quartiDown": "2/3",
+    "palle perse": 1,
+    "sackSubiti": 4,
+    "penalita": 7,
+    "possesso": "31:15"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 265,
+    "yardLancio": 109,
+    "yardCorsa": 161,
+    "azioni": 63,
+    "primiDown": 19,
+    "terziDown": "3/11",
+    "quartiDown": "1/3",
+    "palle perse": 0,
+    "sackSubiti": 2,
+    "penalita": 3,
+    "possesso": "28:45"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Tommy DeVito",
+     "completiTentati": "23/36",
+     "yardLanciate": 255,
+     "tdLancio": 2,
+     "intercettiSubiti": 0,
+     "sackSubiti": 4,
+     "yardCorsa": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Rhamondre Stevenson",
+     "posizione": "RB",
+     "corse": 23,
+     "yardCorsa": 81,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Eli Raridon",
+     "posizione": "TE",
+     "ricezioni": 3,
+     "bersagli": 7,
+     "yardRicevute": 75,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Hunter Henry",
+     "posizione": "TE",
+     "ricezioni": 5,
+     "bersagli": 6,
+     "yardRicevute": 40,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Elijah Ponder",
+     "posizione": "LB",
+     "placcaggi": 5,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Patrick Mahomes",
+     "completiTentati": "13/27",
+     "yardLanciate": 109,
+     "tdLancio": 0,
+     "intercettiSubiti": 0,
+     "sackSubiti": 2,
+     "yardCorsa": 21
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Kenneth Walker III",
+     "posizione": "RB",
+     "corse": 25,
+     "yardCorsa": 113,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Travis Kelce",
+     "posizione": "TE",
+     "ricezioni": 5,
+     "bersagli": 8,
+     "yardRicevute": 62,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Chris Jones",
+     "posizione": "DE",
+     "placcaggi": 5,
+     "sack": 2.5,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Kansas City Chiefs favoriti di 10,5: hanno perso",
+   "totale": "43 punti in tutto contro un totale di 36,5: sopra"
+  },
+  "bilancioDopo": {
+   "ospiti": "8-6",
+   "padroniDiCasa": "9-5"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": "2 sconfitte di fila"
+  },
+  "video": "twapPFezhe0"
  }
 }
