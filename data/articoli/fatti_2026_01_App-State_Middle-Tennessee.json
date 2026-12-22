@@ -163,5 +163,188 @@
  "colori": {
   "ospite": "#000000",
   "casa": "#036eb7"
+ },
+ "partitaGiocata": {
+  "risultato": "App State 45 - Middle Tennessee 10",
+  "puntiOspite": 45,
+  "puntiCasa": 10,
+  "vincitore": "App State",
+  "scarto": 35,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "9:19",
+    "squadra": "App State",
+    "azione": "J.Lewis corre al centro, 2 yard",
+    "evento": "",
+    "probabilitaVittoria": "App State da 62% a 69%",
+    "giocatori": [
+     "Manny Lewis"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "6:45",
+    "squadra": "Middle Tennessee",
+    "azione": "J.Lewis corre al centro, 0 yard, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "Middle Tennessee da 38% a 43%",
+    "giocatori": [
+     "Manny Lewis"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "1:33",
+    "squadra": "App State",
+    "azione": "H.Hasselbeck corre a sinistra, 30 yard",
+    "evento": "",
+    "probabilitaVittoria": "App State da 69% a 73%",
+    "giocatori": [
+     "Henry Hasselbeck"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "0:51",
+    "squadra": "App State",
+    "azione": "H.Hasselbeck corre a sinistra, 19 yard",
+    "evento": "",
+    "probabilitaVittoria": "App State da 73% a 77%",
+    "giocatori": [
+     "Henry Hasselbeck"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "9:48",
+    "squadra": "App State",
+    "azione": "M.Singleton lancia corto al centro per C.Lofton, 52 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "App State da 83% a 91%",
+    "giocatori": [
+     "Aidan Singleton",
+     "Chris Lofton"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "9:33",
+    "squadra": "App State",
+    "azione": "R.Williams intercettato da K.Henderson: touchdown",
+    "evento": "intercetto",
+    "probabilitaVittoria": "App State da 91% a 97%",
+    "giocatori": [
+     "Jayden Williams",
+     "Kevin Henderson"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 504,
+    "azioni": 70,
+    "palle perse": 0,
+    "penalita": 1,
+    "yardPenalita": 15
+   },
+   "padroniDiCasa": {
+    "yardTotali": 308,
+    "azioni": 66,
+    "palle perse": 2,
+    "penalita": 2,
+    "yardPenalita": 15
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Malachi Singleton",
+     "completiTentati": "18/22",
+     "yardLanciate": 243,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jaquari Lewis",
+     "corse": 19,
+     "yardCorsa": 94,
+     "tdCorsa": 3
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Chris Lofton",
+     "ricezioni": 6,
+     "yardRicevute": 103,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Darrin Fugitt",
+     "ricezioni": 1,
+     "yardRicevute": 37,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Xavier Joseph",
+     "placcaggi": 2,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Rocco Williams",
+     "completiTentati": "18/36",
+     "yardLanciate": 198,
+     "tdLancio": 1,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Antonio Martin",
+     "corse": 15,
+     "yardCorsa": 66,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Ziyon Butler",
+     "ricezioni": 6,
+     "yardRicevute": 108,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Terrence Brown",
+     "ricezioni": 4,
+     "yardRicevute": 23,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Ashton Taylor",
+     "placcaggi": 11,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "8-5",
+   "padroniDiCasa": "7-6"
+  },
+  "video": "OAJo3s-aiNg"
  }
 }
