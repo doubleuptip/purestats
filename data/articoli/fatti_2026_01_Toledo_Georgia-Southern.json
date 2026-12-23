@@ -162,5 +162,188 @@
  "colori": {
   "ospite": "#0b2240",
   "casa": "#041e42"
+ },
+ "partitaGiocata": {
+  "risultato": "Toledo 13 - Georgia Southern 21",
+  "puntiOspite": 13,
+  "puntiCasa": 21,
+  "vincitore": "Georgia Southern",
+  "scarto": 8,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "13:48",
+    "squadra": "Georgia Southern",
+    "azione": "K.Robinson subisce un sack, −12 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Georgia Southern da 67% a 71%",
+    "giocatori": [
+     "Khamoni Robinson"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "0:35",
+    "squadra": "Georgia Southern",
+    "azione": "K.Robinson subisce un sack, −12 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Georgia Southern da 86% a 89%",
+    "giocatori": [
+     "Khamoni Robinson"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "8:07",
+    "squadra": "Toledo",
+    "azione": "W.Moses lancia corto al centro per A.Dabbs, 5 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Toledo da 24% a 32%",
+    "giocatori": [
+     "Walter Moses",
+     "Adjatay Dabbs"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "7:17",
+    "squadra": "Georgia Southern",
+    "azione": "M.Johnson lancia corto a destra per T.Bradshaw, 13 yard",
+    "evento": "",
+    "probabilitaVittoria": "Georgia Southern da 64% a 70%",
+    "giocatori": [
+     "Max Johnson",
+     "Taylor Bradshaw"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "1:29",
+    "squadra": "Toledo",
+    "azione": "W.Moses lancia lungo a sinistra per D.Barnett Jr., 27 yard",
+    "evento": "",
+    "probabilitaVittoria": "Toledo da 32% a 43%",
+    "giocatori": [
+     "Walter Moses"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "10:55",
+    "squadra": "Georgia Southern",
+    "azione": "W.Bryan corre al centro, 1 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Georgia Southern da 75% a 89%",
+    "giocatori": [
+     "Weston Bryan"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 186,
+    "azioni": 72,
+    "palle perse": 0,
+    "penalita": 15,
+    "yardPenalita": 153
+   },
+   "padroniDiCasa": {
+    "yardTotali": 301,
+    "azioni": 58,
+    "palle perse": 1,
+    "penalita": 12,
+    "yardPenalita": 125
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Walter Moses",
+     "completiTentati": "5/15",
+     "yardLanciate": 67,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Autavius Ison",
+     "corse": 11,
+     "yardCorsa": 45,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Adjatay Dabbs",
+     "ricezioni": 4,
+     "yardRicevute": 49,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Daryl Barnett Jr.",
+     "ricezioni": 1,
+     "yardRicevute": 27,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Julian Fox",
+     "placcaggi": 11,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Max Johnson",
+     "completiTentati": "21/31",
+     "yardLanciate": 184,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Weston Bryan",
+     "corse": 5,
+     "yardCorsa": 24,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Alex Taylor",
+     "ricezioni": 4,
+     "yardRicevute": 79,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "River Helms",
+     "ricezioni": 5,
+     "yardRicevute": 63,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Festus Davies",
+     "placcaggi": 5,
+     "sack": 2.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "11-3",
+   "padroniDiCasa": "10-4"
+  },
+  "video": "sE3u9EEaK2k"
  }
 }

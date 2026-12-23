@@ -163,5 +163,180 @@
  "colori": {
   "ospite": "#00539f",
   "casa": "#c41230"
+ },
+ "partitaGiocata": {
+  "risultato": "Delaware 9 - Miami (OH) 28",
+  "puntiOspite": 9,
+  "puntiCasa": 28,
+  "vincitore": "Miami (OH)",
+  "scarto": 19,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "7:28",
+    "squadra": "Miami (OH)",
+    "azione": "N.Minicucci intercettato da T.Coleman Jr.",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Miami (OH) da 48% a 56%",
+    "giocatori": [
+     "Nick Minicucci"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "3:26",
+    "squadra": "Delaware",
+    "azione": "N.Minicucci corre al centro, 5 yard",
+    "evento": "",
+    "probabilitaVittoria": "Delaware da 46% a 54%",
+    "giocatori": [
+     "Nick Minicucci"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "1:50",
+    "squadra": "Miami (OH)",
+    "azione": "D.Bellisari corre a destra, 45 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Miami (OH) da 46% a 67%",
+    "giocatori": [
+     "Drew Bellisari"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "14:43",
+    "squadra": "Miami (OH)",
+    "azione": "D.Bellisari corre a destra, 50 yard",
+    "evento": "",
+    "probabilitaVittoria": "Miami (OH) da 67% a 76%",
+    "giocatori": [
+     "Drew Bellisari"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "5:35",
+    "squadra": "Delaware",
+    "azione": "T.Bell lancia lungo a destra per D.Lofton, 32 yard",
+    "evento": "",
+    "probabilitaVittoria": "Delaware da 27% a 38%",
+    "giocatori": [
+     "Devin Bell",
+     "Da'Wain Lofton"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "3:38",
+    "squadra": "Miami (OH)",
+    "azione": "T.Bell subisce un sack, −11 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Miami (OH) da 70% a 78%",
+    "giocatori": [
+     "Devin Bell"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 415,
+    "azioni": 83,
+    "palle perse": 3,
+    "penalita": 5,
+    "yardPenalita": 47
+   },
+   "padroniDiCasa": {
+    "yardTotali": 406,
+    "azioni": 50,
+    "palle perse": 1,
+    "penalita": 9,
+    "yardPenalita": 60
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Nick Minicucci",
+     "completiTentati": "23/40",
+     "yardLanciate": 329,
+     "tdLancio": 1,
+     "intercettiSubiti": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Viron Ellison Jr.",
+     "corse": 6,
+     "yardCorsa": 16,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Bryson Graves",
+     "ricezioni": 7,
+     "yardRicevute": 145,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Da'Wain Lofton",
+     "ricezioni": 5,
+     "yardRicevute": 97,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Gavin Moul",
+     "placcaggi": 4,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Drew Bellisari",
+     "completiTentati": "4/17",
+     "yardLanciate": 89,
+     "tdLancio": 0,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Rodney Nelson",
+     "corse": 13,
+     "yardCorsa": 124,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Damarion Witten",
+     "ricezioni": 2,
+     "yardRicevute": 61,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Zhaiylen Scott",
+     "placcaggi": 7,
+     "sack": 4.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "6-7",
+   "padroniDiCasa": "9-4"
+  },
+  "video": "d4s606-e95k"
  }
 }

@@ -6,10 +6,10 @@
  "partita": "Arizona State @ Washington",
  "ospite": "Arizona State",
  "casa": "Washington",
- "quando": "nella notte tra martedì e mercoledì 23 dicembre, alle 2:30 italiane",
+ "quando": "nella notte tra martedì e mercoledì 23 dicembre, alle 2:40 italiane",
  "dataIt": "2026-12-23",
- "oraIt": "02:30",
- "inizioUtc": "2026-12-23T01:30+00:00",
+ "oraIt": "02:40",
+ "inizioUtc": "2026-12-23T01:40+00:00",
  "stadio": "Independence Stadium",
  "citta": "",
  "campoNeutro": true,
@@ -172,5 +172,180 @@
  "colori": {
   "ospite": "#ffc627",
   "casa": "#33006f"
+ },
+ "partitaGiocata": {
+  "risultato": "Arizona State 23 - Washington 41",
+  "puntiOspite": 23,
+  "puntiCasa": 41,
+  "vincitore": "Washington",
+  "scarto": 18,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "13:20",
+    "squadra": "Arizona State",
+    "azione": "J.Fette corre al centro, 31 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Arizona State da 43% a 54%",
+    "giocatori": [
+     "Jake Fette"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "9:32",
+    "squadra": "Washington",
+    "azione": "D.Williams Jr. lancia corto al centro per D.DeGraaf, 41 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Washington da 44% a 60%",
+    "giocatori": [
+     "Ramar Williams",
+     "Decker DeGraaf"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "4:15",
+    "squadra": "Arizona State",
+    "azione": "J.Fette lancia lungo al centro per G.Rigdon, 38 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Arizona State da 23% a 37%",
+    "giocatori": [
+     "Jake Fette",
+     "Grayson Rigdon"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "0:29",
+    "squadra": "Arizona State",
+    "azione": "D.Williams Jr. subisce un sack, −10 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Arizona State da 34% a 40%",
+    "giocatori": [
+     "Ramar Williams"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "11:58",
+    "squadra": "Washington",
+    "azione": "Fumble riportato da Alex McLaughlin per 13 yard: touchdown",
+    "evento": "fumble recuperato",
+    "probabilitaVittoria": "Washington da 60% a 76%",
+    "giocatori": []
+   },
+   {
+    "quarto": "2",
+    "tempo": "6:31",
+    "squadra": "Washington",
+    "azione": "D.Williams Jr. lancia lungo a sinistra per D.Roebuck, 48 yard",
+    "evento": "",
+    "probabilitaVittoria": "Washington da 78% a 85%",
+    "giocatori": [
+     "Ramar Williams",
+     "Dezmen Roebuck"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 281,
+    "azioni": 61,
+    "palle perse": 2,
+    "penalita": 7,
+    "yardPenalita": 70
+   },
+   "padroniDiCasa": {
+    "yardTotali": 356,
+    "azioni": 70,
+    "palle perse": 0,
+    "penalita": 9,
+    "yardPenalita": 98
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Jake Fette",
+     "completiTentati": "12/24",
+     "yardLanciate": 119,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Cardae Mack",
+     "corse": 11,
+     "yardCorsa": 66,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Grayson Rigdon",
+     "ricezioni": 3,
+     "yardRicevute": 78,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Owen Long",
+     "placcaggi": 11,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Demond Williams Jr.",
+     "completiTentati": "24/34",
+     "yardLanciate": 275,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Brian Bonner Jr.",
+     "corse": 9,
+     "yardCorsa": 18,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Dezmen Roebuck",
+     "ricezioni": 8,
+     "yardRicevute": 76,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Chris Lawson",
+     "ricezioni": 4,
+     "yardRicevute": 66,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Taariq Al-Uqdah",
+     "placcaggi": 8,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "6-7",
+   "padroniDiCasa": "9-4"
+  },
+  "video": "CzoQYHf56Yw"
  }
 }
