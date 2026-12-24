@@ -163,5 +163,176 @@
  "colori": {
   "ospite": "#0c2340",
   "casa": "#003594"
+ },
+ "partitaGiocata": {
+  "risultato": "UTSA 7 - Air Force 31",
+  "puntiOspite": 7,
+  "puntiCasa": 31,
+  "vincitore": "Air Force",
+  "scarto": 24,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "13:28",
+    "squadra": "Air Force",
+    "azione": "R.Conti corre a sinistra, 20 yard",
+    "evento": "",
+    "probabilitaVittoria": "Air Force da 51% a 55%",
+    "giocatori": [
+     "Rocco Conti"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "10:48",
+    "squadra": "Air Force",
+    "azione": "E.Medders corre a sinistra, 39 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Air Force da 50% a 66%",
+    "giocatori": [
+     "Evan Medders"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "4:41",
+    "squadra": "Air Force",
+    "azione": "M.Hayes lancia corto a sinistra per E.Medders, 22 yard",
+    "evento": "",
+    "probabilitaVittoria": "Air Force da 75% a 79%",
+    "giocatori": [
+     "Mason Hayes",
+     "Evan Medders"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "1:17",
+    "squadra": "Air Force",
+    "azione": "M.Long corre a sinistra, 3 yard",
+    "evento": "",
+    "probabilitaVittoria": "Air Force da 79% a 83%",
+    "giocatori": [
+     "Matt Long"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "7:57",
+    "squadra": "UTSA",
+    "azione": "E.Medders corre a sinistra, 2 yard, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "UTSA da 0% a 0%",
+    "giocatori": [
+     "Evan Medders"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 251,
+    "azioni": 51,
+    "palle perse": 2,
+    "penalita": 7,
+    "yardPenalita": 64
+   },
+   "padroniDiCasa": {
+    "yardTotali": 381,
+    "azioni": 63,
+    "palle perse": 0,
+    "penalita": 2,
+    "yardPenalita": 10
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Owen McCown",
+     "completiTentati": "17/29",
+     "yardLanciate": 189,
+     "tdLancio": 1,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "JC Solitaire",
+     "corse": 7,
+     "yardCorsa": 33,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Brandon Young Jr.",
+     "ricezioni": 6,
+     "yardRicevute": 96,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Miles Campbell",
+     "ricezioni": 2,
+     "yardRicevute": 27,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Darion White",
+     "placcaggi": 8,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Evan Medders",
+     "completiTentati": "3/3",
+     "yardLanciate": 53,
+     "tdLancio": 0,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Owen Allen",
+     "corse": 12,
+     "yardCorsa": 74,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Matt Long",
+     "ricezioni": 1,
+     "yardRicevute": 25,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Mason Hayes",
+     "ricezioni": 1,
+     "yardRicevute": 22,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Brody Bujnoch",
+     "placcaggi": 8,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "11-3",
+   "padroniDiCasa": "10-3"
+  },
+  "video": "n2KUH0aMk7E"
  }
 }
