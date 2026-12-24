@@ -171,5 +171,191 @@
  "colori": {
   "ospite": "#8c1515",
   "casa": "#dc4405"
+ },
+ "partitaGiocata": {
+  "risultato": "Stanford 50 - Oregon State 35",
+  "puntiOspite": 50,
+  "puntiCasa": 35,
+  "vincitore": "Stanford",
+  "scarto": 15,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "14:08",
+    "squadra": "Stanford",
+    "azione": "D.Warren lancia lungo al centro per J.Hall, 69 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Stanford da 32% a 45%",
+    "giocatori": [
+     "Davis Warren",
+     "JonAnthony Hall"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "7:03",
+    "squadra": "Oregon State",
+    "azione": "D.Warren intercettato da T.Crandall",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Oregon State da 45% a 56%",
+    "giocatori": [
+     "Davis Warren",
+     "TJ Crandall"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "5:43",
+    "squadra": "Oregon State",
+    "azione": "J.Reichle corre a destra, 2 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Oregon State da 49% a 60%",
+    "giocatori": [
+     "Jake Reichle"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "1:00",
+    "squadra": "Stanford",
+    "azione": "D.Warren lancia corto a sinistra per M.Ford, 53 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Stanford da 43% a 58%",
+    "giocatori": [
+     "Davis Warren",
+     "Micah Ford"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "5:59",
+    "squadra": "Oregon State",
+    "azione": "M.Murphy lancia lungo al centro per J.Legree, 27 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Oregon State da 45% a 55%",
+    "giocatori": [
+     "Maalik Murphy",
+     "Jesse Legree"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "9:53",
+    "squadra": "Stanford",
+    "azione": "M.Murphy intercettato da J.Galvan",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Stanford da 63% a 76%",
+    "giocatori": [
+     "Maalik Murphy",
+     "Jahsiah Galvan"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 463,
+    "azioni": 70,
+    "palle perse": 2,
+    "penalita": 2,
+    "yardPenalita": 15
+   },
+   "padroniDiCasa": {
+    "yardTotali": 401,
+    "azioni": 65,
+    "palle perse": 4,
+    "penalita": 6,
+    "yardPenalita": 42
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Davis Warren",
+     "completiTentati": "21/32",
+     "yardLanciate": 349,
+     "tdLancio": 2,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Micah Ford",
+     "corse": 23,
+     "yardCorsa": 89,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "JonAnthony Hall",
+     "ricezioni": 3,
+     "yardRicevute": 99,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jordan Onovughe",
+     "ricezioni": 2,
+     "yardRicevute": 64,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Scotty Edwards",
+     "placcaggi": 6,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Maalik Murphy",
+     "completiTentati": "29/39",
+     "yardLanciate": 285,
+     "tdLancio": 3,
+     "intercettiSubiti": 3
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jake Reichle",
+     "corse": 12,
+     "yardCorsa": 64,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Cynai Thomas",
+     "ricezioni": 4,
+     "yardRicevute": 60,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Aaron Butler",
+     "ricezioni": 2,
+     "yardRicevute": 47,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Logan Knapp",
+     "placcaggi": 3,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "8-5",
+   "padroniDiCasa": "7-6"
+  },
+  "video": "uxGnqP_X2Ho"
  }
 }
