@@ -597,7 +597,7 @@ URL con identificativi imprevedibili. Sono già stati tentati entrambi.
 - TV in Italia (`scripts/tv_italia.py`, workflow NFL) → `docs/tv_italia.json`. Tutte le partite NFL con NFL Game Pass su
   DAZN (bollino DAZN); cinque a settimana incluse anche negli abbonamenti DAZN Sports, Full e Family (conferma di Valerio,
   abbonato): Thursday Night, una delle 19:00, una delle 22:05/22:25, Sunday Night, Monday Night. Le partite con il via tra
-  00:30 e 04:30 italiane sono incluse per regola, tranne il sabato sera americano (notte tra sabato e domenica: solo NFL
+  00:30 e 04:30 italiane sono incluse per regola, tranne il venerdì (Natale, Valerio 24/12/2026) e il sabato sera americani (solo NFL
   Game Pass, Valerio 17/12/2026); le due della domenica dall'articolo settimanale di DAZN Italia «… cinque
   partite da non perdere della Week N in ogni fascia oraria» (elenco notizie NFL Game Pass, robots.txt permette
   /it-IT/news; titoletti «X vs. Y» seguiti da «Kick-off Italia»), se manca dalle anteprime «… diretta su DAZN». Ogni

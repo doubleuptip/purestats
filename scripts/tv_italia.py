@@ -7,7 +7,7 @@ Monday Night (conferma di Valerio, abbonato, 21/11/2026).
 
 Da dove si sa quali:
   · le partite in prima serata americana (via tra l'01:00 e le 04:30 italiane: Thursday, Sunday e Monday Night) sono
-    incluse per regola, senza bisogno di leggere niente («regola»). NON quelle del sabato sera americano (in Italia la
+    incluse per regola, senza bisogno di leggere niente («regola»). NON quelle del venerdì (Natale 2026) e del sabato sera americano (in Italia la
     notte tra sabato e domenica): solo NFL Game Pass (Bears-Bills della week 15, Valerio, 17/12/2026);
   · le due della domenica pomeriggio le annuncia DAZN Italia ogni settimana nelle sue notizie NFL, nell'articolo
     «... le cinque partite da non perdere della Week N in ogni fascia oraria» («articolo»); se manca, valgono le
@@ -90,9 +90,14 @@ def chiave(p: dict) -> str:
 
 
 def in_notte(p: dict) -> bool:
-    """Prima serata americana inclusa per regola: giovedì, domenica e lunedì; il sabato no (in Italia è già domenica)."""
+    """Prima serata americana inclusa per regola: solo giovedì, domenica e lunedì (in Italia la notte di venerdì, lunedì e
+    martedì). Venerdì e sabato sera americani no: Bears-Bills della week 15 e Rams-Seahawks di Natale (Valerio, 24/12/2026)."""
     o = p.get("oraIt") or ""
-    return bool(o) and NOTTE[0] <= o <= NOTTE[1] and not domenica(p)
+    try:
+        giorno = dt.date.fromisoformat(p["dataIt"]).weekday()
+    except (KeyError, ValueError):
+        return False
+    return bool(o) and NOTTE[0] <= o <= NOTTE[1] and giorno in (0, 1, 4)
 
 
 def domenica(p: dict) -> bool:
@@ -178,7 +183,7 @@ def aggiorna() -> int:
             titolo, trovate = da_articolo(pagina, partite, nomi)
             if len(trovate) >= 3:                            # è l'articolo di questa settimana
                 voce["articolo"], voce["titolo"] = BASE + u, titolo
-                voce["incluse"] = {k: v for k, v in voce["incluse"].items() if v == "regola"}
+                voce["incluse"] = {k: v for k, v in voce["incluse"].items() if v in ("regola", "abbonato")}
                 for k in trovate:
                     voce["incluse"][k] = "articolo"
                 print(f"TV Italia: week {w}, articolo DAZN trovato ({len(trovate)} partite): {', '.join(trovate)}.")
