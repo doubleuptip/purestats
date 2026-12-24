@@ -169,5 +169,191 @@
  "colori": {
   "ospite": "#ce181e",
   "casa": "#cc0000"
+ },
+ "partitaGiocata": {
+  "risultato": "Louisiana 31 - Jacksonville State 25",
+  "puntiOspite": 31,
+  "puntiCasa": 25,
+  "vincitore": "Louisiana",
+  "scarto": 6,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "12:12",
+    "squadra": "Louisiana",
+    "azione": "L.Winfield lancia corto a destra per T.Chaney caught at Jax St47, 9 yard",
+    "evento": "",
+    "probabilitaVittoria": "Louisiana da 59% a 75%",
+    "giocatori": [
+     "Lunch Winfield",
+     "Trenton Chaney"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "4:56",
+    "squadra": "Jacksonville State",
+    "azione": "L.Winfield intercettato da T.Lyles",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Jacksonville State da 31% a 34%",
+    "giocatori": [
+     "Lunch Winfield",
+     "Tristan Lyles"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "10:09",
+    "squadra": "Jacksonville State",
+    "azione": "J.Moran lancia lungo a destra per D.Johnson caught at U of L25, 49 yard",
+    "evento": "",
+    "probabilitaVittoria": "Jacksonville State da 22% a 29%",
+    "giocatori": [
+     "Jack Moran",
+     "Christopher Johnson"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "8:34",
+    "squadra": "Louisiana",
+    "azione": "L.Winfield lancia corto a sinistra per S.Sampson Jr. caught at U of L17, 3 yard",
+    "evento": "",
+    "probabilitaVittoria": "Louisiana da 53% a 65%",
+    "giocatori": [
+     "Lunch Winfield"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "0:27",
+    "squadra": "Louisiana",
+    "azione": "L.Winfield lancia lungo al centro per T.Chaney caught at Jax St00, 30 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Louisiana da 72% a 83%",
+    "giocatori": [
+     "Lunch Winfield",
+     "Trenton Chaney"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "10:14",
+    "squadra": "Jacksonville State",
+    "azione": "L.Winfield intercettato da J.Carr: touchdown",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Jacksonville State da 0% a 3%",
+    "giocatori": [
+     "Lunch Winfield",
+     "Jonavan Carr"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 425,
+    "azioni": 78,
+    "palle perse": 2,
+    "penalita": 3,
+    "yardPenalita": 25
+   },
+   "padroniDiCasa": {
+    "yardTotali": 271,
+    "azioni": 46,
+    "palle perse": 3,
+    "penalita": 5,
+    "yardPenalita": 51
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Lunch Winfield",
+     "completiTentati": "15/19",
+     "yardLanciate": 182,
+     "tdLancio": 1,
+     "intercettiSubiti": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Steven Blanco",
+     "corse": 23,
+     "yardCorsa": 104,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Shelton Sampson Jr.",
+     "ricezioni": 5,
+     "yardRicevute": 59,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Trenton Chaney",
+     "ricezioni": 4,
+     "yardRicevute": 47,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Micah Johnson",
+     "placcaggi": 6,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Jack Moran",
+     "completiTentati": "18/29",
+     "yardLanciate": 211,
+     "tdLancio": 0,
+     "intercettiSubiti": 3
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Khristian Lando",
+     "corse": 5,
+     "yardCorsa": 14,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Deondre Johnson",
+     "ricezioni": 5,
+     "yardRicevute": 81,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Darius Cannon",
+     "ricezioni": 4,
+     "yardRicevute": 54,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Jacob Cruz",
+     "placcaggi": 6,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "10-3",
+   "padroniDiCasa": "10-4"
+  },
+  "video": "vyQSPu3Wd0Y"
  }
 }
