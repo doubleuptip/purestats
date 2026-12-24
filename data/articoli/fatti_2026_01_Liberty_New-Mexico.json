@@ -163,5 +163,188 @@
  "colori": {
   "ospite": "#0a254e",
   "casa": "#ba0c2f"
+ },
+ "partitaGiocata": {
+  "risultato": "Liberty 20 - New Mexico 34",
+  "puntiOspite": 20,
+  "puntiCasa": 34,
+  "vincitore": "New Mexico",
+  "scarto": 14,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "5:15",
+    "squadra": "New Mexico",
+    "azione": "L.Moga corre al centro, 38 yard",
+    "evento": "",
+    "probabilitaVittoria": "New Mexico da 64% a 70%",
+    "giocatori": [
+     "Luke Moga"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "8:15",
+    "squadra": "Liberty",
+    "azione": "L.Moga subisce un sack, −7 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Liberty da 31% a 34%",
+    "giocatori": [
+     "Luke Moga"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "4:41",
+    "squadra": "New Mexico",
+    "azione": "L.Moga lancia lungo a destra per M.Williams, 41 yard",
+    "evento": "",
+    "probabilitaVittoria": "New Mexico da 68% a 74%",
+    "giocatori": [
+     "Luke Moga",
+     "Miles Williams"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "3:44",
+    "squadra": "New Mexico",
+    "azione": "K.Sibley corre a sinistra, 43 yard",
+    "evento": "",
+    "probabilitaVittoria": "New Mexico da 79% a 86%",
+    "giocatori": [
+     "Kiefer Sibley"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "3:13",
+    "squadra": "New Mexico",
+    "azione": "C.Mathews corre a sinistra, 24 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "New Mexico da 86% a 94%",
+    "giocatori": [
+     "Cameron Mathews"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "13:09",
+    "squadra": "New Mexico",
+    "azione": "D.Purdie intercettato da J.Flaker",
+    "evento": "intercetto",
+    "probabilitaVittoria": "New Mexico da 92% a 98%",
+    "giocatori": [
+     "Deshawn Purdie",
+     "Jayden Flaker"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 373,
+    "azioni": 78,
+    "palle perse": 1,
+    "penalita": 8,
+    "yardPenalita": 55
+   },
+   "padroniDiCasa": {
+    "yardTotali": 430,
+    "azioni": 57,
+    "palle perse": 0,
+    "penalita": 7,
+    "yardPenalita": 85
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Deshawn Purdie",
+     "completiTentati": "17/38",
+     "yardLanciate": 149,
+     "tdLancio": 2,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jaylon Coleman",
+     "corse": 7,
+     "yardCorsa": 59,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Makai Jackson",
+     "ricezioni": 9,
+     "yardRicevute": 95,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jamari Person",
+     "ricezioni": 3,
+     "yardRicevute": 35,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Ethan Crisp",
+     "placcaggi": 1,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Luke Moga",
+     "completiTentati": "18/29",
+     "yardLanciate": 187,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Kiefer Sibley",
+     "corse": 15,
+     "yardCorsa": 162,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "DJ Darling",
+     "ricezioni": 3,
+     "yardRicevute": 43,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Miles Williams",
+     "ricezioni": 1,
+     "yardRicevute": 41,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Mercury Swaim",
+     "placcaggi": 13,
+     "sack": 0.5,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "11-3",
+   "padroniDiCasa": "12-2"
+  },
+  "video": "VVaSwmD7iU4"
  }
 }
