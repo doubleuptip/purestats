@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-24T17:33:40.677001+00:00",
+  "aggiornato": "2026-12-25T05:36:47.045379+00:00",
   "campionato": "NFL",
   "fonte": "nflverse (CC BY 4.0)",
   "stagioni": [
@@ -10,7 +10,7 @@
     "2022"
   ],
   "totalePartite": 1411,
-  "partiteGiocate": 1363,
+  "partiteGiocate": 1364,
   "squadre": [
     {
       "nome": "BUF",
@@ -421,29 +421,29 @@
       "nomeCompleto": "Philadelphia Eagles",
       "conference": "NFC",
       "division": "NFC East",
-      "partite": 91,
+      "partite": 92,
       "vittorie": 60,
-      "sconfitte": 31,
+      "sconfitte": 32,
       "pareggi": 0,
-      "percVittorie": 65.9,
-      "mediaFatti": 25.2,
+      "percVittorie": 65.2,
+      "mediaFatti": 25.0,
       "mediaSubiti": 21.4,
-      "differenza": 340,
+      "differenza": 336,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
+          "partite": 15,
           "vittorie": 4,
-          "sconfitte": 10,
+          "sconfitte": 11,
           "pareggi": 0,
-          "percVittorie": 28.6,
-          "puntiFatti": 261,
-          "puntiSubiti": 366,
-          "mediaFatti": 18.6,
-          "mediaSubiti": 26.1,
-          "differenza": -105,
+          "percVittorie": 26.7,
+          "puntiFatti": 274,
+          "puntiSubiti": 383,
+          "mediaFatti": 18.3,
+          "mediaSubiti": 25.5,
+          "differenza": -109,
           "vittorieCasa": 2,
-          "partiteCasa": 8,
+          "partiteCasa": 9,
           "vittorieFuori": 2,
           "partiteFuori": 6
         },
@@ -1532,31 +1532,31 @@
       "nomeCompleto": "Houston Texans",
       "conference": "AFC",
       "division": "AFC South",
-      "partite": 88,
-      "vittorie": 43,
+      "partite": 89,
+      "vittorie": 44,
       "sconfitte": 44,
       "pareggi": 1,
-      "percVittorie": 48.9,
+      "percVittorie": 49.4,
       "mediaFatti": 21.7,
-      "mediaSubiti": 21.1,
-      "differenza": 60,
+      "mediaSubiti": 21.0,
+      "differenza": 64,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
-          "vittorie": 5,
+          "partite": 15,
+          "vittorie": 6,
           "sconfitte": 9,
           "pareggi": 0,
-          "percVittorie": 35.7,
-          "puntiFatti": 324,
-          "puntiSubiti": 296,
-          "mediaFatti": 23.1,
-          "mediaSubiti": 21.1,
-          "differenza": 28,
+          "percVittorie": 40.0,
+          "puntiFatti": 341,
+          "puntiSubiti": 309,
+          "mediaFatti": 22.7,
+          "mediaSubiti": 20.6,
+          "differenza": 32,
           "vittorieCasa": 2,
           "partiteCasa": 7,
-          "vittorieFuori": 3,
-          "partiteFuori": 7
+          "vittorieFuori": 4,
+          "partiteFuori": 8
         },
         {
           "stagione": "2025",
@@ -147473,11 +147473,101 @@
       "oraIt": "02:15",
       "casa": "PHI",
       "ospite": "HOU",
-      "pc": null,
-      "po": null,
+      "pc": 13,
+      "po": 17,
       "stadio": "Lincoln Financial Field",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Tanner McKee",
+          "ruolo": "QB",
+          "valore": 119,
+          "misura": "yard passate",
+          "dettagli": []
+        },
+        {
+          "nome": "Tank Bigsby",
+          "ruolo": "RB",
+          "valore": 69,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "DeVonta Smith",
+          "ruolo": "WR",
+          "valore": 44,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        },
+        {
+          "nome": "Makai Lemon",
+          "ruolo": "WR",
+          "valore": 34,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric."
+          ]
+        },
+        {
+          "nome": "Dallas Goedert",
+          "ruolo": "TE",
+          "valore": 39,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "C.J. Stroud",
+          "ruolo": "QB",
+          "valore": 114,
+          "misura": "yard passate",
+          "dettagli": [
+            "2 TD"
+          ]
+        },
+        {
+          "nome": "Woody Marks",
+          "ruolo": "RB",
+          "valore": 68,
+          "misura": "yard corse",
+          "dettagli": []
+        },
+        {
+          "nome": "Marvin Harrison Jr.",
+          "ruolo": "WR",
+          "valore": 66,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "6 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Nico Collins",
+          "ruolo": "WR",
+          "valore": 8,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        },
+        {
+          "nome": "Foster Moreau",
+          "ruolo": "TE",
+          "valore": 16,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "1 ric.",
+            "1 TD"
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -148234,2248 +148324,804 @@
   ],
   "giornata": {
     "stagione": 2026,
-    "settimana": 15,
+    "settimana": 16,
     "partite": [
       {
-        "data": "2026-12-17",
+        "data": "2026-12-24",
         "ora": "20:15",
-        "dataIt": "2026-12-18",
+        "dataIt": "2026-12-25",
         "oraIt": "02:15",
-        "casa": "LAC",
-        "ospite": "SF",
-        "pc": 21,
-        "po": 31,
-        "favorita": "SF",
-        "linea": 9.5,
-        "totaleLinea": 50.5,
-        "battutaDa": "SF",
-        "totaleEsito": "over",
-        "scartoLinea": 0.5,
-        "stadio": "SoFi Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=San+Francisco+49ers+vs.+Los+Angeles+Chargers+highlights+December+17%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "1",
-            "tempo": "11:56",
-            "squadra": "LAC",
-            "descrizione": "8-O.Hampton up the middle to SF 34 for 4 yards (22-N.Hobbs; 36-M.Sigle). FUMBLES (22-N.Hobbs), RECOVERED by SF-97-N.Bosa at SF 35. 97-N.Bosa to SF 37 for 2 yards (10-J.Herbert).",
-            "testo": "Hampton corre centralmente, 4 yard, fumble, recuperato da Bosa (SF)",
-            "chi": [
-              "Hampton"
-            ],
-            "yard": 3.0,
-            "touchdown": false,
-            "casaPrima": 21,
-            "casaDopo": 17
-          },
-          {
-            "quarto": "1",
-            "tempo": "10:46",
-            "squadra": "SF",
-            "descrizione": "13-B.Purdy pass short right to 23-C.McCaffrey for 50 yards, TOUCHDOWN.",
-            "testo": "Purdy lancia corto a destra per McCaffrey, 50 yard: touchdown",
-            "chi": [
-              "Purdy",
-              "McCaffrey"
-            ],
-            "yard": 50.0,
-            "touchdown": true,
-            "casaPrima": 18,
-            "casaDopo": 10,
-            "clip": {
-              "id": "_w9sBsfS-3o",
-              "titolo": "CHRISTIAN MCCAFFREY SKATES DOWN THE SIDELINE FOR 6!!"
-            }
-          },
-          {
-            "quarto": "2",
-            "tempo": "10:01",
-            "squadra": "SF",
-            "descrizione": "13-B.Purdy pass short right to 85-G.Kittle for 6 yards, TOUCHDOWN. Penalty on LAC-58-M.Wax, Defensive Holding, declined.",
-            "testo": "Purdy lancia corto a destra per Kittle, 6 yard: touchdown",
-            "chi": [
-              "Purdy",
-              "Kittle"
-            ],
-            "yard": 6.0,
-            "touchdown": true,
-            "casaPrima": 5,
-            "casaDopo": 3,
-            "clip": {
-              "id": "IeO0vdqr5i4",
-              "titolo": "Every Kittle thing is gonna be alright!!"
-            }
-          },
-          {
-            "quarto": "2",
-            "tempo": "02:56",
-            "squadra": "SF",
-            "descrizione": "13-B.Purdy pass deep left intended for 11-D.Robinson INTERCEPTED by 20-C.Hart [93-T.Tart] at LAC 29. 20-C.Hart pushed ob at LAC 36 for 7 yards (64-J.Brendel). Penalty on SF-77-D.Puni, Offensive Holding, declined.",
-            "testo": "Purdy intercettato da Hart",
-            "chi": [
-              "Purdy",
-              "Hart"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 2,
-            "casaDopo": 3
-          },
-          {
-            "quarto": "3",
-            "tempo": "11:23",
-            "squadra": "LAC",
-            "descrizione": "10-J.Herbert pass deep middle to 15-L.McConkey to LAC 49 for 20 yards (36-M.Sigle). FUMBLES (36-M.Sigle), RECOVERED by SF-27-J.Brown at SF 48. 27-J.Brown to LAC 13 for 39 yards (65-L.Taylor).",
-            "testo": "Herbert lancia lungo al centro per McConkey, 20 yard, fumble, recuperato da Brown (SF)",
-            "chi": [
-              "Herbert",
-              "McConkey"
-            ],
-            "yard": 20.0,
-            "touchdown": false,
-            "casaPrima": 1,
-            "casaDopo": 0
-          }
-        ],
-        "video": {
-          "id": "I7XjR4jjWFE",
-          "titolo": "San Francisco 49ers vs Los Angeles Chargers Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-19",
-        "ora": "17:00",
-        "dataIt": "2026-12-19",
-        "oraIt": "23:00",
         "casa": "PHI",
-        "ospite": "SEA",
-        "pc": 17,
-        "po": 25,
-        "favorita": "SEA",
-        "linea": 11.5,
-        "totaleLinea": 40.5,
+        "ospite": "HOU",
+        "pc": 13,
+        "po": 17,
+        "favorita": "HOU",
+        "linea": 6.5,
+        "totaleLinea": 35.5,
         "battutaDa": "PHI",
-        "totaleEsito": "over",
-        "scartoLinea": 3.5,
+        "totaleEsito": "under",
+        "scartoLinea": 2.5,
         "stadio": "Lincoln Financial Field",
-        "highlights": "https://www.youtube.com/results?search_query=Seattle+Seahawks+vs.+Philadelphia+Eagles+highlights+December+19%2C+2026+NFL",
+        "highlights": "https://www.youtube.com/results?search_query=Houston+Texans+vs.+Philadelphia+Eagles+highlights+December+24%2C+2026+NFL",
         "momenti": [
           {
             "quarto": "2",
-            "tempo": "02:00",
-            "squadra": "PHI",
-            "descrizione": "14-J.Milton pass deep left to 19-E.Moore to SEA 20 for 16 yards (24-R.Thomas).",
-            "testo": "Milton lancia lungo a sinistra per Moore, 16 yard",
+            "tempo": "07:08",
+            "squadra": "HOU",
+            "descrizione": "38-K.Kroeger punts 52 yards to PHI 21, Center-40-A.Brinkman. 85-B.Covey to PHI 37 for 16 yards (87-F.Moreau). FUMBLES (87-F.Moreau), RECOVERED by HOU-22-J.Smith at PHI 35.",
+            "testo": "Kroeger calcia un punt da 52 yard, fumble, recuperato da Smith (HOU)",
             "chi": [
-              "Milton",
-              "Moore"
-            ],
-            "yard": 16.0,
-            "touchdown": false,
-            "casaPrima": 33,
-            "casaDopo": 42
-          },
-          {
-            "quarto": "2",
-            "tempo": "01:07",
-            "squadra": "PHI",
-            "descrizione": "14-J.Milton up the middle to SEA 10 for 1 yard (99-L.Williams). The Replay Official reviewed the first down ruling, and the play was REVERSED. 14-J.Milton up the middle to SEA 11 for no gain (99-L.Williams).",
-            "testo": "Milton corre centralmente, 1 yard",
-            "chi": [
-              "Milton"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 39,
-            "casaDopo": 31
-          },
-          {
-            "quarto": "3",
-            "tempo": "07:25",
-            "squadra": "PHI",
-            "descrizione": "14-J.Milton pass short middle to 6-D.Smith for 73 yards, TOUCHDOWN.",
-            "testo": "Milton lancia corto al centro per Smith, 73 yard: touchdown",
-            "chi": [
-              "Milton",
-              "Smith"
-            ],
-            "yard": 73.0,
-            "touchdown": true,
-            "casaPrima": 30,
-            "casaDopo": 51,
-            "clip": {
-              "id": "oxT4yHFoBfQ",
-              "titolo": "DEVONTA SMITH 73-YARD TD WOW 😳"
-            }
-          },
-          {
-            "quarto": "3",
-            "tempo": "01:33",
-            "squadra": "SEA",
-            "descrizione": "14-S.Darnold pass short right to 11-J.Smith-Njigba for 15 yards, TOUCHDOWN.",
-            "testo": "Darnold lancia corto a destra per Smith-Njigba, 15 yard: touchdown",
-            "chi": [
-              "Darnold",
-              "Smith-Njigba"
-            ],
-            "yard": 15.0,
-            "touchdown": true,
-            "casaPrima": 48,
-            "casaDopo": 37
-          },
-          {
-            "quarto": "4",
-            "tempo": "07:15",
-            "squadra": "PHI",
-            "descrizione": "14-J.Milton sacked at SEA 36 for -3 yards (91-B.Murphy). PHI-14-J.Milton was injured during the play.",
-            "testo": "Milton subisce un sack, -3 yard (perdita)",
-            "chi": [
-              "Milton"
-            ],
-            "yard": -3.0,
-            "touchdown": false,
-            "casaPrima": 19,
-            "casaDopo": 9
-          }
-        ],
-        "video": {
-          "id": "NE_wLPHhCcE",
-          "titolo": "Seattle Seahawks vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-19",
-        "ora": "20:20",
-        "dataIt": "2026-12-20",
-        "oraIt": "02:20",
-        "casa": "BUF",
-        "ospite": "CHI",
-        "pc": 34,
-        "po": 28,
-        "favorita": "BUF",
-        "linea": 3.0,
-        "totaleLinea": 56.5,
-        "battutaDa": "BUF",
-        "totaleEsito": "over",
-        "scartoLinea": 3.0,
-        "stadio": "Highmark Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=Chicago+Bears+vs.+Buffalo+Bills+highlights+December+19%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "2",
-            "tempo": "15:00",
-            "squadra": "CHI",
-            "descrizione": "18-C.Williams pass incomplete short left to 14-K.Raymond (22-A.Hooker) [99-T.Parker].",
-            "testo": "Williams: lancio corto a sinistra per Raymond incompleto",
-            "chi": [
-              "Williams"
+              "Kroeger"
             ],
             "yard": 0.0,
             "touchdown": false,
             "casaPrima": 32,
-            "casaDopo": 39
+            "casaDopo": 21
+          },
+          {
+            "quarto": "2",
+            "tempo": "03:03",
+            "squadra": "PHI",
+            "descrizione": "67-J.Ojukwu and 61-W.Lampkin reported in as eligible. Direct snap to 34-A.Dillon. 34-A.Dillon left guard to PHI 49 for no gain (35-J.Hansen).",
+            "testo": "J.Ojukwu and Direct snap to A.Dillon. A.Dillon left guard to PHI 49 for no gain.",
+            "chi": [],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 30,
+            "casaDopo": 23
           },
           {
             "quarto": "3",
-            "tempo": "03:14",
-            "squadra": "BUF",
-            "descrizione": "17-J.Allen pass deep middle to 10-K.Shakir to CHI 11 for 33 yards (53-T.Edwards; 38-S.Thomas).",
-            "testo": "Allen lancia lungo al centro per Shakir, 33 yard",
+            "tempo": "02:48",
+            "squadra": "PHI",
+            "descrizione": "16-T.McKee sacked at PHI 19 for -3 yards (98-S.Rankins).",
+            "testo": "McKee subisce un sack, -3 yard (perdita)",
             "chi": [
-              "Allen",
-              "Shakir"
+              "McKee"
             ],
-            "yard": 33.0,
+            "yard": -3.0,
             "touchdown": false,
-            "casaPrima": 40,
-            "casaDopo": 50
-          },
-          {
-            "quarto": "3",
-            "tempo": "01:18",
-            "squadra": "BUF",
-            "descrizione": "17-J.Allen pass short left to 2-D.Moore for 4 yards, TOUCHDOWN.",
-            "testo": "Allen lancia corto a sinistra per Moore, 4 yard: touchdown",
-            "chi": [
-              "Allen",
-              "Moore"
-            ],
-            "yard": 4.0,
-            "touchdown": true,
-            "casaPrima": 44,
-            "casaDopo": 57,
-            "clip": {
-              "id": "jmeryaFyFHY",
-              "titolo": "Josh Allen connects with DJ Moore for an amazing catch and TD!!"
-            }
+            "casaPrima": 33,
+            "casaDopo": 28
           },
           {
             "quarto": "4",
-            "tempo": "13:05",
-            "squadra": "BUF",
-            "descrizione": "17-J.Allen pass short left to 10-K.Shakir pushed ob at CHI 31 for 50 yards (16-I.Yiadom). PENALTY on BUF-26-T.Johnson, Taunting, 15 yards, enforced at CHI 31.",
-            "testo": "Allen lancia corto a sinistra per Shakir, 50 yard",
-            "chi": [
-              "Allen",
-              "Shakir"
-            ],
-            "yard": 50.0,
-            "touchdown": false,
-            "casaPrima": 68,
-            "casaDopo": 78
-          },
-          {
-            "quarto": "4",
-            "tempo": "11:29",
-            "squadra": "BUF",
-            "descrizione": "17-J.Allen pass short left to 10-K.Shakir for 36 yards, TOUCHDOWN.",
-            "testo": "Allen lancia corto a sinistra per Shakir, 36 yard: touchdown",
-            "chi": [
-              "Allen",
-              "Shakir"
-            ],
-            "yard": 36.0,
-            "touchdown": true,
-            "casaPrima": 80,
-            "casaDopo": 88,
-            "clip": {
-              "id": "OZMfc6s_t8c",
-              "titolo": "Now that&#39;s teamwork! TD by Khalil Shakir"
-            }
-          }
-        ],
-        "video": {
-          "id": "V1hrKd8DQQU",
-          "titolo": "Chicago Bears vs Buffalo Bills Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-20",
-        "ora": "13:00",
-        "dataIt": "2026-12-20",
-        "oraIt": "19:00",
-        "casa": "CAR",
-        "ospite": "CIN",
-        "pc": 45,
-        "po": 20,
-        "favorita": "CIN",
-        "linea": 3.5,
-        "totaleLinea": 56.5,
-        "battutaDa": "CAR",
-        "totaleEsito": "over",
-        "scartoLinea": 28.5,
-        "stadio": "Bank of America Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=Cincinnati+Bengals+vs.+Carolina+Panthers+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "1",
-            "tempo": "10:41",
-            "squadra": "CAR",
-            "descrizione": "9-B.Young pass deep left to 4-T.McMillan for 56 yards, TOUCHDOWN.",
-            "testo": "Young lancia lungo a sinistra per McMillan, 56 yard: touchdown",
-            "chi": [
-              "Young",
-              "McMillan"
-            ],
-            "yard": 56.0,
-            "touchdown": true,
-            "casaPrima": 39,
-            "casaDopo": 53,
-            "clip": {
-              "id": "2M3NpPcElng",
-              "titolo": "TETAIROA MCMILLAN ONE-HANDED TOUCHDOWN CATCH 😮‍💨"
-            }
-          },
-          {
-            "quarto": "1",
-            "tempo": "04:15",
-            "squadra": "CAR",
-            "descrizione": "9-B.Young pass deep left to 4-T.McMillan for 36 yards, TOUCHDOWN.",
-            "testo": "Young lancia lungo a sinistra per McMillan, 36 yard: touchdown",
-            "chi": [
-              "Young",
-              "McMillan"
-            ],
-            "yard": 36.0,
-            "touchdown": true,
-            "casaPrima": 43,
-            "casaDopo": 54
-          },
-          {
-            "quarto": "2",
-            "tempo": "15:00",
-            "squadra": "CAR",
-            "descrizione": "9-B.Young pass short middle to 4-T.McMillan to CIN 30 for 44 yards (6-B.Cook).",
-            "testo": "Young lancia corto al centro per McMillan, 44 yard",
-            "chi": [
-              "Young",
-              "McMillan"
-            ],
-            "yard": 44.0,
-            "touchdown": false,
-            "casaPrima": 62,
-            "casaDopo": 69
-          },
-          {
-            "quarto": "2",
-            "tempo": "07:02",
-            "squadra": "CAR",
-            "descrizione": "9-B.Young pass short left to 13-J.Metchie to CIN 30 for 30 yards (6-B.Cook; 28-J.Newton).",
-            "testo": "Young lancia corto a sinistra per Metchie, 30 yard",
-            "chi": [
-              "Young",
-              "Metchie"
-            ],
-            "yard": 30.0,
-            "touchdown": false,
-            "casaPrima": 65,
-            "casaDopo": 72
-          },
-          {
-            "quarto": "3",
-            "tempo": "08:44",
-            "squadra": "CAR",
-            "descrizione": "73-S.Forsythe reported in as eligible. 30-C.Hubbard left end for 14 yards, TOUCHDOWN.",
-            "testo": "Hubbard corre sull'esterno sinistro, 14 yard: touchdown",
-            "chi": [
-              "Hubbard"
-            ],
-            "yard": 14.0,
-            "touchdown": true,
-            "casaPrima": 94,
-            "casaDopo": 98
-          }
-        ],
-        "video": {
-          "id": "dypMzlJo25k",
-          "titolo": "Cincinnati Bengals vs Carolina Panthers Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-20",
-        "ora": "13:00",
-        "dataIt": "2026-12-20",
-        "oraIt": "19:00",
-        "casa": "GB",
-        "ospite": "MIA",
-        "pc": 28,
-        "po": 7,
-        "favorita": "GB",
-        "linea": 13.5,
-        "totaleLinea": 45.5,
-        "battutaDa": "GB",
-        "totaleEsito": "under",
-        "scartoLinea": 7.5,
-        "stadio": "Lambeau Field",
-        "highlights": "https://www.youtube.com/results?search_query=Miami+Dolphins+vs.+Green+Bay+Packers+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "2",
-            "tempo": "11:35",
-            "squadra": "GB",
-            "descrizione": "10-J.Love scrambles right end for 12 yards, TOUCHDOWN. Penalty on MIA-4-J.Marshall, Defensive Holding, declined.",
-            "testo": "Love esce dalla tasca e corre sull'esterno destro, 12 yard: touchdown",
-            "chi": [
-              "Love"
-            ],
-            "yard": 12.0,
-            "touchdown": true,
-            "casaPrima": 86,
-            "casaDopo": 91,
-            "clip": {
-              "id": "b_8skQF1xaA",
-              "titolo": "Love takes it himself for the Touchdown"
-            }
-          },
-          {
-            "quarto": "2",
-            "tempo": "09:32",
-            "squadra": "MIA",
-            "descrizione": "2-M.Willis pass deep left to 21-K.Coleman for 38 yards, TOUCHDOWN.",
-            "testo": "Willis lancia lungo a sinistra per Coleman, 38 yard: touchdown",
-            "chi": [
-              "Willis",
-              "Coleman"
-            ],
-            "yard": 38.0,
-            "touchdown": true,
-            "casaPrima": 89,
-            "casaDopo": 83
-          },
-          {
-            "quarto": "4",
-            "tempo": "13:39",
-            "squadra": "GB",
-            "descrizione": "8-J.Jacobs right end for 1 yard, TOUCHDOWN. PENALTY on GB-0-M.Golden, Unnecessary Roughness, 15 yards, enforced between downs.",
-            "testo": "Jacobs corre sull'esterno destro, 1 yard: touchdown",
-            "chi": [
-              "Jacobs"
-            ],
-            "yard": 1.0,
-            "touchdown": true,
-            "casaPrima": 97,
-            "casaDopo": 98
-          },
-          {
-            "quarto": "4",
-            "tempo": "06:13",
-            "squadra": "GB",
-            "descrizione": "10-J.Love pass short middle to 9-C.Watson for 4 yards, TOUCHDOWN.",
-            "testo": "Love lancia corto al centro per Watson, 4 yard: touchdown",
-            "chi": [
-              "Love",
-              "Watson"
-            ],
-            "yard": 4.0,
-            "touchdown": true,
-            "casaPrima": 100,
-            "casaDopo": 100
-          }
-        ],
-        "video": {
-          "id": "Oy1MzTjWU7M",
-          "titolo": "Miami Dolphins vs Green Bay Packers Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-20",
-        "ora": "13:00",
-        "dataIt": "2026-12-20",
-        "oraIt": "19:00",
-        "casa": "HOU",
-        "ospite": "JAX",
-        "pc": 10,
-        "po": 16,
-        "favorita": "HOU",
-        "linea": 3.5,
-        "totaleLinea": 40.5,
-        "battutaDa": "JAX",
-        "totaleEsito": "under",
-        "scartoLinea": 9.5,
-        "stadio": "NRG Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=Jacksonville+Jaguars+vs.+Houston+Texans+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "1",
-            "tempo": "11:57",
-            "squadra": "JAX",
-            "descrizione": "10-Q.Ewers pass short middle to 85-B.Strange to JAX 30 for 10 yards (39-H.To'oTo'o; 6-R.Blankenship). PENALTY on HOU-55-D.Hunter, Face Mask, 15 yards, enforced at JAX 30.",
-            "testo": "Ewers lancia corto al centro per Strange, 10 yard",
-            "chi": [
-              "Ewers",
-              "Strange"
-            ],
-            "yard": 10.0,
-            "touchdown": false,
-            "casaPrima": 62,
-            "casaDopo": 55
-          },
-          {
-            "quarto": "2",
-            "tempo": "10:44",
+            "tempo": "00:55",
             "squadra": "HOU",
-            "descrizione": "7-C.Stroud pass deep middle intended for 19-X.Hutchinson INTERCEPTED by 1-M.Brown (97-W.Williams) at HOU 32. 1-M.Brown pushed ob at HOU 5 for 27 yards (4-W.Marks).",
-            "testo": "Stroud intercettato da Brown",
+            "descrizione": "(:55) 7-C.Stroud pass deep right to 18-M.Harrison for 29 yards, TOUCHDOWN.",
+            "testo": "Stroud lancia lungo a destra per Harrison, 29 yard: touchdown",
             "chi": [
               "Stroud",
-              "Brown"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 45,
-            "casaDopo": 32
-          },
-          {
-            "quarto": "2",
-            "tempo": "06:14",
-            "squadra": "HOU",
-            "descrizione": "7-C.Stroud sacked at JAX 37 for -7 yards (41-J.Hines-Allen). FUMBLES (41-J.Hines-Allen) [41-J.Hines-Allen], RECOVERED by JAX-41-J.Hines-Allen at JAX 37. 41-J.Hines-Allen to HOU 31 for 32 yards (4-W.Marks).",
-            "testo": "Stroud subisce un sack, -7 yard (perdita), fumble, recuperato da Hines-Allen (JAX)",
-            "chi": [
-              "Stroud"
-            ],
-            "yard": -7.0,
-            "touchdown": false,
-            "casaPrima": 46,
-            "casaDopo": 27
-          },
-          {
-            "quarto": "3",
-            "tempo": "08:09",
-            "squadra": "HOU",
-            "descrizione": "7-C.Stroud pass incomplete short right to 12-N.Collins.",
-            "testo": "Stroud: lancio corto a destra per Collins incompleto",
-            "chi": [
-              "Stroud"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 25,
-            "casaDopo": 20
-          },
-          {
-            "quarto": "4",
-            "tempo": "03:23",
-            "squadra": "HOU",
-            "descrizione": "7-C.Stroud pass short right to 4-W.Marks to HOU 20 for -6 yards (41-J.Hines-Allen) [44-T.Walker].",
-            "testo": "Stroud lancia corto a destra per Marks, -6 yard (perdita)",
-            "chi": [
-              "Stroud",
-              "Marks"
-            ],
-            "yard": -6.0,
-            "touchdown": false,
-            "casaPrima": 24,
-            "casaDopo": 16
-          }
-        ],
-        "video": {
-          "id": "7sLxoapGr04",
-          "titolo": "Jacksonville Jaguars vs Houston Texans Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-20",
-        "ora": "13:00",
-        "dataIt": "2026-12-20",
-        "oraIt": "19:00",
-        "casa": "NYG",
-        "ospite": "CLE",
-        "pc": 21,
-        "po": 13,
-        "favorita": "NYG",
-        "linea": 2.5,
-        "totaleLinea": 40.5,
-        "battutaDa": "NYG",
-        "totaleEsito": "under",
-        "scartoLinea": 5.5,
-        "stadio": "MetLife Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=Cleveland+Browns+vs.+New+York+Giants+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "2",
-            "tempo": "01:17",
-            "squadra": "CLE",
-            "descrizione": "2-S.Sanders scrambles up the middle to NYG 21 for 6 yards (3-A.Carter; 98-D.Reader). FUMBLES (3-A.Carter), RECOVERED by NYG-27-T.Nubin at NYG 11. 27-T.Nubin to NYG 11 for no gain (44-H.Fannin). ** Injury Update: CLE-1-K.",
-            "testo": "Sanders esce dalla tasca e corre centralmente, 6 yard, fumble, recuperato da Nubin (NYG)",
-            "chi": [
-              "Sanders"
-            ],
-            "yard": 6.0,
-            "touchdown": false,
-            "casaPrima": 17,
-            "casaDopo": 24
-          },
-          {
-            "quarto": "2",
-            "tempo": "00:43",
-            "squadra": "CLE",
-            "descrizione": "(:43) 2-S.Sanders pass short middle intended for 12-D.Boston INTERCEPTED by 52-A.Reese at NYG 37. 52-A.Reese to CLE 49 for 14 yards (77-Z.Johnson).",
-            "testo": "Sanders intercettato da Reese",
-            "chi": [
-              "Sanders",
-              "Reese"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 20,
-            "casaDopo": 31
-          },
-          {
-            "quarto": "3",
-            "tempo": "00:54",
-            "squadra": "NYG",
-            "descrizione": "(:54) 18-J.McCarthy pass deep left to 1-M.Nabers to CLE 23 for 32 yards (21-D.Ward) [26-M.Harden].",
-            "testo": "McCarthy lancia lungo a sinistra per Nabers, 32 yard",
-            "chi": [
-              "McCarthy",
-              "Nabers"
-            ],
-            "yard": 32.0,
-            "touchdown": false,
-            "casaPrima": 41,
-            "casaDopo": 54
-          },
-          {
-            "quarto": "4",
-            "tempo": "12:53",
-            "squadra": "NYG",
-            "descrizione": "29-T.Tracy left tackle for 13 yards, TOUCHDOWN.",
-            "testo": "Tracy corre a sinistra, 13 yard: touchdown",
-            "chi": [
-              "Tracy"
-            ],
-            "yard": 13.0,
-            "touchdown": true,
-            "casaPrima": 53,
-            "casaDopo": 65
-          },
-          {
-            "quarto": "4",
-            "tempo": "09:13",
-            "squadra": "CLE",
-            "descrizione": "2-S.Sanders pass deep left intended for 12-D.Boston INTERCEPTED by 12-C.Hood (24-A.Washington) [96-D.Smoot] at NYG 0. 12-C.Hood to NYG 28 for 28 yards (2-S.Sanders).",
-            "testo": "Sanders intercettato da Hood",
-            "chi": [
-              "Sanders",
-              "Hood"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 65,
-            "casaDopo": 77
-          }
-        ],
-        "video": {
-          "id": "qI6R5ZwvhF0",
-          "titolo": "Cleveland Browns vs. New York Giants Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-20",
-        "ora": "13:00",
-        "dataIt": "2026-12-20",
-        "oraIt": "19:00",
-        "casa": "PIT",
-        "ospite": "BAL",
-        "pc": 13,
-        "po": 13,
-        "favorita": "PIT",
-        "linea": 2.5,
-        "totaleLinea": 39.5,
-        "battutaDa": "BAL",
-        "totaleEsito": "under",
-        "scartoLinea": 2.5,
-        "stadio": "Acrisure Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=Baltimore+Ravens+vs.+Pittsburgh+Steelers+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "3",
-            "tempo": "01:16",
-            "squadra": "PIT",
-            "descrizione": "13-R.Dowdle left guard to BAL 36 for 6 yards (44-M.Humphrey). FUMBLES (44-M.Humphrey), touched at BAL 37, RECOVERED by BAL-24-M.Starks at BAL 37.",
-            "testo": "Dowdle corre a sinistra, in mezzo, 6 yard, fumble, recuperato da Starks (BAL)",
-            "chi": [
-              "Dowdle"
-            ],
-            "yard": 5.0,
-            "touchdown": false,
-            "casaPrima": 74,
-            "casaDopo": 59
-          },
-          {
-            "quarto": "3",
-            "tempo": "01:04",
-            "squadra": "BAL",
-            "descrizione": "11-J.Brissett pass short middle intended for 7-R.Bateman INTERCEPTED by 3-J.Brisker (94-Y.Black) at BAL 46. 3-J.Brisker pushed ob at BAL 33 for 13 yards (88-M.Hibner). PENALTY on PIT-94-Y.Black, Illegal Blindside Block, ",
-            "testo": "Brissett intercettato da Brisker",
-            "chi": [
-              "Brissett",
-              "Brisker"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 59,
-            "casaDopo": 73
-          },
-          {
-            "quarto": "4",
-            "tempo": "12:54",
-            "squadra": "BAL",
-            "descrizione": "30-R.Eckley punts 56 yards to PIT 40, Center-46-N.Moore. 84-M.Hurleman to PIT 41 for 1 yard (27-T.Tampa). FUMBLES (27-T.Tampa), RECOVERED by BAL-85-J.Cuevas at PIT 38. Penalty on PIT-40-D.Slaughter, Offensive Holding, de",
-            "testo": "Eckley calcia un punt da 56 yard, fumble, recuperato da Cuevas (BAL)",
-            "chi": [
-              "Eckley"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 76,
-            "casaDopo": 53
-          },
-          {
-            "quarto": "4",
-            "tempo": "01:26",
-            "squadra": "BAL",
-            "descrizione": "11-J.Brissett pass deep right to 6-J.Lane to PIT 28 for 23 yards (28-R.Spears-Jennings).",
-            "testo": "Brissett lancia lungo a destra per Lane, 23 yard",
-            "chi": [
-              "Brissett",
-              "Lane"
-            ],
-            "yard": 23.0,
-            "touchdown": false,
-            "casaPrima": 78,
-            "casaDopo": 49
-          },
-          {
-            "quarto": "5",
-            "tempo": "02:00",
-            "squadra": "PIT",
-            "descrizione": "Direct snap to 88-P.Freiermuth. 88-P.Freiermuth up the middle to PIT 40 for 1 yard (0-R.Smith; 92-N.Madubuike).",
-            "testo": "Freiermuth corre centralmente, 1 yard",
-            "chi": [
-              "Freiermuth"
-            ],
-            "yard": 1.0,
-            "touchdown": false,
-            "casaPrima": 47,
-            "casaDopo": 63
-          }
-        ],
-        "video": {
-          "id": "HAmST8frwbQ",
-          "titolo": "Baltimore Ravens vs. Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-20",
-        "ora": "13:00",
-        "dataIt": "2026-12-20",
-        "oraIt": "19:00",
-        "casa": "TB",
-        "ospite": "NO",
-        "pc": 20,
-        "po": 32,
-        "favorita": "TB",
-        "linea": 6.5,
-        "totaleLinea": 43.5,
-        "battutaDa": "NO",
-        "totaleEsito": "over",
-        "scartoLinea": 18.5,
-        "stadio": "Raymond James Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=New+Orleans+Saints+vs.+Tampa+Bay+Buccaneers+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "1",
-            "tempo": "13:37",
-            "squadra": "TB",
-            "descrizione": "6-B.Mayfield pass short left to 17-T.Hurst to NO 8 for 7 yards (55-K.Elliss, 28-D.Stutsman). FUMBLES (28-D.Stutsman), RECOVERED by NO-99-C.Young at NO 7. The Replay Official reviewed the runner was not down by contact ru",
-            "testo": "Mayfield lancia corto a sinistra per Hurst, 7 yard, fumble, recuperato da Young (NO)",
-            "chi": [
-              "Mayfield",
-              "Hurst"
-            ],
-            "yard": 7.0,
-            "touchdown": false,
-            "casaPrima": 80,
-            "casaDopo": 73
-          },
-          {
-            "quarto": "3",
-            "tempo": "01:23",
-            "squadra": "NO",
-            "descrizione": "2-S.Rattler pass deep middle to 12-C.Olave for 65 yards, TOUCHDOWN.",
-            "testo": "Rattler lancia lungo al centro per Olave, 65 yard: touchdown",
-            "chi": [
-              "Rattler",
-              "Olave"
-            ],
-            "yard": 65.0,
-            "touchdown": true,
-            "casaPrima": 80,
-            "casaDopo": 58,
-            "clip": {
-              "id": "g-fb6a8atUU",
-              "titolo": "Rattler goes deep and finds Olave!!"
-            }
-          },
-          {
-            "quarto": "3",
-            "tempo": "01:05",
-            "squadra": "TB",
-            "descrizione": "6-B.Mayfield pass short left intended for 44-S.Tucker INTERCEPTED by 99-C.Young at TB 40. 99-C.Young pushed ob at TB 2 for 38 yards (78-T.Wirfs). TB-78-T.Wirfs was injured during the play.",
-            "testo": "Mayfield intercettato da Young",
-            "chi": [
-              "Mayfield",
-              "Young"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 63,
-            "casaDopo": 33
-          },
-          {
-            "quarto": "4",
-            "tempo": "10:29",
-            "squadra": "TB",
-            "descrizione": "6-B.Mayfield sacked at TB 13 for -8 yards (99-C.Young). FUMBLES (99-C.Young), RECOVERED by NO-99-C.Young at TB 13. 99-C.Young to TB 13 for no gain (68-B.Bredeson). PENALTY on NO-99-C.Young, Unsportsmanlike Conduct, 15 ya",
-            "testo": "Mayfield subisce un sack, -8 yard (perdita), fumble, recuperato da Young (NO)",
-            "chi": [
-              "Mayfield"
-            ],
-            "yard": -8.0,
-            "touchdown": false,
-            "casaPrima": 34,
-            "casaDopo": 24
-          },
-          {
-            "quarto": "4",
-            "tempo": "02:19",
-            "squadra": "NO",
-            "descrizione": "17-R.Wright punts 56 yards to TB 23, Center-49-Z.Wood. 15-T.Johnson MUFFS catch, RECOVERED by NO-36-L.Styles at TB 22.",
-            "testo": "Wright calcia un punt da 56 yard",
-            "chi": [
-              "Wright"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 31,
-            "casaDopo": 4
-          }
-        ],
-        "video": {
-          "id": "J7BMtjDnn74",
-          "titolo": "New Orleans Saints vs. Tampa Bay Buccaneers Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-20",
-        "ora": "13:00",
-        "dataIt": "2026-12-20",
-        "oraIt": "19:00",
-        "casa": "TEN",
-        "ospite": "IND",
-        "pc": 20,
-        "po": 14,
-        "favorita": "TEN",
-        "linea": 1.5,
-        "totaleLinea": 47.5,
-        "battutaDa": "TEN",
-        "totaleEsito": "under",
-        "scartoLinea": 4.5,
-        "stadio": "Nissan Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=Indianapolis+Colts+vs.+Tennessee+Titans+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "1",
-            "tempo": "10:43",
-            "squadra": "TEN",
-            "descrizione": "1-C.Ward pass short middle to 5-E.Ayomanor for 10 yards, TOUCHDOWN.",
-            "testo": "Ward lancia corto al centro per Ayomanor, 10 yard: touchdown",
-            "chi": [
-              "Ward",
-              "Ayomanor"
-            ],
-            "yard": 10.0,
-            "touchdown": true,
-            "casaPrima": 61,
-            "casaDopo": 67
-          },
-          {
-            "quarto": "1",
-            "tempo": "10:25",
-            "squadra": "IND",
-            "descrizione": "5-A.Richardson pass short middle to 84-T.Warren to IND 36 for 7 yards (53-A.Hill; 33-C.Gray). FUMBLES (53-A.Hill), RECOVERED by TEN-91-J.Franklin-Myers at IND 39.",
-            "testo": "Richardson lancia corto al centro per Warren, 7 yard, fumble, recuperato da Franklin-Myers (TEN)",
-            "chi": [
-              "Richardson",
-              "Warren"
-            ],
-            "yard": 7.0,
-            "touchdown": false,
-            "casaPrima": 67,
-            "casaDopo": 75
-          },
-          {
-            "quarto": "3",
-            "tempo": "02:23",
-            "squadra": "IND",
-            "descrizione": "20-S.McGowan right tackle for 57 yards, TOUCHDOWN.",
-            "testo": "McGowan corre a destra, 57 yard: touchdown",
-            "chi": [
-              "McGowan"
-            ],
-            "yard": 57.0,
-            "touchdown": true,
-            "casaPrima": 89,
-            "casaDopo": 79,
-            "clip": {
-              "id": "qtqMFoH7Ol8",
-              "titolo": "Seth McGowan shoots out like a cannon on TD run!"
-            }
-          },
-          {
-            "quarto": "4",
-            "tempo": "00:33",
-            "squadra": "IND",
-            "descrizione": "(:33) 5-A.Richardson sacked at TEN 19 for -9 yards (11-J.Johnson).",
-            "testo": "Richardson subisce un sack, -9 yard (perdita)",
-            "chi": [
-              "Richardson"
-            ],
-            "yard": -9.0,
-            "touchdown": false,
-            "casaPrima": 66,
-            "casaDopo": 88
-          },
-          {
-            "quarto": "4",
-            "tempo": "00:27",
-            "squadra": "IND",
-            "descrizione": "(:27) 5-A.Richardson pass incomplete deep right to 16-A.Dulin.",
-            "testo": "Richardson: lancio lungo a destra per Dulin incompleto",
-            "chi": [
-              "Richardson"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 88,
-            "casaDopo": 100
-          }
-        ],
-        "video": {
-          "id": "NC6fuHhQTbs",
-          "titolo": "Indianapolis Colts vs Tennessee Titans Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-20",
-        "ora": "13:00",
-        "dataIt": "2026-12-20",
-        "oraIt": "19:00",
-        "casa": "WAS",
-        "ospite": "ATL",
-        "pc": 21,
-        "po": 22,
-        "favorita": "WAS",
-        "linea": 5.5,
-        "totaleLinea": 43.5,
-        "battutaDa": "ATL",
-        "totaleEsito": "under",
-        "scartoLinea": 6.5,
-        "stadio": "Northwest Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=Atlanta+Falcons+vs.+Washington+Commanders+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "1",
-            "tempo": "02:28",
-            "squadra": "WAS",
-            "descrizione": "19-D.Stevens 54 yard field goal is No Good, Wide Left, Center-69-T.Ott, Holder-10-T.Way.",
-            "testo": "Stevens: field goal da 54 yard sbagliato",
-            "chi": [
-              "Stevens"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 70,
-            "casaDopo": 63
-          },
-          {
-            "quarto": "3",
-            "tempo": "04:40",
-            "squadra": "ATL",
-            "descrizione": "13-A.Dalton pass short right to 7-Bi.Robinson to WAS 44 for 9 yards (2-A.Robertson) [45-K.Chaisson]. FUMBLES (2-A.Robertson), RECOVERED by WAS-52-S.Styles at WAS 43. 52-S.Styles for 57 yards, TOUCHDOWN.",
-            "testo": "Dalton lancia corto a destra per Robinson, 9 yard, fumble, recuperato da Styles (WAS): touchdown",
-            "chi": [
-              "Dalton",
-              "Robinson"
-            ],
-            "yard": 9.0,
-            "touchdown": true,
-            "casaPrima": 60,
-            "casaDopo": 81
-          },
-          {
-            "quarto": "3",
-            "tempo": "01:02",
-            "squadra": "ATL",
-            "descrizione": "13-A.Dalton pass short right to 4-J.Dotson for 15 yards, TOUCHDOWN.",
-            "testo": "Dalton lancia corto a destra per Dotson, 15 yard: touchdown",
-            "chi": [
-              "Dalton",
-              "Dotson"
-            ],
-            "yard": 15.0,
-            "touchdown": true,
-            "casaPrima": 78,
-            "casaDopo": 63,
-            "clip": {
-              "id": "-v0cY-2MApw",
-              "titolo": "Dotson wide open in the endzone!!"
-            }
-          },
-          {
-            "quarto": "4",
-            "tempo": "00:31",
-            "squadra": "ATL",
-            "descrizione": "(:31) 13-A.Dalton pass deep left to 17-Z.Branch for 29 yards, TOUCHDOWN.",
-            "testo": "Dalton lancia lungo a sinistra per Branch, 29 yard: touchdown",
-            "chi": [
-              "Dalton",
-              "Branch"
+              "Harrison"
             ],
             "yard": 29.0,
             "touchdown": true,
-            "casaPrima": 95,
-            "casaDopo": 67
+            "casaPrima": 38,
+            "casaDopo": 12,
+            "clip": {
+              "id": "NM_z3BMmBM0",
+              "titolo": "Marvin Harrison makes it look effortless. 🥶 TD for the Texans!"
+            }
           },
           {
             "quarto": "4",
-            "tempo": "00:25",
-            "squadra": "ATL",
-            "descrizione": "TWO-POINT CONVERSION ATTEMPT. 13-A.Dalton pass to 19-C.Blair is complete. ATTEMPT SUCCEEDS.",
-            "testo": "Trasformazione da due punti riuscita",
-            "chi": [],
-            "yard": 2.0,
-            "touchdown": false,
-            "casaPrima": 67,
-            "casaDopo": 33
-          }
-        ],
-        "video": {
-          "id": "c3ZTkL1XTfw",
-          "titolo": "Atlanta Falcons vs Washington Commanders Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-20",
-        "ora": "16:05",
-        "dataIt": "2026-12-20",
-        "oraIt": "22:05",
-        "casa": "ARI",
-        "ospite": "NYJ",
-        "pc": 14,
-        "po": 35,
-        "favorita": "NYJ",
-        "linea": 4.5,
-        "totaleLinea": 43.5,
-        "battutaDa": "NYJ",
-        "totaleEsito": "over",
-        "scartoLinea": 16.5,
-        "stadio": "State Farm Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=New+York+Jets+vs.+Arizona+Cardinals+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "1",
-            "tempo": "10:36",
-            "squadra": "ARI",
-            "descrizione": "15-K.Slovis pass incomplete short left to 83-H.Wallace (21-B.Stephens).",
-            "testo": "Slovis: lancio corto a sinistra per Wallace incompleto",
+            "tempo": "00:05",
+            "squadra": "PHI",
+            "descrizione": "(:05) 16-T.McKee pass incomplete deep right to 6-D.Smith (24-D.Stingley).",
+            "testo": "McKee: lancio lungo a destra per Smith incompleto",
             "chi": [
-              "Slovis"
+              "McKee"
             ],
             "yard": 0.0,
             "touchdown": false,
             "casaPrima": 35,
-            "casaDopo": 30
-          },
-          {
-            "quarto": "1",
-            "tempo": "04:14",
-            "squadra": "ARI",
-            "descrizione": "15-K.Slovis Aborted. 71-J.Gaines FUMBLES at ARI 26, RECOVERED by NYJ-56-D.Davis at ARI 30. 56-D.Davis to ARI 28 for 2 yards.",
-            "testo": "K.Slovis Aborted. J.Gaines FUMBLES at ARI 26, RECOVERED by NYJ-D.Davis at ARI 30. D.Davis to ARI 28 for 2 yards.",
-            "chi": [],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 21,
-            "casaDopo": 15
-          },
-          {
-            "quarto": "2",
-            "tempo": "12:12",
-            "squadra": "ARI",
-            "descrizione": "15-K.Slovis up the middle to ARI 33 for no gain (56-D.Davis).",
-            "testo": "Slovis corre centralmente, nessun guadagno",
-            "chi": [
-              "Slovis"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 14,
-            "casaDopo": 10
-          },
-          {
-            "quarto": "2",
-            "tempo": "12:10",
-            "squadra": "NYJ",
-            "descrizione": "7-G.Smith sacked at ARI 42 for -10 yards (54-E.Leota). FUMBLES (54-E.Leota) [54-E.Leota], touched at ARI 40, RECOVERED by ARI-54-E.Leota at ARI 42.",
-            "testo": "Smith subisce un sack, -10 yard (perdita), fumble, recuperato da Leota (ARI)",
-            "chi": [
-              "Smith"
-            ],
-            "yard": -8.0,
-            "touchdown": false,
-            "casaPrima": 10,
-            "casaDopo": 17
-          },
-          {
-            "quarto": "3",
-            "tempo": "12:49",
-            "squadra": "ARI",
-            "descrizione": "15-K.Slovis pass short middle intended for 85-T.McBride INTERCEPTED by 29-M.Fitzpatrick [6-D.Belton] at NYJ 44. 29-M.Fitzpatrick to NYJ 44 for no gain (85-T.McBride). ARI-15-K.Slovis was injured during the play.",
-            "testo": "Slovis intercettato da Fitzpatrick",
-            "chi": [
-              "Slovis",
-              "Fitzpatrick"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 4,
-            "casaDopo": 2
+            "casaDopo": 0
           }
         ],
         "video": {
-          "id": "T1DK0XWFrQI",
-          "titolo": "New York Jets vs Arizona Cardinals Game Highlights | 2026 NFL Season Week 15"
+          "id": "RgYkDUNpU20",
+          "titolo": "Houston Texans vs Philadelphia Eagles Game Highlights | 2026 NFL Season Week 16"
         }
       },
       {
-        "data": "2026-12-20",
-        "ora": "16:25",
-        "dataIt": "2026-12-20",
-        "oraIt": "22:25",
-        "casa": "LA",
-        "ospite": "DAL",
-        "pc": 30,
-        "po": 23,
-        "favorita": "LA",
+        "data": "2026-12-25",
+        "ora": "13:00",
+        "dataIt": "2026-12-25",
+        "oraIt": "19:00",
+        "casa": "CHI",
+        "ospite": "GB",
+        "pc": null,
+        "po": null,
+        "favorita": "CHI",
+        "linea": 3.0,
+        "totaleLinea": 47.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "Soldier Field"
+      },
+      {
+        "data": "2026-12-25",
+        "ora": "16:30",
+        "dataIt": "2026-12-25",
+        "oraIt": "22:30",
+        "casa": "DEN",
+        "ospite": "BUF",
+        "pc": null,
+        "po": null,
+        "favorita": "BUF",
+        "linea": 3.0,
+        "totaleLinea": 52.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "Empower Field at Mile High"
+      },
+      {
+        "data": "2026-12-25",
+        "ora": "20:15",
+        "dataIt": "2026-12-26",
+        "oraIt": "02:15",
+        "casa": "SEA",
+        "ospite": "LA",
+        "pc": null,
+        "po": null,
+        "favorita": "SEA",
+        "linea": 3.5,
+        "totaleLinea": 38.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "Lumen Field"
+      },
+      {
+        "data": "2026-12-26",
+        "ora": "16:30",
+        "dataIt": "2026-12-26",
+        "oraIt": "22:30",
+        "casa": "IND",
+        "ospite": "CIN",
+        "pc": null,
+        "po": null,
+        "favorita": "CIN",
+        "linea": 7.5,
+        "totaleLinea": 53.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "Lucas Oil Stadium"
+      },
+      {
+        "data": "2026-12-26",
+        "ora": "20:00",
+        "dataIt": "2026-12-27",
+        "oraIt": "02:00",
+        "casa": "MIN",
+        "ospite": "WAS",
+        "pc": null,
+        "po": null,
+        "favorita": "MIN",
+        "linea": 7.0,
+        "totaleLinea": 42.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "U.S. Bank Stadium"
+      },
+      {
+        "data": "2026-12-27",
+        "ora": "13:00",
+        "dataIt": "2026-12-27",
+        "oraIt": "19:00",
+        "casa": "ATL",
+        "ospite": "TB",
+        "pc": null,
+        "po": null,
+        "favorita": "TB",
+        "linea": 3.0,
+        "totaleLinea": 42.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "Mercedes-Benz Stadium"
+      },
+      {
+        "data": "2026-12-27",
+        "ora": "13:00",
+        "dataIt": "2026-12-27",
+        "oraIt": "19:00",
+        "casa": "BAL",
+        "ospite": "CLE",
+        "pc": null,
+        "po": null,
+        "favorita": "BAL",
+        "linea": 3.0,
+        "totaleLinea": 41.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "M&T Bank Stadium"
+      },
+      {
+        "data": "2026-12-27",
+        "ora": "13:00",
+        "dataIt": "2026-12-27",
+        "oraIt": "19:00",
+        "casa": "MIA",
+        "ospite": "LAC",
+        "pc": null,
+        "po": null,
+        "favorita": "LAC",
         "linea": 4.5,
-        "totaleLinea": 51.5,
-        "battutaDa": "LA",
-        "totaleEsito": "over",
-        "scartoLinea": 2.5,
-        "stadio": "SoFi Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=Dallas+Cowboys+vs.+Los+Angeles+Rams+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "1",
-            "tempo": "02:43",
-            "squadra": "LA",
-            "descrizione": "24-B.Corum up the middle to DAL 1 for no gain (92-Q.Williams; 34-J.Thompson).",
-            "testo": "Corum corre centralmente, nessun guadagno",
-            "chi": [
-              "Corum"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 74,
-            "casaDopo": 66
-          },
-          {
-            "quarto": "2",
-            "tempo": "09:53",
-            "squadra": "LA",
-            "descrizione": "23-K.Williams up the middle to DAL 41 for 11 yards (28-S.Revel; 53-D.Winters). PENALTY on DAL-93-E.Garcia, Face Mask, 15 yards, enforced at DAL 41.",
-            "testo": "Williams corre centralmente, 11 yard",
-            "chi": [
-              "Williams"
-            ],
-            "yard": 11.0,
-            "touchdown": false,
-            "casaPrima": 51,
-            "casaDopo": 56
-          },
-          {
-            "quarto": "3",
-            "tempo": "13:09",
-            "squadra": "LA",
-            "descrizione": "9-M.Stafford pass deep right to 84-C.Parkinson to DAL 31 for 29 yards (13-C.Downs).",
-            "testo": "Stafford lancia lungo a destra per Parkinson, 29 yard",
-            "chi": [
-              "Stafford",
-              "Parkinson"
-            ],
-            "yard": 29.0,
-            "touchdown": false,
-            "casaPrima": 42,
-            "casaDopo": 49
-          },
-          {
-            "quarto": "3",
-            "tempo": "08:32",
-            "squadra": "DAL",
-            "descrizione": "4-D.Prescott sacked at DAL 41 for -9 yards (95-M.Garrett). FUMBLES (95-M.Garrett) [95-M.Garrett], touched at DAL 48, RECOVERED by LA-22-T.McDuffie at DAL 46.",
-            "testo": "Prescott subisce un sack, -9 yard (perdita), fumble, recuperato da McDuffie (LA)",
-            "chi": [
-              "Prescott"
-            ],
-            "yard": -2.0,
-            "touchdown": false,
-            "casaPrima": 43,
-            "casaDopo": 56
-          },
-          {
-            "quarto": "4",
-            "tempo": "05:17",
-            "squadra": "LA",
-            "descrizione": "9-M.Stafford pass short right to 4-K.Mumpfield for 3 yards, TOUCHDOWN.",
-            "testo": "Stafford lancia corto a destra per Mumpfield, 3 yard: touchdown",
-            "chi": [
-              "Stafford",
-              "Mumpfield"
-            ],
-            "yard": 3.0,
-            "touchdown": true,
-            "casaPrima": 90,
-            "casaDopo": 94
-          }
-        ],
-        "video": {
-          "id": "gPC2OFY3g_s",
-          "titolo": "Dallas Cowboys vs. Los Angeles Rams Game Highlights | 2026 NFL Season Week 15"
-        }
+        "totaleLinea": 42.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "Hard Rock Stadium"
       },
       {
-        "data": "2026-12-20",
-        "ora": "16:25",
-        "dataIt": "2026-12-20",
-        "oraIt": "22:25",
-        "casa": "LV",
-        "ospite": "DEN",
-        "pc": 30,
-        "po": 31,
-        "favorita": "DEN",
+        "data": "2026-12-27",
+        "ora": "13:00",
+        "dataIt": "2026-12-27",
+        "oraIt": "19:00",
+        "casa": "NO",
+        "ospite": "ARI",
+        "pc": null,
+        "po": null,
+        "favorita": "NO",
         "linea": 6.5,
         "totaleLinea": 44.5,
-        "battutaDa": "LV",
-        "totaleEsito": "over",
-        "scartoLinea": 5.5,
-        "stadio": "Allegiant Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=Denver+Broncos+vs.+Las+Vegas+Raiders+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "2",
-            "tempo": "04:42",
-            "squadra": "DEN",
-            "descrizione": "10-B.Nix pass deep right to 82-A.Trautman to LV 24 for 32 yards (31-T.Stukes) [98-M.Crosby].",
-            "testo": "Nix lancia lungo a destra per Trautman, 32 yard",
-            "chi": [
-              "Nix",
-              "Trautman"
-            ],
-            "yard": 32.0,
-            "touchdown": false,
-            "casaPrima": 41,
-            "casaDopo": 30
-          },
-          {
-            "quarto": "3",
-            "tempo": "08:55",
-            "squadra": "LV",
-            "descrizione": "15-F.Mendoza scrambles up the middle for 56 yards, TOUCHDOWN.",
-            "testo": "Mendoza esce dalla tasca e corre centralmente, 56 yard: touchdown",
-            "chi": [
-              "Mendoza"
-            ],
-            "yard": 56.0,
-            "touchdown": true,
-            "casaPrima": 23,
-            "casaDopo": 41,
-            "clip": {
-              "id": "-7_S_HYldjk",
-              "titolo": "MENDOZA WITH A MAGICAL TD RUN"
-            }
-          },
-          {
-            "quarto": "3",
-            "tempo": "05:14",
-            "squadra": "DEN",
-            "descrizione": "10-B.Nix pass deep left to 14-C.Sutton pushed ob at LV 21 for 26 yards (3-T.Johnson).",
-            "testo": "Nix lancia lungo a sinistra per Sutton, 26 yard",
-            "chi": [
-              "Nix",
-              "Sutton"
-            ],
-            "yard": 26.0,
-            "touchdown": false,
-            "casaPrima": 40,
-            "casaDopo": 32
-          },
-          {
-            "quarto": "4",
-            "tempo": "00:45",
-            "squadra": "DEN",
-            "descrizione": "(:45) 10-B.Nix pass short right to 11-T.Franklin for 14 yards, TOUCHDOWN.",
-            "testo": "Nix lancia corto a destra per Franklin, 14 yard: touchdown",
-            "chi": [
-              "Nix",
-              "Franklin"
-            ],
-            "yard": 14.0,
-            "touchdown": true,
-            "casaPrima": 52,
-            "casaDopo": 34
-          },
-          {
-            "quarto": "4",
-            "tempo": "00:24",
-            "squadra": "LV",
-            "descrizione": "(:24) 15-F.Mendoza pass short right intended for 2-A.Jeanty INTERCEPTED by 21-R.Moss at LV 42. 21-R.Moss to LV 35 for 7 yards.",
-            "testo": "Mendoza intercettato da Moss",
-            "chi": [
-              "Mendoza",
-              "Moss"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 24,
-            "casaDopo": 0
-          }
-        ],
-        "video": {
-          "id": "gkGh-ljz17E",
-          "titolo": "Denver Broncos vs Las Vegas Raiders Game Highlights | 2026 NFL Season Week 15"
-        }
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "Caesars Superdome"
       },
       {
-        "data": "2026-12-20",
-        "ora": "20:20",
-        "dataIt": "2026-12-21",
-        "oraIt": "02:20",
-        "casa": "MIN",
-        "ospite": "DET",
-        "pc": 24,
-        "po": 27,
-        "favorita": "MIN",
-        "linea": 3.5,
-        "totaleLinea": 47.5,
-        "battutaDa": "DET",
-        "totaleEsito": "over",
-        "scartoLinea": 6.5,
-        "stadio": "U.S. Bank Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=Detroit+Lions+vs.+Minnesota+Vikings+highlights+December+20%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "2",
-            "tempo": "13:42",
-            "squadra": "DET",
-            "descrizione": "0-J.Gibbs up the middle for 14 yards, TOUCHDOWN.",
-            "testo": "Gibbs corre centralmente, 14 yard: touchdown",
-            "chi": [
-              "Gibbs"
-            ],
-            "yard": 14.0,
-            "touchdown": true,
-            "casaPrima": 62,
-            "casaDopo": 56
-          },
-          {
-            "quarto": "3",
-            "tempo": "14:14",
-            "squadra": "MIN",
-            "descrizione": "8-K.Cousins sacked at MIN 17 for -11 yards (55-D.Barnes).",
-            "testo": "Cousins subisce un sack, -11 yard (perdita)",
-            "chi": [
-              "Cousins"
-            ],
-            "yard": -11.0,
-            "touchdown": false,
-            "casaPrima": 55,
-            "casaDopo": 47
-          },
-          {
-            "quarto": "3",
-            "tempo": "11:03",
-            "squadra": "DET",
-            "descrizione": "0-J.Gibbs left guard for 57 yards, TOUCHDOWN.",
-            "testo": "Gibbs corre a sinistra, in mezzo, 57 yard: touchdown",
-            "chi": [
-              "Gibbs"
-            ],
-            "yard": 57.0,
-            "touchdown": true,
-            "casaPrima": 53,
-            "casaDopo": 36
-          },
-          {
-            "quarto": "4",
-            "tempo": "14:18",
-            "squadra": "MIN",
-            "descrizione": "8-K.Cousins pass deep middle intended for 18-J.Jefferson INTERCEPTED by 4-D.Reed (53-T.Nowaske) at MIN 32. 4-D.Reed for 32 yards, TOUCHDOWN.",
-            "testo": "Cousins intercettato da Reed: touchdown",
-            "chi": [
-              "Cousins",
-              "Reed"
-            ],
-            "yard": 0.0,
-            "touchdown": true,
-            "casaPrima": 50,
-            "casaDopo": 30
-          },
-          {
-            "quarto": "4",
-            "tempo": "00:39",
-            "squadra": "MIN",
-            "descrizione": "(:39) 8-K.Cousins pass short left intended for 3-J.Addison INTERCEPTED by 28-A.Cisco (45-D.White) [45-D.White] at MIN 33. 28-A.Cisco to MIN 21 for 12 yards.",
-            "testo": "Cousins intercettato da Cisco",
-            "chi": [
-              "Cousins",
-              "Cisco"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 14,
-            "casaDopo": 0
-          }
-        ],
-        "video": {
-          "id": "y_EQCXt68iE",
-          "titolo": "Detroit Lions vs Minnesota Vikings Game Highlights | 2026 NFL Season Week 15"
-        }
-      },
-      {
-        "data": "2026-12-21",
-        "ora": "20:15",
-        "dataIt": "2026-12-22",
-        "oraIt": "02:15",
-        "casa": "KC",
+        "data": "2026-12-27",
+        "ora": "13:00",
+        "dataIt": "2026-12-27",
+        "oraIt": "19:00",
+        "casa": "NYJ",
         "ospite": "NE",
-        "pc": 20,
-        "po": 23,
-        "favorita": "KC",
-        "linea": 10.5,
-        "totaleLinea": 36.5,
-        "battutaDa": "NE",
-        "totaleEsito": "over",
-        "scartoLinea": 13.5,
-        "stadio": "GEHA Field at Arrowhead Stadium",
-        "highlights": "https://www.youtube.com/results?search_query=New+England+Patriots+vs.+Kansas+City+Chiefs+highlights+December+21%2C+2026+NFL",
-        "momenti": [
-          {
-            "quarto": "1",
-            "tempo": "09:57",
-            "squadra": "NE",
-            "descrizione": "16-T.DeVito pass short left to 82-E.Raridon for 49 yards, TOUCHDOWN.",
-            "testo": "DeVito lancia corto a sinistra per Raridon, 49 yard: touchdown",
-            "chi": [
-              "DeVito",
-              "Raridon"
-            ],
-            "yard": 49.0,
-            "touchdown": true,
-            "casaPrima": 79,
-            "casaDopo": 68,
-            "clip": {
-              "id": "h8LGWqFpbXE",
-              "titolo": "First TD of the night belongs to Raridon! 💪"
-            }
-          },
-          {
-            "quarto": "1",
-            "tempo": "05:54",
-            "squadra": "NE",
-            "descrizione": "16-T.DeVito FUMBLES (Aborted) at NE 34, touched at NE 34, RECOVERED by KC-23-D.Tranquill at NE 35. 23-D.Tranquill to NE 11 for 24 yards (55-J.Wilson).",
-            "testo": "T.DeVito FUMBLES at NE 34, touched at NE 34, RECOVERED by KC-D.Tranquill at NE 35. D.Tranquill to NE 11 for 24 yards.",
-            "chi": [],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 58,
-            "casaDopo": 73
-          },
-          {
-            "quarto": "3",
-            "tempo": "04:39",
-            "squadra": "NE",
-            "descrizione": "16-T.DeVito sacked at NE 35 for -13 yards (95-C.Jones).",
-            "testo": "DeVito subisce un sack, -13 yard (perdita)",
-            "chi": [
-              "DeVito"
-            ],
-            "yard": -13.0,
-            "touchdown": false,
-            "casaPrima": 82,
-            "casaDopo": 89
-          },
-          {
-            "quarto": "4",
-            "tempo": "01:34",
-            "squadra": "KC",
-            "descrizione": "15-P.Mahomes pass incomplete short middle to 87-T.Kelce (54-D.Muasau).",
-            "testo": "Mahomes: lancio corto al centro per Kelce incompleto",
-            "chi": [
-              "Mahomes"
-            ],
-            "yard": 0.0,
-            "touchdown": false,
-            "casaPrima": 96,
-            "casaDopo": 81
-          },
-          {
-            "quarto": "4",
-            "tempo": "00:13",
-            "squadra": "NE",
-            "descrizione": "(:13) 16-T.DeVito pass short right to 85-H.Henry for 9 yards, TOUCHDOWN.",
-            "testo": "DeVito lancia corto a destra per Henry, 9 yard: touchdown",
-            "chi": [
-              "DeVito",
-              "Henry"
-            ],
-            "yard": 9.0,
-            "touchdown": true,
-            "casaPrima": 62,
-            "casaDopo": 3,
-            "clip": {
-              "id": "wpc8wZu8Y6E",
-              "titolo": "GAME WINNING TD BY HUNTER HENRY!!"
-            }
-          }
-        ],
-        "video": {
-          "id": "twapPFezhe0",
-          "titolo": "New England Patriots vs Kansas City Chiefs Game Highlights | 2026 NFL Season Week 15"
-        }
+        "pc": null,
+        "po": null,
+        "favorita": "NYJ",
+        "linea": 3.0,
+        "totaleLinea": 41.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "MetLife Stadium"
+      },
+      {
+        "data": "2026-12-27",
+        "ora": "13:00",
+        "dataIt": "2026-12-27",
+        "oraIt": "19:00",
+        "casa": "PIT",
+        "ospite": "CAR",
+        "pc": null,
+        "po": null,
+        "favorita": "CAR",
+        "linea": 3.0,
+        "totaleLinea": 42.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "Acrisure Stadium"
+      },
+      {
+        "data": "2026-12-27",
+        "ora": "16:05",
+        "dataIt": "2026-12-27",
+        "oraIt": "22:05",
+        "casa": "LV",
+        "ospite": "TEN",
+        "pc": null,
+        "po": null,
+        "favorita": "LV",
+        "linea": 3.0,
+        "totaleLinea": 51.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "Allegiant Stadium"
+      },
+      {
+        "data": "2026-12-27",
+        "ora": "16:25",
+        "dataIt": "2026-12-27",
+        "oraIt": "22:25",
+        "casa": "KC",
+        "ospite": "SF",
+        "pc": null,
+        "po": null,
+        "favorita": "SF",
+        "linea": 3.0,
+        "totaleLinea": 47.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "GEHA Field at Arrowhead Stadium"
+      },
+      {
+        "data": "2026-12-27",
+        "ora": "20:20",
+        "dataIt": "2026-12-28",
+        "oraIt": "02:20",
+        "casa": "DAL",
+        "ospite": "JAX",
+        "pc": null,
+        "po": null,
+        "favorita": "JAX",
+        "linea": 3.5,
+        "totaleLinea": 54.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "AT&T Stadium"
+      },
+      {
+        "data": "2026-12-28",
+        "ora": "20:15",
+        "dataIt": "2026-12-29",
+        "oraIt": "02:15",
+        "casa": "DET",
+        "ospite": "NYG",
+        "pc": null,
+        "po": null,
+        "favorita": "DET",
+        "linea": 6.0,
+        "totaleLinea": 50.5,
+        "battutaDa": null,
+        "totaleEsito": null,
+        "scartoLinea": null,
+        "stadio": "Ford Field"
       }
     ],
     "sorprese": [
       {
-        "casa": "CAR",
-        "ospite": "CIN",
-        "scarto": 28.5,
-        "battutaDa": "CAR"
-      },
-      {
-        "casa": "TB",
-        "ospite": "NO",
-        "scarto": 18.5,
-        "battutaDa": "NO"
-      },
-      {
-        "casa": "ARI",
-        "ospite": "NYJ",
-        "scarto": 16.5,
-        "battutaDa": "NYJ"
+        "casa": "PHI",
+        "ospite": "HOU",
+        "scarto": 2.5,
+        "battutaDa": "PHI"
       }
     ],
-    "completa": true,
+    "completa": false,
     "riepilogo": {
-      "partite": 16,
-      "favoriteCoperte": 7,
-      "over": 10,
-      "under": 6
+      "partite": 1,
+      "favoriteCoperte": 0,
+      "over": 0,
+      "under": 1
     },
     "prestazioni": {
       "lanci": [
         {
-          "nome": "Caleb Williams",
+          "nome": "Tanner McKee",
           "ruolo": "QB",
-          "squadra": "CHI",
-          "avversario": "BUF",
-          "valore": 391,
-          "dettagli": "1 TD"
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "valore": 119,
+          "dettagli": ""
         },
         {
-          "nome": "Bryce Young",
+          "nome": "C.J. Stroud",
           "ruolo": "QB",
-          "squadra": "CAR",
-          "avversario": "CIN",
-          "valore": 340,
-          "dettagli": "4 TD"
-        },
-        {
-          "nome": "Brock Purdy",
-          "ruolo": "QB",
-          "squadra": "SF",
-          "avversario": "LAC",
-          "valore": 327,
-          "dettagli": "3 TD · 1 INT"
-        },
-        {
-          "nome": "Bo Nix",
-          "ruolo": "QB",
-          "squadra": "DEN",
-          "avversario": "LV",
-          "valore": 326,
-          "dettagli": "3 TD · 2 INT"
-        },
-        {
-          "nome": "Andy Dalton",
-          "ruolo": "QB",
-          "squadra": "ATL",
-          "avversario": "WAS",
-          "valore": 309,
-          "dettagli": "3 TD · 1 INT"
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 114,
+          "dettagli": "2 TD"
         }
       ],
       "corse": [
         {
-          "nome": "Blake Corum",
+          "nome": "Tank Bigsby",
           "ruolo": "RB",
-          "squadra": "LA",
-          "avversario": "DAL",
-          "valore": 149,
-          "dettagli": "27 corse · 1 TD"
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "valore": 69,
+          "dettagli": "12 corse · 1 TD"
         },
         {
-          "nome": "Tony Pollard",
+          "nome": "Woody Marks",
           "ruolo": "RB",
-          "squadra": "TEN",
-          "avversario": "IND",
-          "valore": 143,
-          "dettagli": "25 corse"
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 68,
+          "dettagli": "17 corse"
         },
         {
-          "nome": "Jahmyr Gibbs",
+          "nome": "Emari Demercado",
           "ruolo": "RB",
-          "squadra": "DET",
-          "avversario": "MIN",
-          "valore": 133,
-          "dettagli": "26 corse · 2 TD"
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 54,
+          "dettagli": "14 corse"
         },
         {
-          "nome": "Cam Skattebo",
+          "nome": "AJ Dillon",
           "ruolo": "RB",
-          "squadra": "NYG",
-          "avversario": "CLE",
-          "valore": 117,
-          "dettagli": "18 corse · 1 TD"
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "valore": 44,
+          "dettagli": "14 corse"
         },
         {
-          "nome": "James Cook",
-          "ruolo": "RB",
-          "squadra": "BUF",
-          "avversario": "CHI",
-          "valore": 115,
-          "dettagli": "20 corse"
+          "nome": "C.J. Stroud",
+          "ruolo": "QB",
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 15,
+          "dettagli": "5 corse"
         }
       ],
       "ricezioni": [
         {
-          "nome": "Tetairoa McMillan",
+          "nome": "Marvin Harrison Jr.",
           "ruolo": "WR",
-          "squadra": "CAR",
-          "avversario": "CIN",
-          "valore": 171,
-          "dettagli": "5 ricezioni · 2 TD"
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 66,
+          "dettagli": "6 ricezioni · 1 TD"
         },
         {
-          "nome": "Khalil Shakir",
+          "nome": "DeVonta Smith",
           "ruolo": "WR",
-          "squadra": "BUF",
-          "avversario": "CHI",
-          "valore": 130,
-          "dettagli": "5 ricezioni · 1 TD"
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "valore": 44,
+          "dettagli": "3 ricezioni"
         },
         {
-          "nome": "Ja'Marr Chase",
-          "ruolo": "WR",
-          "squadra": "CIN",
-          "avversario": "CAR",
-          "valore": 121,
-          "dettagli": "9 ricezioni · 1 TD"
-        },
-        {
-          "nome": "Harold Fannin Jr.",
+          "nome": "Dallas Goedert",
           "ruolo": "TE",
-          "squadra": "CLE",
-          "avversario": "NYG",
-          "valore": 114,
-          "dettagli": "7 ricezioni"
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "valore": 39,
+          "dettagli": "3 ricezioni"
         },
         {
-          "nome": "Christian McCaffrey",
-          "ruolo": "RB",
-          "squadra": "SF",
-          "avversario": "LAC",
-          "valore": 113,
-          "dettagli": "7 ricezioni · 1 TD"
+          "nome": "Makai Lemon",
+          "ruolo": "WR",
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "valore": 34,
+          "dettagli": "4 ricezioni"
+        },
+        {
+          "nome": "Foster Moreau",
+          "ruolo": "TE",
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 16,
+          "dettagli": "1 ricezioni · 1 TD"
         }
       ],
       "sack": [
         {
-          "nome": "T.J. Watt",
-          "ruolo": "OLB",
-          "squadra": "PIT",
-          "avversario": "BAL",
-          "valore": 3,
-          "dettagli": "4 colpi al QB · 3 placcaggi con perdita"
-        },
-        {
-          "nome": "Chris Jones",
+          "nome": "Danielle Hunter",
           "ruolo": "DE",
-          "squadra": "KC",
-          "avversario": "NE",
-          "valore": 2.5,
-          "dettagli": "5 colpi al QB · 2 placcaggi con perdita"
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 1,
+          "dettagli": "1 colpi al QB · 1 placcaggi con perdita"
         },
         {
-          "nome": "Myles Garrett",
-          "ruolo": "LB",
-          "squadra": "LA",
-          "avversario": "DAL",
-          "valore": 2,
+          "nome": "Sheldon Rankins",
+          "ruolo": "DT",
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 1,
+          "dettagli": "1 colpi al QB · 1 placcaggi con perdita"
+        },
+        {
+          "nome": "Will Anderson Jr.",
+          "ruolo": "DE",
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 1,
           "dettagli": "1 colpi al QB · 2 placcaggi con perdita"
-        },
-        {
-          "nome": "Montez Sweat",
-          "ruolo": "DE",
-          "squadra": "CHI",
-          "avversario": "BUF",
-          "valore": 2,
-          "dettagli": "2 colpi al QB · 2 placcaggi con perdita"
-        },
-        {
-          "nome": "Joshua Uche",
-          "ruolo": "LB",
-          "squadra": "MIA",
-          "avversario": "GB",
-          "valore": 2,
-          "dettagli": "2 colpi al QB · 2 placcaggi con perdita"
         }
       ],
-      "intercetti": [
-        {
-          "nome": "DeMarcco Hellams",
-          "ruolo": "SAF",
-          "squadra": "ATL",
-          "avversario": "WAS",
-          "valore": 2,
-          "dettagli": "40 yard di ritorno · 2 passaggi deviati"
-        },
-        {
-          "nome": "Jermod McCoy",
-          "ruolo": "CB",
-          "squadra": "LV",
-          "avversario": "DEN",
-          "valore": 2,
-          "dettagli": "21 yard di ritorno · 2 passaggi deviati"
-        },
-        {
-          "nome": "D.J. Reed",
-          "ruolo": "CB",
-          "squadra": "DET",
-          "avversario": "MIN",
-          "valore": 1,
-          "dettagli": "32 yard di ritorno · 1 TD · 2 passaggi deviati"
-        },
-        {
-          "nome": "Minkah Fitzpatrick",
-          "ruolo": "FS",
-          "squadra": "NYJ",
-          "avversario": "ARI",
-          "valore": 1,
-          "dettagli": "1 passaggi deviati"
-        },
-        {
-          "nome": "Chase Young",
-          "ruolo": "DE",
-          "squadra": "NO",
-          "avversario": "TB",
-          "valore": 1,
-          "dettagli": "38 yard di ritorno · 2 passaggi deviati"
-        }
-      ],
+      "intercetti": [],
       "placcaggi": [
         {
-          "nome": "Sonny Styles",
-          "ruolo": "LB",
-          "squadra": "WAS",
-          "avversario": "ATL",
-          "valore": 20,
-          "dettagli": "8 da solo · 12 assist · 2 con perdita"
+          "nome": "Cooper DeJean",
+          "ruolo": "CB",
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "valore": 10,
+          "dettagli": "4 da solo · 6 assist"
         },
         {
-          "nome": "Jeremiah Trotter Jr.",
+          "nome": "Smael Mondon Jr.",
           "ruolo": "LB",
           "squadra": "PHI",
-          "avversario": "SEA",
-          "valore": 16,
-          "dettagli": "11 da solo · 5 assist"
+          "avversario": "HOU",
+          "valore": 10,
+          "dettagli": "4 da solo · 6 assist · 1 con perdita"
         },
         {
-          "nome": "Jack Gibbens",
-          "ruolo": "LB",
-          "squadra": "ARI",
-          "avversario": "NYJ",
-          "valore": 14,
-          "dettagli": "6 da solo · 8 assist · 1 con perdita"
+          "nome": "Andrew Mukuba",
+          "ruolo": "SAF",
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "valore": 10,
+          "dettagli": "5 da solo · 5 assist"
         },
         {
-          "nome": "Jacob Rodriguez",
+          "nome": "Jake Hansen",
           "ruolo": "LB",
-          "squadra": "MIA",
-          "avversario": "GB",
-          "valore": 14,
-          "dettagli": "10 da solo · 4 assist · 2 con perdita"
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 9,
+          "dettagli": "5 da solo · 4 assist"
         },
         {
-          "nome": "Josiah Trotter",
-          "ruolo": "LB",
-          "squadra": "TB",
-          "avversario": "NO",
-          "valore": 13,
-          "dettagli": "8 da solo · 5 assist · 2 con perdita"
+          "nome": "Kamari Lassiter",
+          "ruolo": "CB",
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 8,
+          "dettagli": "6 da solo · 2 assist · 1 con perdita"
         }
       ],
       "fumbleForzati": [
         {
-          "nome": "Myles Garrett",
-          "ruolo": "LB",
-          "squadra": "LA",
-          "avversario": "DAL",
-          "valore": 2,
-          "dettagli": "2 placcaggi da solo"
-        },
-        {
-          "nome": "Khalil Mack",
-          "ruolo": "OLB",
-          "squadra": "LAC",
-          "avversario": "SF",
-          "valore": 1,
-          "dettagli": "2 placcaggi da solo"
-        },
-        {
-          "nome": "Marlon Humphrey",
+          "nome": "Kenny Moore II",
           "ruolo": "CB",
-          "squadra": "BAL",
-          "avversario": "PIT",
-          "valore": 1,
-          "dettagli": "5 placcaggi da solo"
-        },
-        {
-          "nome": "Tremon Smith",
-          "ruolo": "CB",
-          "squadra": "HOU",
-          "avversario": "JAX",
-          "valore": 1,
-          "dettagli": ""
-        },
-        {
-          "nome": "Josh Hines-Allen",
-          "ruolo": "DE",
-          "squadra": "JAX",
+          "squadra": "PHI",
           "avversario": "HOU",
           "valore": 1,
-          "dettagli": "4 placcaggi da solo"
+          "dettagli": "1 placcaggi da solo"
         }
       ],
       "deviati": [
         {
-          "nome": "Brandon Stephens",
-          "ruolo": "CB",
-          "squadra": "NYJ",
-          "avversario": "ARI",
-          "valore": 3,
+          "nome": "Reed Blankenship",
+          "ruolo": "SAF",
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 1,
           "dettagli": ""
         },
         {
-          "nome": "Trent McDuffie",
+          "nome": "Derek Stingley Jr.",
           "ruolo": "CB",
-          "squadra": "LA",
-          "avversario": "DAL",
-          "valore": 3,
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 1,
           "dettagli": ""
         },
         {
-          "nome": "Will Lee III",
+          "nome": "Kamari Lassiter",
           "ruolo": "CB",
-          "squadra": "CAR",
-          "avversario": "CIN",
-          "valore": 3,
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 1,
           "dettagli": ""
         },
         {
-          "nome": "Alex Anzalone",
-          "ruolo": "MLB",
-          "squadra": "TB",
-          "avversario": "NO",
-          "valore": 2,
+          "nome": "Calen Bullock",
+          "ruolo": "SAF",
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "valore": 1,
           "dettagli": ""
         },
         {
-          "nome": "D.J. Reed",
+          "nome": "Cooper DeJean",
           "ruolo": "CB",
-          "squadra": "DET",
-          "avversario": "MIN",
-          "valore": 2,
-          "dettagli": "1 intercetti"
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "valore": 1,
+          "dettagli": ""
         }
       ]
     },
     "giocate": {
       "attacco": [
         {
-          "squadra": "NE",
-          "avversario": "KC",
+          "squadra": "HOU",
+          "avversario": "PHI",
           "quarto": "4",
-          "tempo": "00:13",
-          "testo": "DeVito lancia corto a destra per Henry, 9 yard: touchdown",
+          "tempo": "00:55",
+          "testo": "Stroud lancia lungo a destra per Harrison, 29 yard: touchdown",
+          "yard": 29.0,
+          "touchdown": true,
+          "evento": "",
+          "valore": 27.2,
+          "prima": 45,
+          "dopo": 72,
+          "partita": "2026_16_HOU_PHI"
+        },
+        {
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "quarto": "4",
+          "tempo": "00:16",
+          "testo": "McKee lancia lungo a destra per Lemon, 19 yard",
+          "yard": 19.0,
+          "touchdown": false,
+          "evento": "",
+          "valore": 20.5,
+          "prima": 15,
+          "dopo": 35,
+          "partita": "2026_16_HOU_PHI"
+        },
+        {
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "quarto": "4",
+          "tempo": "00:40",
+          "testo": "McKee lancia lungo a sinistra per Smith, 31 yard",
+          "yard": 31.0,
+          "touchdown": false,
+          "evento": "",
+          "valore": 11.1,
+          "prima": 28,
+          "dopo": 39,
+          "partita": "2026_16_HOU_PHI"
+        },
+        {
+          "squadra": "PHI",
+          "avversario": "HOU",
+          "quarto": "2",
+          "tempo": "08:43",
+          "testo": "Bigsby corre sull'esterno sinistro, 19 yard: touchdown",
+          "yard": 19.0,
+          "touchdown": true,
+          "evento": "",
+          "valore": 9.2,
+          "prima": 40,
+          "dopo": 50,
+          "partita": "2026_16_HOU_PHI"
+        },
+        {
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "quarto": "2",
+          "tempo": "00:43",
+          "testo": "Stroud lancia corto a destra per Marks, 9 yard",
           "yard": 9.0,
-          "touchdown": true,
+          "touchdown": false,
           "evento": "",
-          "valore": 30.7,
+          "valore": 8.1,
           "prima": 51,
-          "dopo": 81,
-          "partita": "2026_15_NE_KC"
-        },
-        {
-          "squadra": "NO",
-          "avversario": "TB",
-          "quarto": "3",
-          "tempo": "01:23",
-          "testo": "Rattler lancia lungo al centro per Olave, 65 yard: touchdown",
-          "yard": 65.0,
-          "touchdown": true,
-          "evento": "",
-          "valore": 25.9,
-          "prima": 25,
-          "dopo": 51,
-          "partita": "2026_15_NO_TB"
-        },
-        {
-          "squadra": "NE",
-          "avversario": "KC",
-          "quarto": "4",
-          "tempo": "00:52",
-          "testo": "DeVito lancia corto a sinistra per Douglas, 14 yard",
-          "yard": 14.0,
-          "touchdown": false,
-          "evento": "",
-          "valore": 25.3,
-          "prima": 19,
-          "dopo": 45,
-          "partita": "2026_15_NE_KC"
-        },
-        {
-          "squadra": "DET",
-          "avversario": "MIN",
-          "quarto": "3",
-          "tempo": "11:03",
-          "testo": "Gibbs corre a sinistra, in mezzo, 57 yard: touchdown",
-          "yard": 57.0,
-          "touchdown": true,
-          "evento": "",
-          "valore": 24.2,
-          "prima": 46,
-          "dopo": 71,
-          "partita": "2026_15_DET_MIN"
-        },
-        {
-          "squadra": "ATL",
-          "avversario": "WAS",
-          "quarto": "4",
-          "tempo": "00:25",
-          "testo": "Trasformazione da due punti riuscita",
-          "yard": 2.0,
-          "touchdown": false,
-          "evento": "",
-          "valore": 23.1,
-          "prima": 32,
-          "dopo": 55,
-          "partita": "2026_15_ATL_WAS"
+          "dopo": 59,
+          "partita": "2026_16_HOU_PHI"
         }
       ],
       "difesa": [
         {
-          "squadra": "ATL",
-          "avversario": "WAS",
+          "squadra": "HOU",
+          "avversario": "PHI",
           "quarto": "4",
-          "tempo": "00:14",
-          "testo": "Daniels intercettato da Hellams",
-          "yard": 0.0,
+          "tempo": "09:12",
+          "testo": "McKee subisce un sack, -8 yard (perdita)",
+          "yard": -8.0,
           "touchdown": false,
-          "evento": "intercetto",
-          "valore": 33.0,
-          "prima": 63,
-          "dopo": 96,
-          "partita": "2026_15_ATL_WAS"
+          "evento": "sack",
+          "valore": 8.2,
+          "prima": 44,
+          "dopo": 52,
+          "partita": "2026_16_HOU_PHI"
         },
         {
-          "squadra": "NO",
-          "avversario": "TB",
-          "quarto": "3",
-          "tempo": "01:05",
-          "testo": "Mayfield intercettato da Young",
-          "yard": 0.0,
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "quarto": "2",
+          "tempo": "14:22",
+          "testo": "McKee subisce un sack, -7 yard (perdita)",
+          "yard": -7.0,
           "touchdown": false,
-          "evento": "intercetto",
-          "valore": 30.4,
-          "prima": 42,
-          "dopo": 73,
-          "partita": "2026_15_NO_TB"
+          "evento": "sack",
+          "valore": 7.5,
+          "prima": 67,
+          "dopo": 74,
+          "partita": "2026_16_HOU_PHI"
         },
         {
-          "squadra": "DEN",
-          "avversario": "LV",
-          "quarto": "4",
-          "tempo": "00:24",
-          "testo": "Mendoza intercettato da Moss",
-          "yard": 0.0,
-          "touchdown": false,
-          "evento": "intercetto",
-          "valore": 29.9,
-          "prima": 61,
-          "dopo": 91,
-          "partita": "2026_15_DEN_LV"
-        },
-        {
-          "squadra": "DET",
-          "avversario": "MIN",
-          "quarto": "4",
-          "tempo": "14:18",
-          "testo": "Cousins intercettato da Reed: touchdown",
-          "yard": 0.0,
-          "touchdown": true,
-          "evento": "intercetto",
-          "valore": 25.3,
-          "prima": 52,
-          "dopo": 77,
-          "partita": "2026_15_DET_MIN"
-        },
-        {
-          "squadra": "NE",
-          "avversario": "KC",
-          "quarto": "4",
-          "tempo": "01:34",
-          "testo": "Mahomes: lancio corto al centro per Kelce incompleto",
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "quarto": "2",
+          "tempo": "03:03",
+          "testo": "J.Ojukwu and Direct snap to A.Dillon. A.Dillon left guard to PHI 49 for no gain.",
           "yard": 0.0,
           "touchdown": false,
           "evento": "stop al quarto down",
-          "valore": 21.6,
-          "prima": 6,
-          "dopo": 28,
-          "partita": "2026_15_NE_KC"
+          "valore": 5.8,
+          "prima": 50,
+          "dopo": 56,
+          "partita": "2026_16_HOU_PHI"
+        },
+        {
+          "squadra": "HOU",
+          "avversario": "PHI",
+          "quarto": "3",
+          "tempo": "02:48",
+          "testo": "McKee subisce un sack, -3 yard (perdita)",
+          "yard": -3.0,
+          "touchdown": false,
+          "evento": "sack",
+          "valore": 5.6,
+          "prima": 49,
+          "dopo": 55,
+          "partita": "2026_16_HOU_PHI"
         }
       ]
     },
     "squadreSettimana": {
       "attacchi": [
         {
-          "squadra": "CAR",
-          "nome": "Carolina Panthers",
-          "avversario": "CIN",
-          "attacco": 0.314,
-          "difesa": -0.0,
-          "netto": 0.313,
-          "epaAzione": 0.362,
-          "epaConcesso": 0.062,
-          "partita": "2026_15_CIN_CAR"
+          "squadra": "HOU",
+          "nome": "Houston Texans",
+          "avversario": "PHI",
+          "attacco": -0.102,
+          "difesa": 0.217,
+          "netto": 0.115,
+          "epaAzione": -0.071,
+          "epaConcesso": -0.246,
+          "partita": "2026_16_HOU_PHI"
         },
         {
-          "squadra": "BUF",
-          "nome": "Buffalo Bills",
-          "avversario": "CHI",
-          "attacco": 0.254,
-          "difesa": -0.148,
-          "netto": 0.107,
-          "epaAzione": 0.26,
-          "epaConcesso": 0.197,
-          "partita": "2026_15_CHI_BUF"
-        },
-        {
-          "squadra": "NYG",
-          "nome": "New York Giants",
-          "avversario": "CLE",
-          "attacco": 0.22,
-          "difesa": -0.015,
-          "netto": 0.205,
-          "epaAzione": 0.22,
-          "epaConcesso": 0.0,
-          "partita": "2026_15_CLE_NYG"
-        },
-        {
-          "squadra": "CHI",
-          "nome": "Chicago Bears",
-          "avversario": "BUF",
-          "attacco": 0.179,
-          "difesa": -0.177,
-          "netto": 0.001,
-          "epaAzione": 0.197,
-          "epaConcesso": 0.26,
-          "partita": "2026_15_CHI_BUF"
-        },
-        {
-          "squadra": "DAL",
-          "nome": "Dallas Cowboys",
-          "avversario": "LA",
-          "attacco": 0.172,
-          "difesa": -0.172,
-          "netto": 0.0,
-          "epaAzione": 0.162,
-          "epaConcesso": 0.226,
-          "partita": "2026_15_DAL_LA"
+          "squadra": "PHI",
+          "nome": "Philadelphia Eagles",
+          "avversario": "HOU",
+          "attacco": -0.231,
+          "difesa": 0.089,
+          "netto": -0.142,
+          "epaAzione": -0.246,
+          "epaConcesso": -0.071,
+          "partita": "2026_16_HOU_PHI"
         }
       ],
       "difese": [
         {
-          "squadra": "JAX",
-          "nome": "Jacksonville Jaguars",
-          "avversario": "HOU",
-          "attacco": -0.184,
-          "difesa": 0.379,
-          "netto": 0.194,
-          "epaAzione": -0.191,
-          "epaConcesso": -0.357,
-          "partita": "2026_15_JAX_HOU"
-        },
-        {
           "squadra": "HOU",
           "nome": "Houston Texans",
-          "avversario": "JAX",
-          "attacco": -0.316,
-          "difesa": 0.221,
-          "netto": -0.094,
-          "epaAzione": -0.357,
-          "epaConcesso": -0.191,
-          "partita": "2026_15_JAX_HOU"
+          "avversario": "PHI",
+          "attacco": -0.102,
+          "difesa": 0.217,
+          "netto": 0.115,
+          "epaAzione": -0.071,
+          "epaConcesso": -0.246,
+          "partita": "2026_16_HOU_PHI"
         },
         {
-          "squadra": "PIT",
-          "nome": "Pittsburgh Steelers",
-          "avversario": "BAL",
-          "attacco": -0.177,
-          "difesa": 0.193,
-          "netto": 0.016,
-          "epaAzione": -0.152,
-          "epaConcesso": -0.187,
-          "partita": "2026_15_BAL_PIT"
-        },
-        {
-          "squadra": "NO",
-          "nome": "New Orleans Saints",
-          "avversario": "TB",
-          "attacco": 0.013,
-          "difesa": 0.179,
-          "netto": 0.192,
-          "epaAzione": 0.013,
-          "epaConcesso": -0.188,
-          "partita": "2026_15_NO_TB"
-        },
-        {
-          "squadra": "BAL",
-          "nome": "Baltimore Ravens",
-          "avversario": "PIT",
-          "attacco": -0.183,
-          "difesa": 0.139,
-          "netto": -0.044,
-          "epaAzione": -0.187,
-          "epaConcesso": -0.152,
-          "partita": "2026_15_BAL_PIT"
+          "squadra": "PHI",
+          "nome": "Philadelphia Eagles",
+          "avversario": "HOU",
+          "attacco": -0.231,
+          "difesa": 0.089,
+          "netto": -0.142,
+          "epaAzione": -0.246,
+          "epaConcesso": -0.071,
+          "partita": "2026_16_HOU_PHI"
         }
       ],
       "migliori": [
         {
-          "squadra": "CAR",
-          "nome": "Carolina Panthers",
-          "avversario": "CIN",
-          "attacco": 0.314,
-          "difesa": -0.0,
-          "netto": 0.313,
-          "epaAzione": 0.362,
-          "epaConcesso": 0.062,
-          "partita": "2026_15_CIN_CAR"
+          "squadra": "HOU",
+          "nome": "Houston Texans",
+          "avversario": "PHI",
+          "attacco": -0.102,
+          "difesa": 0.217,
+          "netto": 0.115,
+          "epaAzione": -0.071,
+          "epaConcesso": -0.246,
+          "partita": "2026_16_HOU_PHI"
         },
         {
-          "squadra": "GB",
-          "nome": "Green Bay Packers",
-          "avversario": "MIA",
-          "attacco": 0.161,
-          "difesa": 0.09,
-          "netto": 0.251,
-          "epaAzione": 0.217,
-          "epaConcesso": -0.116,
-          "partita": "2026_15_MIA_GB"
-        },
-        {
-          "squadra": "NYG",
-          "nome": "New York Giants",
-          "avversario": "CLE",
-          "attacco": 0.22,
-          "difesa": -0.015,
-          "netto": 0.205,
-          "epaAzione": 0.22,
-          "epaConcesso": 0.0,
-          "partita": "2026_15_CLE_NYG"
+          "squadra": "PHI",
+          "nome": "Philadelphia Eagles",
+          "avversario": "HOU",
+          "attacco": -0.231,
+          "difesa": 0.089,
+          "netto": -0.142,
+          "epaAzione": -0.246,
+          "epaConcesso": -0.071,
+          "partita": "2026_16_HOU_PHI"
         }
       ],
       "nota": "EPA per azione corretto per la forza dell'avversario (stesse stime degli indici): +0,10 vuol dire circa 6 punti in più di una squadra media contro lo stesso avversario."
@@ -150527,6 +149173,17 @@
           "netto": 1.21
         },
         {
+          "squadra": "HOU",
+          "nome": "Houston Texans",
+          "partite": 15,
+          "fatti1": 3.53,
+          "fatti2": 1.6,
+          "subiti1": 2.27,
+          "subiti2": 1.93,
+          "quota": 22.6,
+          "netto": 0.93
+        },
+        {
           "squadra": "CIN",
           "nome": "Cincinnati Bengals",
           "partite": 14,
@@ -150547,17 +149204,6 @@
           "subiti2": 1.86,
           "quota": 21.2,
           "netto": 0.86
-        },
-        {
-          "squadra": "HOU",
-          "nome": "Houston Texans",
-          "partite": 14,
-          "fatti1": 3.57,
-          "fatti2": 1.21,
-          "subiti1": 2.43,
-          "subiti2": 2.07,
-          "quota": 20.7,
-          "netto": 0.29
         },
         {
           "squadra": "LA",
@@ -150782,13 +149428,13 @@
         {
           "squadra": "PHI",
           "nome": "Philadelphia Eagles",
-          "partite": 14,
-          "fatti1": 1.5,
-          "fatti2": 1.14,
-          "subiti1": 3.21,
-          "subiti2": 2.86,
-          "quota": 14.2,
-          "netto": -3.43
+          "partite": 15,
+          "fatti1": 1.4,
+          "fatti2": 1.07,
+          "subiti1": 3.2,
+          "subiti2": 3.13,
+          "quota": 13.5,
+          "netto": -3.87
         },
         {
           "squadra": "GB",
@@ -150836,8 +149482,8 @@
         }
       ],
       "media": {
-        "fatti1": 2.43,
-        "fatti2": 1.37
+        "fatti1": 2.42,
+        "fatti2": 1.38
       },
       "nota": "Punti a partita segnati e subiti dopo il two-minute warning (ultimi 2 minuti) del primo e del secondo tempo; quota = parte dei punti della squadra fatta in quei minuti. Sono pochi minuti a partita: come segnale per giocare va ancora misurata."
     },
@@ -151132,18 +149778,18 @@
         {
           "squadra": "HOU",
           "nome": "Houston Texans",
-          "partite": 14,
-          "flag": 6.71,
+          "partite": 15,
+          "flag": 6.73,
           "yard": 53.5,
-          "subite": 6.29,
+          "subite": 6.2,
           "tipi": [
             [
               "falsa partenza",
-              22
+              25
             ],
             [
               "holding in attacco",
-              18
+              20
             ],
             [
               "maschera",
@@ -151374,18 +150020,18 @@
         {
           "squadra": "PHI",
           "nome": "Philadelphia Eagles",
-          "partite": 14,
-          "flag": 6.14,
-          "yard": 45.5,
-          "subite": 7.57,
+          "partite": 15,
+          "flag": 6.07,
+          "yard": 45.8,
+          "subite": 7.53,
           "tipi": [
             [
               "holding in attacco",
-              21
+              22
             ],
             [
               "falsa partenza",
-              15
+              16
             ],
             [
               "contatto illegale",
