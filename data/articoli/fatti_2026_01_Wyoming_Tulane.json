@@ -163,5 +163,189 @@
  "colori": {
   "ospite": "#492f24",
   "casa": "#006747"
+ },
+ "partitaGiocata": {
+  "risultato": "Wyoming 34 - Tulane 26",
+  "puntiOspite": 34,
+  "puntiCasa": 26,
+  "vincitore": "Wyoming",
+  "scarto": 8,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "6:37",
+    "squadra": "Tulane",
+    "azione": "D.Bruno corre a sinistra, 33 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Tulane da 40% a 49%",
+    "giocatori": [
+     "Dagan Bruno"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "4:23",
+    "squadra": "Wyoming",
+    "azione": "L.Sims lancia corto al centro per K.Frendt, 35 yard",
+    "evento": "",
+    "probabilitaVittoria": "Wyoming da 52% a 59%",
+    "giocatori": [
+     "Josh Sims",
+     "Kyle Frendt"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "14:17",
+    "squadra": "Wyoming",
+    "azione": "J.Daniels corre a destra, 0 yard, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "Wyoming da 59% a 63%",
+    "giocatori": [
+     "Johnnie Daniels"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "12:16",
+    "squadra": "Wyoming",
+    "azione": "L.Sims lancia corto a sinistra per K.Frendt, 21 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Wyoming da 67% a 74%",
+    "giocatori": [
+     "Josh Sims",
+     "Kyle Frendt"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "5:01",
+    "squadra": "Wyoming",
+    "azione": "L.Sims lancia corto a sinistra per J.Wilson, 10 yard",
+    "evento": "",
+    "probabilitaVittoria": "Wyoming da 75% a 84%",
+    "giocatori": [
+     "Josh Sims",
+     "Jake Wilson"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "14:52",
+    "squadra": "Wyoming",
+    "azione": "T.Johnson subisce un sack, −15 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Wyoming da 98% a 100%",
+    "giocatori": [
+     "Dawson Johnson"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 350,
+    "azioni": 58,
+    "palle perse": 0,
+    "penalita": 6,
+    "yardPenalita": 48
+   },
+   "padroniDiCasa": {
+    "yardTotali": 390,
+    "azioni": 71,
+    "palle perse": 1,
+    "penalita": 7,
+    "yardPenalita": 60
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Landon Sims",
+     "completiTentati": "21/29",
+     "yardLanciate": 258,
+     "tdLancio": 2,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jaden Lawrence",
+     "corse": 10,
+     "yardCorsa": 32,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Kyle Frendt",
+     "ricezioni": 4,
+     "yardRicevute": 76,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Eric Richardson",
+     "ricezioni": 3,
+     "yardRicevute": 48,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Parker Moore",
+     "placcaggi": 4,
+     "sack": 2.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Trace Johnson",
+     "completiTentati": "31/39",
+     "yardLanciate": 268,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Maurice Turner",
+     "corse": 6,
+     "yardCorsa": 66,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Destyn Hill",
+     "ricezioni": 7,
+     "yardRicevute": 115,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Anthony Brown-Stephens",
+     "ricezioni": 7,
+     "yardRicevute": 30,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Anthony Rogers",
+     "placcaggi": 4,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "8-5",
+   "padroniDiCasa": "6-7"
+  },
+  "video": "I1F0ciLfsTQ"
  }
 }

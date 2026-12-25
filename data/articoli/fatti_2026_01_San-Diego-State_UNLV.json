@@ -172,5 +172,189 @@
  "colori": {
   "ospite": "#a6192e",
   "casa": "#cf0a2c"
+ },
+ "partitaGiocata": {
+  "risultato": "San Diego State 25 - UNLV 47",
+  "puntiOspite": 25,
+  "puntiCasa": 47,
+  "vincitore": "UNLV",
+  "scarto": 22,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "12:19",
+    "squadra": "San Diego State",
+    "azione": "J.Kinnard corre al centro, 55 yard",
+    "evento": "",
+    "probabilitaVittoria": "San Diego State da 28% a 40%",
+    "giocatori": [
+     "Javion Kinnard"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "10:46",
+    "squadra": "San Diego State",
+    "azione": "A.Orji subisce un sack, −4 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "San Diego State da 44% a 47%",
+    "giocatori": [
+     "Alex Orji"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "8:49",
+    "squadra": "San Diego State",
+    "azione": "S.Saunders lancia corto a destra per N.Acevedo, 33 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "San Diego State da 49% a 66%",
+    "giocatori": [
+     "Stone Saunders",
+     "Nathan Acevedo"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "6:44",
+    "squadra": "San Diego State",
+    "azione": "L.Sutton corre al centro, 78 yard",
+    "evento": "",
+    "probabilitaVittoria": "San Diego State da 67% a 81%",
+    "giocatori": [
+     "Lucky Sutton"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "3:05",
+    "squadra": "UNLV",
+    "azione": "J.Arnold lancia lungo al centro per K.McGee, 62 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "UNLV da 24% a 38%",
+    "giocatori": [
+     "Jackson Arnold",
+     "Kayden McGee"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "3:34",
+    "squadra": "UNLV",
+    "azione": "S.Saunders intercettato da K.Ka'aihue",
+    "evento": "intercetto",
+    "probabilitaVittoria": "UNLV da 84% a 91%",
+    "giocatori": [
+     "Stone Saunders",
+     "Kamuela Ka'aihue"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 463,
+    "azioni": 60,
+    "palle perse": 2,
+    "penalita": 5,
+    "yardPenalita": 50
+   },
+   "padroniDiCasa": {
+    "yardTotali": 558,
+    "azioni": 71,
+    "palle perse": 0,
+    "penalita": 4,
+    "yardPenalita": 30
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Stone Saunders",
+     "completiTentati": "14/27",
+     "yardLanciate": 188,
+     "tdLancio": 1,
+     "intercettiSubiti": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Lucky Sutton",
+     "corse": 11,
+     "yardCorsa": 148,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Carson Diehl",
+     "ricezioni": 3,
+     "yardRicevute": 53,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Nathan Acevedo",
+     "ricezioni": 2,
+     "yardRicevute": 32,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Kai Wallin",
+     "placcaggi": 5,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Jackson Arnold",
+     "completiTentati": "18/28",
+     "yardLanciate": 292,
+     "tdLancio": 4,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jaylon Glover",
+     "corse": 12,
+     "yardCorsa": 104,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Kayden McGee",
+     "ricezioni": 4,
+     "yardRicevute": 140,
+     "tdRicezione": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Vincent Carner",
+     "ricezioni": 1,
+     "yardRicevute": 44,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Mo Abbasher",
+     "placcaggi": 2,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "6-8",
+   "padroniDiCasa": "9-4"
+  },
+  "video": "qtG9MQCEGBs"
  }
 }
