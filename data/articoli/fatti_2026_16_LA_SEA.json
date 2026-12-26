@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Seattle Seahawks",
   "vantaggio": 3.5,
-  "totale": 40.5,
+  "totale": 38.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -147,8 +147,8 @@
     "eta": 34,
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
-     "stato": "",
-     "allenamento": "Limited Participation in Practice",
+     "stato": "Out",
+     "allenamento": "Did Not Participate In Practice",
      "infortunio": "Hamstring"
     }
    },
@@ -181,8 +181,8 @@
    {
     "nome": "Davante Adams",
     "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
     "infortunio": "Hamstring",
     "giocatoreImportante": true
    },
@@ -197,8 +197,8 @@
    {
     "nome": "Myles Garrett",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
    },
@@ -213,7 +213,7 @@
    {
     "nome": "Omar Speights",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
@@ -363,14 +363,14 @@
     "nome": "Quenton Nelson",
     "ruolo": "G",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Knee",
     "giocatoreImportante": false
    },
    {
     "nome": "Josh Jobe",
     "ruolo": "CB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
@@ -378,15 +378,357 @@
    {
     "nome": "Zach Charbonnet",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Concussion",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Julian Neal",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Hamstring",
+    "giocatoreImportante": false
    }
   ]
  },
  "colori": {
   "ospite": "#003594",
   "casa": "#002244"
+ },
+ "partitaGiocata": {
+  "risultato": "Los Angeles Rams 13 - Seattle Seahawks 20",
+  "puntiOspite": 13,
+  "puntiCasa": 20,
+  "vincitore": "Seattle Seahawks",
+  "scarto": 7,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 7,
+    "casa": 3
+   },
+   {
+    "quarto": "2°",
+    "ospite": 3,
+    "casa": 7
+   },
+   {
+    "quarto": "3°",
+    "ospite": 0,
+    "casa": 0
+   },
+   {
+    "quarto": "4°",
+    "ospite": 3,
+    "casa": 10
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "08:07",
+    "squadra": "Los Angeles Rams",
+    "tipo": "touchdown",
+    "azione": "Corum corre centralmente, 1 yard: touchdown",
+    "chi": [
+     "Corum"
+    ],
+    "giocatori": [
+     "Blake Corum"
+    ],
+    "punteggioDopo": "Los Angeles Rams 7 - Seattle Seahawks 0"
+   },
+   {
+    "quarto": "1",
+    "tempo": "01:13",
+    "squadra": "Seattle Seahawks",
+    "tipo": "field goal",
+    "azione": "Myers: field goal da 57 yard riuscito",
+    "chi": [
+     "Myers"
+    ],
+    "giocatori": [
+     "Jason Myers"
+    ],
+    "punteggioDopo": "Los Angeles Rams 7 - Seattle Seahawks 3"
+   },
+   {
+    "quarto": "2",
+    "tempo": "02:00",
+    "squadra": "Seattle Seahawks",
+    "tipo": "touchdown",
+    "azione": "O.Oluwatimi and Direct snap to A.Barner. A.Barner up the middle for 1 yard, TOUCHDOWN.",
+    "chi": [],
+    "giocatori": [
+     "AJ Barner"
+    ],
+    "punteggioDopo": "Los Angeles Rams 7 - Seattle Seahawks 10"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:03",
+    "squadra": "Los Angeles Rams",
+    "tipo": "field goal",
+    "azione": "McManus: field goal da 31 yard riuscito",
+    "chi": [
+     "McManus"
+    ],
+    "giocatori": [
+     "Brandon McManus"
+    ],
+    "punteggioDopo": "Los Angeles Rams 10 - Seattle Seahawks 10"
+   },
+   {
+    "quarto": "4",
+    "tempo": "13:13",
+    "squadra": "Seattle Seahawks",
+    "tipo": "touchdown",
+    "azione": "Darnold lancia lungo a sinistra per Smith-Njigba, 29 yard: touchdown",
+    "chi": [
+     "Darnold",
+     "Smith-Njigba"
+    ],
+    "giocatori": [
+     "Sam Darnold",
+     "Jaxon Smith-Njigba"
+    ],
+    "punteggioDopo": "Los Angeles Rams 10 - Seattle Seahawks 17"
+   },
+   {
+    "quarto": "4",
+    "tempo": "02:57",
+    "squadra": "Seattle Seahawks",
+    "tipo": "field goal",
+    "azione": "Myers: field goal da 39 yard riuscito",
+    "chi": [
+     "Myers"
+    ],
+    "giocatori": [
+     "Jason Myers"
+    ],
+    "punteggioDopo": "Los Angeles Rams 10 - Seattle Seahawks 20"
+   },
+   {
+    "quarto": "4",
+    "tempo": "00:22",
+    "squadra": "Los Angeles Rams",
+    "tipo": "field goal",
+    "azione": "McManus: field goal da 51 yard riuscito",
+    "chi": [
+     "McManus"
+    ],
+    "giocatori": [
+     "Brandon McManus"
+    ],
+    "punteggioDopo": "Los Angeles Rams 13 - Seattle Seahawks 20"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "08:14",
+    "squadra": "Los Angeles Rams",
+    "azione": "Stafford intercettato da Okada",
+    "chi": [
+     "Stafford",
+     "Okada"
+    ],
+    "giocatori": [
+     "Matthew Stafford",
+     "Konata Mumpfield",
+     "Ty Okada"
+    ],
+    "probabilitaVittoria": "Seattle Seahawks da 42% a 54%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "10:03",
+    "squadra": "Seattle Seahawks",
+    "azione": "Darnold: lancio corto a destra per Smith-Njigba incompleto",
+    "chi": [
+     "Darnold"
+    ],
+    "giocatori": [
+     "Sam Darnold",
+     "Jaxon Smith-Njigba"
+    ],
+    "probabilitaVittoria": "Seattle Seahawks da 62% a 53%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "05:48",
+    "squadra": "Seattle Seahawks",
+    "azione": "Darnold lancia corto a destra per Smith-Njigba, 19 yard",
+    "chi": [
+     "Darnold",
+     "Smith-Njigba"
+    ],
+    "giocatori": [
+     "Sam Darnold",
+     "Jaxon Smith-Njigba"
+    ],
+    "probabilitaVittoria": "Seattle Seahawks da 57% a 64%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "13:16",
+    "squadra": "Los Angeles Rams",
+    "azione": "Stafford corre centralmente, nessun guadagno",
+    "chi": [
+     "Stafford"
+    ],
+    "giocatori": [
+     "Matthew Stafford"
+    ],
+    "probabilitaVittoria": "Seattle Seahawks da 57% a 69%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "13:13",
+    "squadra": "Seattle Seahawks",
+    "azione": "Darnold lancia lungo a sinistra per Smith-Njigba, 29 yard: touchdown",
+    "chi": [
+     "Darnold",
+     "Smith-Njigba"
+    ],
+    "giocatori": [
+     "Sam Darnold",
+     "Jaxon Smith-Njigba"
+    ],
+    "probabilitaVittoria": "Seattle Seahawks da 69% a 82%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 261,
+    "yardLancio": 191,
+    "yardCorsa": 70,
+    "azioni": 58,
+    "primiDown": 19,
+    "terziDown": "5/11",
+    "quartiDown": "1/2",
+    "palle perse": 2,
+    "sackSubiti": 0,
+    "penalita": 6,
+    "possesso": "23:31"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 313,
+    "yardLancio": 173,
+    "yardCorsa": 141,
+    "azioni": 60,
+    "primiDown": 20,
+    "terziDown": "5/12",
+    "quartiDown": "0/1",
+    "palle perse": 0,
+    "sackSubiti": 1,
+    "penalita": 8,
+    "possesso": "36:29"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Matthew Stafford",
+     "completiTentati": "24/41",
+     "yardLanciate": 191,
+     "tdLancio": 0,
+     "intercettiSubiti": 2,
+     "sackSubiti": 0,
+     "yardCorsa": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Blake Corum",
+     "posizione": "RB",
+     "corse": 13,
+     "yardCorsa": 56,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Konata Mumpfield",
+     "posizione": "WR",
+     "ricezioni": 6,
+     "bersagli": 12,
+     "yardRicevute": 73,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Kyren Williams",
+     "posizione": "RB",
+     "ricezioni": 6,
+     "bersagli": 9,
+     "yardRicevute": 32,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Wesley Bailey",
+     "posizione": "LB",
+     "placcaggi": 1,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Sam Darnold",
+     "completiTentati": "19/23",
+     "yardLanciate": 173,
+     "tdLancio": 1,
+     "intercettiSubiti": 0,
+     "sackSubiti": 1,
+     "yardCorsa": 3
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Emanuel Wilson",
+     "posizione": "RB",
+     "corse": 24,
+     "yardCorsa": 113,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jaxon Smith-Njigba",
+     "posizione": "WR",
+     "ricezioni": 9,
+     "bersagli": 11,
+     "yardRicevute": 121,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Ty Okada",
+     "posizione": "SAF",
+     "placcaggi": 5,
+     "sack": 0.0,
+     "intercetti": 1,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Seattle Seahawks favoriti di 3,5: hanno vinto con un margine più largo",
+   "totale": "33 punti in tutto contro un totale di 38,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "8-7",
+   "padroniDiCasa": "10-5"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": "4 vittorie di fila"
+  },
+  "video": "4S-OBlE3pSU"
  }
 }

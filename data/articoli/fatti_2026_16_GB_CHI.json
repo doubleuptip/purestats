@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Chicago Bears",
   "vantaggio": 3.5,
-  "totale": 48.5,
+  "totale": 47.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -195,9 +195,25 @@
     "giocatoreImportante": true
    },
    {
+    "nome": "Kamal Hadden",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Hamstring",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Collin Oliver",
+    "ruolo": "LB",
+    "stato": "Out",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Calf",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Brandon Cisse",
     "ruolo": "CB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
@@ -349,12 +365,36 @@
     "giocatoreImportante": true
    },
    {
+    "nome": "Buddy Johnson",
+    "ruolo": "LB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Hamstring",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Elijah Hicks",
+    "ruolo": "S",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Toe",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Kyler Gordon",
     "ruolo": "CB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Hamstring",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Clark Phillips III",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
    },
    {
     "nome": "Austin Booker",
@@ -375,7 +415,7 @@
    {
     "nome": "Dillon Thieneman",
     "ruolo": "S",
-    "stato": "(stato non ancora dato)",
+    "stato": "Questionable",
     "allenamento": "Full Participation in Practice",
     "infortunio": "Concussion",
     "giocatoreImportante": true
@@ -385,5 +425,344 @@
  "colori": {
   "ospite": "#203731",
   "casa": "#0B162A"
+ },
+ "partitaGiocata": {
+  "risultato": "Green Bay Packers 19 - Chicago Bears 21",
+  "puntiOspite": 19,
+  "puntiCasa": 21,
+  "vincitore": "Chicago Bears",
+  "scarto": 2,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 0,
+    "casa": 7
+   },
+   {
+    "quarto": "2°",
+    "ospite": 10,
+    "casa": 0
+   },
+   {
+    "quarto": "3°",
+    "ospite": 0,
+    "casa": 7
+   },
+   {
+    "quarto": "4°",
+    "ospite": 9,
+    "casa": 7
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "03:31",
+    "squadra": "Chicago Bears",
+    "tipo": "touchdown",
+    "azione": "Williams lancia corto a destra per Odunze, 1 yard: touchdown",
+    "chi": [
+     "Williams",
+     "Odunze"
+    ],
+    "giocatori": [
+     "Caleb Williams",
+     "Rome Odunze"
+    ],
+    "punteggioDopo": "Green Bay Packers 0 - Chicago Bears 6"
+   },
+   {
+    "quarto": "2",
+    "tempo": "05:06",
+    "squadra": "Green Bay Packers",
+    "tipo": "touchdown",
+    "azione": "Love lancia lungo a destra per Golden, 22 yard: touchdown",
+    "chi": [
+     "Love",
+     "Golden"
+    ],
+    "giocatori": [
+     "Jordan Love",
+     "Matthew Golden"
+    ],
+    "punteggioDopo": "Green Bay Packers 7 - Chicago Bears 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:02",
+    "squadra": "Green Bay Packers",
+    "tipo": "field goal",
+    "azione": "Smack: field goal da 22 yard riuscito",
+    "chi": [
+     "Smack"
+    ],
+    "giocatori": [
+     "Trey Smack"
+    ],
+    "punteggioDopo": "Green Bay Packers 10 - Chicago Bears 7"
+   },
+   {
+    "quarto": "3",
+    "tempo": "04:02",
+    "squadra": "Chicago Bears",
+    "tipo": "touchdown",
+    "azione": "L.Newman and D.Swift left end for 1 yard, TOUCHDOWN.",
+    "chi": [],
+    "giocatori": [
+     "D'Andre Swift"
+    ],
+    "punteggioDopo": "Green Bay Packers 10 - Chicago Bears 14"
+   },
+   {
+    "quarto": "4",
+    "tempo": "09:38",
+    "squadra": "Chicago Bears",
+    "tipo": "touchdown",
+    "azione": "Swift corre sull'esterno destro, 19 yard: touchdown",
+    "chi": [
+     "Swift"
+    ],
+    "giocatori": [
+     "D'Andre Swift"
+    ],
+    "punteggioDopo": "Green Bay Packers 10 - Chicago Bears 21"
+   },
+   {
+    "quarto": "4",
+    "tempo": "03:56",
+    "squadra": "Green Bay Packers",
+    "tipo": "field goal",
+    "azione": "Smack: field goal da 49 yard riuscito",
+    "chi": [
+     "Smack"
+    ],
+    "giocatori": [
+     "Trey Smack"
+    ],
+    "punteggioDopo": "Green Bay Packers 13 - Chicago Bears 21"
+   },
+   {
+    "quarto": "4",
+    "tempo": "01:21",
+    "squadra": "Green Bay Packers",
+    "tipo": "touchdown",
+    "azione": "Love lancia corto a sinistra per Williams, 14 yard: touchdown",
+    "chi": [
+     "Love",
+     "Williams"
+    ],
+    "giocatori": [
+     "Jordan Love",
+     "Savion Williams"
+    ],
+    "punteggioDopo": "Green Bay Packers 19 - Chicago Bears 21"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "14:58",
+    "squadra": "Green Bay Packers",
+    "azione": "Love intercettato da Thieneman",
+    "chi": [
+     "Love",
+     "Thieneman"
+    ],
+    "giocatori": [
+     "Jordan Love",
+     "Savion Williams",
+     "Dillon Thieneman"
+    ],
+    "probabilitaVittoria": "Chicago Bears da 75% a 80%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "06:55",
+    "squadra": "Chicago Bears",
+    "azione": "Monangai corre a sinistra, in mezzo, 1 yard",
+    "chi": [
+     "Monangai"
+    ],
+    "giocatori": [
+     "Kyle Monangai"
+    ],
+    "probabilitaVittoria": "Chicago Bears da 55% a 63%"
+   },
+   {
+    "quarto": "3",
+    "tempo": "04:02",
+    "squadra": "Chicago Bears",
+    "azione": "L.Newman and D.Swift left end for 1 yard, TOUCHDOWN.",
+    "chi": [],
+    "giocatori": [
+     "D'Andre Swift"
+    ],
+    "probabilitaVittoria": "Chicago Bears da 56% a 70%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "09:38",
+    "squadra": "Chicago Bears",
+    "azione": "Swift corre sull'esterno destro, 19 yard: touchdown",
+    "chi": [
+     "Swift"
+    ],
+    "giocatori": [
+     "D'Andre Swift"
+    ],
+    "probabilitaVittoria": "Chicago Bears da 85% a 93%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "01:16",
+    "squadra": "Green Bay Packers",
+    "azione": "Trasformazione da due punti fallita",
+    "chi": [],
+    "giocatori": [
+     "Jordan Love",
+     "Matthew Golden"
+    ],
+    "probabilitaVittoria": "Chicago Bears da 87% a 100%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 297,
+    "yardLancio": 279,
+    "yardCorsa": 33,
+    "azioni": 57,
+    "primiDown": 19,
+    "terziDown": "6/11",
+    "quartiDown": "0/0",
+    "palle perse": 2,
+    "sackSubiti": 2,
+    "penalita": 11,
+    "possesso": "23:41"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 232,
+    "yardLancio": 120,
+    "yardCorsa": 125,
+    "azioni": 66,
+    "primiDown": 21,
+    "terziDown": "5/14",
+    "quartiDown": "4/4",
+    "palle perse": 1,
+    "sackSubiti": 3,
+    "penalita": 9,
+    "possesso": "36:19"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Jordan Love",
+     "completiTentati": "21/37",
+     "yardLanciate": 270,
+     "tdLancio": 2,
+     "intercettiSubiti": 2,
+     "sackSubiti": 2,
+     "yardCorsa": 4
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Josh Jacobs",
+     "posizione": "RB",
+     "corse": 16,
+     "yardCorsa": 29,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Savion Williams",
+     "posizione": "WR",
+     "ricezioni": 6,
+     "bersagli": 8,
+     "yardRicevute": 105,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Matthew Golden",
+     "posizione": "WR",
+     "ricezioni": 4,
+     "bersagli": 6,
+     "yardRicevute": 65,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Micah Parsons",
+     "posizione": "LB",
+     "placcaggi": 5,
+     "sack": 2.0,
+     "intercetti": 0,
+     "fumbleForzati": 1,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Caleb Williams",
+     "completiTentati": "17/28",
+     "yardLanciate": 120,
+     "tdLancio": 1,
+     "intercettiSubiti": 0,
+     "sackSubiti": 3,
+     "yardCorsa": 6
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "D'Andre Swift",
+     "posizione": "RB",
+     "corse": 19,
+     "yardCorsa": 63,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Colston Loveland",
+     "posizione": "TE",
+     "ricezioni": 3,
+     "bersagli": 5,
+     "yardRicevute": 22,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Luther Burden III",
+     "posizione": "WR",
+     "ricezioni": 3,
+     "bersagli": 4,
+     "yardRicevute": 22,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Cam Lewis",
+     "posizione": "CB",
+     "placcaggi": 6,
+     "sack": 0.0,
+     "intercetti": 1,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 2
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Chicago Bears favoriti di 3,5: hanno vinto ma con un margine più stretto",
+   "totale": "40 punti in tutto contro un totale di 47,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "8-7",
+   "padroniDiCasa": "12-3"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": ""
+  },
+  "video": "Axi2ZDD1OlE"
  }
 }
