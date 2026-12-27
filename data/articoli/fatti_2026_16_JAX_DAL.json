@@ -120,7 +120,7 @@
     "eta": 23,
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Limited Participation in Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Hip"
     }
    },
@@ -134,7 +134,7 @@
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Limited Participation in Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Ankle"
     }
    },
@@ -223,23 +223,23 @@
     "nome": "Chris Rodriguez Jr.",
     "ruolo": "RB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Neck",
     "giocatoreImportante": true
    },
    {
     "nome": "LeQuint Allen Jr.",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
    },
    {
     "nome": "Travis Hunter",
-    "ruolo": "WR",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "ruolo": "CB",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
     "infortunio": "Thumb",
     "giocatoreImportante": true
    },
@@ -247,9 +247,17 @@
     "nome": "Bhayshul Tuten",
     "ruolo": "RB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Zach Durfee",
+    "ruolo": "DE",
+    "stato": "Out",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Oblique",
+    "giocatoreImportante": false
    }
   ]
  },
@@ -405,15 +413,15 @@
    {
     "nome": "Tyler Goodson",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "stato": "Questionable",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
    },
    {
     "nome": "Otito Ogbonnia",
     "ruolo": "DE",
-    "stato": "(stato non ancora dato)",
+    "stato": "Questionable",
     "allenamento": "Limited Participation in Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
@@ -425,6 +433,14 @@
     "allenamento": "Full Participation in Practice",
     "infortunio": "Hamstring",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Camden Brown",
+    "ruolo": "WR",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Collarbone",
+    "giocatoreImportante": false
    }
   ]
  },
