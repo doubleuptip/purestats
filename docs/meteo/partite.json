@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-27T16:36+01:00",
+ "aggiornato": "2026-12-27T21:57+01:00",
  "nfl": {
   "2026|16|ATL|TB": {
    "tempC": 4,
@@ -22,32 +22,32 @@
    "impatto": "basso"
   },
   "2026|16|DAL|JAX": {
-   "tempC": 11,
+   "tempC": 9,
    "pioggia": 0,
    "ventoKmh": 0,
-   "raffKmh": 10,
+   "raffKmh": 5,
    "fonte": "NWS",
-   "aggiornato": "2026-12-27T15:36+00:00",
+   "aggiornato": "2026-12-27T20:57+00:00",
    "coperto": true,
    "impatto": "coperto"
   },
   "2026|16|KC|SF": {
-   "tempC": 8,
+   "tempC": 9,
    "pioggia": 0,
    "ventoKmh": 0,
    "raffKmh": 3,
    "fonte": "NWS",
-   "aggiornato": "2026-12-27T15:36+00:00",
+   "aggiornato": "2026-12-27T20:57+00:00",
    "coperto": false,
    "impatto": "basso"
   },
   "2026|16|LV|TEN": {
    "tempC": 14,
    "pioggia": 0,
-   "ventoKmh": 3,
-   "raffKmh": 14,
+   "ventoKmh": 5,
+   "raffKmh": 8,
    "fonte": "NWS",
-   "aggiornato": "2026-12-27T15:36+00:00",
+   "aggiornato": "2026-12-27T20:57+00:00",
    "coperto": true,
    "impatto": "coperto"
   },
@@ -92,44 +92,124 @@
    "impatto": "basso"
   },
   "2026|16|DET|NYG": {
-   "tempC": 3,
+   "tempC": 2,
    "pioggia": 0,
    "ventoKmh": 10,
-   "raffKmh": 37,
+   "raffKmh": 24,
    "fonte": "NWS",
-   "aggiornato": "2026-12-27T15:36+00:00",
+   "aggiornato": "2026-12-27T20:57+00:00",
    "coperto": true,
    "impatto": "coperto"
   },
   "2026|17|CIN|BAL": {
    "tempC": 4,
-   "pioggia": 9,
-   "ventoKmh": 2,
-   "raffKmh": 26,
+   "pioggia": 15,
+   "ventoKmh": 3,
+   "raffKmh": 8,
    "fonte": "NWS",
-   "aggiornato": "2026-12-27T15:36+00:00",
+   "aggiornato": "2026-12-27T20:57+00:00",
    "coperto": false,
    "impatto": "basso"
   },
   "2026|17|JAX|WAS": {
-   "tempC": 16,
+   "tempC": 17,
    "pioggia": 0,
-   "ventoKmh": 14,
-   "raffKmh": 2,
+   "ventoKmh": 11,
+   "raffKmh": 6,
    "fonte": "NWS",
-   "aggiornato": "2026-12-27T15:36+00:00",
+   "aggiornato": "2026-12-27T20:57+00:00",
    "coperto": false,
    "impatto": "basso"
   },
   "2026|17|LAC|KC": {
-   "tempC": 15,
-   "pioggia": 2,
+   "tempC": 16,
+   "pioggia": 3,
    "ventoKmh": 16,
-   "raffKmh": 6,
+   "raffKmh": 10,
    "fonte": "NWS",
-   "aggiornato": "2026-12-27T15:36+00:00",
+   "aggiornato": "2026-12-27T20:57+00:00",
    "coperto": true,
    "impatto": "coperto"
+  },
+  "2026|17|ATL|NO": {
+   "tempC": 6,
+   "pioggia": 4,
+   "ventoKmh": 8,
+   "raffKmh": 26,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-27T20:57+00:00",
+   "coperto": true,
+   "impatto": "coperto"
+  },
+  "2026|17|CAR|SEA": {
+   "tempC": 2,
+   "pioggia": 1,
+   "ventoKmh": 3,
+   "raffKmh": 18,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-27T20:57+00:00",
+   "coperto": false,
+   "impatto": "basso"
+  },
+  "2026|17|CLE|IND": {
+   "tempC": 2,
+   "pioggia": 4,
+   "ventoKmh": 10,
+   "raffKmh": 18,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-27T20:57+00:00",
+   "coperto": false,
+   "impatto": "basso"
+  },
+  "2026|17|DAL|NYG": {
+   "tempC": 17,
+   "pioggia": 70,
+   "ventoKmh": 32,
+   "raffKmh": 21,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-27T20:57+00:00",
+   "coperto": true,
+   "impatto": "coperto"
+  },
+  "2026|17|MIA|BUF": {
+   "tempC": 17,
+   "pioggia": 2,
+   "ventoKmh": 10,
+   "raffKmh": 26,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-27T20:57+00:00",
+   "coperto": false,
+   "impatto": "basso"
+  },
+  "2026|17|NYJ|MIN": {
+   "tempC": 1,
+   "pioggia": 4,
+   "ventoKmh": 10,
+   "raffKmh": 16,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-27T20:57+00:00",
+   "coperto": false,
+   "impatto": "basso"
+  },
+  "2026|17|TB|LA": {
+   "tempC": 12,
+   "pioggia": 0,
+   "ventoKmh": 8,
+   "raffKmh": 26,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-27T20:57+00:00",
+   "coperto": false,
+   "impatto": "basso"
+  },
+  "2026|17|TEN|PIT": {
+   "tempC": 6,
+   "pioggia": 13,
+   "ventoKmh": 8,
+   "raffKmh": 18,
+   "fonte": "NWS",
+   "aggiornato": "2026-12-27T20:57+00:00",
+   "coperto": false,
+   "impatto": "basso"
   }
  },
  "college": {
