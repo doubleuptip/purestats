@@ -164,5 +164,184 @@
  "colori": {
   "ospite": "#450084",
   "casa": "#003594"
+ },
+ "partitaGiocata": {
+  "risultato": "James Madison 31 - Pittsburgh 17",
+  "puntiOspite": 31,
+  "puntiCasa": 17,
+  "vincitore": "James Madison",
+  "scarto": 14,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "11:09",
+    "squadra": "Pittsburgh",
+    "azione": "D.Ferguson Jr. corre a sinistra, 6 yard",
+    "evento": "",
+    "probabilitaVittoria": "Pittsburgh da 31% a 49%",
+    "giocatori": []
+   },
+   {
+    "quarto": "1",
+    "tempo": "7:25",
+    "squadra": "James Madison",
+    "azione": "B.Jackson: lancio incompleto per C.Lee thrown to JMU08 QB hurried by K.Flowe and L.Dues, TURNOVER ON DOWNS, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "James Madison da 51% a 59%",
+    "giocatori": [
+     "Beau Jackson",
+     "Censere Lee",
+     "KJ Flowe",
+     "LaRon Dues"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "0:50",
+    "squadra": "Pittsburgh",
+    "azione": "J.Evans intercettato da S.Lee Jr.",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Pittsburgh da 25% a 35%",
+    "giocatori": [
+     "JC Evans",
+     "Censere Lee"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "10:23",
+    "squadra": "James Madison",
+    "azione": "J.Evans corre al centro, 46 yard",
+    "evento": "",
+    "probabilitaVittoria": "James Madison da 59% a 67%",
+    "giocatori": [
+     "JC Evans"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "4:32",
+    "squadra": "James Madison",
+    "azione": "JC Evans lancia per Corey Scott, 50 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "James Madison da 72% a 82%",
+    "giocatori": []
+   },
+   {
+    "quarto": "3",
+    "tempo": "6:34",
+    "squadra": "James Madison",
+    "azione": "JC Evans lancia per Jeremiah Harrison, 65 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "James Madison da 71% a 87%",
+    "giocatori": []
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 357,
+    "azioni": 62,
+    "palle perse": 3,
+    "penalita": 7,
+    "yardPenalita": 74
+   },
+   "padroniDiCasa": {
+    "yardTotali": 299,
+    "azioni": 69,
+    "palle perse": 1,
+    "penalita": 11,
+    "yardPenalita": 84
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "JC Evans",
+     "completiTentati": "13/22",
+     "yardLanciate": 198,
+     "tdLancio": 3,
+     "intercettiSubiti": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Seth Cromwell",
+     "corse": 23,
+     "yardCorsa": 67,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jeremiah Harrison",
+     "ricezioni": 2,
+     "yardRicevute": 70,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Corey Scott",
+     "ricezioni": 4,
+     "yardRicevute": 69,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Amar Thomas",
+     "placcaggi": 4,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Beau Jackson",
+     "completiTentati": "15/34",
+     "yardLanciate": 204,
+     "tdLancio": 1,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Damon Ferguson Jr.",
+     "corse": 8,
+     "yardCorsa": 31,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Censere Lee",
+     "ricezioni": 4,
+     "yardRicevute": 84,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Demetrice McCray",
+     "ricezioni": 3,
+     "yardRicevute": 54,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Alex Sanford Jr.",
+     "placcaggi": 13,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "10-3",
+   "padroniDiCasa": "6-7"
+  },
+  "video": "Vw_s7jWdjIA"
  }
 }

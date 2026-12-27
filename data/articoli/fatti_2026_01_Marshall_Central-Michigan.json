@@ -163,5 +163,187 @@
  "colori": {
   "ospite": "#00b140",
   "casa": "#6a0032"
+ },
+ "partitaGiocata": {
+  "risultato": "Marshall 41 - Central Michigan 24",
+  "puntiOspite": 41,
+  "puntiCasa": 24,
+  "vincitore": "Marshall",
+  "scarto": 17,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "15:00",
+    "squadra": "Marshall",
+    "azione": "M.Beamon subisce un sack, −4 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Marshall da 41% a 44%",
+    "giocatori": [
+     "Marcus Beamon"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "7:35",
+    "squadra": "Marshall",
+    "azione": "T.Lester corre al centro, 50 yard",
+    "evento": "",
+    "probabilitaVittoria": "Marshall da 29% a 42%",
+    "giocatori": [
+     "TJ Lester"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "11:10",
+    "squadra": "Marshall",
+    "azione": "T.Lester corre al centro, 45 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Marshall da 45% a 57%",
+    "giocatori": [
+     "TJ Lester"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "2:13",
+    "squadra": "Central Michigan",
+    "azione": "J.Clerveaux corre al centro, 2 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Central Michigan da 47% a 61%",
+    "giocatori": [
+     "Jayden Clerveaux"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "1:52",
+    "squadra": "Central Michigan",
+    "azione": "C.Del Rio-Wilson intercettato da M.McKenzie",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Central Michigan da 61% a 66%",
+    "giocatori": [
+     "Matthew McKenzie"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "0:32",
+    "squadra": "Marshall",
+    "azione": "Z.Turner lancia corto a sinistra per C.Culliver, 12 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Marshall da 48% a 61%",
+    "giocatori": [
+     "Zion Turner",
+     "Chris Culliver"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 404,
+    "azioni": 52,
+    "palle perse": 1,
+    "penalita": 4,
+    "yardPenalita": 41
+   },
+   "padroniDiCasa": {
+    "yardTotali": 351,
+    "azioni": 66,
+    "palle perse": 2,
+    "penalita": 4,
+    "yardPenalita": 25
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Zion Turner",
+     "completiTentati": "11/16",
+     "yardLanciate": 147,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "TJ Lester",
+     "corse": 10,
+     "yardCorsa": 130,
+     "tdCorsa": 3
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Xayvion Turner-Bradshaw",
+     "ricezioni": 5,
+     "yardRicevute": 85,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Chris Culliver",
+     "ricezioni": 3,
+     "yardRicevute": 43,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Kelvon McBride",
+     "placcaggi": 9,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Marcus Beamon",
+     "completiTentati": "10/19",
+     "yardLanciate": 103,
+     "tdLancio": 0,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jayden Clerveaux",
+     "corse": 18,
+     "yardCorsa": 114,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Justin Ruffin Jr.",
+     "ricezioni": 2,
+     "yardRicevute": 40,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Da'Shon Febres",
+     "ricezioni": 3,
+     "yardRicevute": 26,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Darrell Bryant Jr.",
+     "placcaggi": 8,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "8-5",
+   "padroniDiCasa": "6-7"
+  },
+  "video": "hvLeekOh5Uk"
  }
 }

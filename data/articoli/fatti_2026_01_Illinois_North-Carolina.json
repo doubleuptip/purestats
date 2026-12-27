@@ -163,5 +163,179 @@
  "colori": {
   "ospite": "#ff5f05",
   "casa": "#7bafd4"
+ },
+ "partitaGiocata": {
+  "risultato": "Illinois 35 - North Carolina 14",
+  "puntiOspite": 35,
+  "puntiCasa": 14,
+  "vincitore": "Illinois",
+  "scarto": 21,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "13:13",
+    "squadra": "North Carolina",
+    "azione": "T.Burgess lancia lungo a destra per J.Shipp, 38 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "North Carolina da 64% a 72%",
+    "giocatori": [
+     "Travis Burgess",
+     "Jordan Shipp"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "8:27",
+    "squadra": "Illinois",
+    "azione": "D.Eisenmenger lancia corto a destra per B.Thurman, 12 yard",
+    "evento": "",
+    "probabilitaVittoria": "Illinois da 26% a 33%",
+    "giocatori": [
+     "Dane Eisenmenger",
+     "BJ Thurman"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "1:18",
+    "squadra": "North Carolina",
+    "azione": "D.Eisenmenger subisce un sack, −6 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "North Carolina da 29% a 31%",
+    "giocatori": [
+     "Dane Eisenmenger"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "13:25",
+    "squadra": "Illinois",
+    "azione": "D.Eisenmenger lancia lungo al centro per T.Robinson, 54 yard",
+    "evento": "",
+    "probabilitaVittoria": "Illinois da 73% a 83%",
+    "giocatori": [
+     "Dane Eisenmenger",
+     "Ty Robinson"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "12:03",
+    "squadra": "Illinois",
+    "azione": "D.Eisenmenger lancia corto a sinistra per D.Stoffel, 7 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Illinois da 79% a 86%",
+    "giocatori": [
+     "Dane Eisenmenger",
+     "Davin Stoffel"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 483,
+    "azioni": 80,
+    "palle perse": 0,
+    "penalita": 5,
+    "yardPenalita": 30
+   },
+   "padroniDiCasa": {
+    "yardTotali": 374,
+    "azioni": 42,
+    "palle perse": 2,
+    "penalita": 3,
+    "yardPenalita": 15
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Dane Eisenmenger",
+     "completiTentati": "19/24",
+     "yardLanciate": 226,
+     "tdLancio": 3,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jordan Anderson",
+     "corse": 27,
+     "yardCorsa": 103,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Ty Robinson",
+     "ricezioni": 5,
+     "yardRicevute": 102,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Brayden Trimble",
+     "ricezioni": 3,
+     "yardRicevute": 42,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Ismael Kante",
+     "placcaggi": 7,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 1
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Travis Burgess",
+     "completiTentati": "15/24",
+     "yardLanciate": 219,
+     "tdLancio": 2,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jaden Jefferson",
+     "corse": 2,
+     "yardCorsa": 31,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jordan Shipp",
+     "ricezioni": 8,
+     "yardRicevute": 119,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Mason Humphrey",
+     "ricezioni": 3,
+     "yardRicevute": 49,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Derek McDonald",
+     "placcaggi": 12,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "7-6",
+   "padroniDiCasa": "6-7"
+  },
+  "video": "tPxSpZbqnUw"
  }
 }

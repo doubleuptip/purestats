@@ -162,5 +162,188 @@
  "colori": {
   "ospite": "#7a0019",
   "casa": "#000000"
+ },
+ "partitaGiocata": {
+  "risultato": "Minnesota 3 - UCF 24",
+  "puntiOspite": 3,
+  "puntiCasa": 24,
+  "vincitore": "UCF",
+  "scarto": 21,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "0:58",
+    "squadra": "UCF",
+    "azione": "D.Watson corre al centro, 14 yard",
+    "evento": "",
+    "probabilitaVittoria": "UCF da 50% a 57%",
+    "giocatori": [
+     "Duke Watson"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "14:54",
+    "squadra": "UCF",
+    "azione": "R.Marriott lancia corto a destra per J.Derry, 15 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "UCF da 55% a 63%",
+    "giocatori": [
+     "Rocco Marriott",
+     "Josh Derry"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "7:45",
+    "squadra": "UCF",
+    "azione": "M.Shikenjanski intercettato da J.Bellamy",
+    "evento": "intercetto",
+    "probabilitaVittoria": "UCF da 61% a 73%",
+    "giocatori": [
+     "Max Shikenjanski",
+     "Jayden Bellamy"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "5:24",
+    "squadra": "Minnesota",
+    "azione": "A.Barnett III subisce un sack, −9 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Minnesota da 25% a 30%",
+    "giocatori": []
+   },
+   {
+    "quarto": "2",
+    "tempo": "1:25",
+    "squadra": "UCF",
+    "azione": "R.Marriott lancia corto al centro per C.Rollerson, 37 yard",
+    "evento": "",
+    "probabilitaVittoria": "UCF da 78% a 84%",
+    "giocatori": [
+     "Rocco Marriott",
+     "Caleb Rollerson"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "2:10",
+    "squadra": "UCF",
+    "azione": "R.Marriott lancia corto a destra per T.Hornes, 24 yard",
+    "evento": "",
+    "probabilitaVittoria": "UCF da 80% a 93%",
+    "giocatori": [
+     "Rocco Marriott",
+     "Tyren Hornes"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 184,
+    "azioni": 56,
+    "palle perse": 3,
+    "penalita": 5,
+    "yardPenalita": 27
+   },
+   "padroniDiCasa": {
+    "yardTotali": 391,
+    "azioni": 70,
+    "palle perse": 0,
+    "penalita": 6,
+    "yardPenalita": 50
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Max Shikenjanski",
+     "completiTentati": "13/27",
+     "yardLanciate": 122,
+     "tdLancio": 0,
+     "intercettiSubiti": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Xavier Ford",
+     "corse": 6,
+     "yardCorsa": 26,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Darius Taylor",
+     "ricezioni": 5,
+     "yardRicevute": 37,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jalen Smith",
+     "ricezioni": 3,
+     "yardRicevute": 34,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Matt Kingsbury",
+     "placcaggi": 13,
+     "sack": 3.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Alonza Barnett III",
+     "completiTentati": "10/20",
+     "yardLanciate": 160,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Duke Watson",
+     "corse": 12,
+     "yardCorsa": 49,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Caleb Rollerson",
+     "ricezioni": 2,
+     "yardRicevute": 100,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Josh Derry",
+     "ricezioni": 5,
+     "yardRicevute": 85,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Jayden Bellamy",
+     "placcaggi": 4,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "6-7",
+   "padroniDiCasa": "7-6"
+  },
+  "video": "Sdc8elctagA"
  }
 }
