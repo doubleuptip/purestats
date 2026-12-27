@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-27T17:16:45.278753+00:00",
+  "aggiornato": "2026-12-27T22:04:32.374483+00:00",
   "campionato": "NFL",
   "fonte": "nflverse (CC BY 4.0)",
   "stagioni": [
@@ -10,7 +10,7 @@
     "2022"
   ],
   "totalePartite": 1411,
-  "partiteGiocate": 1369,
+  "partiteGiocate": 1375,
   "squadre": [
     {
       "nome": "BUF",
@@ -821,6 +821,107 @@
       ]
     },
     {
+      "nome": "BAL",
+      "nomeCompleto": "Baltimore Ravens",
+      "conference": "AFC",
+      "division": "AFC North",
+      "partite": 88,
+      "vittorie": 50,
+      "sconfitte": 37,
+      "pareggi": 1,
+      "percVittorie": 56.8,
+      "mediaFatti": 25.2,
+      "mediaSubiti": 20.8,
+      "differenza": 390,
+      "perStagione": [
+        {
+          "stagione": "2026",
+          "partite": 15,
+          "vittorie": 5,
+          "sconfitte": 9,
+          "pareggi": 1,
+          "percVittorie": 33.3,
+          "puntiFatti": 333,
+          "puntiSubiti": 386,
+          "mediaFatti": 22.2,
+          "mediaSubiti": 25.7,
+          "differenza": -53,
+          "vittorieCasa": 2,
+          "partiteCasa": 7,
+          "vittorieFuori": 3,
+          "partiteFuori": 8
+        },
+        {
+          "stagione": "2025",
+          "partite": 17,
+          "vittorie": 8,
+          "sconfitte": 9,
+          "pareggi": 0,
+          "percVittorie": 47.1,
+          "puntiFatti": 424,
+          "puntiSubiti": 398,
+          "mediaFatti": 24.9,
+          "mediaSubiti": 23.4,
+          "differenza": 26,
+          "vittorieCasa": 3,
+          "partiteCasa": 9,
+          "vittorieFuori": 5,
+          "partiteFuori": 8
+        },
+        {
+          "stagione": "2024",
+          "partite": 19,
+          "vittorie": 13,
+          "sconfitte": 6,
+          "pareggi": 0,
+          "percVittorie": 68.4,
+          "puntiFatti": 571,
+          "puntiSubiti": 402,
+          "mediaFatti": 30.1,
+          "mediaSubiti": 21.2,
+          "differenza": 169,
+          "vittorieCasa": 7,
+          "partiteCasa": 9,
+          "vittorieFuori": 6,
+          "partiteFuori": 10
+        },
+        {
+          "stagione": "2023",
+          "partite": 19,
+          "vittorie": 14,
+          "sconfitte": 5,
+          "pareggi": 0,
+          "percVittorie": 73.7,
+          "puntiFatti": 527,
+          "puntiSubiti": 307,
+          "mediaFatti": 27.7,
+          "mediaSubiti": 16.2,
+          "differenza": 220,
+          "vittorieCasa": 7,
+          "partiteCasa": 11,
+          "vittorieFuori": 7,
+          "partiteFuori": 8
+        },
+        {
+          "stagione": "2022",
+          "partite": 18,
+          "vittorie": 10,
+          "sconfitte": 8,
+          "pareggi": 0,
+          "percVittorie": 55.6,
+          "puntiFatti": 367,
+          "puntiSubiti": 339,
+          "mediaFatti": 20.4,
+          "mediaSubiti": 18.8,
+          "differenza": 28,
+          "vittorieCasa": 5,
+          "partiteCasa": 8,
+          "vittorieFuori": 5,
+          "partiteFuori": 10
+        }
+      ]
+    },
+    {
       "nome": "CIN",
       "nomeCompleto": "Cincinnati Bengals",
       "conference": "AFC",
@@ -922,134 +1023,33 @@
       ]
     },
     {
-      "nome": "BAL",
-      "nomeCompleto": "Baltimore Ravens",
-      "conference": "AFC",
-      "division": "AFC North",
-      "partite": 87,
-      "vittorie": 49,
-      "sconfitte": 37,
-      "pareggi": 1,
-      "percVittorie": 56.3,
-      "mediaFatti": 25.3,
-      "mediaSubiti": 20.8,
-      "differenza": 387,
-      "perStagione": [
-        {
-          "stagione": "2026",
-          "partite": 14,
-          "vittorie": 4,
-          "sconfitte": 9,
-          "pareggi": 1,
-          "percVittorie": 28.6,
-          "puntiFatti": 310,
-          "puntiSubiti": 366,
-          "mediaFatti": 22.1,
-          "mediaSubiti": 26.1,
-          "differenza": -56,
-          "vittorieCasa": 1,
-          "partiteCasa": 6,
-          "vittorieFuori": 3,
-          "partiteFuori": 8
-        },
-        {
-          "stagione": "2025",
-          "partite": 17,
-          "vittorie": 8,
-          "sconfitte": 9,
-          "pareggi": 0,
-          "percVittorie": 47.1,
-          "puntiFatti": 424,
-          "puntiSubiti": 398,
-          "mediaFatti": 24.9,
-          "mediaSubiti": 23.4,
-          "differenza": 26,
-          "vittorieCasa": 3,
-          "partiteCasa": 9,
-          "vittorieFuori": 5,
-          "partiteFuori": 8
-        },
-        {
-          "stagione": "2024",
-          "partite": 19,
-          "vittorie": 13,
-          "sconfitte": 6,
-          "pareggi": 0,
-          "percVittorie": 68.4,
-          "puntiFatti": 571,
-          "puntiSubiti": 402,
-          "mediaFatti": 30.1,
-          "mediaSubiti": 21.2,
-          "differenza": 169,
-          "vittorieCasa": 7,
-          "partiteCasa": 9,
-          "vittorieFuori": 6,
-          "partiteFuori": 10
-        },
-        {
-          "stagione": "2023",
-          "partite": 19,
-          "vittorie": 14,
-          "sconfitte": 5,
-          "pareggi": 0,
-          "percVittorie": 73.7,
-          "puntiFatti": 527,
-          "puntiSubiti": 307,
-          "mediaFatti": 27.7,
-          "mediaSubiti": 16.2,
-          "differenza": 220,
-          "vittorieCasa": 7,
-          "partiteCasa": 11,
-          "vittorieFuori": 7,
-          "partiteFuori": 8
-        },
-        {
-          "stagione": "2022",
-          "partite": 18,
-          "vittorie": 10,
-          "sconfitte": 8,
-          "pareggi": 0,
-          "percVittorie": 55.6,
-          "puntiFatti": 367,
-          "puntiSubiti": 339,
-          "mediaFatti": 20.4,
-          "mediaSubiti": 18.8,
-          "differenza": 28,
-          "vittorieCasa": 5,
-          "partiteCasa": 8,
-          "vittorieFuori": 5,
-          "partiteFuori": 10
-        }
-      ]
-    },
-    {
       "nome": "PIT",
       "nomeCompleto": "Pittsburgh Steelers",
       "conference": "AFC",
       "division": "AFC North",
-      "partite": 85,
+      "partite": 86,
       "vittorie": 47,
-      "sconfitte": 37,
+      "sconfitte": 38,
       "pareggi": 1,
-      "percVittorie": 55.3,
-      "mediaFatti": 20.0,
-      "mediaSubiti": 20.6,
-      "differenza": -47,
+      "percVittorie": 54.7,
+      "mediaFatti": 19.9,
+      "mediaSubiti": 20.5,
+      "differenza": -57,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
+          "partite": 15,
           "vittorie": 8,
-          "sconfitte": 5,
+          "sconfitte": 6,
           "pareggi": 1,
-          "percVittorie": 57.1,
-          "puntiFatti": 276,
-          "puntiSubiti": 256,
-          "mediaFatti": 19.7,
-          "mediaSubiti": 18.3,
-          "differenza": 20,
+          "percVittorie": 53.3,
+          "puntiFatti": 282,
+          "puntiSubiti": 272,
+          "mediaFatti": 18.8,
+          "mediaSubiti": 18.1,
+          "differenza": 10,
           "vittorieCasa": 6,
-          "partiteCasa": 7,
+          "partiteCasa": 8,
           "vittorieFuori": 2,
           "partiteFuori": 7
         },
@@ -1629,35 +1629,136 @@
       ]
     },
     {
+      "nome": "TB",
+      "nomeCompleto": "Tampa Bay Buccaneers",
+      "conference": "NFC",
+      "division": "NFC South",
+      "partite": 87,
+      "vittorie": 42,
+      "sconfitte": 45,
+      "pareggi": 0,
+      "percVittorie": 48.3,
+      "mediaFatti": 22.7,
+      "mediaSubiti": 21.9,
+      "differenza": 69,
+      "perStagione": [
+        {
+          "stagione": "2026",
+          "partite": 15,
+          "vittorie": 6,
+          "sconfitte": 9,
+          "pareggi": 0,
+          "percVittorie": 40.0,
+          "puntiFatti": 342,
+          "puntiSubiti": 332,
+          "mediaFatti": 22.8,
+          "mediaSubiti": 22.1,
+          "differenza": 10,
+          "vittorieCasa": 2,
+          "partiteCasa": 8,
+          "vittorieFuori": 4,
+          "partiteFuori": 7
+        },
+        {
+          "stagione": "2025",
+          "partite": 17,
+          "vittorie": 8,
+          "sconfitte": 9,
+          "pareggi": 0,
+          "percVittorie": 47.1,
+          "puntiFatti": 380,
+          "puntiSubiti": 411,
+          "mediaFatti": 22.4,
+          "mediaSubiti": 24.2,
+          "differenza": -31,
+          "vittorieCasa": 4,
+          "partiteCasa": 8,
+          "vittorieFuori": 4,
+          "partiteFuori": 9
+        },
+        {
+          "stagione": "2024",
+          "partite": 18,
+          "vittorie": 10,
+          "sconfitte": 8,
+          "pareggi": 0,
+          "percVittorie": 55.6,
+          "puntiFatti": 522,
+          "puntiSubiti": 408,
+          "mediaFatti": 29.0,
+          "mediaSubiti": 22.7,
+          "differenza": 114,
+          "vittorieCasa": 5,
+          "partiteCasa": 10,
+          "vittorieFuori": 5,
+          "partiteFuori": 8
+        },
+        {
+          "stagione": "2023",
+          "partite": 19,
+          "vittorie": 10,
+          "sconfitte": 9,
+          "pareggi": 0,
+          "percVittorie": 52.6,
+          "puntiFatti": 403,
+          "puntiSubiti": 365,
+          "mediaFatti": 21.2,
+          "mediaSubiti": 19.2,
+          "differenza": 38,
+          "vittorieCasa": 5,
+          "partiteCasa": 9,
+          "vittorieFuori": 5,
+          "partiteFuori": 10
+        },
+        {
+          "stagione": "2022",
+          "partite": 18,
+          "vittorie": 8,
+          "sconfitte": 10,
+          "pareggi": 0,
+          "percVittorie": 44.4,
+          "puntiFatti": 327,
+          "puntiSubiti": 389,
+          "mediaFatti": 18.2,
+          "mediaSubiti": 21.6,
+          "differenza": -62,
+          "vittorieCasa": 5,
+          "partiteCasa": 10,
+          "vittorieFuori": 3,
+          "partiteFuori": 8
+        }
+      ]
+    },
+    {
       "nome": "NE",
       "nomeCompleto": "New England Patriots",
       "conference": "AFC",
       "division": "AFC East",
-      "partite": 86,
+      "partite": 87,
       "vittorie": 41,
-      "sconfitte": 45,
+      "sconfitte": 46,
       "pareggi": 0,
-      "percVittorie": 47.7,
-      "mediaFatti": 20.5,
-      "mediaSubiti": 21.1,
-      "differenza": -51,
+      "percVittorie": 47.1,
+      "mediaFatti": 20.2,
+      "mediaSubiti": 21.2,
+      "differenza": -85,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
+          "partite": 15,
           "vittorie": 8,
-          "sconfitte": 6,
+          "sconfitte": 7,
           "pareggi": 0,
-          "percVittorie": 57.1,
+          "percVittorie": 53.3,
           "puntiFatti": 314,
-          "puntiSubiti": 306,
-          "mediaFatti": 22.4,
-          "mediaSubiti": 21.9,
-          "differenza": 8,
+          "puntiSubiti": 340,
+          "mediaFatti": 20.9,
+          "mediaSubiti": 22.7,
+          "differenza": -26,
           "vittorieCasa": 4,
           "partiteCasa": 6,
           "vittorieFuori": 4,
-          "partiteFuori": 8
+          "partiteFuori": 9
         },
         {
           "stagione": "2025",
@@ -1730,103 +1831,103 @@
       ]
     },
     {
-      "nome": "TB",
-      "nomeCompleto": "Tampa Bay Buccaneers",
-      "conference": "NFC",
-      "division": "NFC South",
+      "nome": "LAC",
+      "nomeCompleto": "Los Angeles Chargers",
+      "conference": "AFC",
+      "division": "AFC West",
       "partite": 86,
-      "vittorie": 41,
-      "sconfitte": 45,
+      "vittorie": 40,
+      "sconfitte": 46,
       "pareggi": 0,
-      "percVittorie": 47.7,
-      "mediaFatti": 22.7,
+      "percVittorie": 46.5,
+      "mediaFatti": 21.2,
       "mediaSubiti": 22.0,
-      "differenza": 52,
+      "differenza": -66,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
-          "vittorie": 5,
-          "sconfitte": 9,
+          "partite": 15,
+          "vittorie": 3,
+          "sconfitte": 12,
           "pareggi": 0,
-          "percVittorie": 35.7,
-          "puntiFatti": 316,
-          "puntiSubiti": 323,
-          "mediaFatti": 22.6,
-          "mediaSubiti": 23.1,
-          "differenza": -7,
-          "vittorieCasa": 2,
-          "partiteCasa": 8,
+          "percVittorie": 20.0,
+          "puntiFatti": 274,
+          "puntiSubiti": 390,
+          "mediaFatti": 18.3,
+          "mediaSubiti": 26.0,
+          "differenza": -116,
+          "vittorieCasa": 0,
+          "partiteCasa": 7,
           "vittorieFuori": 3,
-          "partiteFuori": 6
+          "partiteFuori": 8
         },
         {
           "stagione": "2025",
-          "partite": 17,
-          "vittorie": 8,
-          "sconfitte": 9,
+          "partite": 18,
+          "vittorie": 11,
+          "sconfitte": 7,
           "pareggi": 0,
-          "percVittorie": 47.1,
-          "puntiFatti": 380,
-          "puntiSubiti": 411,
-          "mediaFatti": 22.4,
-          "mediaSubiti": 24.2,
-          "differenza": -31,
-          "vittorieCasa": 4,
-          "partiteCasa": 8,
-          "vittorieFuori": 4,
+          "percVittorie": 61.1,
+          "puntiFatti": 371,
+          "puntiSubiti": 356,
+          "mediaFatti": 20.6,
+          "mediaSubiti": 19.8,
+          "differenza": 15,
+          "vittorieCasa": 6,
+          "partiteCasa": 9,
+          "vittorieFuori": 5,
           "partiteFuori": 9
         },
         {
           "stagione": "2024",
           "partite": 18,
-          "vittorie": 10,
-          "sconfitte": 8,
+          "vittorie": 11,
+          "sconfitte": 7,
           "pareggi": 0,
-          "percVittorie": 55.6,
-          "puntiFatti": 522,
-          "puntiSubiti": 408,
-          "mediaFatti": 29.0,
-          "mediaSubiti": 22.7,
-          "differenza": 114,
+          "percVittorie": 61.1,
+          "puntiFatti": 414,
+          "puntiSubiti": 333,
+          "mediaFatti": 23.0,
+          "mediaSubiti": 18.5,
+          "differenza": 81,
           "vittorieCasa": 5,
-          "partiteCasa": 10,
-          "vittorieFuori": 5,
-          "partiteFuori": 8
+          "partiteCasa": 8,
+          "vittorieFuori": 6,
+          "partiteFuori": 10
         },
         {
           "stagione": "2023",
-          "partite": 19,
-          "vittorie": 10,
-          "sconfitte": 9,
+          "partite": 17,
+          "vittorie": 5,
+          "sconfitte": 12,
           "pareggi": 0,
-          "percVittorie": 52.6,
-          "puntiFatti": 403,
-          "puntiSubiti": 365,
-          "mediaFatti": 21.2,
-          "mediaSubiti": 19.2,
-          "differenza": 38,
-          "vittorieCasa": 5,
+          "percVittorie": 29.4,
+          "puntiFatti": 346,
+          "puntiSubiti": 398,
+          "mediaFatti": 20.4,
+          "mediaSubiti": 23.4,
+          "differenza": -52,
+          "vittorieCasa": 2,
           "partiteCasa": 9,
-          "vittorieFuori": 5,
-          "partiteFuori": 10
+          "vittorieFuori": 3,
+          "partiteFuori": 8
         },
         {
           "stagione": "2022",
           "partite": 18,
-          "vittorie": 8,
-          "sconfitte": 10,
+          "vittorie": 10,
+          "sconfitte": 8,
           "pareggi": 0,
-          "percVittorie": 44.4,
-          "puntiFatti": 327,
-          "puntiSubiti": 389,
-          "mediaFatti": 18.2,
-          "mediaSubiti": 21.6,
-          "differenza": -62,
+          "percVittorie": 55.6,
+          "puntiFatti": 421,
+          "puntiSubiti": 415,
+          "mediaFatti": 23.4,
+          "mediaSubiti": 23.1,
+          "differenza": 6,
           "vittorieCasa": 5,
-          "partiteCasa": 10,
-          "vittorieFuori": 3,
-          "partiteFuori": 8
+          "partiteCasa": 8,
+          "vittorieFuori": 5,
+          "partiteFuori": 10
         }
       ]
     },
@@ -1928,107 +2029,6 @@
           "partiteCasa": 9,
           "vittorieFuori": 1,
           "partiteFuori": 8
-        }
-      ]
-    },
-    {
-      "nome": "LAC",
-      "nomeCompleto": "Los Angeles Chargers",
-      "conference": "AFC",
-      "division": "AFC West",
-      "partite": 85,
-      "vittorie": 39,
-      "sconfitte": 46,
-      "pareggi": 0,
-      "percVittorie": 45.9,
-      "mediaFatti": 21.2,
-      "mediaSubiti": 22.0,
-      "differenza": -68,
-      "perStagione": [
-        {
-          "stagione": "2026",
-          "partite": 14,
-          "vittorie": 2,
-          "sconfitte": 12,
-          "pareggi": 0,
-          "percVittorie": 14.3,
-          "puntiFatti": 252,
-          "puntiSubiti": 370,
-          "mediaFatti": 18.0,
-          "mediaSubiti": 26.4,
-          "differenza": -118,
-          "vittorieCasa": 0,
-          "partiteCasa": 7,
-          "vittorieFuori": 2,
-          "partiteFuori": 7
-        },
-        {
-          "stagione": "2025",
-          "partite": 18,
-          "vittorie": 11,
-          "sconfitte": 7,
-          "pareggi": 0,
-          "percVittorie": 61.1,
-          "puntiFatti": 371,
-          "puntiSubiti": 356,
-          "mediaFatti": 20.6,
-          "mediaSubiti": 19.8,
-          "differenza": 15,
-          "vittorieCasa": 6,
-          "partiteCasa": 9,
-          "vittorieFuori": 5,
-          "partiteFuori": 9
-        },
-        {
-          "stagione": "2024",
-          "partite": 18,
-          "vittorie": 11,
-          "sconfitte": 7,
-          "pareggi": 0,
-          "percVittorie": 61.1,
-          "puntiFatti": 414,
-          "puntiSubiti": 333,
-          "mediaFatti": 23.0,
-          "mediaSubiti": 18.5,
-          "differenza": 81,
-          "vittorieCasa": 5,
-          "partiteCasa": 8,
-          "vittorieFuori": 6,
-          "partiteFuori": 10
-        },
-        {
-          "stagione": "2023",
-          "partite": 17,
-          "vittorie": 5,
-          "sconfitte": 12,
-          "pareggi": 0,
-          "percVittorie": 29.4,
-          "puntiFatti": 346,
-          "puntiSubiti": 398,
-          "mediaFatti": 20.4,
-          "mediaSubiti": 23.4,
-          "differenza": -52,
-          "vittorieCasa": 2,
-          "partiteCasa": 9,
-          "vittorieFuori": 3,
-          "partiteFuori": 8
-        },
-        {
-          "stagione": "2022",
-          "partite": 18,
-          "vittorie": 10,
-          "sconfitte": 8,
-          "pareggi": 0,
-          "percVittorie": 55.6,
-          "puntiFatti": 421,
-          "puntiSubiti": 415,
-          "mediaFatti": 23.4,
-          "mediaSubiti": 23.1,
-          "differenza": 6,
-          "vittorieCasa": 5,
-          "partiteCasa": 8,
-          "vittorieFuori": 5,
-          "partiteFuori": 10
         }
       ]
     },
@@ -2138,29 +2138,29 @@
       "nomeCompleto": "Miami Dolphins",
       "conference": "AFC",
       "division": "AFC East",
-      "partite": 84,
+      "partite": 85,
       "vittorie": 36,
-      "sconfitte": 48,
+      "sconfitte": 49,
       "pareggi": 0,
-      "percVittorie": 42.9,
+      "percVittorie": 42.4,
       "mediaFatti": 21.8,
       "mediaSubiti": 23.9,
-      "differenza": -177,
+      "differenza": -179,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
+          "partite": 15,
           "vittorie": 1,
-          "sconfitte": 13,
+          "sconfitte": 14,
           "pareggi": 0,
-          "percVittorie": 7.1,
-          "puntiFatti": 209,
-          "puntiSubiti": 371,
-          "mediaFatti": 14.9,
-          "mediaSubiti": 26.5,
-          "differenza": -162,
+          "percVittorie": 6.7,
+          "puntiFatti": 229,
+          "puntiSubiti": 393,
+          "mediaFatti": 15.3,
+          "mediaSubiti": 26.2,
+          "differenza": -164,
           "vittorieCasa": 0,
-          "partiteCasa": 6,
+          "partiteCasa": 7,
           "vittorieFuori": 1,
           "partiteFuori": 8
         },
@@ -2239,29 +2239,29 @@
       "nomeCompleto": "Atlanta Falcons",
       "conference": "NFC",
       "division": "NFC South",
-      "partite": 82,
+      "partite": 83,
       "vittorie": 34,
-      "sconfitte": 48,
+      "sconfitte": 49,
       "pareggi": 0,
-      "percVittorie": 41.5,
-      "mediaFatti": 20.6,
-      "mediaSubiti": 23.6,
-      "differenza": -247,
+      "percVittorie": 41.0,
+      "mediaFatti": 20.5,
+      "mediaSubiti": 23.7,
+      "differenza": -264,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
+          "partite": 15,
           "vittorie": 4,
-          "sconfitte": 10,
+          "sconfitte": 11,
           "pareggi": 0,
-          "percVittorie": 28.6,
-          "puntiFatti": 262,
-          "puntiSubiti": 354,
-          "mediaFatti": 18.7,
+          "percVittorie": 26.7,
+          "puntiFatti": 271,
+          "puntiSubiti": 380,
+          "mediaFatti": 18.1,
           "mediaSubiti": 25.3,
-          "differenza": -92,
+          "differenza": -109,
           "vittorieCasa": 1,
-          "partiteCasa": 7,
+          "partiteCasa": 8,
           "vittorieFuori": 3,
           "partiteFuori": 7
         },
@@ -2340,31 +2340,31 @@
       "nomeCompleto": "Cleveland Browns",
       "conference": "AFC",
       "division": "AFC North",
-      "partite": 83,
+      "partite": 84,
       "vittorie": 34,
-      "sconfitte": 49,
+      "sconfitte": 50,
       "pareggi": 0,
-      "percVittorie": 41.0,
+      "percVittorie": 40.5,
       "mediaFatti": 19.0,
       "mediaSubiti": 22.7,
-      "differenza": -306,
+      "differenza": -309,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
+          "partite": 15,
           "vittorie": 8,
-          "sconfitte": 6,
+          "sconfitte": 7,
           "pareggi": 0,
-          "percVittorie": 57.1,
-          "puntiFatti": 268,
-          "puntiSubiti": 280,
-          "mediaFatti": 19.1,
-          "mediaSubiti": 20.0,
-          "differenza": -12,
+          "percVittorie": 53.3,
+          "puntiFatti": 288,
+          "puntiSubiti": 303,
+          "mediaFatti": 19.2,
+          "mediaSubiti": 20.2,
+          "differenza": -15,
           "vittorieCasa": 6,
           "partiteCasa": 7,
           "vittorieFuori": 2,
-          "partiteFuori": 7
+          "partiteFuori": 8
         },
         {
           "stagione": "2025",
@@ -2542,29 +2542,29 @@
       "nomeCompleto": "New Orleans Saints",
       "conference": "NFC",
       "division": "NFC South",
-      "partite": 82,
-      "vittorie": 31,
+      "partite": 83,
+      "vittorie": 32,
       "sconfitte": 51,
       "pareggi": 0,
-      "percVittorie": 37.8,
-      "mediaFatti": 20.6,
-      "mediaSubiti": 22.4,
-      "differenza": -147,
+      "percVittorie": 38.6,
+      "mediaFatti": 20.8,
+      "mediaSubiti": 22.3,
+      "differenza": -122,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
-          "vittorie": 4,
+          "partite": 15,
+          "vittorie": 5,
           "sconfitte": 10,
           "pareggi": 0,
-          "percVittorie": 28.6,
-          "puntiFatti": 311,
-          "puntiSubiti": 381,
-          "mediaFatti": 22.2,
-          "mediaSubiti": 27.2,
-          "differenza": -70,
-          "vittorieCasa": 1,
-          "partiteCasa": 7,
+          "percVittorie": 33.3,
+          "puntiFatti": 352,
+          "puntiSubiti": 397,
+          "mediaFatti": 23.5,
+          "mediaSubiti": 26.5,
+          "differenza": -45,
+          "vittorieCasa": 2,
+          "partiteCasa": 8,
           "vittorieFuori": 3,
           "partiteFuori": 7
         },
@@ -2634,6 +2634,107 @@
           "vittorieCasa": 4,
           "partiteCasa": 9,
           "vittorieFuori": 3,
+          "partiteFuori": 8
+        }
+      ]
+    },
+    {
+      "nome": "CAR",
+      "nomeCompleto": "Carolina Panthers",
+      "conference": "NFC",
+      "division": "NFC South",
+      "partite": 84,
+      "vittorie": 31,
+      "sconfitte": 53,
+      "pareggi": 0,
+      "percVittorie": 36.9,
+      "mediaFatti": 20.1,
+      "mediaSubiti": 25.2,
+      "differenza": -430,
+      "perStagione": [
+        {
+          "stagione": "2026",
+          "partite": 15,
+          "vittorie": 9,
+          "sconfitte": 6,
+          "pareggi": 0,
+          "percVittorie": 60.0,
+          "puntiFatti": 422,
+          "puntiSubiti": 380,
+          "mediaFatti": 28.1,
+          "mediaSubiti": 25.3,
+          "differenza": 42,
+          "vittorieCasa": 4,
+          "partiteCasa": 7,
+          "vittorieFuori": 5,
+          "partiteFuori": 8
+        },
+        {
+          "stagione": "2025",
+          "partite": 18,
+          "vittorie": 8,
+          "sconfitte": 10,
+          "pareggi": 0,
+          "percVittorie": 44.4,
+          "puntiFatti": 342,
+          "puntiSubiti": 414,
+          "mediaFatti": 19.0,
+          "mediaSubiti": 23.0,
+          "differenza": -72,
+          "vittorieCasa": 5,
+          "partiteCasa": 9,
+          "vittorieFuori": 3,
+          "partiteFuori": 9
+        },
+        {
+          "stagione": "2024",
+          "partite": 17,
+          "vittorie": 5,
+          "sconfitte": 12,
+          "pareggi": 0,
+          "percVittorie": 29.4,
+          "puntiFatti": 341,
+          "puntiSubiti": 534,
+          "mediaFatti": 20.1,
+          "mediaSubiti": 31.4,
+          "differenza": -193,
+          "vittorieCasa": 3,
+          "partiteCasa": 9,
+          "vittorieFuori": 2,
+          "partiteFuori": 8
+        },
+        {
+          "stagione": "2023",
+          "partite": 17,
+          "vittorie": 2,
+          "sconfitte": 15,
+          "pareggi": 0,
+          "percVittorie": 11.8,
+          "puntiFatti": 236,
+          "puntiSubiti": 416,
+          "mediaFatti": 13.9,
+          "mediaSubiti": 24.5,
+          "differenza": -180,
+          "vittorieCasa": 2,
+          "partiteCasa": 8,
+          "vittorieFuori": 0,
+          "partiteFuori": 9
+        },
+        {
+          "stagione": "2022",
+          "partite": 17,
+          "vittorie": 7,
+          "sconfitte": 10,
+          "pareggi": 0,
+          "percVittorie": 41.2,
+          "puntiFatti": 347,
+          "puntiSubiti": 374,
+          "mediaFatti": 20.4,
+          "mediaSubiti": 22.0,
+          "differenza": -27,
+          "vittorieCasa": 5,
+          "partiteCasa": 9,
+          "vittorieFuori": 2,
           "partiteFuori": 8
         }
       ]
@@ -2740,134 +2841,33 @@
       ]
     },
     {
-      "nome": "CAR",
-      "nomeCompleto": "Carolina Panthers",
-      "conference": "NFC",
-      "division": "NFC South",
-      "partite": 83,
-      "vittorie": 30,
-      "sconfitte": 53,
-      "pareggi": 0,
-      "percVittorie": 36.1,
-      "mediaFatti": 20.1,
-      "mediaSubiti": 25.4,
-      "differenza": -440,
-      "perStagione": [
-        {
-          "stagione": "2026",
-          "partite": 14,
-          "vittorie": 8,
-          "sconfitte": 6,
-          "pareggi": 0,
-          "percVittorie": 57.1,
-          "puntiFatti": 406,
-          "puntiSubiti": 374,
-          "mediaFatti": 29.0,
-          "mediaSubiti": 26.7,
-          "differenza": 32,
-          "vittorieCasa": 4,
-          "partiteCasa": 7,
-          "vittorieFuori": 4,
-          "partiteFuori": 7
-        },
-        {
-          "stagione": "2025",
-          "partite": 18,
-          "vittorie": 8,
-          "sconfitte": 10,
-          "pareggi": 0,
-          "percVittorie": 44.4,
-          "puntiFatti": 342,
-          "puntiSubiti": 414,
-          "mediaFatti": 19.0,
-          "mediaSubiti": 23.0,
-          "differenza": -72,
-          "vittorieCasa": 5,
-          "partiteCasa": 9,
-          "vittorieFuori": 3,
-          "partiteFuori": 9
-        },
-        {
-          "stagione": "2024",
-          "partite": 17,
-          "vittorie": 5,
-          "sconfitte": 12,
-          "pareggi": 0,
-          "percVittorie": 29.4,
-          "puntiFatti": 341,
-          "puntiSubiti": 534,
-          "mediaFatti": 20.1,
-          "mediaSubiti": 31.4,
-          "differenza": -193,
-          "vittorieCasa": 3,
-          "partiteCasa": 9,
-          "vittorieFuori": 2,
-          "partiteFuori": 8
-        },
-        {
-          "stagione": "2023",
-          "partite": 17,
-          "vittorie": 2,
-          "sconfitte": 15,
-          "pareggi": 0,
-          "percVittorie": 11.8,
-          "puntiFatti": 236,
-          "puntiSubiti": 416,
-          "mediaFatti": 13.9,
-          "mediaSubiti": 24.5,
-          "differenza": -180,
-          "vittorieCasa": 2,
-          "partiteCasa": 8,
-          "vittorieFuori": 0,
-          "partiteFuori": 9
-        },
-        {
-          "stagione": "2022",
-          "partite": 17,
-          "vittorie": 7,
-          "sconfitte": 10,
-          "pareggi": 0,
-          "percVittorie": 41.2,
-          "puntiFatti": 347,
-          "puntiSubiti": 374,
-          "mediaFatti": 20.4,
-          "mediaSubiti": 22.0,
-          "differenza": -27,
-          "vittorieCasa": 5,
-          "partiteCasa": 9,
-          "vittorieFuori": 2,
-          "partiteFuori": 8
-        }
-      ]
-    },
-    {
       "nome": "NYJ",
       "nomeCompleto": "New York Jets",
       "conference": "AFC",
       "division": "AFC East",
-      "partite": 82,
-      "vittorie": 27,
+      "partite": 83,
+      "vittorie": 28,
       "sconfitte": 55,
       "pareggi": 0,
-      "percVittorie": 32.9,
-      "mediaFatti": 18.3,
-      "mediaSubiti": 23.2,
-      "differenza": -403,
+      "percVittorie": 33.7,
+      "mediaFatti": 18.5,
+      "mediaSubiti": 23.0,
+      "differenza": -369,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
-          "vittorie": 5,
+          "partite": 15,
+          "vittorie": 6,
           "sconfitte": 9,
           "pareggi": 0,
-          "percVittorie": 35.7,
-          "puntiFatti": 301,
+          "percVittorie": 40.0,
+          "puntiFatti": 335,
           "puntiSubiti": 328,
-          "mediaFatti": 21.5,
-          "mediaSubiti": 23.4,
-          "differenza": -27,
-          "vittorieCasa": 1,
-          "partiteCasa": 6,
+          "mediaFatti": 22.3,
+          "mediaSubiti": 21.9,
+          "differenza": 7,
+          "vittorieCasa": 2,
+          "partiteCasa": 7,
           "vittorieFuori": 4,
           "partiteFuori": 8
         },
@@ -3047,31 +3047,31 @@
       "nomeCompleto": "Arizona Cardinals",
       "conference": "NFC",
       "division": "NFC West",
-      "partite": 82,
+      "partite": 83,
       "vittorie": 23,
-      "sconfitte": 59,
+      "sconfitte": 60,
       "pareggi": 0,
-      "percVittorie": 28.0,
-      "mediaFatti": 20.6,
-      "mediaSubiti": 26.8,
-      "differenza": -508,
+      "percVittorie": 27.7,
+      "mediaFatti": 20.5,
+      "mediaSubiti": 26.9,
+      "differenza": -533,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
+          "partite": 15,
           "vittorie": 4,
-          "sconfitte": 10,
+          "sconfitte": 11,
           "pareggi": 0,
-          "percVittorie": 28.6,
-          "puntiFatti": 261,
-          "puntiSubiti": 423,
-          "mediaFatti": 18.6,
-          "mediaSubiti": 30.2,
-          "differenza": -162,
+          "percVittorie": 26.7,
+          "puntiFatti": 277,
+          "puntiSubiti": 464,
+          "mediaFatti": 18.5,
+          "mediaSubiti": 30.9,
+          "differenza": -187,
           "vittorieCasa": 1,
           "partiteCasa": 7,
           "vittorieFuori": 3,
-          "partiteFuori": 7
+          "partiteFuori": 8
         },
         {
           "stagione": "2025",
@@ -148107,11 +148107,100 @@
       "oraIt": "19:00",
       "casa": "ATL",
       "ospite": "TB",
-      "pc": null,
-      "po": null,
+      "pc": 9,
+      "po": 26,
       "stadio": "Mercedes-Benz Stadium",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Daniel Jones",
+          "ruolo": "QB",
+          "valore": 196,
+          "misura": "yard passate",
+          "dettagli": []
+        },
+        {
+          "nome": "Brian Robinson",
+          "ruolo": "RB",
+          "valore": 29,
+          "misura": "yard corse",
+          "dettagli": []
+        },
+        {
+          "nome": "Jahan Dotson",
+          "ruolo": "WR",
+          "valore": 77,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        },
+        {
+          "nome": "Zachariah Branch",
+          "ruolo": "WR",
+          "valore": 39,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric."
+          ]
+        },
+        {
+          "nome": "Kyle Pitts",
+          "ruolo": "TE",
+          "valore": 36,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "Baker Mayfield",
+          "ruolo": "QB",
+          "valore": 212,
+          "misura": "yard passate",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Sean Tucker",
+          "ruolo": "RB",
+          "valore": 125,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Emeka Egbuka",
+          "ruolo": "WR",
+          "valore": 89,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "8 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Ted Hurst III",
+          "ruolo": "WR",
+          "valore": 51,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        },
+        {
+          "nome": "Cade Otton",
+          "ruolo": "TE",
+          "valore": 26,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "2 ric."
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -148123,11 +148212,102 @@
       "oraIt": "19:00",
       "casa": "BAL",
       "ospite": "CLE",
-      "pc": null,
-      "po": null,
+      "pc": 23,
+      "po": 20,
       "stadio": "M&T Bank Stadium",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Jacoby Brissett",
+          "ruolo": "QB",
+          "valore": 217,
+          "misura": "yard passate",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Justice Hill",
+          "ruolo": "RB",
+          "valore": 102,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Ja'Kobi Lane",
+          "ruolo": "WR",
+          "valore": 78,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        },
+        {
+          "nome": "Zay Flowers",
+          "ruolo": "WR",
+          "valore": 59,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        },
+        {
+          "nome": "Mark Andrews",
+          "ruolo": "TE",
+          "valore": 39,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "Shedeur Sanders",
+          "ruolo": "QB",
+          "valore": 232,
+          "misura": "yard passate",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Quinshon Judkins",
+          "ruolo": "RB",
+          "valore": 36,
+          "misura": "yard corse",
+          "dettagli": []
+        },
+        {
+          "nome": "Denzel Boston",
+          "ruolo": "WR",
+          "valore": 79,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "KC Concepcion",
+          "ruolo": "WR",
+          "valore": 25,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        },
+        {
+          "nome": "Harold Fannin Jr.",
+          "ruolo": "TE",
+          "valore": 59,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -148139,11 +148319,100 @@
       "oraIt": "19:00",
       "casa": "MIA",
       "ospite": "LAC",
-      "pc": null,
-      "po": null,
+      "pc": 20,
+      "po": 22,
       "stadio": "Hard Rock Stadium",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Malik Willis",
+          "ruolo": "QB",
+          "valore": 233,
+          "misura": "yard passate",
+          "dettagli": []
+        },
+        {
+          "nome": "Ollie Gordon II",
+          "ruolo": "RB",
+          "valore": 62,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Caleb Douglas",
+          "ruolo": "WR",
+          "valore": 180,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "8 ric."
+          ]
+        },
+        {
+          "nome": "Chris Bell",
+          "ruolo": "WR",
+          "valore": 32,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric."
+          ]
+        },
+        {
+          "nome": "Greg Dulcich",
+          "ruolo": "TE",
+          "valore": 6,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "1 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "Justin Herbert",
+          "ruolo": "QB",
+          "valore": 213,
+          "misura": "yard passate",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Omarion Hampton",
+          "ruolo": "RB",
+          "valore": 73,
+          "misura": "yard corse",
+          "dettagli": []
+        },
+        {
+          "nome": "Ladd McConkey",
+          "ruolo": "WR",
+          "valore": 52,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        },
+        {
+          "nome": "Quentin Johnston",
+          "ruolo": "WR",
+          "valore": 34,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "6 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Charlie Kolar",
+          "ruolo": "TE",
+          "valore": 44,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -148155,11 +148424,103 @@
       "oraIt": "19:00",
       "casa": "NO",
       "ospite": "ARI",
-      "pc": null,
-      "po": null,
+      "pc": 41,
+      "po": 16,
       "stadio": "Caesars Superdome",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Spencer Rattler",
+          "ruolo": "QB",
+          "valore": 293,
+          "misura": "yard passate",
+          "dettagli": [
+            "3 TD"
+          ]
+        },
+        {
+          "nome": "Audric Estime",
+          "ruolo": "RB",
+          "valore": 79,
+          "misura": "yard corse",
+          "dettagli": [
+            "2 TD"
+          ]
+        },
+        {
+          "nome": "Jordyn Tyson",
+          "ruolo": "WR",
+          "valore": 86,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "6 ric."
+          ]
+        },
+        {
+          "nome": "Chris Olave",
+          "ruolo": "WR",
+          "valore": 79,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Juwan Johnson",
+          "ruolo": "TE",
+          "valore": 42,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "1 ric.",
+            "1 TD"
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "Carson Beck",
+          "ruolo": "QB",
+          "valore": 146,
+          "misura": "yard passate",
+          "dettagli": []
+        },
+        {
+          "nome": "Tyler Allgeier",
+          "ruolo": "RB",
+          "valore": 71,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Harrison Wallace III",
+          "ruolo": "WR",
+          "valore": 42,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric."
+          ]
+        },
+        {
+          "nome": "Reggie Virgil",
+          "ruolo": "WR",
+          "valore": 25,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "2 ric."
+          ]
+        },
+        {
+          "nome": "Trey McBride",
+          "ruolo": "TE",
+          "valore": 22,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "2 ric."
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -148171,11 +148532,101 @@
       "oraIt": "19:00",
       "casa": "NYJ",
       "ospite": "NE",
-      "pc": null,
-      "po": null,
+      "pc": 34,
+      "po": 0,
       "stadio": "MetLife Stadium",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Cade Klubnik",
+          "ruolo": "QB",
+          "valore": 260,
+          "misura": "yard passate",
+          "dettagli": [
+            "2 TD"
+          ]
+        },
+        {
+          "nome": "Braelon Allen",
+          "ruolo": "RB",
+          "valore": 105,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Garrett Wilson",
+          "ruolo": "WR",
+          "valore": 126,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "7 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Omar Cooper Jr.",
+          "ruolo": "WR",
+          "valore": 62,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric.",
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Kenyon Sadiq",
+          "ruolo": "TE",
+          "valore": 30,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "Tommy DeVito",
+          "ruolo": "QB",
+          "valore": 49,
+          "misura": "yard passate",
+          "dettagli": []
+        },
+        {
+          "nome": "Rhamondre Stevenson",
+          "ruolo": "RB",
+          "valore": 25,
+          "misura": "yard corse",
+          "dettagli": []
+        },
+        {
+          "nome": "Romeo Doubs",
+          "ruolo": "WR",
+          "valore": 7,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "1 ric."
+          ]
+        },
+        {
+          "nome": "DeMario Douglas",
+          "ruolo": "WR",
+          "valore": 3,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "1 ric."
+          ]
+        },
+        {
+          "nome": "Hunter Henry",
+          "ruolo": "TE",
+          "valore": 17,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "2 ric."
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -148187,11 +148638,91 @@
       "oraIt": "19:00",
       "casa": "PIT",
       "ospite": "CAR",
-      "pc": null,
-      "po": null,
+      "pc": 6,
+      "po": 16,
       "stadio": "Acrisure Stadium",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Will Howard",
+          "ruolo": "QB",
+          "valore": 116,
+          "misura": "yard passate",
+          "dettagli": []
+        },
+        {
+          "nome": "Jaylen Warren",
+          "ruolo": "RB",
+          "valore": 23,
+          "misura": "yard corse",
+          "dettagli": []
+        },
+        {
+          "nome": "Germie Bernard",
+          "ruolo": "WR",
+          "valore": 53,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        },
+        {
+          "nome": "DK Metcalf",
+          "ruolo": "WR",
+          "valore": 47,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "4 ric."
+          ]
+        },
+        {
+          "nome": "Darnell Washington",
+          "ruolo": "TE",
+          "valore": 29,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "Bryce Young",
+          "ruolo": "QB",
+          "valore": 172,
+          "misura": "yard passate",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Chuba Hubbard",
+          "ruolo": "RB",
+          "valore": 124,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Tetairoa McMillan",
+          "ruolo": "WR",
+          "valore": 117,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "10 ric."
+          ]
+        },
+        {
+          "nome": "Jalen Coker",
+          "ruolo": "WR",
+          "valore": 38,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric.",
+            "1 TD"
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -149380,15 +149911,100 @@
         "oraIt": "19:00",
         "casa": "ATL",
         "ospite": "TB",
-        "pc": null,
-        "po": null,
+        "pc": 9,
+        "po": 26,
         "favorita": "TB",
         "linea": 3.0,
         "totaleLinea": 40.5,
-        "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "Mercedes-Benz Stadium"
+        "battutaDa": "TB",
+        "totaleEsito": "under",
+        "scartoLinea": 14.0,
+        "stadio": "Mercedes-Benz Stadium",
+        "highlights": "https://www.youtube.com/results?search_query=Tampa+Bay+Buccaneers+vs.+Atlanta+Falcons+highlights+December+27%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "11:28",
+            "squadra": "TB",
+            "descrizione": "6-B.Mayfield pass short middle to 14-C.Godwin to ATL 30 for 22 yards (23-D.Hellams).",
+            "testo": "Mayfield lancia corto al centro per Godwin, 22 yard",
+            "chi": [
+              "Mayfield",
+              "Godwin"
+            ],
+            "yard": 22.0,
+            "touchdown": false,
+            "casaPrima": 36,
+            "casaDopo": 31
+          },
+          {
+            "quarto": "1",
+            "tempo": "07:22",
+            "squadra": "TB",
+            "descrizione": "6-B.Mayfield pass short left to 2-E.Egbuka for 4 yards, TOUCHDOWN.",
+            "testo": "Mayfield lancia corto a sinistra per Egbuka, 4 yard: touchdown",
+            "chi": [
+              "Mayfield",
+              "Egbuka"
+            ],
+            "yard": 4.0,
+            "touchdown": true,
+            "casaPrima": 29,
+            "casaDopo": 26,
+            "clip": {
+              "id": "eFsK_fTO4-0",
+              "titolo": "Baker zips it to Egbuka for the Touchdown"
+            }
+          },
+          {
+            "quarto": "2",
+            "tempo": "13:35",
+            "squadra": "TB",
+            "descrizione": "6-B.Mayfield pass deep left to 17-T.Hurst to ATL 23 for 22 yards (23-D.Hellams; 24-A.Terrell).",
+            "testo": "Mayfield lancia lungo a sinistra per Hurst, 22 yard",
+            "chi": [
+              "Mayfield",
+              "Hurst"
+            ],
+            "yard": 22.0,
+            "touchdown": false,
+            "casaPrima": 28,
+            "casaDopo": 22
+          },
+          {
+            "quarto": "2",
+            "tempo": "05:02",
+            "squadra": "ATL",
+            "descrizione": "6-D.Jones sacked at ATL 25 for -8 yards (sack split by 0-Y.Diaby and 97-A.Muhammad).",
+            "testo": "Jones subisce un sack, -8 yard (perdita)",
+            "chi": [
+              "Jones"
+            ],
+            "yard": -8.0,
+            "touchdown": false,
+            "casaPrima": 17,
+            "casaDopo": 14
+          },
+          {
+            "quarto": "4",
+            "tempo": "02:30",
+            "squadra": "ATL",
+            "descrizione": "6-D.Jones pass short left intended for 17-Z.Branch INTERCEPTED by 24-A.Garnes at TB 10. 24-A.Garnes ran ob at TB 10 for no gain.",
+            "testo": "Jones intercettato da Garnes",
+            "chi": [
+              "Jones",
+              "Garnes"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 0,
+            "casaDopo": 0
+          }
+        ],
+        "video": {
+          "id": "9coafCIkYWY",
+          "titolo": "Tampa Bay Buccaneers vs. Atlanta Falcons Game Highlights | NFL 2026 Season Week 16"
+        }
       },
       {
         "data": "2026-12-27",
@@ -149397,15 +150013,93 @@
         "oraIt": "19:00",
         "casa": "BAL",
         "ospite": "CLE",
-        "pc": null,
-        "po": null,
+        "pc": 23,
+        "po": 20,
         "favorita": "BAL",
         "linea": 3.0,
         "totaleLinea": 42.5,
         "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "M&T Bank Stadium"
+        "totaleEsito": "over",
+        "scartoLinea": 0.0,
+        "stadio": "M&T Bank Stadium",
+        "highlights": "https://www.youtube.com/results?search_query=Cleveland+Browns+vs.+Baltimore+Ravens+highlights+December+27%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "10:22",
+            "squadra": "BAL",
+            "descrizione": "43-J.Hill left end for 24 yards, TOUCHDOWN. ** Injury Update: BAL-11-J.Brissett has returned to the game.",
+            "testo": "Hill corre sull'esterno sinistro, 24 yard: touchdown",
+            "chi": [
+              "Hill"
+            ],
+            "yard": 24.0,
+            "touchdown": true,
+            "casaPrima": 68,
+            "casaDopo": 74
+          },
+          {
+            "quarto": "4",
+            "tempo": "01:49",
+            "squadra": "BAL",
+            "descrizione": "22-D.Henry up the middle to CLE 45 for 5 yards (8-J.Verse). FUMBLES (8-J.Verse), touched at 50, RECOVERED by CLE-21-D.Ward at CLE 47. 21-D.Ward for 53 yards, TOUCHDOWN.",
+            "testo": "Henry corre centralmente, 5 yard, fumble, recuperato da Ward (CLE): touchdown",
+            "chi": [
+              "Henry"
+            ],
+            "yard": 0.0,
+            "touchdown": true,
+            "casaPrima": 99,
+            "casaDopo": 69
+          },
+          {
+            "quarto": "4",
+            "tempo": "01:09",
+            "squadra": "BAL",
+            "descrizione": "11-J.Brissett sacked at BAL 33 for -5 yards (94-M.Graham).",
+            "testo": "Brissett subisce un sack, -5 yard (perdita)",
+            "chi": [
+              "Brissett"
+            ],
+            "yard": -5.0,
+            "touchdown": false,
+            "casaPrima": 68,
+            "casaDopo": 52
+          },
+          {
+            "quarto": "5",
+            "tempo": "05:33",
+            "squadra": "CLE",
+            "descrizione": "2-S.Sanders scrambles left end to CLE 39 for 1 yard (24-M.Starks). FUMBLES (24-M.Starks), ball out of bounds at CLE 47.",
+            "testo": "Sanders esce dalla tasca e corre sull'esterno sinistro, 1 yard, fumble",
+            "chi": [
+              "Sanders"
+            ],
+            "yard": 1.0,
+            "touchdown": false,
+            "casaPrima": 48,
+            "casaDopo": 61
+          },
+          {
+            "quarto": "5",
+            "tempo": "03:25",
+            "squadra": "BAL",
+            "descrizione": "11-J.Brissett pass short right to 89-M.Andrews to BAL 49 for 6 yards (9-G.Delpit).",
+            "testo": "Brissett lancia corto a destra per Andrews, 6 yard",
+            "chi": [
+              "Brissett",
+              "Andrews"
+            ],
+            "yard": 6.0,
+            "touchdown": false,
+            "casaPrima": 59,
+            "casaDopo": 71
+          }
+        ],
+        "video": {
+          "id": "j6oY1qLPcr4",
+          "titolo": "Cleveland Browns vs Baltimore Ravens Game Highlights | 2026 NFL Season Week 16"
+        }
       },
       {
         "data": "2026-12-27",
@@ -149414,15 +150108,94 @@
         "oraIt": "19:00",
         "casa": "MIA",
         "ospite": "LAC",
-        "pc": null,
-        "po": null,
+        "pc": 20,
+        "po": 22,
         "favorita": "LAC",
         "linea": 4.5,
         "totaleLinea": 42.5,
-        "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "Hard Rock Stadium"
+        "battutaDa": "MIA",
+        "totaleEsito": "under",
+        "scartoLinea": 2.5,
+        "stadio": "Hard Rock Stadium",
+        "highlights": "https://www.youtube.com/results?search_query=Los+Angeles+Chargers+vs.+Miami+Dolphins+highlights+December+27%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "02:41",
+            "squadra": "MIA",
+            "descrizione": "2-M.Willis pass short middle intended for 7-C.Douglas INTERCEPTED by 53-D.Phillips (26-D.Jackson) at MIA 49. 53-D.Phillips to MIA 49 for no gain (7-C.Douglas).",
+            "testo": "Willis intercettato da Phillips",
+            "chi": [
+              "Willis",
+              "Phillips"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 30,
+            "casaDopo": 23
+          },
+          {
+            "quarto": "2",
+            "tempo": "02:53",
+            "squadra": "MIA",
+            "descrizione": "30-K.Allen right guard to LAC 41 for -3 yards (58-M.Wax, 91-N.Barrett).",
+            "testo": "Allen corre a destra, in mezzo, -3 yard (perdita)",
+            "chi": [
+              "Allen"
+            ],
+            "yard": -3.0,
+            "touchdown": false,
+            "casaPrima": 26,
+            "casaDopo": 20
+          },
+          {
+            "quarto": "3",
+            "tempo": "00:27",
+            "squadra": "LAC",
+            "descrizione": "(:27) 10-J.Herbert scrambles right end for 12 yards, TOUCHDOWN. MIA-32-J.Simpson was injured during the play.",
+            "testo": "Herbert esce dalla tasca e corre sull'esterno destro, 12 yard: touchdown",
+            "chi": [
+              "Herbert"
+            ],
+            "yard": 12.0,
+            "touchdown": true,
+            "casaPrima": 20,
+            "casaDopo": 11,
+            "clip": {
+              "id": "K3P2xGZoA_Y",
+              "titolo": "Sometimes you gotta do it yourself!! TD by Justin Herbert"
+            }
+          },
+          {
+            "quarto": "4",
+            "tempo": "01:56",
+            "squadra": "MIA",
+            "descrizione": "2-M.Willis pass short middle intended for 7-C.Douglas INTERCEPTED by 92-J.Eboigbe (3-D.James) at MIA 24. 92-J.Eboigbe to MIA 16 for 8 yards (52-P.Paul).",
+            "testo": "Willis intercettato da Eboigbe",
+            "chi": [
+              "Willis",
+              "Eboigbe"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 68,
+            "casaDopo": 22
+          },
+          {
+            "quarto": "4",
+            "tempo": "00:20",
+            "squadra": "MIA",
+            "descrizione": "(:20) 38-D.Carlson 58 yard field goal is No Good, Hit Right Upright, Center-46-T.Addington, Holder-31-J.Browning.",
+            "testo": "Carlson: field goal da 58 yard sbagliato",
+            "chi": [
+              "Carlson"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 44,
+            "casaDopo": 0
+          }
+        ]
       },
       {
         "data": "2026-12-27",
@@ -149431,15 +150204,105 @@
         "oraIt": "19:00",
         "casa": "NO",
         "ospite": "ARI",
-        "pc": null,
-        "po": null,
+        "pc": 41,
+        "po": 16,
         "favorita": "NO",
         "linea": 7.5,
         "totaleLinea": 44.5,
-        "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "Caesars Superdome"
+        "battutaDa": "NO",
+        "totaleEsito": "over",
+        "scartoLinea": 17.5,
+        "stadio": "Caesars Superdome",
+        "highlights": "https://www.youtube.com/results?search_query=Arizona+Cardinals+vs.+New+Orleans+Saints+highlights+December+27%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "05:08",
+            "squadra": "ARI",
+            "descrizione": "19-C.Beck pass deep right intended for 82-R.Virgil INTERCEPTED by 23-J.Blackmon at ARI 40. 23-J.Blackmon to ARI 15 for 25 yards (85-T.McBride).",
+            "testo": "Beck intercettato da Blackmon",
+            "chi": [
+              "Beck",
+              "Blackmon"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 65,
+            "casaDopo": 74
+          },
+          {
+            "quarto": "1",
+            "tempo": "03:03",
+            "squadra": "ARI",
+            "descrizione": "19-C.Beck pass deep middle intended for 85-T.McBride INTERCEPTED by 55-K.Elliss at NO 44. 55-K.Elliss to NO 44 for no gain (85-T.McBride).",
+            "testo": "Beck intercettato da Elliss",
+            "chi": [
+              "Beck",
+              "Elliss"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 77,
+            "casaDopo": 82
+          },
+          {
+            "quarto": "2",
+            "tempo": "14:19",
+            "squadra": "NO",
+            "descrizione": "2-S.Rattler pass deep right to 83-J.Johnson for 42 yards, TOUCHDOWN. Penalty on ARI-16-M.Melton, Defensive Pass Interference, declined.",
+            "testo": "Rattler lancia lungo a destra per Johnson, 42 yard: touchdown",
+            "chi": [
+              "Rattler",
+              "Johnson"
+            ],
+            "yard": 42.0,
+            "touchdown": true,
+            "casaPrima": 81,
+            "casaDopo": 89,
+            "clip": {
+              "id": "MYPOP42bZc8",
+              "titolo": "Rattler uncorks huge TD to Johnson!"
+            }
+          },
+          {
+            "quarto": "2",
+            "tempo": "00:38",
+            "squadra": "NO",
+            "descrizione": "(:38) 2-S.Rattler pass deep right to 41-A.Kamara for 24 yards, TOUCHDOWN.",
+            "testo": "Rattler lancia lungo a destra per Kamara, 24 yard: touchdown",
+            "chi": [
+              "Rattler",
+              "Kamara"
+            ],
+            "yard": 24.0,
+            "touchdown": true,
+            "casaPrima": 76,
+            "casaDopo": 85,
+            "clip": {
+              "id": "CZR3tCqjgjw",
+              "titolo": "Rattler hits Kamara in stride for a picturesque TD!"
+            }
+          },
+          {
+            "quarto": "3",
+            "tempo": "05:36",
+            "squadra": "NO",
+            "descrizione": "2-S.Rattler pass short left to 12-C.Olave for 6 yards, TOUCHDOWN.",
+            "testo": "Rattler lancia corto a sinistra per Olave, 6 yard: touchdown",
+            "chi": [
+              "Rattler",
+              "Olave"
+            ],
+            "yard": 6.0,
+            "touchdown": true,
+            "casaPrima": 90,
+            "casaDopo": 94
+          }
+        ],
+        "video": {
+          "id": "prH9hmNuHlk",
+          "titolo": "Arizona Cardinals vs. New Orleans Saints Game Highlights | NFL 2026 Season Week 16"
+        }
       },
       {
         "data": "2026-12-27",
@@ -149448,15 +150311,97 @@
         "oraIt": "19:00",
         "casa": "NYJ",
         "ospite": "NE",
-        "pc": null,
-        "po": null,
+        "pc": 34,
+        "po": 0,
         "favorita": "NYJ",
         "linea": 2.5,
         "totaleLinea": 41.5,
-        "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "MetLife Stadium"
+        "battutaDa": "NYJ",
+        "totaleEsito": "under",
+        "scartoLinea": 31.5,
+        "stadio": "MetLife Stadium",
+        "highlights": "https://www.youtube.com/results?search_query=New+England+Patriots+vs.+New+York+Jets+highlights+December+27%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "07:28",
+            "squadra": "NYJ",
+            "descrizione": "7-G.Smith pass deep middle to 18-I.Williams for 22 yards, TOUCHDOWN.",
+            "testo": "Smith lancia lungo al centro per Williams, 22 yard: touchdown",
+            "chi": [
+              "Smith",
+              "Williams"
+            ],
+            "yard": 22.0,
+            "touchdown": true,
+            "casaPrima": 66,
+            "casaDopo": 73,
+            "clip": {
+              "id": "eg4vl9JcpV8",
+              "titolo": "Isaiah Williams gets the first TD for the day! Jets put 6 on the board!!"
+            }
+          },
+          {
+            "quarto": "1",
+            "tempo": "02:52",
+            "squadra": "NE",
+            "descrizione": "16-T.DeVito sacked at NE 49 for -9 yards (9-W.McDonald).",
+            "testo": "DeVito subisce un sack, -9 yard (perdita)",
+            "chi": [
+              "DeVito"
+            ],
+            "yard": -9.0,
+            "touchdown": false,
+            "casaPrima": 72,
+            "casaDopo": 77
+          },
+          {
+            "quarto": "2",
+            "tempo": "09:01",
+            "squadra": "NYJ",
+            "descrizione": "Direct snap to 18-I.Williams. 20-B.Hall right end to NE 2 for 4 yards (25-M.Jones; 31-K.Byard). FUMBLES (25-M.Jones), RECOVERED by NE-31-K.Byard at NE 3.",
+            "testo": "Hall corre sull'esterno destro, 4 yard, fumble, recuperato da Byard (NE)",
+            "chi": [
+              "Hall"
+            ],
+            "yard": 3.0,
+            "touchdown": false,
+            "casaPrima": 87,
+            "casaDopo": 77
+          },
+          {
+            "quarto": "2",
+            "tempo": "01:12",
+            "squadra": "NYJ",
+            "descrizione": "14-A.McNamara punts 48 yards to NE 32, Center-42-T.Hennessy. 25-M.Jones to NE 35 for 3 yards (27-M.Moore). FUMBLES (27-M.Moore), touched at NE 35, RECOVERED by NYJ-27-M.Moore at NE 34. 27-M.Moore to NE 27 for 7 yards (33",
+            "testo": "McNamara calcia un punt da 48 yard, fumble, recuperato da Moore (NYJ)",
+            "chi": [
+              "McNamara"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 87,
+            "casaDopo": 94
+          },
+          {
+            "quarto": "3",
+            "tempo": "11:49",
+            "squadra": "NYJ",
+            "descrizione": "0-B.Allen left guard for 2 yards, TOUCHDOWN.",
+            "testo": "Allen corre a sinistra, in mezzo, 2 yard: touchdown",
+            "chi": [
+              "Allen"
+            ],
+            "yard": 2.0,
+            "touchdown": true,
+            "casaPrima": 97,
+            "casaDopo": 98
+          }
+        ],
+        "video": {
+          "id": "YRPa8wMpGJ8",
+          "titolo": "New England Patriots vs. New York Jets Game Highlights | 2026 NFL Season Week 16"
+        }
       },
       {
         "data": "2026-12-27",
@@ -149465,15 +150410,95 @@
         "oraIt": "19:00",
         "casa": "PIT",
         "ospite": "CAR",
-        "pc": null,
-        "po": null,
+        "pc": 6,
+        "po": 16,
         "favorita": "CAR",
         "linea": 3.0,
         "totaleLinea": 42.5,
-        "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "Acrisure Stadium"
+        "battutaDa": "CAR",
+        "totaleEsito": "under",
+        "scartoLinea": 7.0,
+        "stadio": "Acrisure Stadium",
+        "highlights": "https://www.youtube.com/results?search_query=Carolina+Panthers+vs.+Pittsburgh+Steelers+highlights+December+27%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "13:29",
+            "squadra": "PIT",
+            "descrizione": "18-W.Howard pass deep left intended for 17-G.Bernard INTERCEPTED by 2-M.Jackson [55-D.Lloyd] at PIT 40. 2-M.Jackson to PIT 18 for 22 yards (54-Z.Frazier).",
+            "testo": "Howard intercettato da Jackson",
+            "chi": [
+              "Howard",
+              "Jackson"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 35,
+            "casaDopo": 27
+          },
+          {
+            "quarto": "1",
+            "tempo": "03:40",
+            "squadra": "PIT",
+            "descrizione": "18-W.Howard pass short middle intended for 4-D.Metcalf INTERCEPTED by 55-D.Lloyd (5-J.Phillips) [5-J.Phillips] at CAR 2. 55-D.Lloyd to CAR 22 for 20 yards (67-B.Hoffman). Penalty on PIT-71-M.Iheanachor, Offensive Holding",
+            "testo": "Howard intercettato da Lloyd",
+            "chi": [
+              "Howard",
+              "Lloyd"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 50,
+            "casaDopo": 35
+          },
+          {
+            "quarto": "2",
+            "tempo": "08:05",
+            "squadra": "CAR",
+            "descrizione": "73-S.Forsythe reported in as eligible. 30-C.Hubbard up the middle for 8 yards, TOUCHDOWN.",
+            "testo": "Hubbard corre centralmente, 8 yard: touchdown",
+            "chi": [
+              "Hubbard"
+            ],
+            "yard": 8.0,
+            "touchdown": true,
+            "casaPrima": 30,
+            "casaDopo": 23
+          },
+          {
+            "quarto": "2",
+            "tempo": "00:39",
+            "squadra": "PIT",
+            "descrizione": "(:39) 9-C.Boswell 28 yard field goal is No Good, Wide Left, Center-46-C.Kuntz, Holder-19-C.Johnston.",
+            "testo": "Boswell: field goal da 28 yard sbagliato",
+            "chi": [
+              "Boswell"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 26,
+            "casaDopo": 20
+          },
+          {
+            "quarto": "3",
+            "tempo": "02:44",
+            "squadra": "PIT",
+            "descrizione": "18-W.Howard pass short left intended for 4-D.Metcalf INTERCEPTED by 2-M.Jackson at PIT 30. 2-M.Jackson ran ob at PIT 28 for 2 yards (80-D.Washington).",
+            "testo": "Howard intercettato da Jackson",
+            "chi": [
+              "Howard",
+              "Jackson"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 11,
+            "casaDopo": 6
+          }
+        ],
+        "video": {
+          "id": "LbO2p8FhA5I",
+          "titolo": "Carolina Panthers vs. Pittsburgh Steelers Game Highlights | 2026 NFL Season Week 16"
+        }
       },
       {
         "data": "2026-12-27",
@@ -149485,8 +150510,8 @@
         "pc": null,
         "po": null,
         "favorita": "LV",
-        "linea": 3.0,
-        "totaleLinea": 51.5,
+        "linea": 2.5,
+        "totaleLinea": 52.5,
         "battutaDa": null,
         "totaleEsito": null,
         "scartoLinea": null,
@@ -149502,7 +150527,7 @@
         "pc": null,
         "po": null,
         "favorita": "SF",
-        "linea": 2.5,
+        "linea": 1.5,
         "totaleLinea": 47.5,
         "battutaDa": null,
         "totaleEsito": null,
@@ -149520,7 +150545,7 @@
         "po": null,
         "favorita": "JAX",
         "linea": 3.0,
-        "totaleLinea": 55.5,
+        "totaleLinea": 56.5,
         "battutaDa": null,
         "totaleEsito": null,
         "scartoLinea": null,
@@ -149546,30 +150571,30 @@
     ],
     "sorprese": [
       {
+        "casa": "NYJ",
+        "ospite": "NE",
+        "scarto": 31.5,
+        "battutaDa": "NYJ"
+      },
+      {
+        "casa": "NO",
+        "ospite": "ARI",
+        "scarto": 17.5,
+        "battutaDa": "NO"
+      },
+      {
         "casa": "MIN",
         "ospite": "WAS",
         "scarto": 14.0,
         "battutaDa": "WAS"
-      },
-      {
-        "casa": "IND",
-        "ospite": "CIN",
-        "scarto": 8.5,
-        "battutaDa": "CIN"
-      },
-      {
-        "casa": "SEA",
-        "ospite": "LA",
-        "scarto": 3.5,
-        "battutaDa": "SEA"
       }
     ],
     "completa": false,
     "riepilogo": {
-      "partite": 6,
-      "favoriteCoperte": 3,
-      "over": 1,
-      "under": 5
+      "partite": 12,
+      "favoriteCoperte": 7,
+      "over": 3,
+      "under": 9
     },
     "prestazioni": {
       "lanci": [
@@ -149580,6 +150605,14 @@
           "avversario": "BUF",
           "valore": 311,
           "dettagli": "1 TD"
+        },
+        {
+          "nome": "Spencer Rattler",
+          "ruolo": "QB",
+          "squadra": "NO",
+          "avversario": "ARI",
+          "valore": 293,
+          "dettagli": "3 TD"
         },
         {
           "nome": "Josh Allen",
@@ -149598,20 +150631,12 @@
           "dettagli": "2 TD · 2 INT"
         },
         {
-          "nome": "Kirk Cousins",
+          "nome": "Cade Klubnik",
           "ruolo": "QB",
-          "squadra": "MIN",
-          "avversario": "WAS",
-          "valore": 231,
-          "dettagli": "1 INT"
-        },
-        {
-          "nome": "Jayden Daniels",
-          "ruolo": "QB",
-          "squadra": "WAS",
-          "avversario": "MIN",
-          "valore": 218,
-          "dettagli": "1 TD"
+          "squadra": "NYJ",
+          "avversario": "NE",
+          "valore": 260,
+          "dettagli": "2 TD"
         }
       ],
       "corse": [
@@ -149632,31 +150657,39 @@
           "dettagli": "23 corse · 1 TD"
         },
         {
+          "nome": "Sean Tucker",
+          "ruolo": "RB",
+          "squadra": "TB",
+          "avversario": "ATL",
+          "valore": 125,
+          "dettagli": "30 corse · 1 TD"
+        },
+        {
+          "nome": "Chuba Hubbard",
+          "ruolo": "RB",
+          "squadra": "CAR",
+          "avversario": "PIT",
+          "valore": 124,
+          "dettagli": "27 corse · 1 TD"
+        },
+        {
           "nome": "Emanuel Wilson",
           "ruolo": "RB",
           "squadra": "SEA",
           "avversario": "LA",
           "valore": 113,
           "dettagli": "24 corse"
-        },
-        {
-          "nome": "Anthony Richardson",
-          "ruolo": "QB",
-          "squadra": "IND",
-          "avversario": "CIN",
-          "valore": 83,
-          "dettagli": "10 corse · 1 TD"
-        },
-        {
-          "nome": "Aaron Jones",
-          "ruolo": "RB",
-          "squadra": "MIN",
-          "avversario": "WAS",
-          "valore": 71,
-          "dettagli": "13 corse"
         }
       ],
       "ricezioni": [
+        {
+          "nome": "Caleb Douglas",
+          "ruolo": "WR",
+          "squadra": "MIA",
+          "avversario": "LAC",
+          "valore": 180,
+          "dettagli": "8 ricezioni"
+        },
         {
           "nome": "Pat Bryant",
           "ruolo": "WR",
@@ -149664,6 +150697,14 @@
           "avversario": "BUF",
           "valore": 131,
           "dettagli": "10 ricezioni · 1 TD"
+        },
+        {
+          "nome": "Garrett Wilson",
+          "ruolo": "WR",
+          "squadra": "NYJ",
+          "avversario": "NE",
+          "valore": 126,
+          "dettagli": "7 ricezioni · 1 TD"
         },
         {
           "nome": "Jaxon Smith-Njigba",
@@ -149674,31 +150715,39 @@
           "dettagli": "9 ricezioni · 1 TD"
         },
         {
-          "nome": "Savion Williams",
+          "nome": "Tetairoa McMillan",
           "ruolo": "WR",
-          "squadra": "GB",
-          "avversario": "CHI",
-          "valore": 105,
-          "dettagli": "6 ricezioni · 1 TD"
-        },
-        {
-          "nome": "Khalil Shakir",
-          "ruolo": "WR",
-          "squadra": "BUF",
-          "avversario": "DEN",
-          "valore": 103,
-          "dettagli": "7 ricezioni · 1 TD"
-        },
-        {
-          "nome": "Antonio Williams",
-          "ruolo": "WR",
-          "squadra": "WAS",
-          "avversario": "MIN",
-          "valore": 103,
-          "dettagli": "5 ricezioni · 1 TD"
+          "squadra": "CAR",
+          "avversario": "PIT",
+          "valore": 117,
+          "dettagli": "10 ricezioni"
         }
       ],
       "sack": [
+        {
+          "nome": "Calais Campbell",
+          "ruolo": "DE",
+          "squadra": "BAL",
+          "avversario": "CLE",
+          "valore": 3,
+          "dettagli": "4 colpi al QB · 3 placcaggi con perdita"
+        },
+        {
+          "nome": "Derwin James",
+          "ruolo": "FS",
+          "squadra": "LAC",
+          "avversario": "MIA",
+          "valore": 2.5,
+          "dettagli": "3 colpi al QB · 2 placcaggi con perdita"
+        },
+        {
+          "nome": "T.J. Watt",
+          "ruolo": "OLB",
+          "squadra": "PIT",
+          "avversario": "CAR",
+          "valore": 2,
+          "dettagli": "2 colpi al QB · 2 placcaggi con perdita"
+        },
         {
           "nome": "Micah Parsons",
           "ruolo": "LB",
@@ -149708,39 +150757,31 @@
           "dettagli": "3 colpi al QB · 2 placcaggi con perdita"
         },
         {
-          "nome": "Danielle Hunter",
-          "ruolo": "DE",
-          "squadra": "HOU",
-          "avversario": "PHI",
-          "valore": 1,
-          "dettagli": "1 colpi al QB · 1 placcaggi con perdita"
-        },
-        {
-          "nome": "Sheldon Rankins",
-          "ruolo": "DT",
-          "squadra": "HOU",
-          "avversario": "PHI",
-          "valore": 1,
-          "dettagli": "1 colpi al QB · 1 placcaggi con perdita"
-        },
-        {
-          "nome": "Frankie Luvu",
+          "nome": "Kingsley Enagbare",
           "ruolo": "LB",
-          "squadra": "WAS",
-          "avversario": "MIN",
-          "valore": 1,
-          "dettagli": "2 colpi al QB · 1 placcaggi con perdita"
-        },
-        {
-          "nome": "Zach Allen",
-          "ruolo": "DE",
-          "squadra": "DEN",
-          "avversario": "BUF",
-          "valore": 1,
-          "dettagli": "1 colpi al QB · 2 placcaggi con perdita"
+          "squadra": "NYJ",
+          "avversario": "NE",
+          "valore": 2,
+          "dettagli": "2 colpi al QB · 2 placcaggi con perdita"
         }
       ],
       "intercetti": [
+        {
+          "nome": "Michael Jackson",
+          "ruolo": "CB",
+          "squadra": "CAR",
+          "avversario": "PIT",
+          "valore": 2,
+          "dettagli": "24 yard di ritorno · 2 passaggi deviati"
+        },
+        {
+          "nome": "Julian Blackmon",
+          "ruolo": "SAF",
+          "squadra": "NO",
+          "avversario": "ARI",
+          "valore": 2,
+          "dettagli": "25 yard di ritorno · 2 passaggi deviati"
+        },
         {
           "nome": "Jordan Battle",
           "ruolo": "SAF",
@@ -149750,39 +150791,31 @@
           "dettagli": "4 yard di ritorno · 4 passaggi deviati"
         },
         {
-          "nome": "Cam Lewis",
-          "ruolo": "CB",
-          "squadra": "CHI",
-          "avversario": "GB",
-          "valore": 1,
-          "dettagli": "2 passaggi deviati"
-        },
-        {
-          "nome": "K'Lavon Chaisson",
+          "nome": "Del'Shawn Phillips",
           "ruolo": "LB",
-          "squadra": "WAS",
-          "avversario": "MIN",
+          "squadra": "LAC",
+          "avversario": "MIA",
           "valore": 1,
-          "dettagli": "2 yard di ritorno · 1 passaggi deviati"
+          "dettagli": "1 passaggi deviati"
         },
         {
-          "nome": "Bryan Cook",
-          "ruolo": "SAF",
-          "squadra": "CIN",
-          "avversario": "IND",
+          "nome": "Kaden Elliss",
+          "ruolo": "LB",
+          "squadra": "NO",
+          "avversario": "ARI",
           "valore": 1,
-          "dettagli": "18 yard di ritorno · 1 passaggi deviati"
-        },
-        {
-          "nome": "DJ Turner II",
-          "ruolo": "CB",
-          "squadra": "CIN",
-          "avversario": "IND",
-          "valore": 1,
-          "dettagli": "15 yard di ritorno · 1 passaggi deviati"
+          "dettagli": "1 passaggi deviati"
         }
       ],
       "placcaggi": [
+        {
+          "nome": "Kevin Byard",
+          "ruolo": "FS",
+          "squadra": "NE",
+          "avversario": "NYJ",
+          "valore": 15,
+          "dettagli": "8 da solo · 7 assist · 1 con perdita"
+        },
         {
           "nome": "Blake Cashman",
           "ruolo": "LB",
@@ -149800,31 +150833,39 @@
           "dettagli": "5 da solo · 8 assist"
         },
         {
-          "nome": "Evan Williams",
+          "nome": "DeMarcco Hellams",
           "ruolo": "SAF",
-          "squadra": "GB",
-          "avversario": "CHI",
-          "valore": 11,
-          "dettagli": "6 da solo · 5 assist · 1 con perdita"
+          "squadra": "ATL",
+          "avversario": "TB",
+          "valore": 13,
+          "dettagli": "5 da solo · 8 assist"
         },
         {
-          "nome": "West Weeks",
-          "ruolo": "LB",
-          "squadra": "IND",
-          "avversario": "CIN",
-          "valore": 11,
-          "dettagli": "4 da solo · 7 assist"
-        },
-        {
-          "nome": "Zaire Franklin",
-          "ruolo": "OLB",
-          "squadra": "GB",
-          "avversario": "CHI",
-          "valore": 10,
-          "dettagli": "5 da solo · 5 assist · 1 con perdita"
+          "nome": "Grant Delpit",
+          "ruolo": "SAF",
+          "squadra": "CLE",
+          "avversario": "BAL",
+          "valore": 12,
+          "dettagli": "6 da solo · 6 assist"
         }
       ],
       "fumbleForzati": [
+        {
+          "nome": "Calais Campbell",
+          "ruolo": "DE",
+          "squadra": "BAL",
+          "avversario": "CLE",
+          "valore": 1,
+          "dettagli": "4 placcaggi da solo"
+        },
+        {
+          "nome": "Jalen Ramsey",
+          "ruolo": "CB",
+          "squadra": "PIT",
+          "avversario": "CAR",
+          "valore": 1,
+          "dettagli": "3 placcaggi da solo"
+        },
         {
           "nome": "Kenny Moore II",
           "ruolo": "CB",
@@ -149834,36 +150875,20 @@
           "dettagli": "1 placcaggi da solo"
         },
         {
+          "nome": "T.J. Watt",
+          "ruolo": "OLB",
+          "squadra": "PIT",
+          "avversario": "CAR",
+          "valore": 1,
+          "dettagli": "3 placcaggi da solo"
+        },
+        {
           "nome": "Amik Robertson",
           "ruolo": "CB",
           "squadra": "WAS",
           "avversario": "MIN",
           "valore": 1,
           "dettagli": "7 placcaggi da solo"
-        },
-        {
-          "nome": "Justin Strnad",
-          "ruolo": "LB",
-          "squadra": "DEN",
-          "avversario": "BUF",
-          "valore": 1,
-          "dettagli": "4 placcaggi da solo"
-        },
-        {
-          "nome": "Micah Parsons",
-          "ruolo": "LB",
-          "squadra": "GB",
-          "avversario": "CHI",
-          "valore": 1,
-          "dettagli": "2 placcaggi da solo"
-        },
-        {
-          "nome": "Bryan Cook",
-          "ruolo": "SAF",
-          "squadra": "CIN",
-          "avversario": "IND",
-          "valore": 1,
-          "dettagli": "9 placcaggi da solo"
         }
       ],
       "deviati": [
@@ -149876,6 +150901,14 @@
           "dettagli": "2 intercetti"
         },
         {
+          "nome": "Devin Lloyd",
+          "ruolo": "LB",
+          "squadra": "CAR",
+          "avversario": "PIT",
+          "valore": 3,
+          "dettagli": "1 intercetti"
+        },
+        {
           "nome": "Davison Igbinosun",
           "ruolo": "CB",
           "squadra": "BUF",
@@ -149884,27 +150917,19 @@
           "dettagli": ""
         },
         {
-          "nome": "Cam Lewis",
+          "nome": "Donte Jackson",
           "ruolo": "CB",
-          "squadra": "CHI",
-          "avversario": "GB",
-          "valore": 2,
-          "dettagli": "1 intercetti"
-        },
-        {
-          "nome": "Jaylon Johnson",
-          "ruolo": "CB",
-          "squadra": "CHI",
-          "avversario": "GB",
+          "squadra": "LAC",
+          "avversario": "MIA",
           "valore": 2,
           "dettagli": ""
         },
         {
-          "nome": "DeMarcus Lawrence",
-          "ruolo": "LB",
-          "squadra": "SEA",
-          "avversario": "LA",
-          "valore": 1,
+          "nome": "Derwin James",
+          "ruolo": "FS",
+          "squadra": "LAC",
+          "avversario": "MIA",
+          "valore": 2,
           "dettagli": ""
         }
       ]
@@ -149924,6 +150949,20 @@
           "prima": 45,
           "dopo": 72,
           "partita": "2026_16_HOU_PHI"
+        },
+        {
+          "squadra": "MIA",
+          "avversario": "LAC",
+          "quarto": "4",
+          "tempo": "07:58",
+          "testo": "Willis lancia lungo a destra per Douglas, 71 yard",
+          "yard": 71.0,
+          "touchdown": false,
+          "evento": "",
+          "valore": 25.6,
+          "prima": 16,
+          "dopo": 42,
+          "partita": "2026_16_LAC_MIA"
         },
         {
           "squadra": "BUF",
@@ -149954,35 +150993,35 @@
           "partita": "2026_16_WAS_MIN"
         },
         {
-          "squadra": "PHI",
-          "avversario": "HOU",
+          "squadra": "MIA",
+          "avversario": "LAC",
           "quarto": "4",
-          "tempo": "00:16",
-          "testo": "McKee lancia lungo a destra per Lemon, 19 yard",
-          "yard": 19.0,
+          "tempo": "00:37",
+          "testo": "Willis lancia lungo a destra per Douglas, 20 yard",
+          "yard": 20.0,
           "touchdown": false,
           "evento": "",
-          "valore": 20.5,
-          "prima": 15,
-          "dopo": 35,
-          "partita": "2026_16_HOU_PHI"
-        },
-        {
-          "squadra": "BUF",
-          "avversario": "DEN",
-          "quarto": "4",
-          "tempo": "06:30",
-          "testo": "Allen lancia corto a sinistra per Shakir, 25 yard",
-          "yard": 25.0,
-          "touchdown": false,
-          "evento": "",
-          "valore": 14.9,
-          "prima": 17,
-          "dopo": 32,
-          "partita": "2026_16_BUF_DEN"
+          "valore": 21.6,
+          "prima": 30,
+          "dopo": 52,
+          "partita": "2026_16_LAC_MIA"
         }
       ],
       "difesa": [
+        {
+          "squadra": "LAC",
+          "avversario": "MIA",
+          "quarto": "4",
+          "tempo": "01:56",
+          "testo": "Willis intercettato da Eboigbe",
+          "yard": 0.0,
+          "touchdown": false,
+          "evento": "intercetto",
+          "valore": 44.6,
+          "prima": 21,
+          "dopo": 66,
+          "partita": "2026_16_LAC_MIA"
+        },
         {
           "squadra": "BUF",
           "avversario": "DEN",
@@ -149996,6 +151035,20 @@
           "prima": 60,
           "dopo": 97,
           "partita": "2026_16_BUF_DEN"
+        },
+        {
+          "squadra": "CLE",
+          "avversario": "BAL",
+          "quarto": "4",
+          "tempo": "01:49",
+          "testo": "Henry corre centralmente, 5 yard, fumble, recuperato da Ward (CLE): touchdown",
+          "yard": 0.0,
+          "touchdown": true,
+          "evento": "fumble recuperato",
+          "valore": 32.2,
+          "prima": 1,
+          "dopo": 33,
+          "partita": "2026_16_CLE_BAL"
         },
         {
           "squadra": "WAS",
@@ -150012,46 +151065,18 @@
           "partita": "2026_16_WAS_MIN"
         },
         {
-          "squadra": "DEN",
-          "avversario": "BUF",
-          "quarto": "3",
-          "tempo": "11:30",
-          "testo": "Allen lancia corto a sinistra per Moore, 12 yard, fumble, recuperato da Surtain (DEN)",
-          "yard": 12.0,
+          "squadra": "CAR",
+          "avversario": "PIT",
+          "quarto": "1",
+          "tempo": "03:40",
+          "testo": "Howard intercettato da Lloyd",
+          "yard": 0.0,
           "touchdown": false,
-          "evento": "fumble recuperato",
-          "valore": 12.8,
-          "prima": 26,
-          "dopo": 39,
-          "partita": "2026_16_BUF_DEN"
-        },
-        {
-          "squadra": "IND",
-          "avversario": "CIN",
-          "quarto": "2",
-          "tempo": "11:39",
-          "testo": "Burrow subisce un sack, -14 yard (perdita)",
-          "yard": -14.0,
-          "touchdown": false,
-          "evento": "sack",
-          "valore": 11.4,
-          "prima": 37,
-          "dopo": 48,
-          "partita": "2026_16_CIN_IND"
-        },
-        {
-          "squadra": "DEN",
-          "avversario": "BUF",
-          "quarto": "4",
-          "tempo": "13:46",
-          "testo": "Allen subisce un sack, -11 yard (perdita)",
-          "yard": -11.0,
-          "touchdown": false,
-          "evento": "sack",
-          "valore": 10.6,
-          "prima": 32,
-          "dopo": 43,
-          "partita": "2026_16_BUF_DEN"
+          "evento": "intercetto",
+          "valore": 18.3,
+          "prima": 31,
+          "dopo": 50,
+          "partita": "2026_16_CAR_PIT"
         }
       ]
     },
@@ -150061,19 +151086,30 @@
           "squadra": "CIN",
           "nome": "Cincinnati Bengals",
           "avversario": "IND",
-          "attacco": 0.167,
-          "difesa": 0.036,
-          "netto": 0.203,
+          "attacco": 0.168,
+          "difesa": 0.034,
+          "netto": 0.202,
           "epaAzione": 0.194,
           "epaConcesso": -0.064,
           "partita": "2026_16_CIN_IND"
         },
         {
+          "squadra": "NO",
+          "nome": "New Orleans Saints",
+          "avversario": "ARI",
+          "attacco": 0.155,
+          "difesa": 0.232,
+          "netto": 0.387,
+          "epaAzione": 0.229,
+          "epaConcesso": -0.262,
+          "partita": "2026_16_ARI_NO"
+        },
+        {
           "squadra": "BUF",
           "nome": "Buffalo Bills",
           "avversario": "DEN",
-          "attacco": 0.151,
-          "difesa": -0.027,
+          "attacco": 0.152,
+          "difesa": -0.028,
           "netto": 0.124,
           "epaAzione": 0.15,
           "epaConcesso": 0.051,
@@ -150083,126 +151119,115 @@
           "squadra": "WAS",
           "nome": "Washington Commanders",
           "avversario": "MIN",
-          "attacco": 0.134,
-          "difesa": 0.034,
+          "attacco": 0.135,
+          "difesa": 0.032,
           "netto": 0.168,
           "epaAzione": 0.099,
           "epaConcesso": -0.062,
           "partita": "2026_16_WAS_MIN"
         },
         {
-          "squadra": "SEA",
-          "nome": "Seattle Seahawks",
-          "avversario": "LA",
-          "attacco": 0.051,
-          "difesa": 0.118,
-          "netto": 0.17,
-          "epaAzione": 0.043,
-          "epaConcesso": -0.069,
-          "partita": "2026_16_LA_SEA"
-        },
-        {
-          "squadra": "GB",
-          "nome": "Green Bay Packers",
-          "avversario": "CHI",
-          "attacco": 0.039,
-          "difesa": 0.049,
-          "netto": 0.088,
-          "epaAzione": 0.045,
-          "epaConcesso": -0.003,
-          "partita": "2026_16_GB_CHI"
+          "squadra": "TB",
+          "nome": "Tampa Bay Buccaneers",
+          "avversario": "ATL",
+          "attacco": 0.119,
+          "difesa": 0.219,
+          "netto": 0.338,
+          "epaAzione": 0.151,
+          "epaConcesso": -0.242,
+          "partita": "2026_16_TB_ATL"
         }
       ],
       "difese": [
         {
+          "squadra": "CAR",
+          "nome": "Carolina Panthers",
+          "avversario": "PIT",
+          "attacco": -0.12,
+          "difesa": 0.345,
+          "netto": 0.225,
+          "epaAzione": -0.131,
+          "epaConcesso": -0.373,
+          "partita": "2026_16_CAR_PIT"
+        },
+        {
+          "squadra": "NO",
+          "nome": "New Orleans Saints",
+          "avversario": "ARI",
+          "attacco": 0.155,
+          "difesa": 0.232,
+          "netto": 0.387,
+          "epaAzione": 0.229,
+          "epaConcesso": -0.262,
+          "partita": "2026_16_ARI_NO"
+        },
+        {
+          "squadra": "TB",
+          "nome": "Tampa Bay Buccaneers",
+          "avversario": "ATL",
+          "attacco": 0.119,
+          "difesa": 0.219,
+          "netto": 0.338,
+          "epaAzione": 0.151,
+          "epaConcesso": -0.242,
+          "partita": "2026_16_TB_ATL"
+        },
+        {
           "squadra": "HOU",
           "nome": "Houston Texans",
           "avversario": "PHI",
-          "attacco": -0.102,
-          "difesa": 0.217,
+          "attacco": -0.101,
+          "difesa": 0.216,
           "netto": 0.115,
           "epaAzione": -0.071,
           "epaConcesso": -0.246,
           "partita": "2026_16_HOU_PHI"
         },
         {
-          "squadra": "SEA",
-          "nome": "Seattle Seahawks",
-          "avversario": "LA",
-          "attacco": 0.051,
-          "difesa": 0.118,
-          "netto": 0.17,
-          "epaAzione": 0.043,
-          "epaConcesso": -0.069,
-          "partita": "2026_16_LA_SEA"
-        },
-        {
-          "squadra": "PHI",
-          "nome": "Philadelphia Eagles",
-          "avversario": "HOU",
-          "attacco": -0.231,
-          "difesa": 0.089,
-          "netto": -0.142,
-          "epaAzione": -0.246,
-          "epaConcesso": -0.071,
-          "partita": "2026_16_HOU_PHI"
-        },
-        {
-          "squadra": "GB",
-          "nome": "Green Bay Packers",
-          "avversario": "CHI",
-          "attacco": 0.039,
-          "difesa": 0.049,
-          "netto": 0.088,
-          "epaAzione": 0.045,
-          "epaConcesso": -0.003,
-          "partita": "2026_16_GB_CHI"
-        },
-        {
-          "squadra": "CIN",
-          "nome": "Cincinnati Bengals",
-          "avversario": "IND",
-          "attacco": 0.167,
-          "difesa": 0.036,
-          "netto": 0.203,
-          "epaAzione": 0.194,
-          "epaConcesso": -0.064,
-          "partita": "2026_16_CIN_IND"
+          "squadra": "PIT",
+          "nome": "Pittsburgh Steelers",
+          "avversario": "CAR",
+          "attacco": -0.398,
+          "difesa": 0.18,
+          "netto": -0.218,
+          "epaAzione": -0.373,
+          "epaConcesso": -0.131,
+          "partita": "2026_16_CAR_PIT"
         }
       ],
       "migliori": [
         {
-          "squadra": "CIN",
-          "nome": "Cincinnati Bengals",
-          "avversario": "IND",
-          "attacco": 0.167,
-          "difesa": 0.036,
-          "netto": 0.203,
-          "epaAzione": 0.194,
-          "epaConcesso": -0.064,
-          "partita": "2026_16_CIN_IND"
+          "squadra": "NO",
+          "nome": "New Orleans Saints",
+          "avversario": "ARI",
+          "attacco": 0.155,
+          "difesa": 0.232,
+          "netto": 0.387,
+          "epaAzione": 0.229,
+          "epaConcesso": -0.262,
+          "partita": "2026_16_ARI_NO"
         },
         {
-          "squadra": "SEA",
-          "nome": "Seattle Seahawks",
-          "avversario": "LA",
-          "attacco": 0.051,
-          "difesa": 0.118,
-          "netto": 0.17,
-          "epaAzione": 0.043,
-          "epaConcesso": -0.069,
-          "partita": "2026_16_LA_SEA"
+          "squadra": "TB",
+          "nome": "Tampa Bay Buccaneers",
+          "avversario": "ATL",
+          "attacco": 0.119,
+          "difesa": 0.219,
+          "netto": 0.338,
+          "epaAzione": 0.151,
+          "epaConcesso": -0.242,
+          "partita": "2026_16_TB_ATL"
         },
         {
-          "squadra": "WAS",
-          "nome": "Washington Commanders",
-          "avversario": "MIN",
-          "attacco": 0.134,
-          "difesa": 0.034,
-          "netto": 0.168,
-          "epaAzione": 0.099,
-          "epaConcesso": -0.062,
-          "partita": "2026_16_WAS_MIN"
+          "squadra": "CAR",
+          "nome": "Carolina Panthers",
+          "avversario": "PIT",
+          "attacco": -0.12,
+          "difesa": 0.345,
+          "netto": 0.225,
+          "epaAzione": -0.131,
+          "epaConcesso": -0.373,
+          "partita": "2026_16_CAR_PIT"
         }
       ],
       "nota": "EPA per azione corretto per la forza dell'avversario (stesse stime degli indici): +0,10 vuol dire circa 6 punti in più di una squadra media contro lo stesso avversario."
@@ -150212,24 +151237,13 @@
         {
           "squadra": "NO",
           "nome": "New Orleans Saints",
-          "partite": 14,
-          "fatti1": 2.86,
-          "fatti2": 3.36,
-          "subiti1": 1.57,
-          "subiti2": 0.93,
-          "quota": 28.0,
-          "netto": 3.71
-        },
-        {
-          "squadra": "PIT",
-          "nome": "Pittsburgh Steelers",
-          "partite": 14,
-          "fatti1": 3.71,
-          "fatti2": 1.71,
-          "subiti1": 2.93,
-          "subiti2": 0.64,
-          "quota": 27.5,
-          "netto": 1.86
+          "partite": 15,
+          "fatti1": 3.13,
+          "fatti2": 3.13,
+          "subiti1": 1.67,
+          "subiti2": 0.87,
+          "quota": 26.7,
+          "netto": 3.73
         },
         {
           "squadra": "BUF",
@@ -150265,6 +151279,28 @@
           "netto": 0.93
         },
         {
+          "squadra": "PIT",
+          "nome": "Pittsburgh Steelers",
+          "partite": 15,
+          "fatti1": 3.47,
+          "fatti2": 1.6,
+          "subiti1": 2.73,
+          "subiti2": 0.6,
+          "quota": 27.0,
+          "netto": 1.73
+        },
+        {
+          "squadra": "TB",
+          "nome": "Tampa Bay Buccaneers",
+          "partite": 15,
+          "fatti1": 3.87,
+          "fatti2": 1.07,
+          "subiti1": 2.13,
+          "subiti2": 1.73,
+          "quota": 21.6,
+          "netto": 1.07
+        },
+        {
           "squadra": "CIN",
           "nome": "Cincinnati Bengals",
           "partite": 15,
@@ -150276,15 +151312,15 @@
           "netto": 1.0
         },
         {
-          "squadra": "TB",
-          "nome": "Tampa Bay Buccaneers",
-          "partite": 14,
-          "fatti1": 3.64,
-          "fatti2": 1.14,
+          "squadra": "CLE",
+          "nome": "Cleveland Browns",
+          "partite": 15,
+          "fatti1": 1.8,
+          "fatti2": 2.93,
           "subiti1": 2.07,
-          "subiti2": 1.86,
-          "quota": 21.2,
-          "netto": 0.86
+          "subiti2": 1.93,
+          "quota": 24.7,
+          "netto": 0.73
         },
         {
           "squadra": "LA",
@@ -150296,17 +151332,6 @@
           "subiti2": 1.13,
           "quota": 20.9,
           "netto": 0.8
-        },
-        {
-          "squadra": "CLE",
-          "nome": "Cleveland Browns",
-          "partite": 14,
-          "fatti1": 1.93,
-          "fatti2": 2.64,
-          "subiti1": 2.0,
-          "subiti2": 2.07,
-          "quota": 23.9,
-          "netto": 0.5
         },
         {
           "squadra": "DAL",
@@ -150364,17 +151389,6 @@
           "netto": 0.53
         },
         {
-          "squadra": "NE",
-          "nome": "New England Patriots",
-          "partite": 14,
-          "fatti1": 2.43,
-          "fatti2": 1.5,
-          "subiti1": 2.14,
-          "subiti2": 0.43,
-          "quota": 17.5,
-          "netto": 1.36
-        },
-        {
           "squadra": "LV",
           "nome": "Las Vegas Raiders",
           "partite": 14,
@@ -150388,13 +151402,24 @@
         {
           "squadra": "BAL",
           "nome": "Baltimore Ravens",
-          "partite": 14,
-          "fatti1": 2.29,
-          "fatti2": 1.5,
-          "subiti1": 2.64,
-          "subiti2": 2.14,
-          "quota": 17.1,
-          "netto": -1.0
+          "partite": 15,
+          "fatti1": 2.33,
+          "fatti2": 1.4,
+          "subiti1": 2.47,
+          "subiti2": 2.47,
+          "quota": 16.8,
+          "netto": -1.2
+        },
+        {
+          "squadra": "NE",
+          "nome": "New England Patriots",
+          "partite": 15,
+          "fatti1": 2.27,
+          "fatti2": 1.4,
+          "subiti1": 2.2,
+          "subiti2": 0.4,
+          "quota": 17.5,
+          "netto": 1.07
         },
         {
           "squadra": "DET",
@@ -150432,13 +151457,13 @@
         {
           "squadra": "CAR",
           "nome": "Carolina Panthers",
-          "partite": 14,
-          "fatti1": 2.43,
-          "fatti2": 0.93,
-          "subiti1": 4.07,
-          "subiti2": 0.79,
-          "quota": 11.6,
-          "netto": -1.5
+          "partite": 15,
+          "fatti1": 2.27,
+          "fatti2": 0.87,
+          "subiti1": 3.8,
+          "subiti2": 0.73,
+          "quota": 11.1,
+          "netto": -1.4
         },
         {
           "squadra": "TEN",
@@ -150454,13 +151479,13 @@
         {
           "squadra": "MIA",
           "nome": "Miami Dolphins",
-          "partite": 14,
-          "fatti1": 2.07,
-          "fatti2": 1.07,
-          "subiti1": 3.43,
-          "subiti2": 0.21,
-          "quota": 21.1,
-          "netto": -0.5
+          "partite": 15,
+          "fatti1": 1.93,
+          "fatti2": 1.0,
+          "subiti1": 3.2,
+          "subiti2": 0.4,
+          "quota": 19.2,
+          "netto": -0.67
         },
         {
           "squadra": "SF",
@@ -150474,6 +151499,17 @@
           "netto": -0.36
         },
         {
+          "squadra": "ARI",
+          "nome": "Arizona Cardinals",
+          "partite": 15,
+          "fatti1": 1.4,
+          "fatti2": 1.47,
+          "subiti1": 2.93,
+          "subiti2": 2.0,
+          "quota": 15.5,
+          "netto": -2.07
+        },
+        {
           "squadra": "GB",
           "nome": "Green Bay Packers",
           "partite": 15,
@@ -150485,37 +151521,26 @@
           "netto": 0.07
         },
         {
-          "squadra": "ARI",
-          "nome": "Arizona Cardinals",
-          "partite": 14,
-          "fatti1": 1.29,
-          "fatti2": 1.57,
-          "subiti1": 2.64,
-          "subiti2": 2.14,
-          "quota": 15.3,
-          "netto": -1.93
-        },
-        {
           "squadra": "LAC",
           "nome": "Los Angeles Chargers",
-          "partite": 14,
-          "fatti1": 1.43,
-          "fatti2": 1.29,
-          "subiti1": 4.57,
-          "subiti2": 0.36,
-          "quota": 15.1,
-          "netto": -2.21
+          "partite": 15,
+          "fatti1": 1.33,
+          "fatti2": 1.4,
+          "subiti1": 4.27,
+          "subiti2": 0.33,
+          "quota": 15.0,
+          "netto": -1.87
         },
         {
           "squadra": "ATL",
           "nome": "Atlanta Falcons",
-          "partite": 14,
-          "fatti1": 1.36,
-          "fatti2": 1.29,
-          "subiti1": 1.93,
-          "subiti2": 1.07,
-          "quota": 14.1,
-          "netto": -0.36
+          "partite": 15,
+          "fatti1": 1.47,
+          "fatti2": 1.2,
+          "subiti1": 2.27,
+          "subiti2": 1.0,
+          "quota": 14.8,
+          "netto": -0.6
         },
         {
           "squadra": "PHI",
@@ -150540,6 +151565,17 @@
           "netto": -2.57
         },
         {
+          "squadra": "NYJ",
+          "nome": "New York Jets",
+          "partite": 15,
+          "fatti1": 1.07,
+          "fatti2": 0.67,
+          "subiti1": 2.47,
+          "subiti2": 1.6,
+          "quota": 7.8,
+          "netto": -2.33
+        },
+        {
           "squadra": "MIN",
           "nome": "Minnesota Vikings",
           "partite": 15,
@@ -150549,22 +151585,11 @@
           "subiti2": 0.0,
           "quota": 8.7,
           "netto": 0.07
-        },
-        {
-          "squadra": "NYJ",
-          "nome": "New York Jets",
-          "partite": 14,
-          "fatti1": 0.93,
-          "fatti2": 0.71,
-          "subiti1": 2.64,
-          "subiti2": 1.71,
-          "quota": 7.6,
-          "netto": -2.71
         }
       ],
       "media": {
         "fatti1": 2.42,
-        "fatti2": 1.4
+        "fatti2": 1.38
       },
       "nota": "Punti a partita segnati e subiti dopo il two-minute warning (ultimi 2 minuti) del primo e del secondo tempo; quota = parte dei punti della squadra fatta in quei minuti. Sono pochi minuti a partita: come segnale per giocare va ancora misurata."
     },
@@ -150595,14 +151620,14 @@
         {
           "squadra": "CAR",
           "nome": "Carolina Panthers",
-          "partite": 14,
-          "flag": 8.0,
-          "yard": 68.1,
-          "subite": 6.93,
+          "partite": 15,
+          "flag": 7.87,
+          "yard": 67.0,
+          "subite": 7.0,
           "tipi": [
             [
               "falsa partenza",
-              21
+              22
             ],
             [
               "holding in attacco",
@@ -150610,25 +151635,25 @@
             ],
             [
               "interferenza in difesa",
-              12
+              13
             ]
           ]
         },
         {
           "squadra": "CLE",
           "nome": "Cleveland Browns",
-          "partite": 14,
-          "flag": 7.86,
-          "yard": 56.1,
-          "subite": 6.86,
+          "partite": 15,
+          "flag": 7.73,
+          "yard": 56.2,
+          "subite": 6.6,
           "tipi": [
+            [
+              "falsa partenza",
+              26
+            ],
             [
               "holding in attacco",
               25
-            ],
-            [
-              "falsa partenza",
-              24
             ],
             [
               "invasione della zona neutra",
@@ -150659,46 +151684,46 @@
           ]
         },
         {
-          "squadra": "BAL",
-          "nome": "Baltimore Ravens",
-          "partite": 14,
-          "flag": 7.36,
-          "yard": 55.4,
-          "subite": 5.14,
+          "squadra": "LAC",
+          "nome": "Los Angeles Chargers",
+          "partite": 15,
+          "flag": 7.33,
+          "yard": 55.9,
+          "subite": 6.73,
           "tipi": [
             [
               "falsa partenza",
-              31
+              27
             ],
             [
               "holding in attacco",
-              18
+              22
             ],
             [
-              "interferenza in difesa",
-              7
+              "gioco violento",
+              8
             ]
           ]
         },
         {
           "squadra": "NYJ",
           "nome": "New York Jets",
-          "partite": 14,
-          "flag": 7.36,
-          "yard": 56.6,
-          "subite": 5.86,
+          "partite": 15,
+          "flag": 7.33,
+          "yard": 56.1,
+          "subite": 6.0,
           "tipi": [
             [
               "falsa partenza",
-              19
+              21
             ],
             [
               "holding in attacco",
-              16
+              17
             ],
             [
               "ritardo di gioco",
-              11
+              12
             ]
           ]
         },
@@ -150725,46 +151750,24 @@
           ]
         },
         {
-          "squadra": "LAC",
-          "nome": "Los Angeles Chargers",
-          "partite": 14,
-          "flag": 7.21,
-          "yard": 55.6,
-          "subite": 6.93,
+          "squadra": "BAL",
+          "nome": "Baltimore Ravens",
+          "partite": 15,
+          "flag": 7.07,
+          "yard": 52.8,
+          "subite": 5.2,
           "tipi": [
             [
               "falsa partenza",
-              26
+              33
             ],
             [
               "holding in attacco",
-              21
+              18
             ],
             [
-              "gioco violento",
-              8
-            ]
-          ]
-        },
-        {
-          "squadra": "ATL",
-          "nome": "Atlanta Falcons",
-          "partite": 14,
-          "flag": 7.0,
-          "yard": 54.9,
-          "subite": 6.5,
-          "tipi": [
-            [
-              "holding in attacco",
-              23
-            ],
-            [
-              "falsa partenza",
-              15
-            ],
-            [
-              "ritardo di gioco",
-              11
+              "interferenza in difesa",
+              7
             ]
           ]
         },
@@ -150787,6 +151790,28 @@
             [
               "ritardo di gioco",
               9
+            ]
+          ]
+        },
+        {
+          "squadra": "ATL",
+          "nome": "Atlanta Falcons",
+          "partite": 15,
+          "flag": 6.93,
+          "yard": 57.3,
+          "subite": 6.53,
+          "tipi": [
+            [
+              "holding in attacco",
+              25
+            ],
+            [
+              "falsa partenza",
+              16
+            ],
+            [
+              "ritardo di gioco",
+              11
             ]
           ]
         },
@@ -150835,20 +151860,42 @@
           ]
         },
         {
-          "squadra": "TB",
-          "nome": "Tampa Bay Buccaneers",
-          "partite": 14,
-          "flag": 6.79,
-          "yard": 46.9,
-          "subite": 6.29,
+          "squadra": "NE",
+          "nome": "New England Patriots",
+          "partite": 15,
+          "flag": 6.8,
+          "yard": 52.4,
+          "subite": 6.33,
           "tipi": [
             [
               "falsa partenza",
-              26
+              17
             ],
             [
               "holding in attacco",
-              20
+              15
+            ],
+            [
+              "blocco illegale",
+              7
+            ]
+          ]
+        },
+        {
+          "squadra": "TB",
+          "nome": "Tampa Bay Buccaneers",
+          "partite": 15,
+          "flag": 6.8,
+          "yard": 48.5,
+          "subite": 6.27,
+          "tipi": [
+            [
+              "falsa partenza",
+              27
+            ],
+            [
+              "holding in attacco",
+              23
             ],
             [
               "ritardo di gioco",
@@ -150875,28 +151922,6 @@
             [
               "maschera",
               5
-            ]
-          ]
-        },
-        {
-          "squadra": "NE",
-          "nome": "New England Patriots",
-          "partite": 14,
-          "flag": 6.71,
-          "yard": 51.5,
-          "subite": 6.29,
-          "tipi": [
-            [
-              "falsa partenza",
-              16
-            ],
-            [
-              "holding in attacco",
-              15
-            ],
-            [
-              "blocco illegale",
-              7
             ]
           ]
         },
@@ -151011,28 +152036,6 @@
           ]
         },
         {
-          "squadra": "MIA",
-          "nome": "Miami Dolphins",
-          "partite": 14,
-          "flag": 6.5,
-          "yard": 49.2,
-          "subite": 7.29,
-          "tipi": [
-            [
-              "holding in attacco",
-              24
-            ],
-            [
-              "falsa partenza",
-              14
-            ],
-            [
-              "ritardo di gioco",
-              5
-            ]
-          ]
-        },
-        {
           "squadra": "LA",
           "nome": "Los Angeles Rams",
           "partite": 15,
@@ -151051,6 +152054,28 @@
             [
               "fuorigioco in difesa",
               11
+            ]
+          ]
+        },
+        {
+          "squadra": "MIA",
+          "nome": "Miami Dolphins",
+          "partite": 15,
+          "flag": 6.33,
+          "yard": 48.4,
+          "subite": 7.4,
+          "tipi": [
+            [
+              "holding in attacco",
+              24
+            ],
+            [
+              "falsa partenza",
+              14
+            ],
+            [
+              "holding in difesa",
+              6
             ]
           ]
         },
@@ -151079,18 +152104,18 @@
         {
           "squadra": "ARI",
           "nome": "Arizona Cardinals",
-          "partite": 14,
-          "flag": 6.21,
-          "yard": 54.5,
-          "subite": 4.86,
+          "partite": 15,
+          "flag": 6.13,
+          "yard": 52.9,
+          "subite": 4.87,
           "tipi": [
             [
               "falsa partenza",
-              20
+              24
             ],
             [
               "holding in attacco",
-              12
+              13
             ],
             [
               "interferenza in difesa",
@@ -151165,16 +152190,38 @@
           ]
         },
         {
+          "squadra": "PIT",
+          "nome": "Pittsburgh Steelers",
+          "partite": 15,
+          "flag": 5.8,
+          "yard": 49.6,
+          "subite": 6.87,
+          "tipi": [
+            [
+              "holding in attacco",
+              19
+            ],
+            [
+              "falsa partenza",
+              10
+            ],
+            [
+              "gioco violento",
+              8
+            ]
+          ]
+        },
+        {
           "squadra": "NO",
           "nome": "New Orleans Saints",
-          "partite": 14,
-          "flag": 5.86,
-          "yard": 43.8,
-          "subite": 7.14,
+          "partite": 15,
+          "flag": 5.8,
+          "yard": 42.5,
+          "subite": 7.0,
           "tipi": [
             [
               "falsa partenza",
-              16
+              18
             ],
             [
               "holding in attacco",
@@ -151183,28 +152230,6 @@
             [
               "holding in difesa",
               6
-            ]
-          ]
-        },
-        {
-          "squadra": "PIT",
-          "nome": "Pittsburgh Steelers",
-          "partite": 14,
-          "flag": 5.64,
-          "yard": 49.2,
-          "subite": 6.93,
-          "tipi": [
-            [
-              "holding in attacco",
-              18
-            ],
-            [
-              "gioco violento",
-              7
-            ],
-            [
-              "falsa partenza",
-              7
             ]
           ]
         },
@@ -151275,7 +152300,7 @@
           ]
         }
       ],
-      "media": 6.65,
+      "media": 6.64,
       "nota": "Penalità accettate a partita (le rifiutate non contano). Se in un'azione ci sono più flag, nflverse ne registra una sola.",
       "arbitri": [
         {
