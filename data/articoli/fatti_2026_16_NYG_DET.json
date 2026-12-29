@@ -17,7 +17,7 @@
  "sfidaDiDivision": false,
  "mercato": {
   "favorita": "Detroit Lions",
-  "vantaggio": 6.0,
+  "vantaggio": 7.0,
   "totale": 50.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
@@ -132,7 +132,12 @@
     "stagione": "745 yard di corsa, 5 TD",
     "posizioneNellaLega": 19,
     "eta": 24,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Illness"
+    }
    },
    {
     "nome": "Malik Nabers",
@@ -169,7 +174,56 @@
     "daSquadra": "Dallas Cowboys"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Jon Runyan",
+    "ruolo": "G",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Darnell Mooney",
+    "ruolo": "WR",
+    "stato": "Out",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Paulson Adebo",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Shoulder",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Kayvon Thibodeaux",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Jaw",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Deonte Banks",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Concussion",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Cam Skattebo",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Illness",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "padroniDiCasa": {
   "squadra": "Detroit Lions",
@@ -261,7 +315,12 @@
     "stagione": "1.125 yard ricevute, 96 ricezioni, 9 TD",
     "posizioneNellaLega": 8,
     "eta": 27,
-    "rispettoAllAnnoScorso": "sugli stessi livelli"
+    "rispettoAllAnnoScorso": "sugli stessi livelli",
+    "rapportoInfortuni": {
+     "stato": "Questionable",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Ribs"
+    }
    },
    {
     "nome": "Jameson Williams",
@@ -300,10 +359,377 @@
     "daSquadra": "Dallas Cowboys"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Amon-Ra St. Brown",
+    "ruolo": "WR",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Ribs",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Trevor Nowaske",
+    "ruolo": "LB",
+    "stato": "Questionable",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Illness",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Giovanni Manu",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Achilles",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Sione Vaki",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Concussion",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Thomas Harper",
+    "ruolo": "S",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Blake Miller",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   }
+  ]
  },
  "colori": {
   "ospite": "#0B2265",
   "casa": "#0076B6"
+ },
+ "partitaGiocata": {
+  "risultato": "New York Giants 10 - Detroit Lions 17",
+  "puntiOspite": 10,
+  "puntiCasa": 17,
+  "vincitore": "Detroit Lions",
+  "scarto": 7,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 0,
+    "casa": 0
+   },
+   {
+    "quarto": "2°",
+    "ospite": 0,
+    "casa": 14
+   },
+   {
+    "quarto": "3°",
+    "ospite": 0,
+    "casa": 0
+   },
+   {
+    "quarto": "4°",
+    "ospite": 10,
+    "casa": 3
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "2",
+    "tempo": "11:23",
+    "squadra": "Detroit Lions",
+    "tipo": "touchdown",
+    "azione": "Goff lancia corto al centro per Gibbs, 4 yard: touchdown",
+    "chi": [
+     "Goff",
+     "Gibbs"
+    ],
+    "giocatori": [
+     "Jared Goff",
+     "Jahmyr Gibbs"
+    ],
+    "punteggioDopo": "New York Giants 0 - Detroit Lions 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "01:16",
+    "squadra": "Detroit Lions",
+    "tipo": "touchdown",
+    "azione": "Gibbs corre a sinistra, 20 yard: touchdown",
+    "chi": [
+     "Gibbs"
+    ],
+    "giocatori": [
+     "Jahmyr Gibbs"
+    ],
+    "punteggioDopo": "New York Giants 0 - Detroit Lions 14"
+   },
+   {
+    "quarto": "4",
+    "tempo": "15:00",
+    "squadra": "New York Giants",
+    "tipo": "touchdown",
+    "azione": "McCarthy lancia lungo a sinistra per Likely, 40 yard: touchdown",
+    "chi": [
+     "McCarthy",
+     "Likely"
+    ],
+    "giocatori": [
+     "J.J. McCarthy",
+     "Isaiah Likely"
+    ],
+    "punteggioDopo": "New York Giants 7 - Detroit Lions 14"
+   },
+   {
+    "quarto": "4",
+    "tempo": "10:02",
+    "squadra": "New York Giants",
+    "tipo": "field goal",
+    "azione": "Sauls: field goal da 44 yard riuscito",
+    "chi": [
+     "Sauls"
+    ],
+    "giocatori": [
+     "Ben Sauls"
+    ],
+    "punteggioDopo": "New York Giants 10 - Detroit Lions 14"
+   },
+   {
+    "quarto": "4",
+    "tempo": "03:14",
+    "squadra": "Detroit Lions",
+    "tipo": "field goal",
+    "azione": "Bates: field goal da 37 yard riuscito",
+    "chi": [
+     "Bates"
+    ],
+    "giocatori": [
+     "Jake Bates"
+    ],
+    "punteggioDopo": "New York Giants 10 - Detroit Lions 17"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "01:26",
+    "squadra": "New York Giants",
+    "azione": "Sauls: field goal da 49 yard sbagliato",
+    "chi": [
+     "Sauls"
+    ],
+    "giocatori": [
+     "Ben Sauls"
+    ],
+    "probabilitaVittoria": "Detroit Lions da 69% a 75%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "13:13",
+    "squadra": "Detroit Lions",
+    "azione": "Goff lancia lungo a destra per Williams, 42 yard",
+    "chi": [
+     "Goff",
+     "Williams"
+    ],
+    "giocatori": [
+     "Jared Goff",
+     "Jameson Williams"
+    ],
+    "probabilitaVittoria": "Detroit Lions da 76% a 82%"
+   },
+   {
+    "quarto": "2",
+    "tempo": "03:58",
+    "squadra": "New York Giants",
+    "azione": "McCarthy: lancio corto al centro per Likely incompleto",
+    "chi": [
+     "McCarthy"
+    ],
+    "giocatori": [
+     "J.J. McCarthy",
+     "Isaiah Likely"
+    ],
+    "probabilitaVittoria": "Detroit Lions da 83% a 88%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "15:00",
+    "squadra": "New York Giants",
+    "azione": "McCarthy lancia lungo a sinistra per Likely, 40 yard: touchdown",
+    "chi": [
+     "McCarthy",
+     "Likely"
+    ],
+    "giocatori": [
+     "J.J. McCarthy",
+     "Isaiah Likely"
+    ],
+    "probabilitaVittoria": "Detroit Lions da 96% a 89%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "11:50",
+    "squadra": "Detroit Lions",
+    "azione": "Goff subisce un sack, -8 yard (perdita), fumble, recuperato da Smoot (NYG)",
+    "chi": [
+     "Goff"
+    ],
+    "giocatori": [
+     "Jared Goff",
+     "Abdul Carter",
+     "Dawuane Smoot"
+    ],
+    "probabilitaVittoria": "Detroit Lions da 93% a 83%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 256,
+    "yardLancio": 208,
+    "yardCorsa": 67,
+    "azioni": 54,
+    "primiDown": 12,
+    "terziDown": "1/12",
+    "quartiDown": "2/3",
+    "palle perse": 0,
+    "sackSubiti": 2,
+    "penalita": 5,
+    "possesso": "24:24"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 353,
+    "yardLancio": 275,
+    "yardCorsa": 113,
+    "azioni": 65,
+    "primiDown": 19,
+    "terziDown": "6/14",
+    "quartiDown": "0/0",
+    "palle perse": 2,
+    "sackSubiti": 3,
+    "penalita": 3,
+    "possesso": "35:36"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "J.J. McCarthy",
+     "completiTentati": "16/29",
+     "yardLanciate": 182,
+     "tdLancio": 1,
+     "intercettiSubiti": 0,
+     "sackSubiti": 2,
+     "yardCorsa": 5
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Tyrone Tracy Jr.",
+     "posizione": "RB",
+     "corse": 10,
+     "yardCorsa": 34,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Isaiah Likely",
+     "posizione": "TE",
+     "ricezioni": 7,
+     "bersagli": 11,
+     "yardRicevute": 96,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jalin Hyatt",
+     "posizione": "WR",
+     "ricezioni": 2,
+     "bersagli": 2,
+     "yardRicevute": 45,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Jevon Holland",
+     "posizione": "SAF",
+     "placcaggi": 10,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 1,
+     "passaggiDeviati": 1
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Jared Goff",
+     "completiTentati": "24/32",
+     "yardLanciate": 275,
+     "tdLancio": 1,
+     "intercettiSubiti": 0,
+     "sackSubiti": 3,
+     "yardCorsa": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jahmyr Gibbs",
+     "posizione": "RB",
+     "corse": 25,
+     "yardCorsa": 94,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Amon-Ra St. Brown",
+     "posizione": "WR",
+     "ricezioni": 5,
+     "bersagli": 9,
+     "yardRicevute": 104,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jameson Williams",
+     "posizione": "WR",
+     "ricezioni": 6,
+     "bersagli": 6,
+     "yardRicevute": 94,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Brian Branch",
+     "posizione": "SAF",
+     "placcaggi": 6,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 1,
+     "passaggiDeviati": 1
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Detroit Lions favoriti di 7: hanno vinto ma con un margine più stretto",
+   "totale": "27 punti in tutto contro un totale di 50,5: sotto"
+  },
+  "bilancioDopo": {
+   "ospiti": "8-6-1",
+   "padroniDiCasa": "12-3"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": "4 vittorie di fila"
+  },
+  "video": "rx1GOtYjOzI"
  }
 }
