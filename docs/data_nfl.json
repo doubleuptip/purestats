@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-28T21:22:50.411394+00:00",
+  "aggiornato": "2026-12-29T05:34:44.492324+00:00",
   "campionato": "NFL",
   "fonte": "nflverse (CC BY 4.0)",
   "stagioni": [
@@ -10,7 +10,7 @@
     "2022"
   ],
   "totalePartite": 1411,
-  "partiteGiocate": 1378,
+  "partiteGiocate": 1379,
   "squadre": [
     {
       "nome": "BUF",
@@ -219,29 +219,29 @@
       "nomeCompleto": "Detroit Lions",
       "conference": "NFC",
       "division": "NFC North",
-      "partite": 86,
-      "vittorie": 58,
+      "partite": 87,
+      "vittorie": 59,
       "sconfitte": 28,
       "pareggi": 0,
-      "percVittorie": 67.4,
-      "mediaFatti": 28.8,
-      "mediaSubiti": 23.5,
-      "differenza": 456,
+      "percVittorie": 67.8,
+      "mediaFatti": 28.7,
+      "mediaSubiti": 23.3,
+      "differenza": 463,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
-          "vittorie": 11,
+          "partite": 15,
+          "vittorie": 12,
           "sconfitte": 3,
           "pareggi": 0,
-          "percVittorie": 78.6,
-          "puntiFatti": 401,
-          "puntiSubiti": 319,
-          "mediaFatti": 28.6,
-          "mediaSubiti": 22.8,
-          "differenza": 82,
-          "vittorieCasa": 7,
-          "partiteCasa": 8,
+          "percVittorie": 80.0,
+          "puntiFatti": 418,
+          "puntiSubiti": 329,
+          "mediaFatti": 27.9,
+          "mediaSubiti": 21.9,
+          "differenza": 89,
+          "vittorieCasa": 8,
+          "partiteCasa": 9,
           "vittorieFuori": 4,
           "partiteFuori": 6
         },
@@ -2744,31 +2744,31 @@
       "nomeCompleto": "New York Giants",
       "conference": "NFC",
       "division": "NFC East",
-      "partite": 84,
+      "partite": 85,
       "vittorie": 31,
-      "sconfitte": 51,
+      "sconfitte": 52,
       "pareggi": 2,
-      "percVittorie": 36.9,
-      "mediaFatti": 19.5,
-      "mediaSubiti": 24.1,
-      "differenza": -385,
+      "percVittorie": 36.5,
+      "mediaFatti": 19.4,
+      "mediaSubiti": 24.0,
+      "differenza": -392,
       "perStagione": [
         {
           "stagione": "2026",
-          "partite": 14,
+          "partite": 15,
           "vittorie": 8,
-          "sconfitte": 5,
+          "sconfitte": 6,
           "pareggi": 1,
-          "percVittorie": 57.1,
-          "puntiFatti": 314,
-          "puntiSubiti": 328,
-          "mediaFatti": 22.4,
-          "mediaSubiti": 23.4,
-          "differenza": -14,
+          "percVittorie": 53.3,
+          "puntiFatti": 324,
+          "puntiSubiti": 345,
+          "mediaFatti": 21.6,
+          "mediaSubiti": 23.0,
+          "differenza": -21,
           "vittorieCasa": 5,
           "partiteCasa": 8,
           "vittorieFuori": 3,
-          "partiteFuori": 6
+          "partiteFuori": 7
         },
         {
           "stagione": "2025",
@@ -149048,11 +149048,102 @@
       "oraIt": "02:15",
       "casa": "DET",
       "ospite": "NYG",
-      "pc": null,
-      "po": null,
+      "pc": 17,
+      "po": 10,
       "stadio": "Ford Field",
-      "giocatoriCasa": [],
-      "giocatoriOspite": []
+      "giocatoriCasa": [
+        {
+          "nome": "Jared Goff",
+          "ruolo": "QB",
+          "valore": 275,
+          "misura": "yard passate",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Jahmyr Gibbs",
+          "ruolo": "RB",
+          "valore": 94,
+          "misura": "yard corse",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Amon-Ra St. Brown",
+          "ruolo": "WR",
+          "valore": 104,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "5 ric."
+          ]
+        },
+        {
+          "nome": "Jameson Williams",
+          "ruolo": "WR",
+          "valore": 94,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "6 ric."
+          ]
+        },
+        {
+          "nome": "Sam LaPorta",
+          "ruolo": "TE",
+          "valore": 25,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        }
+      ],
+      "giocatoriOspite": [
+        {
+          "nome": "J.J. McCarthy",
+          "ruolo": "QB",
+          "valore": 182,
+          "misura": "yard passate",
+          "dettagli": [
+            "1 TD"
+          ]
+        },
+        {
+          "nome": "Tyrone Tracy Jr.",
+          "ruolo": "RB",
+          "valore": 34,
+          "misura": "yard corse",
+          "dettagli": []
+        },
+        {
+          "nome": "Jalin Hyatt",
+          "ruolo": "WR",
+          "valore": 45,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "2 ric."
+          ]
+        },
+        {
+          "nome": "Malik Nabers",
+          "ruolo": "WR",
+          "valore": 34,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "3 ric."
+          ]
+        },
+        {
+          "nome": "Isaiah Likely",
+          "ruolo": "TE",
+          "valore": 96,
+          "misura": "yard ricevute",
+          "dettagli": [
+            "7 ric.",
+            "1 TD"
+          ]
+        }
+      ]
     },
     {
       "stagione": "2026",
@@ -151073,15 +151164,98 @@
         "oraIt": "02:15",
         "casa": "DET",
         "ospite": "NYG",
-        "pc": null,
-        "po": null,
+        "pc": 17,
+        "po": 10,
         "favorita": "DET",
         "linea": 7.0,
         "totaleLinea": 50.5,
         "battutaDa": null,
-        "totaleEsito": null,
-        "scartoLinea": null,
-        "stadio": "Ford Field"
+        "totaleEsito": "under",
+        "scartoLinea": 0.0,
+        "stadio": "Ford Field",
+        "highlights": "https://www.youtube.com/results?search_query=New+York+Giants+vs.+Detroit+Lions+highlights+December+28%2C+2026+NFL",
+        "momenti": [
+          {
+            "quarto": "1",
+            "tempo": "01:26",
+            "squadra": "NYG",
+            "descrizione": "30-B.Sauls 49 yard field goal is No Good, Hit Right Upright, Center-58-B.Mann, Holder-15-J.Stout.",
+            "testo": "Sauls: field goal da 49 yard sbagliato",
+            "chi": [
+              "Sauls"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 69,
+            "casaDopo": 75
+          },
+          {
+            "quarto": "2",
+            "tempo": "13:13",
+            "squadra": "DET",
+            "descrizione": "16-J.Goff pass deep right to 1-J.Williams to NYG 7 for 42 yards (31-N.Jones) [98-D.Reader].",
+            "testo": "Goff lancia lungo a destra per Williams, 42 yard",
+            "chi": [
+              "Goff",
+              "Williams"
+            ],
+            "yard": 42.0,
+            "touchdown": false,
+            "casaPrima": 76,
+            "casaDopo": 82
+          },
+          {
+            "quarto": "2",
+            "tempo": "03:58",
+            "squadra": "NYG",
+            "descrizione": "18-J.McCarthy pass incomplete short middle to 9-I.Likely (55-D.Barnes, 21-R.McCreary). ** Injury Update: NYG-65-F.Mauigoa has returned to the game.",
+            "testo": "McCarthy: lancio corto al centro per Likely incompleto",
+            "chi": [
+              "McCarthy"
+            ],
+            "yard": 0.0,
+            "touchdown": false,
+            "casaPrima": 83,
+            "casaDopo": 88
+          },
+          {
+            "quarto": "4",
+            "tempo": "15:00",
+            "squadra": "NYG",
+            "descrizione": "18-J.McCarthy pass deep left to 9-I.Likely for 40 yards, TOUCHDOWN.",
+            "testo": "McCarthy lancia lungo a sinistra per Likely, 40 yard: touchdown",
+            "chi": [
+              "McCarthy",
+              "Likely"
+            ],
+            "yard": 40.0,
+            "touchdown": true,
+            "casaPrima": 96,
+            "casaDopo": 89,
+            "clip": {
+              "id": "SpisAOtdm3c",
+              "titolo": "Isaiah Likely gets the TD and the Giants are right back in it 👀"
+            }
+          },
+          {
+            "quarto": "4",
+            "tempo": "11:50",
+            "squadra": "DET",
+            "descrizione": "16-J.Goff sacked at NYG 44 for -8 yards (3-A.Carter). FUMBLES (3-A.Carter) [3-A.Carter], RECOVERED by NYG-96-D.Smoot at NYG 45.",
+            "testo": "Goff subisce un sack, -8 yard (perdita), fumble, recuperato da Smoot (NYG)",
+            "chi": [
+              "Goff"
+            ],
+            "yard": -9.0,
+            "touchdown": false,
+            "casaPrima": 93,
+            "casaDopo": 83
+          }
+        ],
+        "video": {
+          "id": "rx1GOtYjOzI",
+          "titolo": "New York Giants vs Detroit Lions Game Highlights | 2026 NFL Season Week 16"
+        }
       }
     ],
     "sorprese": [
@@ -151104,12 +151278,12 @@
         "battutaDa": "WAS"
       }
     ],
-    "completa": false,
+    "completa": true,
     "riepilogo": {
-      "partite": 15,
+      "partite": 16,
       "favoriteCoperte": 9,
       "over": 3,
-      "under": 12
+      "under": 13
     },
     "prestazioni": {
       "lanci": [
@@ -151146,12 +151320,12 @@
           "dettagli": "3 TD · 2 INT"
         },
         {
-          "nome": "Jordan Love",
+          "nome": "Jared Goff",
           "ruolo": "QB",
-          "squadra": "GB",
-          "avversario": "CHI",
-          "valore": 270,
-          "dettagli": "2 TD · 2 INT"
+          "squadra": "DET",
+          "avversario": "NYG",
+          "valore": 275,
+          "dettagli": "1 TD"
         }
       ],
       "corse": [
@@ -151432,20 +151606,20 @@
           "dettagli": "1 intercetti"
         },
         {
+          "nome": "Roger McCreary",
+          "ruolo": "CB",
+          "squadra": "DET",
+          "avversario": "NYG",
+          "valore": 3,
+          "dettagli": ""
+        },
+        {
           "nome": "Nohl Williams",
           "ruolo": "CB",
           "squadra": "KC",
           "avversario": "SF",
           "valore": 3,
           "dettagli": "1 intercetti"
-        },
-        {
-          "nome": "Davison Igbinosun",
-          "ruolo": "CB",
-          "squadra": "BUF",
-          "avversario": "DEN",
-          "valore": 3,
-          "dettagli": ""
         }
       ]
     },
@@ -151603,7 +151777,7 @@
           "avversario": "IND",
           "attacco": 0.168,
           "difesa": 0.035,
-          "netto": 0.203,
+          "netto": 0.202,
           "epaAzione": 0.194,
           "epaConcesso": -0.064,
           "partita": "2026_16_CIN_IND"
@@ -151625,7 +151799,7 @@
           "avversario": "DEN",
           "attacco": 0.152,
           "difesa": -0.027,
-          "netto": 0.125,
+          "netto": 0.124,
           "epaAzione": 0.15,
           "epaConcesso": 0.051,
           "partita": "2026_16_BUF_DEN"
@@ -151645,9 +151819,9 @@
           "squadra": "TB",
           "nome": "Tampa Bay Buccaneers",
           "avversario": "ATL",
-          "attacco": 0.119,
+          "attacco": 0.12,
           "difesa": 0.219,
-          "netto": 0.338,
+          "netto": 0.339,
           "epaAzione": 0.151,
           "epaConcesso": -0.242,
           "partita": "2026_16_TB_ATL"
@@ -151658,9 +151832,9 @@
           "squadra": "KC",
           "nome": "Kansas City Chiefs",
           "avversario": "SF",
-          "attacco": -0.035,
+          "attacco": -0.036,
           "difesa": 0.39,
-          "netto": 0.355,
+          "netto": 0.354,
           "epaAzione": -0.031,
           "epaConcesso": -0.31,
           "partita": "2026_16_SF_KC"
@@ -151669,7 +151843,7 @@
           "squadra": "CAR",
           "nome": "Carolina Panthers",
           "avversario": "PIT",
-          "attacco": -0.12,
+          "attacco": -0.119,
           "difesa": 0.345,
           "netto": 0.225,
           "epaAzione": -0.131,
@@ -151691,9 +151865,9 @@
           "squadra": "TB",
           "nome": "Tampa Bay Buccaneers",
           "avversario": "ATL",
-          "attacco": 0.119,
+          "attacco": 0.12,
           "difesa": 0.219,
-          "netto": 0.338,
+          "netto": 0.339,
           "epaAzione": 0.151,
           "epaConcesso": -0.242,
           "partita": "2026_16_TB_ATL"
@@ -151726,9 +151900,9 @@
           "squadra": "KC",
           "nome": "Kansas City Chiefs",
           "avversario": "SF",
-          "attacco": -0.035,
+          "attacco": -0.036,
           "difesa": 0.39,
-          "netto": 0.355,
+          "netto": 0.354,
           "epaAzione": -0.031,
           "epaConcesso": -0.31,
           "partita": "2026_16_SF_KC"
@@ -151737,9 +151911,9 @@
           "squadra": "TB",
           "nome": "Tampa Bay Buccaneers",
           "avversario": "ATL",
-          "attacco": 0.119,
+          "attacco": 0.12,
           "difesa": 0.219,
-          "netto": 0.338,
+          "netto": 0.339,
           "epaAzione": 0.151,
           "epaConcesso": -0.242,
           "partita": "2026_16_TB_ATL"
@@ -151915,6 +152089,17 @@
           "netto": 0.27
         },
         {
+          "squadra": "DET",
+          "nome": "Detroit Lions",
+          "partite": 15,
+          "fatti1": 2.73,
+          "fatti2": 1.13,
+          "subiti1": 1.07,
+          "subiti2": 1.87,
+          "quota": 13.9,
+          "netto": 0.93
+        },
+        {
           "squadra": "BAL",
           "nome": "Baltimore Ravens",
           "partite": 15,
@@ -151935,17 +152120,6 @@
           "subiti2": 0.4,
           "quota": 17.5,
           "netto": 1.07
-        },
-        {
-          "squadra": "DET",
-          "nome": "Detroit Lions",
-          "partite": 14,
-          "fatti1": 2.43,
-          "fatti2": 1.21,
-          "subiti1": 1.14,
-          "subiti2": 2.0,
-          "quota": 12.7,
-          "netto": 0.5
         },
         {
           "squadra": "IND",
@@ -152071,13 +152245,13 @@
         {
           "squadra": "NYG",
           "nome": "New York Giants",
-          "partite": 14,
-          "fatti1": 1.36,
-          "fatti2": 0.93,
-          "subiti1": 3.43,
-          "subiti2": 1.43,
-          "quota": 10.2,
-          "netto": -2.57
+          "partite": 15,
+          "fatti1": 1.27,
+          "fatti2": 0.87,
+          "subiti1": 3.67,
+          "subiti2": 1.33,
+          "quota": 9.9,
+          "netto": -2.87
         },
         {
           "squadra": "NYJ",
@@ -152375,28 +152549,6 @@
           ]
         },
         {
-          "squadra": "NYG",
-          "nome": "New York Giants",
-          "partite": 14,
-          "flag": 6.86,
-          "yard": 60.3,
-          "subite": 7.36,
-          "tipi": [
-            [
-              "falsa partenza",
-              26
-            ],
-            [
-              "interferenza in difesa",
-              15
-            ],
-            [
-              "holding in attacco",
-              11
-            ]
-          ]
-        },
-        {
           "squadra": "NE",
           "nome": "New England Patriots",
           "partite": 15,
@@ -152459,6 +152611,28 @@
             [
               "maschera",
               5
+            ]
+          ]
+        },
+        {
+          "squadra": "NYG",
+          "nome": "New York Giants",
+          "partite": 15,
+          "flag": 6.73,
+          "yard": 58.2,
+          "subite": 7.07,
+          "tipi": [
+            [
+              "falsa partenza",
+              26
+            ],
+            [
+              "interferenza in difesa",
+              15
+            ],
+            [
+              "holding in attacco",
+              12
             ]
           ]
         },
@@ -152529,28 +152703,6 @@
           ]
         },
         {
-          "squadra": "DET",
-          "nome": "Detroit Lions",
-          "partite": 14,
-          "flag": 6.57,
-          "yard": 52.7,
-          "subite": 5.71,
-          "tipi": [
-            [
-              "falsa partenza",
-              25
-            ],
-            [
-              "holding in attacco",
-              15
-            ],
-            [
-              "interferenza in difesa",
-              11
-            ]
-          ]
-        },
-        {
           "squadra": "LA",
           "nome": "Los Angeles Rams",
           "partite": 15,
@@ -152613,6 +152765,28 @@
             [
               "holding in difesa",
               6
+            ]
+          ]
+        },
+        {
+          "squadra": "DET",
+          "nome": "Detroit Lions",
+          "partite": 15,
+          "flag": 6.33,
+          "yard": 52.2,
+          "subite": 5.67,
+          "tipi": [
+            [
+              "falsa partenza",
+              25
+            ],
+            [
+              "holding in attacco",
+              17
+            ],
+            [
+              "interferenza in difesa",
+              12
             ]
           ]
         },
@@ -152815,7 +152989,7 @@
           ]
         }
       ],
-      "media": 6.64,
+      "media": 6.63,
       "nota": "Penalità accettate a partita (le rifiutate non contano). Se in un'azione ci sono più flag, nflverse ne registra una sola.",
       "arbitri": [
         {
