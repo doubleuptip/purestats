@@ -163,5 +163,186 @@
  "colori": {
   "ospite": "#00539b",
   "casa": "#cc0033"
+ },
+ "partitaGiocata": {
+  "risultato": "Duke 14 - Arizona 24",
+  "puntiOspite": 14,
+  "puntiCasa": 24,
+  "vincitore": "Arizona",
+  "scarto": 10,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "14:53",
+    "squadra": "Duke",
+    "azione": "N.Fifita subisce un sack, −10 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Duke da 39% a 42%",
+    "giocatori": [
+     "Noah Fifita"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "6:03",
+    "squadra": "Duke",
+    "azione": "D.Mahan corre al centro, 2 yard",
+    "evento": "",
+    "probabilitaVittoria": "Duke da 47% a 56%",
+    "giocatori": [
+     "Dan Mahan"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "9:30",
+    "squadra": "Arizona",
+    "azione": "Noah Fifita lancia per Chris Hunter III, 2 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Arizona da 76% a 86%",
+    "giocatori": []
+   },
+   {
+    "quarto": "4",
+    "tempo": "13:36",
+    "squadra": "Arizona",
+    "azione": "D.Mahan lancia corto a destra per J.Burton, 2 yard, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "Arizona da 90% a 93%",
+    "giocatori": [
+     "Dan Mahan",
+     "Jonah Burton"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "7:29",
+    "squadra": "Arizona",
+    "azione": "N.Fifita lancia corto a destra per G.Richardson, 14 yard",
+    "evento": "",
+    "probabilitaVittoria": "Arizona da 67% a 80%",
+    "giocatori": [
+     "Noah Fifita",
+     "Giovanni Richardson"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "4:57",
+    "squadra": "Arizona",
+    "azione": "N.Fifita corre al centro, 2 yard",
+    "evento": "",
+    "probabilitaVittoria": "Arizona da 76% a 86%",
+    "giocatori": [
+     "Noah Fifita"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 384,
+    "azioni": 63,
+    "palle perse": 0,
+    "penalita": 6,
+    "yardPenalita": 50
+   },
+   "padroniDiCasa": {
+    "yardTotali": 393,
+    "azioni": 65,
+    "palle perse": 2,
+    "penalita": 6,
+    "yardPenalita": 54
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Dan Mahan",
+     "completiTentati": "23/33",
+     "yardLanciate": 307,
+     "tdLancio": 0,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Nate Sheppard",
+     "corse": 16,
+     "yardCorsa": 54,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jaivon Solomon",
+     "ricezioni": 4,
+     "yardRicevute": 96,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jonah Burton",
+     "ricezioni": 3,
+     "yardRicevute": 49,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Kevin O'Connor",
+     "placcaggi": 5,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Noah Fifita",
+     "completiTentati": "28/34",
+     "yardLanciate": 297,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Quincy Craig",
+     "corse": 9,
+     "yardCorsa": 44,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Giovanni Richardson",
+     "ricezioni": 8,
+     "yardRicevute": 67,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Brandon Phelps",
+     "ricezioni": 2,
+     "yardRicevute": 59,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Malcolm Hartzog Jr.",
+     "placcaggi": 6,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "7-6",
+   "padroniDiCasa": "10-3"
+  },
+  "video": "8rXdkOwQ6r4"
  }
 }

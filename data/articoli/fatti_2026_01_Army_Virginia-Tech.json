@@ -163,5 +163,166 @@
  "colori": {
   "ospite": "#000000",
   "casa": "#861f41"
+ },
+ "partitaGiocata": {
+  "risultato": "Army 34 - Virginia Tech 18",
+  "puntiOspite": 34,
+  "puntiCasa": 18,
+  "vincitore": "Army",
+  "scarto": 16,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "13:10",
+    "squadra": "Army",
+    "azione": "G.Nwawuihe corre a destra, 60 yard",
+    "evento": "",
+    "probabilitaVittoria": "Army da 42% a 51%",
+    "giocatori": [
+     "Godspower Nwawuihe"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "10:17",
+    "squadra": "Army",
+    "azione": "C.Hellums corre a destra, 5 yard",
+    "evento": "",
+    "probabilitaVittoria": "Army da 45% a 54%",
+    "giocatori": [
+     "Cale Hellums"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "2:43",
+    "squadra": "Army",
+    "azione": "C.Hellums corre al centro, 4 yard",
+    "evento": "",
+    "probabilitaVittoria": "Army da 40% a 45%",
+    "giocatori": [
+     "Cale Hellums"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "9:55",
+    "squadra": "Army",
+    "azione": "E.Grunkemeyer intercettato da C.Williams",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Army da 59% a 66%",
+    "giocatori": [
+     "Ethan Grunkemeyer",
+     "Mylachi Williams"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "3:12",
+    "squadra": "Army",
+    "azione": "B.Luter corre a sinistra, 33 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Army da 71% a 83%",
+    "giocatori": [
+     "Bryson Luter"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "11:01",
+    "squadra": "Army",
+    "azione": "E.Grunkemeyer subisce un sack, −3 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Army da 90% a 92%",
+    "giocatori": [
+     "Ethan Grunkemeyer"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 389,
+    "azioni": 67,
+    "palle perse": 1,
+    "penalita": 1,
+    "yardPenalita": 5
+   },
+   "padroniDiCasa": {
+    "yardTotali": 277,
+    "azioni": 45,
+    "palle perse": 2,
+    "penalita": 4,
+    "yardPenalita": 37
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Cale Hellums",
+     "completiTentati": "4/4",
+     "yardLanciate": 48,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Bryson Luter",
+     "corse": 17,
+     "yardCorsa": 127,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Zach Mundell",
+     "ricezioni": 2,
+     "yardRicevute": 27,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Jack Bousum",
+     "placcaggi": 4,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Ethan Grunkemeyer",
+     "completiTentati": "6/10",
+     "yardLanciate": 52,
+     "tdLancio": 0,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jeffrey Overton Jr.",
+     "corse": 21,
+     "yardCorsa": 153,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Kaleb Spencer",
+     "placcaggi": 9,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "8-5",
+   "padroniDiCasa": "6-7"
+  },
+  "video": "F3lwE7_NHtE"
  }
 }
