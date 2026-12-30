@@ -196,7 +196,9 @@ def tag(*t):
 
 # Contenuti che Valerio ha scartato su Telegram e poi ha voluto di nuovo, rifatti: il server non ripropone mai una chiave già
 # scartata, quindi serve una chiave nuova (chiave → coda da aggiungere).
-RIPROPOSTI = {"guida|2026-12-17": "|b"}
+# 30/12/2026: anche le anteprime (Louisville-Auburn era uscita prima che arrivasse la grafica). La didascalia comincia in modo
+# diverso, perché il server non ripubblica su Instagram un testo uguale a uno degli ultimi 3 giorni.
+RIPROPOSTI = {"guida|2026-12-17": "|b", "anteprima|2026_01_Louisville_Auburn_anteprima": "|b"}
 
 
 # Guida TV: nero e giallo (17/12/2026, Valerio), diversa da tutti gli altri post. Nessun logo del canale, solo il nome scritto.
@@ -702,9 +704,11 @@ def anteprima(a, via):
     college = lega == "college"
     turno = a.get("turno") or f"Week {a['settimana']}"
     etichette = (("CollegeFootball", "CFBPlayoff") if turno == "Playoff" else ("CollegeFootball", "BowlSeason")) if college else ("NFL", "NFLItalia")
-    v = Voce(f"anteprima|{a['id']}", "anteprima", a["titolo"], via - timedelta(minutes=30),
-             f"🏈 L'anteprima · {nome(o)} @ {nome(c)}\n{a['titolo']}.\n{quando(a['dataIt'])} alle {a['oraIt']} (ora italiana), "
-             f"{a['stadio']}.\n\nL'anteprima completa:\n👉 {SITO}/a/{a['id']}.html\n\n"
+    di_nuovo = RIPROPOSTI.get(f"anteprima|{a['id']}", "")
+    sfida, giorno = f"{nome(o)} @ {nome(c)}", f"{quando(a['dataIt'])} alle {a['oraIt']} (ora italiana), {a['stadio']}"
+    v = Voce(f"anteprima|{a['id']}{di_nuovo}", "anteprima", a["titolo"], via - timedelta(minutes=30),
+             (f"🏈 {giorno}\n{sfida}. {a['titolo']}" if di_nuovo else f"🏈 L'anteprima · {sfida}\n{a['titolo']}.\n{giorno}") +
+             f".\n\nL'anteprima completa:\n👉 {SITO}/a/{a['id']}.html\n\n"
              f"{tag(*etichette, *(re.sub('[^A-Za-z0-9]', '', nome(x)) for x in (o, c)), 'PureStats')}")
     if not college:
         return anteprima_nfl(a, v)
