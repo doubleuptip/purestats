@@ -196,9 +196,10 @@ def tag(*t):
 
 # Contenuti che Valerio ha scartato su Telegram e poi ha voluto di nuovo, rifatti: il server non ripropone mai una chiave già
 # scartata, quindi serve una chiave nuova (chiave → coda da aggiungere).
-# 30/12/2026: anche le anteprime (Louisville-Auburn era uscita prima che arrivasse la grafica). La didascalia comincia in modo
+# 30/12/2026: anche le anteprime (Louisville-Auburn e Penn State-Kentucky preparate prima della grafica). La didascalia comincia in modo
 # diverso, perché il server non ripubblica su Instagram un testo uguale a uno degli ultimi 3 giorni.
-RIPROPOSTI = {"guida|2026-12-17": "|b", "anteprima|2026_01_Louisville_Auburn_anteprima": "|b"}
+RIPROPOSTI = {"guida|2026-12-17": "|b", "anteprima|2026_01_Louisville_Auburn_anteprima": "|b",
+              "anteprima|2026_01_Penn-State_Kentucky_anteprima": "|b"}
 
 
 # Guida TV: nero e giallo (17/12/2026, Valerio), diversa da tutti gli altri post. Nessun logo del canale, solo il nome scritto.
