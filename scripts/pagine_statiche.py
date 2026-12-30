@@ -1193,6 +1193,8 @@ def pagina_charlie(base):
             return f"l/{a['leggenda']}.html"
         if a.get("articolo"):
             return f"a/{a['articolo']}.html"
+        if a.get("vista"):                # 30/12/2026: elenco degli articoli di un campionato
+            return f"./#vista={a['vista']}&lega={a.get('lega') or 'nfl'}"
         return a.get("pagina") or ""
 
     def data_r(r):

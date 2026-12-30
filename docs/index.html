@@ -4067,9 +4067,12 @@ function chArticolo(x){
   const t=esc(a.testo||"Leggi su PureStats");
   if(a.leggenda) return {href:"#leggenda="+esc(a.leggenda), on:`LEG_SEGUI=true;apriLeggenda('${esc(a.leggenda)}');return false`, t};
   if(a.articolo) return {href:"#articolo="+esc(a.articolo), on:`ART_SEGUI=true;apriArticolo('${esc(a.articolo)}');return false`, t};
+  // 30/12/2026 (Valerio): elenco degli articoli di un campionato, {vista:"articoli", lega:"college"}
+  if(a.vista) return {href:`#vista=${esc(a.vista)}&lega=${esc(a.lega||"nfl")}`, on:`chElenco('${esc(a.vista)}','${esc(a.lega||"nfl")}');return false`, t};
   if(a.pagina) return {href:esc(a.pagina), on:"", t};
   return null;
 }
+function chElenco(v, lega){ vai(v); if(lega!==legaAttiva) vaiLega(lega); }
 function charlieH(){
   const lista=((CHARLIE_D||{}).reel||[]).filter(r=>r&&r.url&&r.titolo); if(!lista.length) return "";
   const r=lista[0], altri=lista.slice(1,4);
