@@ -163,5 +163,191 @@
  "colori": {
   "ospite": "#592a8a",
   "casa": "#73000a"
+ },
+ "partitaGiocata": {
+  "risultato": "East Carolina 27 - South Carolina 35",
+  "puntiOspite": 27,
+  "puntiCasa": 35,
+  "vincitore": "South Carolina",
+  "scarto": 8,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "4:58",
+    "squadra": "East Carolina",
+    "azione": "M.Griffis lancia corto al centro per I.Smith Flores, 59 yard",
+    "evento": "",
+    "probabilitaVittoria": "East Carolina da 35% a 47%",
+    "giocatori": [
+     "Mitch Griffis",
+     "Kelton Smith"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "13:31",
+    "squadra": "East Carolina",
+    "azione": "M.Griffis lancia lungo a destra per J.Dickerson, 41 yard",
+    "evento": "",
+    "probabilitaVittoria": "East Carolina da 38% a 46%",
+    "giocatori": [
+     "Mitch Griffis",
+     "Jason Dickerson"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "5:57",
+    "squadra": "East Carolina",
+    "azione": "L.Sellers intercettato da R.Mosby",
+    "evento": "intercetto",
+    "probabilitaVittoria": "East Carolina da 50% a 58%",
+    "giocatori": [
+     "LaNorris Sellers",
+     "Rae'mon Mosby"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "2:26",
+    "squadra": "South Carolina",
+    "azione": "L.Sellers lancia corto al centro per M.Clark, 20 yard",
+    "evento": "",
+    "probabilitaVittoria": "South Carolina da 40% a 50%",
+    "giocatori": [
+     "LaNorris Sellers",
+     "Malik Clark"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "14:51",
+    "squadra": "South Carolina",
+    "azione": "L.Sellers corre a sinistra, 11 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "South Carolina da 57% a 70%",
+    "giocatori": [
+     "LaNorris Sellers"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "11:57",
+    "squadra": "South Carolina",
+    "azione": "M.Griffis: lancio incompleto per D.Lorick thrown to USC35 broken up by K.Barnes, TURNOVER ON DOWNS, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "South Carolina da 73% a 79%",
+    "giocatori": [
+     "Mitch Griffis",
+     "Kosci Barnes"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 424,
+    "azioni": 74,
+    "palle perse": 0,
+    "penalita": 7,
+    "yardPenalita": 79
+   },
+   "padroniDiCasa": {
+    "yardTotali": 498,
+    "azioni": 80,
+    "palle perse": 3,
+    "penalita": 7,
+    "yardPenalita": 44
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Mitch Griffis",
+     "completiTentati": "18/34",
+     "yardLanciate": 301,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "TJ Engleman Jr.",
+     "corse": 22,
+     "yardCorsa": 96,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jason Dickerson",
+     "ricezioni": 3,
+     "yardRicevute": 103,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Ray Ray Joseph Jr.",
+     "ricezioni": 5,
+     "yardRicevute": 85,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "DJ Johnson Jr.",
+     "placcaggi": 14,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "LaNorris Sellers",
+     "completiTentati": "20/31",
+     "yardLanciate": 258,
+     "tdLancio": 1,
+     "intercettiSubiti": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jawarn Howell",
+     "corse": 11,
+     "yardCorsa": 61,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Donovan Murph",
+     "ricezioni": 4,
+     "yardRicevute": 70,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Sequel Patterson",
+     "ricezioni": 3,
+     "yardRicevute": 53,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Kelby Collins",
+     "placcaggi": 3,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "7-6",
+   "padroniDiCasa": "7-6"
+  },
+  "video": "-Z_PTl078h4"
  }
 }

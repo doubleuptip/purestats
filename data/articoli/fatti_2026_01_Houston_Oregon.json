@@ -163,5 +163,191 @@
  "colori": {
   "ospite": "#c8102e",
   "casa": "#007030"
+ },
+ "partitaGiocata": {
+  "risultato": "Houston 16 - Oregon 38",
+  "puntiOspite": 16,
+  "puntiCasa": 38,
+  "vincitore": "Oregon",
+  "scarto": 22,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "1:51",
+    "squadra": "Oregon",
+    "azione": "D.Raiola lancia corto a destra per J.McClellan, 4 yard",
+    "evento": "",
+    "probabilitaVittoria": "Oregon da 61% a 67%",
+    "giocatori": [
+     "Dylan Raiola",
+     "Jeremiah McClellan"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "0:07",
+    "squadra": "Oregon",
+    "azione": "D.Raiola lancia corto al centro per D.Moore, 5 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Oregon da 70% a 80%",
+    "giocatori": [
+     "Dylan Raiola",
+     "Dakorien Moore"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "7:25",
+    "squadra": "Oregon",
+    "azione": "K.Henderson subisce un sack, −9 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Oregon da 68% a 77%",
+    "giocatori": [
+     "Keisean Henderson"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "2:28",
+    "squadra": "Oregon",
+    "azione": "K.Henderson intercettato da G.Nix",
+    "evento": "intercetto",
+    "probabilitaVittoria": "Oregon da 72% a 81%",
+    "giocatori": [
+     "Keisean Henderson",
+     "Gavin Nix"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "1:23",
+    "squadra": "Oregon",
+    "azione": "D.Raiola lancia lungo a destra per J.McClellan, 38 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Oregon da 81% a 90%",
+    "giocatori": [
+     "Dylan Raiola",
+     "Jeremiah McClellan"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "13:11",
+    "squadra": "Oregon",
+    "azione": "D.Raiola lancia corto al centro per J.McClellan, 37 yard",
+    "evento": "",
+    "probabilitaVittoria": "Oregon da 84% a 92%",
+    "giocatori": [
+     "Dylan Raiola",
+     "Jeremiah McClellan"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 354,
+    "azioni": 71,
+    "palle perse": 3,
+    "penalita": 4,
+    "yardPenalita": 33
+   },
+   "padroniDiCasa": {
+    "yardTotali": 417,
+    "azioni": 75,
+    "palle perse": 0,
+    "penalita": 7,
+    "yardPenalita": 55
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Keisean Henderson",
+     "completiTentati": "18/32",
+     "yardLanciate": 192,
+     "tdLancio": 0,
+     "intercettiSubiti": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Makhi Hughes",
+     "corse": 19,
+     "yardCorsa": 107,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Patrick Overmyer",
+     "ricezioni": 4,
+     "yardRicevute": 78,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Koby Young",
+     "ricezioni": 3,
+     "yardRicevute": 62,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Jalen Mayo",
+     "placcaggi": 6,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 2
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Dylan Raiola",
+     "completiTentati": "23/36",
+     "yardLanciate": 292,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Dierre Hill Jr.",
+     "corse": 13,
+     "yardCorsa": 62,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jeremiah McClellan",
+     "ricezioni": 8,
+     "yardRicevute": 128,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jalen Lott",
+     "ricezioni": 4,
+     "yardRicevute": 93,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Elijah Rushing",
+     "placcaggi": 5,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "9-4",
+   "padroniDiCasa": "9-4"
+  },
+  "video": ""
  }
 }
