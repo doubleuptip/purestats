@@ -164,5 +164,185 @@
  "colori": {
   "ospite": "#c9001f",
   "casa": "#0c2340"
+ },
+ "partitaGiocata": {
+  "risultato": "Louisville 17 - Auburn 61",
+  "puntiOspite": 17,
+  "puntiCasa": 61,
+  "vincitore": "Auburn",
+  "scarto": 44,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "13:25",
+    "squadra": "Louisville",
+    "azione": "B.Brown corre a sinistra, 1 yard, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "Louisville da 55% a 59%",
+    "giocatori": [
+     "Byrum Brown"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "5:43",
+    "squadra": "Louisville",
+    "azione": "Briggs Cherry lancia per TreyShun Hurry, 20 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Louisville da 58% a 66%",
+    "giocatori": []
+   },
+   {
+    "quarto": "2",
+    "tempo": "14:03",
+    "squadra": "Louisville",
+    "azione": "B.Brown subisce un sack, −5 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Louisville da 60% a 64%",
+    "giocatori": [
+     "Byrum Brown"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "10:50",
+    "squadra": "Louisville",
+    "azione": "D.Wydner corre al centro, 40 yard",
+    "evento": "",
+    "probabilitaVittoria": "Louisville da 50% a 57%",
+    "giocatori": [
+     "Davin Wydner"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "7:10",
+    "squadra": "Louisville",
+    "azione": "K.Brown corre a sinistra, 3 yard",
+    "evento": "",
+    "probabilitaVittoria": "Louisville da 47% a 59%",
+    "giocatori": [
+     "Byrum Brown"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "12:29",
+    "squadra": "Auburn",
+    "azione": "B.Brown lancia lungo al centro per C.Nimrod, 45 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Auburn da 75% a 86%",
+    "giocatori": [
+     "Byrum Brown",
+     "Chas Nimrod"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 357,
+    "azioni": 63,
+    "palle perse": 3,
+    "penalita": 4,
+    "yardPenalita": 29
+   },
+   "padroniDiCasa": {
+    "yardTotali": 588,
+    "azioni": 81,
+    "palle perse": 1,
+    "penalita": 2,
+    "yardPenalita": 9
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Briggs Cherry",
+     "completiTentati": "22/29",
+     "yardLanciate": 180,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Keyjuan Brown",
+     "corse": 12,
+     "yardCorsa": 58,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "TreyShun Hurry",
+     "ricezioni": 6,
+     "yardRicevute": 89,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Jackson Voth",
+     "ricezioni": 6,
+     "yardRicevute": 56,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Blake Ruffin",
+     "placcaggi": 13,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Byrum Brown",
+     "completiTentati": "19/26",
+     "yardLanciate": 179,
+     "tdLancio": 3,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jeremiah Cobb",
+     "corse": 15,
+     "yardCorsa": 107,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Keshaun Singleton",
+     "ricezioni": 8,
+     "yardRicevute": 59,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Chas Nimrod",
+     "ricezioni": 3,
+     "yardRicevute": 52,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Da'Shawn Womack",
+     "placcaggi": 3,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "8-5",
+   "padroniDiCasa": "9-4"
+  },
+  "video": "Blt3CM0k-bo"
  }
 }
