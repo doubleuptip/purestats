@@ -164,5 +164,188 @@
  "colori": {
   "ospite": "#0021a5",
   "casa": "#d00000"
+ },
+ "partitaGiocata": {
+  "risultato": "Florida 18 - Nebraska 22",
+  "puntiOspite": 18,
+  "puntiCasa": 22,
+  "vincitore": "Nebraska",
+  "scarto": 4,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "14:03",
+    "squadra": "Florida",
+    "azione": "A.Colandrea subisce un sack, −33 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Florida da 54% a 64%",
+    "giocatori": [
+     "Anthony Colandrea"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "13:32",
+    "squadra": "Florida",
+    "azione": "A.Philo lancia lungo a destra per L.Harpring, 36 yard",
+    "evento": "",
+    "probabilitaVittoria": "Florida da 54% a 63%",
+    "giocatori": [
+     "Aaron Philo",
+     "Luke Harpring"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "3:06",
+    "squadra": "Florida",
+    "azione": "A.Philo corre a destra, 5 yard",
+    "evento": "",
+    "probabilitaVittoria": "Florida da 79% a 90%",
+    "giocatori": [
+     "Aaron Philo"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "2:11",
+    "squadra": "Nebraska",
+    "azione": "L.Montgomery corre a destra, −2 yard, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "Nebraska da 12% a 32%",
+    "giocatori": [
+     "London Montgomery"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "1:16",
+    "squadra": "Nebraska",
+    "azione": "A.Colandrea lancia corto a destra per Q.Clark, 35 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Nebraska da 9% a 93%",
+    "giocatori": [
+     "Anthony Colandrea",
+     "Quinn Clark"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "0:27",
+    "squadra": "Nebraska",
+    "azione": "A.Philo subisce un sack, −9 yard, fumble perso",
+    "evento": "fumble recuperato",
+    "probabilitaVittoria": "Nebraska da 81% a 100%",
+    "giocatori": [
+     "Aaron Philo"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 345,
+    "azioni": 62,
+    "palle perse": 2,
+    "penalita": 4,
+    "yardPenalita": 37
+   },
+   "padroniDiCasa": {
+    "yardTotali": 335,
+    "azioni": 67,
+    "palle perse": 0,
+    "penalita": 1,
+    "yardPenalita": 15
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Aaron Philo",
+     "completiTentati": "23/31",
+     "yardLanciate": 212,
+     "tdLancio": 0,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Duke Clark",
+     "corse": 13,
+     "yardCorsa": 90,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Luke Harpring",
+     "ricezioni": 3,
+     "yardRicevute": 57,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Dallas Wilson",
+     "ricezioni": 6,
+     "yardRicevute": 56,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Emmanuel Oyebadejo",
+     "placcaggi": 6,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Anthony Colandrea",
+     "completiTentati": "19/30",
+     "yardLanciate": 211,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Jamal Rule",
+     "corse": 21,
+     "yardCorsa": 104,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Kwazi Gilmer",
+     "ricezioni": 4,
+     "yardRicevute": 96,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Quinn Clark",
+     "ricezioni": 5,
+     "yardRicevute": 78,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Caleb Benning",
+     "placcaggi": 10,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "8-5",
+   "padroniDiCasa": "8-5"
+  },
+  "video": "jf8UqnzQGs8"
  }
 }

@@ -162,5 +162,188 @@
  "colori": {
   "ospite": "#d70000",
   "casa": "#2774ae"
+ },
+ "partitaGiocata": {
+  "risultato": "SMU 0 - UCLA 30",
+  "puntiOspite": 0,
+  "puntiCasa": 30,
+  "vincitore": "UCLA",
+  "scarto": 30,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "1",
+    "tempo": "15:00",
+    "squadra": "SMU",
+    "azione": "K.Jennings lancia corto a sinistra per Z.Turner, 5 yard",
+    "evento": "",
+    "probabilitaVittoria": "SMU da 27% a 40%",
+    "giocatori": [
+     "Kevin Jennings",
+     "Zack Turner"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "13:02",
+    "squadra": "UCLA",
+    "azione": "T.Dieffenbach lancia corto a destra per S.Morgan, 18 yard",
+    "evento": "",
+    "probabilitaVittoria": "UCLA da 65% a 68%",
+    "giocatori": [
+     "Ty Dieffenbach",
+     "Semaj Morgan"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "7:42",
+    "squadra": "UCLA",
+    "azione": "T.Dieffenbach corre a destra, 5 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "UCLA da 68% a 73%",
+    "giocatori": [
+     "Ty Dieffenbach"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "7:42",
+    "squadra": "UCLA",
+    "azione": "T.Hawkins subisce un sack, −4 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "UCLA da 72% a 75%",
+    "giocatori": [
+     "Ty Hawkins"
+    ]
+   },
+   {
+    "quarto": "1",
+    "tempo": "1:00",
+    "squadra": "UCLA",
+    "azione": "T.Hawkins corre al centro, −1 yard, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "UCLA da 75% a 79%",
+    "giocatori": [
+     "Ty Hawkins"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "13:31",
+    "squadra": "SMU",
+    "azione": "M.Iamaleava subisce un sack, −8 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "SMU da 21% a 25%",
+    "giocatori": [
+     "Madden Iamaleava"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 139,
+    "azioni": 57,
+    "palle perse": 3,
+    "penalita": 4,
+    "yardPenalita": 35
+   },
+   "padroniDiCasa": {
+    "yardTotali": 365,
+    "azioni": 68,
+    "palle perse": 0,
+    "penalita": 6,
+    "yardPenalita": 40
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Ty Hawkins",
+     "completiTentati": "5/12",
+     "yardLanciate": 35,
+     "tdLancio": 0,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Christian Rhodes",
+     "corse": 7,
+     "yardCorsa": 43,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Tripp Riordan",
+     "ricezioni": 1,
+     "yardRicevute": 33,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Aljour Miles II",
+     "ricezioni": 2,
+     "yardRicevute": 21,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Brandon Miyazono",
+     "placcaggi": 8,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Madden Iamaleava",
+     "completiTentati": "14/19",
+     "yardLanciate": 177,
+     "tdLancio": 1,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Troy Leigber",
+     "corse": 11,
+     "yardCorsa": 58,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Leland Smith",
+     "ricezioni": 2,
+     "yardRicevute": 73,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Semaj Morgan",
+     "ricezioni": 3,
+     "yardRicevute": 34,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Sahir West",
+     "placcaggi": 5,
+     "sack": 3.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "7-6",
+   "padroniDiCasa": "11-3"
+  },
+  "video": "eX941KoSaJw"
  }
 }

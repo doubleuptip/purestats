@@ -163,5 +163,191 @@
  "colori": {
   "ospite": "#990000",
   "casa": "#13294b"
+ },
+ "partitaGiocata": {
+  "risultato": "USC 24 - Ole Miss 35",
+  "puntiOspite": 24,
+  "puntiCasa": 35,
+  "vincitore": "Ole Miss",
+  "scarto": 11,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "1:17",
+    "squadra": "USC",
+    "azione": "J.Maiava lancia corto al centro per T.Mosley, 48 yard",
+    "evento": "",
+    "probabilitaVittoria": "USC da 63% a 74%",
+    "giocatori": [
+     "Jayden Maiava",
+     "Trent Mosley"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "0:35",
+    "squadra": "Ole Miss",
+    "azione": "J.Dye corre al centro, 67 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Ole Miss da 21% a 42%",
+    "giocatori": [
+     "Joshua Dye"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "6:43",
+    "squadra": "Ole Miss",
+    "azione": "T.Chambliss lancia lungo al centro per D.Alexander, 75 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Ole Miss da 42% a 65%",
+    "giocatori": [
+     "Trinidad Chambliss",
+     "Deuce Alexander"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "1:44",
+    "squadra": "USC",
+    "azione": "T.Chambliss subisce un sack, −16 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "USC da 23% a 28%",
+    "giocatori": [
+     "Trinidad Chambliss"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "11:03",
+    "squadra": "Ole Miss",
+    "azione": "J.Maiava: lancio incompleto per T.Hines thrown to MISS20 broken up by J.Braxton, TURNOVER ON DOWNS, palla persa al quarto down",
+    "evento": "stop al quarto down",
+    "probabilitaVittoria": "Ole Miss da 67% a 75%",
+    "giocatori": [
+     "Jayden Maiava",
+     "Tanook Hines",
+     "Jaylon Braxton"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "9:56",
+    "squadra": "Ole Miss",
+    "azione": "T.Chambliss lancia lungo a destra per D.Alexander, 45 yard",
+    "evento": "",
+    "probabilitaVittoria": "Ole Miss da 81% a 92%",
+    "giocatori": [
+     "Trinidad Chambliss",
+     "Deuce Alexander"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 524,
+    "azioni": 97,
+    "palle perse": 1,
+    "penalita": 5,
+    "yardPenalita": 65
+   },
+   "padroniDiCasa": {
+    "yardTotali": 497,
+    "azioni": 55,
+    "palle perse": 2,
+    "penalita": 6,
+    "yardPenalita": 39
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Jayden Maiava",
+     "completiTentati": "35/58",
+     "yardLanciate": 369,
+     "tdLancio": 0,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "King Miller",
+     "corse": 21,
+     "yardCorsa": 127,
+     "tdCorsa": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Trent Mosley",
+     "ricezioni": 12,
+     "yardRicevute": 146,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Tanook Hines",
+     "ricezioni": 4,
+     "yardRicevute": 83,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Deven Bryant",
+     "placcaggi": 5,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Trinidad Chambliss",
+     "completiTentati": "18/30",
+     "yardLanciate": 345,
+     "tdLancio": 3,
+     "intercettiSubiti": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Joshua Dye",
+     "corse": 11,
+     "yardCorsa": 124,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Deuce Alexander",
+     "ricezioni": 6,
+     "yardRicevute": 164,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Luke Hasz",
+     "ricezioni": 2,
+     "yardRicevute": 35,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Blake Purchase",
+     "placcaggi": 6,
+     "sack": 2.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "9-4",
+   "padroniDiCasa": "9-4"
+  },
+  "video": "ePPPQg0XNWk"
  }
 }
