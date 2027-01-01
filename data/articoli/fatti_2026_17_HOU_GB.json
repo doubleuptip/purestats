@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Green Bay Packers",
   "vantaggio": 3.5,
-  "totale": 41.5,
+  "totale": 40.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -122,7 +122,12 @@
     "stagione": "564 yard di corsa, 2 TD",
     "posizioneNellaLega": 30,
     "eta": 26,
-    "rispettoAllAnnoScorso": "sugli stessi livelli"
+    "rispettoAllAnnoScorso": "sugli stessi livelli",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Did Not Participate In Practice",
+     "infortunio": "Ankle"
+    }
    },
    {
     "nome": "Nico Collins",
@@ -191,7 +196,56 @@
     "daSquadra": "Kansas City Chiefs"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Christian Barmore",
+    "ruolo": "DT",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Logan Hall",
+    "ruolo": "DE",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Nikko Remigio",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Concussion",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Henry To'oTo'o",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Hand",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Tank Dell",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Abdomen",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Woody Marks",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "padroniDiCasa": {
   "squadra": "Green Bay Packers",
@@ -274,7 +328,12 @@
     "stagione": "336 yard di corsa, 3 TD",
     "posizioneNellaLega": 50,
     "eta": 28,
-    "rispettoAllAnnoScorso": "in netto calo"
+    "rispettoAllAnnoScorso": "in netto calo",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Did Not Participate In Practice",
+     "infortunio": "Quadricep"
+    }
    },
    {
     "nome": "Christian Watson",
@@ -306,7 +365,16 @@
   ],
   "cedutiInStagione": [],
   "arrivatiInStagione": [],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Josh Jacobs",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Quadricep",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "colori": {
   "ospite": "#03202F",

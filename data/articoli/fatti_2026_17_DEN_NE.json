@@ -159,7 +159,32 @@
    }
   ],
   "arrivatiInStagione": [],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Alex Singleton",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Zach Allen",
+    "ruolo": "DE",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Not injury related - resting player",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Jonathon Cooper",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "padroniDiCasa": {
   "squadra": "New England Patriots",
@@ -237,7 +262,12 @@
     "posizione": "QB",
     "stagione": "1.052 yard su lancio, 7 TD, 4 intercetti in 8 partite",
     "posizioneNellaLega": 34,
-    "eta": 28
+    "eta": 28,
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Limited Participation in Practice",
+     "infortunio": "Chest"
+    }
    },
    {
     "nome": "Rhamondre Stevenson",
@@ -246,7 +276,12 @@
     "stagione": "744 yard di corsa, 5 TD",
     "posizioneNellaLega": 23,
     "eta": 28,
-    "rispettoAllAnnoScorso": "sugli stessi livelli"
+    "rispettoAllAnnoScorso": "sugli stessi livelli",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Did Not Participate In Practice",
+     "infortunio": "Knee"
+    }
    },
    {
     "nome": "DeMario Douglas",
@@ -289,7 +324,48 @@
    }
   ],
   "arrivatiInStagione": [],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Christian Elliss",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Concussion",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Rhamondre Stevenson",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Tommy DeVito",
+    "ruolo": "QB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Chest",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Drake Maye",
+    "ruolo": "QB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Fibula",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "TreVeyon Henderson",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Illness",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "colori": {
   "ospite": "#002244",

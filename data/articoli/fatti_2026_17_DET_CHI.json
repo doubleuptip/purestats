@@ -18,7 +18,7 @@
  "mercato": {
   "favorita": "Chicago Bears",
   "vantaggio": 5.5,
-  "totale": 50.5,
+  "totale": 49.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -122,7 +122,12 @@
     "stagione": "1.564 yard di corsa, 20 TD",
     "posizioneNellaLega": 1,
     "eta": 24,
-    "rispettoAllAnnoScorso": "in netta crescita"
+    "rispettoAllAnnoScorso": "in netta crescita",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Did Not Participate In Practice",
+     "infortunio": "Ankle"
+    }
    },
    {
     "nome": "Amon-Ra St. Brown",
@@ -131,7 +136,12 @@
     "stagione": "1.229 yard ricevute, 101 ricezioni, 9 TD",
     "posizioneNellaLega": 7,
     "eta": 27,
-    "rispettoAllAnnoScorso": "sugli stessi livelli"
+    "rispettoAllAnnoScorso": "sugli stessi livelli",
+    "rapportoInfortuni": {
+     "stato": "",
+     "allenamento": "Full Participation in Practice",
+     "infortunio": "Ribs"
+    }
    },
    {
     "nome": "Jameson Williams",
@@ -170,7 +180,56 @@
     "daSquadra": "Dallas Cowboys"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "DJ Wonnum",
+    "ruolo": "DE",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Back",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Amon-Ra St. Brown",
+    "ruolo": "WR",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Ribs",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Malcolm Rodriguez",
+    "ruolo": "LB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Jahmyr Gibbs",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Brian Branch",
+    "ruolo": "S",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Concussion",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Sione Vaki",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Ribs",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "padroniDiCasa": {
   "squadra": "Chicago Bears",
@@ -307,7 +366,56 @@
     "daSquadra": "Tennessee Titans"
    }
   ],
-  "rapportoInfortuni": []
+  "rapportoInfortuni": [
+   {
+    "nome": "Cam Lewis",
+    "ruolo": "S",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Illness",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Jaylon Johnson",
+    "ruolo": "CB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Illness",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Kyler Gordon",
+    "ruolo": "CB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Hamstring",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Kyle Monangai",
+    "ruolo": "RB",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Dillon Thieneman",
+    "ruolo": "S",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Hamstring",
+    "giocatoreImportante": true
+   },
+   {
+    "nome": "Sam Roush",
+    "ruolo": "TE",
+    "stato": "(stato non ancora dato)",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "kidney",
+    "giocatoreImportante": true
+   }
+  ]
  },
  "colori": {
   "ospite": "#0076B6",

@@ -17,8 +17,8 @@
  "sfidaDiDivision": true,
  "mercato": {
   "favorita": "Cincinnati Bengals",
-  "vantaggio": 11.5,
-  "totale": 51.5,
+  "vantaggio": 10.5,
+  "totale": 52.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
  "precedenti": [
@@ -206,22 +206,38 @@
     "nome": "Calais Campbell",
     "ruolo": "DT",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Full Participation in Practice",
+    "allenamento": "Did Not Participate In Practice",
     "infortunio": "Not injury related - resting player",
     "giocatoreImportante": true
    },
    {
+    "nome": "Ronnie Stanley",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Marlon Humphrey",
     "ruolo": "CB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Stinger",
     "giocatoreImportante": true
    },
    {
+    "nome": "Chidobe Awuzie",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Limited Participation in Practice",
+    "infortunio": "Neck",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Kyle Hamilton",
     "ruolo": "S",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Groin",
     "giocatoreImportante": true
@@ -370,7 +386,7 @@
     "nome": "Jonathan Allen",
     "ruolo": "DT",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Limited Participation in Practice",
     "infortunio": "Not injury related - resting player",
     "giocatoreImportante": true
    },
@@ -378,9 +394,17 @@
     "nome": "Samaje Perine",
     "ruolo": "RB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Dalton Risner",
+    "ruolo": "G",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Illness",
+    "giocatoreImportante": false
    },
    {
     "nome": "Joe Burrow",
@@ -393,7 +417,7 @@
    {
     "nome": "Daxton Hill",
     "ruolo": "CB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Concussion",
     "giocatoreImportante": true
@@ -407,17 +431,474 @@
     "giocatoreImportante": true
    },
    {
+    "nome": "Swayze Bozeman",
+    "ruolo": "LB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Neck",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Cedric Johnson",
     "ruolo": "DE",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Shemar Stewart",
+    "ruolo": "DE",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
    }
   ]
  },
  "colori": {
   "ospite": "#241773",
   "casa": "#FB4F14"
+ },
+ "partitaGiocata": {
+  "risultato": "Baltimore Ravens 30 - Cincinnati Bengals 37",
+  "puntiOspite": 30,
+  "puntiCasa": 37,
+  "vincitore": "Cincinnati Bengals",
+  "scarto": 7,
+  "parziali": [
+   {
+    "quarto": "1°",
+    "ospite": 0,
+    "casa": 7
+   },
+   {
+    "quarto": "2°",
+    "ospite": 17,
+    "casa": 10
+   },
+   {
+    "quarto": "3°",
+    "ospite": 7,
+    "casa": 6
+   },
+   {
+    "quarto": "4°",
+    "ospite": 6,
+    "casa": 7
+   },
+   {
+    "quarto": "supplementare",
+    "ospite": 0,
+    "casa": 7
+   }
+  ],
+  "marcature": [
+   {
+    "quarto": "1",
+    "tempo": "06:41",
+    "squadra": "Cincinnati Bengals",
+    "tipo": "touchdown",
+    "azione": "Burrow lancia corto a destra per Chase, 13 yard: touchdown",
+    "chi": [
+     "Burrow",
+     "Chase"
+    ],
+    "giocatori": [
+     "Joe Burrow",
+     "Ja'Marr Chase"
+    ],
+    "punteggioDopo": "Baltimore Ravens 0 - Cincinnati Bengals 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "15:00",
+    "squadra": "Baltimore Ravens",
+    "tipo": "touchdown",
+    "azione": "Henry corre a destra, 9 yard: touchdown",
+    "chi": [
+     "Henry"
+    ],
+    "giocatori": [
+     "Derrick Henry"
+    ],
+    "punteggioDopo": "Baltimore Ravens 7 - Cincinnati Bengals 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "08:00",
+    "squadra": "Baltimore Ravens",
+    "tipo": "field goal",
+    "azione": "Loop: field goal da 31 yard riuscito",
+    "chi": [
+     "Loop"
+    ],
+    "giocatori": [
+     "Tyler Loop"
+    ],
+    "punteggioDopo": "Baltimore Ravens 10 - Cincinnati Bengals 7"
+   },
+   {
+    "quarto": "2",
+    "tempo": "04:48",
+    "squadra": "Cincinnati Bengals",
+    "tipo": "field goal",
+    "azione": "McPherson: field goal da 53 yard riuscito",
+    "chi": [
+     "McPherson"
+    ],
+    "giocatori": [
+     "Evan McPherson"
+    ],
+    "punteggioDopo": "Baltimore Ravens 10 - Cincinnati Bengals 10"
+   },
+   {
+    "quarto": "2",
+    "tempo": "01:53",
+    "squadra": "Baltimore Ravens",
+    "tipo": "touchdown",
+    "azione": "Henry corre a sinistra, 17 yard: touchdown",
+    "chi": [
+     "Henry"
+    ],
+    "giocatori": [
+     "Derrick Henry"
+    ],
+    "punteggioDopo": "Baltimore Ravens 17 - Cincinnati Bengals 10"
+   },
+   {
+    "quarto": "2",
+    "tempo": "00:29",
+    "squadra": "Cincinnati Bengals",
+    "tipo": "touchdown",
+    "azione": "Burrow lancia corto al centro per Chase, 7 yard: touchdown",
+    "chi": [
+     "Burrow",
+     "Chase"
+    ],
+    "giocatori": [
+     "Joe Burrow",
+     "Ja'Marr Chase"
+    ],
+    "punteggioDopo": "Baltimore Ravens 17 - Cincinnati Bengals 17"
+   },
+   {
+    "quarto": "3",
+    "tempo": "10:23",
+    "squadra": "Cincinnati Bengals",
+    "tipo": "field goal",
+    "azione": "McPherson: field goal da 45 yard riuscito",
+    "chi": [
+     "McPherson"
+    ],
+    "giocatori": [
+     "Evan McPherson"
+    ],
+    "punteggioDopo": "Baltimore Ravens 17 - Cincinnati Bengals 20"
+   },
+   {
+    "quarto": "3",
+    "tempo": "07:33",
+    "squadra": "Baltimore Ravens",
+    "tipo": "touchdown",
+    "azione": "Brissett lancia corto a destra per Larvadain, 22 yard: touchdown",
+    "chi": [
+     "Brissett",
+     "Larvadain"
+    ],
+    "giocatori": [
+     "Jacoby Brissett",
+     "Gage Larvadain"
+    ],
+    "punteggioDopo": "Baltimore Ravens 24 - Cincinnati Bengals 20"
+   },
+   {
+    "quarto": "3",
+    "tempo": "02:16",
+    "squadra": "Cincinnati Bengals",
+    "tipo": "field goal",
+    "azione": "McPherson: field goal da 54 yard riuscito",
+    "chi": [
+     "McPherson"
+    ],
+    "giocatori": [
+     "Evan McPherson"
+    ],
+    "punteggioDopo": "Baltimore Ravens 24 - Cincinnati Bengals 23"
+   },
+   {
+    "quarto": "4",
+    "tempo": "11:50",
+    "squadra": "Baltimore Ravens",
+    "tipo": "field goal",
+    "azione": "Loop: field goal da 49 yard riuscito",
+    "chi": [
+     "Loop"
+    ],
+    "giocatori": [
+     "Tyler Loop"
+    ],
+    "punteggioDopo": "Baltimore Ravens 27 - Cincinnati Bengals 23"
+   },
+   {
+    "quarto": "4",
+    "tempo": "05:37",
+    "squadra": "Baltimore Ravens",
+    "tipo": "field goal",
+    "azione": "Loop: field goal da 45 yard riuscito",
+    "chi": [
+     "Loop"
+    ],
+    "giocatori": [
+     "Tyler Loop"
+    ],
+    "punteggioDopo": "Baltimore Ravens 30 - Cincinnati Bengals 23"
+   },
+   {
+    "quarto": "4",
+    "tempo": "03:05",
+    "squadra": "Cincinnati Bengals",
+    "tipo": "touchdown",
+    "azione": "Burrow lancia corto al centro per Chase, 5 yard: touchdown",
+    "chi": [
+     "Burrow",
+     "Chase"
+    ],
+    "giocatori": [
+     "Joe Burrow",
+     "Ja'Marr Chase"
+    ],
+    "punteggioDopo": "Baltimore Ravens 30 - Cincinnati Bengals 30"
+   },
+   {
+    "quarto": "5",
+    "tempo": "07:14",
+    "squadra": "Cincinnati Bengals",
+    "tipo": "touchdown",
+    "azione": "Burrow lancia corto a destra per Iosivas, 8 yard: touchdown",
+    "chi": [
+     "Burrow",
+     "Iosivas"
+    ],
+    "giocatori": [
+     "Joe Burrow",
+     "Andrei Iosivas"
+    ],
+    "punteggioDopo": "Baltimore Ravens 30 - Cincinnati Bengals 37"
+   }
+  ],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "01:21",
+    "squadra": "Cincinnati Bengals",
+    "azione": "Burrow lancia lungo a destra per Higgins, 38 yard",
+    "chi": [
+     "Burrow",
+     "Higgins"
+    ],
+    "giocatori": [
+     "Joe Burrow",
+     "Tee Higgins"
+    ],
+    "probabilitaVittoria": "Cincinnati Bengals da 61% a 69%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "03:05",
+    "squadra": "Cincinnati Bengals",
+    "azione": "Burrow lancia corto al centro per Chase, 5 yard: touchdown",
+    "chi": [
+     "Burrow",
+     "Chase"
+    ],
+    "giocatori": [
+     "Joe Burrow",
+     "Ja'Marr Chase"
+    ],
+    "probabilitaVittoria": "Cincinnati Bengals da 41% a 54%"
+   },
+   {
+    "quarto": "4",
+    "tempo": "01:00",
+    "squadra": "Baltimore Ravens",
+    "azione": "J.Brissett FUMBLES at CIN 29, touched at CIN 30, RECOVERED by CIN-D.Knight at CIN 31.",
+    "chi": [],
+    "giocatori": [
+     "Jacoby Brissett",
+     "Demetrius Knight Jr."
+    ],
+    "probabilitaVittoria": "Cincinnati Bengals da 19% a 75%"
+   },
+   {
+    "quarto": "5",
+    "tempo": "08:35",
+    "squadra": "Cincinnati Bengals",
+    "azione": "Burrow lancia corto a destra per Chase, 31 yard",
+    "chi": [
+     "Burrow",
+     "Chase"
+    ],
+    "giocatori": [
+     "Joe Burrow",
+     "Ja'Marr Chase"
+    ],
+    "probabilitaVittoria": "Cincinnati Bengals da 60% a 86%"
+   },
+   {
+    "quarto": "5",
+    "tempo": "07:14",
+    "squadra": "Cincinnati Bengals",
+    "azione": "Burrow lancia corto a destra per Iosivas, 8 yard: touchdown",
+    "chi": [
+     "Burrow",
+     "Iosivas"
+    ],
+    "giocatori": [
+     "Joe Burrow",
+     "Andrei Iosivas"
+    ],
+    "probabilitaVittoria": "Cincinnati Bengals da 85% a 92%"
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 485,
+    "yardLancio": 328,
+    "yardCorsa": 185,
+    "azioni": 63,
+    "primiDown": 24,
+    "terziDown": "3/9",
+    "quartiDown": "0/2",
+    "palle perse": 1,
+    "sackSubiti": 4,
+    "penalita": 5,
+    "possesso": "31:53"
+   },
+   "padroniDiCasa": {
+    "yardTotali": 429,
+    "yardLancio": 410,
+    "yardCorsa": 46,
+    "azioni": 73,
+    "primiDown": 25,
+    "terziDown": "10/17",
+    "quartiDown": "1/1",
+    "palle perse": 0,
+    "sackSubiti": 2,
+    "penalita": 2,
+    "possesso": "33:25"
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Jacoby Brissett",
+     "completiTentati": "23/31",
+     "yardLanciate": 328,
+     "tdLancio": 1,
+     "intercettiSubiti": 0,
+     "sackSubiti": 4,
+     "yardCorsa": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Derrick Henry",
+     "posizione": "RB",
+     "corse": 16,
+     "yardCorsa": 109,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Zay Flowers",
+     "posizione": "WR",
+     "ricezioni": 7,
+     "bersagli": 11,
+     "yardRicevute": 120,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Matthew Hibner",
+     "posizione": "TE",
+     "ricezioni": 3,
+     "bersagli": 3,
+     "yardRicevute": 66,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "T.J. Tampa",
+     "posizione": "CB",
+     "placcaggi": 8,
+     "sack": 0.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 7
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Joe Burrow",
+     "completiTentati": "36/59",
+     "yardLanciate": 410,
+     "tdLancio": 4,
+     "intercettiSubiti": 0,
+     "sackSubiti": 2,
+     "yardCorsa": 2
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Samaje Perine",
+     "posizione": "RB",
+     "corse": 8,
+     "yardCorsa": 22,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Ja'Marr Chase",
+     "posizione": "WR",
+     "ricezioni": 12,
+     "bersagli": 20,
+     "yardRicevute": 185,
+     "tdRicezione": 3
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Tee Higgins",
+     "posizione": "WR",
+     "ricezioni": 7,
+     "bersagli": 13,
+     "yardRicevute": 106,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Dexter Lawrence",
+     "posizione": "DT",
+     "placcaggi": 6,
+     "sack": 2.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {
+   "linea": "Cincinnati Bengals favoriti di 10,5: hanno vinto ma con un margine più stretto",
+   "totale": "67 punti in tutto contro un totale di 52,5: sopra"
+  },
+  "bilancioDopo": {
+   "ospiti": "5-10-1",
+   "padroniDiCasa": "11-5"
+  },
+  "serieDopo": {
+   "ospiti": "",
+   "padroniDiCasa": "2 vittorie di fila"
+  },
+  "video": "gHRX_kkJCtE"
  }
 }
