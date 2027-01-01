@@ -185,7 +185,7 @@ def tabellone(cs, uff, etichetta, sfondo=""):
     css = COMUNE + "body{background:#5E0F1C;color:#F7EDDC;font:400 40px/1 LG}"
     rnd, ok = random.Random(4), set(uff["qualificate"])
     if sfondo:
-        h = b(0, 0, 1080, 1350, f"background:url('{sfondo}') center/cover")
+        h = f'<img class="a" src="{sfondo}" style="left:0;top:0;width:1080px;height:1350px;object-fit:cover">' + b(0, 0, 1080, 1350, "background:linear-gradient(180deg,rgba(30,2,8,.45),rgba(30,2,8,0) 30%,rgba(30,2,8,.35))")
     else:
         grana = "".join(f"<circle cx='{rnd.randint(0, 1080)}' cy='{rnd.randint(0, 1350)}' r='{rnd.choice((1, 1.5, 2))}' fill='{rnd.choice(('#3d0811', '#7d1a2a'))}'/>" for _ in range(2600))
         h = (f"<svg class='a' width='1080' height='1350'><defs><radialGradient id='g' cx='.5' cy='.28' r='.85'><stop offset='0' stop-color='#A31D33'/>"
