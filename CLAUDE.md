@@ -879,10 +879,11 @@ davvero che si veda quello che deve vedersi.
     alla week appena finita; si ferma da sola quando non resta niente da decidere. Forma del file: {"stagione", "settimanaGiocata", "aggiornato":
     "AAAA-MM-GG", "fonte", "AFC": [7 sigle dalla n. 1 alla n. 7], "NFC": [7], "qualificate": [...], "eliminate": [...], "tabellone": true|false}.
     Teste di serie e qualificate sono quelle UFFICIALI (NFL.com): la simulazione non riproduce gli spareggi.
-  · Tabellone «Biglietti» (scelta B): solo con "tabellone": true nello stesso file. Sfondo di Valerio (Gemini) in data/social/tabellone.jpg, facoltativo.
-  · Draft 2027 «Lavagna»: il mercoledì, da `data/draft/<data di uscita>.json` (forma in data/draft/esempio.json, mai pubblicato; tipi di slide:
-    copertina, ordine, probabilita, voti, dove, conviene, coppie, movimenti, chiusura; massimo 9). Numeri da `scripts/draft_sim.py`. Due edizioni, 6 e
-    13 gennaio, diverse tra loro; poi fermo fino al Draft vero (Valerio deciderà).
+  · Tabellone «Biglietti» (scelta B): solo con "tabellone": true nello stesso file. Sfondo di Valerio (Gemini) in data/social/tabellone.jpg (messo il 1/1).
+    Esce UNA volta sola, martedì 12 gennaio, completo dopo la Week 18 (Valerio): prima "tabellone" resta false.
+  · Draft 2027 «Lavagna», da `data/draft/<data di uscita>.json` (forma in data/draft/esempio.json, mai pubblicato; tipi di slide:
+    copertina, ordine, probabilita, voti, dove, conviene, coppie, movimenti, chiusura; massimo 9). Numeri da `scripts/draft_sim.py`. Due edizioni:
+    1° gennaio (uscita) e martedì 12 gennaio (ordine definitivo), diverse tra loro; poi fermo fino al Draft vero (Valerio deciderà).
   · Accadde oggi: niente più «Sotto di N e poi vincono». Il ricordo si racconta come le Leggende: `data/accadde/<giorno di uscita>.json` {"data" della
     partita, "titolo": [3 righe, l'ultima con *], "titoloRacconto": [2 righe], "paragrafi": [3], "didascalia", "fonti": [...]}, scritto ogni giorno da
     un'attività programmata. Senza racconto social.py aspetta fino alle 9 italiane, poi esce con un titolo neutro.
