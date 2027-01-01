@@ -14,6 +14,10 @@ on:
       - docs/articoli/indice.json
       - docs/leggende/racconti.json
       - scripts/social.py
+      - scripts/caroselli_2027.py
+      - data/accadde/**
+      - data/draft/**
+      - data/playoff_ufficiale.json
   workflow_dispatch:
 
 permissions:

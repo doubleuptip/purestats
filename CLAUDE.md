@@ -874,6 +874,19 @@ davvero che si veda quello che deve vedersi.
   Facebook: da settembre 2026 Meta limita ALCUNE Pagine a 2 post con link al mese (Meta One a pagamento per averne di più): se su Telegram
   Facebook risulta «non riuscito» per i link, la causa è questa.
 
+- 01/01/2027 (Valerio), caroselli nuovi in `scripts/caroselli_2027.py` (caratteri OFL in scripts/font_social/):
+  · Corsa ai playoff, 5 slide «Campo»: esce il martedì SOLO con `data/playoff_ufficiale.json` fresco (max 3 giorni) e con `settimanaGiocata` uguale
+    alla week appena finita; si ferma da sola quando non resta niente da decidere. Forma del file: {"stagione", "settimanaGiocata", "aggiornato":
+    "AAAA-MM-GG", "fonte", "AFC": [7 sigle dalla n. 1 alla n. 7], "NFC": [7], "qualificate": [...], "eliminate": [...], "tabellone": true|false}.
+    Teste di serie e qualificate sono quelle UFFICIALI (NFL.com): la simulazione non riproduce gli spareggi.
+  · Tabellone «Biglietti» (scelta B): solo con "tabellone": true nello stesso file. Sfondo di Valerio (Gemini) in data/social/tabellone.jpg, facoltativo.
+  · Draft 2027 «Lavagna»: il mercoledì, da `data/draft/<data di uscita>.json` (forma in data/draft/esempio.json, mai pubblicato; tipi di slide:
+    copertina, ordine, probabilita, voti, dove, conviene, coppie, movimenti, chiusura; massimo 9). Numeri da `scripts/draft_sim.py`. Due edizioni, 6 e
+    13 gennaio, diverse tra loro; poi fermo fino al Draft vero (Valerio deciderà).
+  · Accadde oggi: niente più «Sotto di N e poi vincono». Il ricordo si racconta come le Leggende: `data/accadde/<giorno di uscita>.json` {"data" della
+    partita, "titolo": [3 righe, l'ultima con *], "titoloRacconto": [2 righe], "paragrafi": [3], "didascalia", "fonti": [...]}, scritto ogni giorno da
+    un'attività programmata. Senza racconto social.py aspetta fino alle 9 italiane, poi esce con un titolo neutro.
+
 - Dicembre 2026, rinunce ai bowl: i titolari si contano sull'intera stagione (Protocollo 12), quindi una squadra
   che ha cambiato QB a metà anno ha ancora il vecchio come titolare (Rice: Jacurri Brown, ora ricevitore; gioca
   Gael Ochoa). Prima di spuntare le rinunce, controllare a mano le squadre che hanno cambiato QB.

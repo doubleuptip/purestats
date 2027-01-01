@@ -29,6 +29,7 @@ ETICHETTE = {"anteprima": ("Anteprima", "Leggi l'anteprima"), "cronaca": ("Crona
              "speciale": ("Speciale", "Leggi lo speciale"), "leggenda": ("Leggende", "Leggi il racconto"),
              "guida": ("Guida TV", "Tutte le partite in TV"), "accadde": ("Accadde oggi", "Vai al sito"),
              "risultati": ("Risultati", "Tutti i risultati"), "corsa": ("Corsa ai playoff", "Classifiche e partite"),
+             "tabellone": ("Playoff", "Classifiche e partite"), "draft": ("Draft 2027", "Vai al sito"),
              "carta": ("2187", "Vedi la carta"), "reel": ("2187", "Vedi la carta")}
 STILE = """<style>.ig-top{padding:20px 0 6px}.ig-top h1{font:800 32px/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}
 .ig-top p{color:var(--tenue);font-size:15px;margin:0 0 14px}.ig-fissi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}

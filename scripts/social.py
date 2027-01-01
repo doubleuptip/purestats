@@ -13,7 +13,10 @@ Contenuti (una volta ciascuno, chiave in «fatti»):
   speciale|<id>           presentazione dei bowl; anteprime e cronache dei bowl college come quelle NFL (15/12/2026)
   risultati|<st>|<week>   risultati di una week NFL completa (copertina, punteggi, migliori)
   accadde|<data>          accadde oggi (partita più importante della data dal 1999)
-  corsa|<st>|<week>       corsa ai playoff AFC e NFC (dalla week 10)
+  corsa|<st>|<week>       corsa ai playoff, 5 slide «Campo» (01/01/2027): solo con data/playoff_ufficiale.json aggiornato e finché
+                          c'è qualcosa da decidere
+  tabellone|<st>|<week>   tabellone «Biglietti»: solo se playoff_ufficiale.json ha "tabellone": true
+  draft|<data>            Draft 2027 «Lavagna»: solo se esiste data/draft/<data di oggi>.json
 
 Uso:  python3 scripts/social.py <cartella del ramo «social»> [--prova]
 Il workflow social.yml porta la cartella del ramo «social» (coda.json + file degli ultimi 7 giorni), lancia lo
@@ -35,6 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagine_statiche import Stemmi, VIETATE_NUOVE  # noqa: E402
 import caroselli as K  # noqa: E402
 import caroselli_nfl as N  # noqa: E402
+import caroselli_2027 as Z  # noqa: E402
 
 RADICE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R = os.path.join(RADICE, "docs")
@@ -73,11 +77,15 @@ H = leggi("home_nfl.json", {}) or {}
 _STEMMI = leggi("stemmi.json", {}) or {}
 ST = Stemmi(_STEMMI.get("nfl"))
 ST_COLLEGE = Stemmi(_STEMMI.get("college"))
+Z.LOGO, Z.ST, Z.COL = LOGO, ST, _STEMMI.get("nfl") or {}
 NOMI = {k: v.get("breve") or k for k, v in (D.get("loghi") or {}).items()}
 
 
 def nome(s):
     return NOMI.get(s) or s
+
+
+Z.NOME = nome
 
 
 def quando(data_it):
@@ -876,6 +884,15 @@ def accadde():
         return []
     if int(x.get("versione") or 0) < 3:
         return accadde_semplice(x)
+    # 01/01/2027 (Valerio): basta «Sotto di N e poi vincono»: il ricordo si racconta come le Leggende. Il testo lo scrive ogni
+    # giorno l'attività programmata in data/accadde/<giorno di uscita>.json; senza racconto si aspetta fino alle 9, poi titolo neutro.
+    rac = privato(f"accadde/{OGGI.isoformat()}.json")
+    if rac and rac.get("data") != x["data"]:
+        print(f"accadde: il racconto parla del {rac.get('data')}, la partita è del {x['data']}: non lo uso")
+        rac = None
+    if not rac and ADESSO.astimezone(ROMA).hour < 9:
+        print("accadde: racconto di oggi non ancora pronto, aspetto fino alle 9")
+        return []
     a, m, g = x["data"].split("-")
     vc = x["pc"] > x["po"]
     nv, np_ = (x["nomeCasa"], x["nomeOspite"]) if vc else (x["nomeOspite"], x["nomeCasa"])
@@ -891,12 +908,12 @@ def accadde():
     rim, u = x.get("rimonta") or 0, K.sorpasso(marc, vc)
     tardi = u and not ot and u["q"] == 4 and u["sec"] <= 120
     # titolo della copertina: dal motivo più forte, mai il numero che il quiz chiede di indovinare
-    if rim >= 33:
+    if rac:
+        righe = [str(z) for z in rac["titolo"]]
+    elif rim >= 33:
         righe = ["La rimonta", "più grande", "*di sempre"]
     elif x["tipo"] == "SB":
         righe = ["Il Super Bowl", "*dei " + kv]
-    elif rim >= 10:
-        righe = [f"Sotto di {rim}", "e poi vincono", "*i " + kv]
     elif tardi:
         righe = ["Decisa a", f"*{u['sec']} secondi" if u["sec"] < 60 else f"*{u['sec'] // 60}:{u['sec'] % 60:02d}", "dalla fine"]
     elif ot:
@@ -911,14 +928,18 @@ def accadde():
     col = [(_STEMMI.get("nfl") or {}).get(s_, {}).get("c1") or "#1B2338" for s_ in ((casa, osp) if vc else (osp, casa))]
     # didascalia: solo fatti presenti nei dati, senza la risposta del quiz
     testo = [f"📅 Accadde oggi, {data_l}, {turno}: {x['nomeOspite']} {x['po']}, {x['nomeCasa']} {x['pc']}" + (" dopo i supplementari." if ot else ".")]
-    if rim >= 10:
-        testo.append(f"I {nv} erano sotto di {rim} punti e l'hanno ribaltata.")
-    if u and (tardi or ot):
+    if rac:
+        testo = ["📅 " + rac["didascalia"].strip()]
+    elif u and (tardi or ot):
         testo.append(f"Decide {u['chi']}: {u['come'][:1].lower() + u['come'][1:]}, {K.momento(u)}.")
     v = Voce(f"accadde|{OGGI.isoformat()}", "accadde", f"Accadde oggi {OGGI:%d/%m}",
              datetime(OGGI.year, OGGI.month, OGGI.day, 23, 59, tzinfo=ROMA), "")
     v.slide.append(K.copertina(et, data_l, [sv, sp], foto, cred, righe=righe, colori=col))
-    v.aggiungi(K.numero_chiave(et, marc, vc, kv, kp, pv, pp, ot))
+    if rac:
+        v.aggiungi(K.slide(K.PAP, et, K.box(64, 190, 952, K.H("<br>".join(e(z) for z in rac["titoloRacconto"]), min(K.adatta(z, 112, 940) for z in rac["titoloRacconto"]), K.INK))
+                           + K.box(64, 480, 930, "".join(K.P(e(p), 46, "#2B3448", 500, "margin-bottom:34px") for p in rac["paragrafi"][:3]))))
+    else:
+        v.aggiungi(K.numero_chiave(et, marc, vc, kv, kp, pv, pp, ot, escludi_scarto=True))
     b = x.get("basso")
     if b:
         stato = f"avanti {b['vince']}–{b['perde']}" if b["vince"] > b["perde"] else f"in parità, {b['vince']}–{b['perde']}" if b["vince"] == b["perde"] else f"sotto {b['vince']}–{b['perde']}"
@@ -941,6 +962,15 @@ def accadde():
     v.slide.append(K.finale(et, [(sv, kv, pv), (sp, kp, pp)], fine + ("Avevi indovinato? " if pr else "") + "Domani un’altra partita, un’altra domanda.", "Segui @purestats1"))
     v.didascalia = " ".join(testo) + f"\n\nOgni giorno una partita dalla storia della NFL. Segui @purestats1\n\n{tag('NFL', 'StoriaNFL', 'AccaddeOggi', 'NFLItalia', 'PureStats')}"
     return [v]
+
+
+def privato(percorso):
+    """File di lavoro in data/ (mai pubblicati sul sito): None se non c'è."""
+    try:
+        with open(os.path.join(RADICE, "data", percorso), encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return None
 
 
 def foto_stadio(stadio):
@@ -994,36 +1024,55 @@ def accadde_semplice(x):
     return [v]
 
 
+def _ufficiale():
+    """Teste di serie e qualificate ufficiali (attività programmata del martedì), solo se fresche: al massimo 3 giorni."""
+    u = privato("playoff_ufficiale.json")
+    if not u or (OGGI - datetime.fromisoformat(u["aggiornato"]).date()).days not in range(0, 4):
+        return None
+    if any(len(u[c]) != 7 for c in ("AFC", "NFC")):
+        raise ValueError("playoff_ufficiale.json: servono 7 squadre per conference")
+    return u
+
+
 def corsa():
-    cs = H.get("corsa") or {}
-    if not cs.get("squadre") or int(cs.get("settimana") or 0) < 10:
+    """Corsa ai playoff (01/01/2027, Valerio: 5 slide «Campo»). Si ferma da sola quando non c'è più niente da decidere."""
+    cs, u = H.get("corsa") or {}, _ufficiale()
+    if not cs.get("squadre") or not u or int(cs.get("settimana") or 0) != u["settimanaGiocata"] + 1:
         return []
-    w = int(cs["settimana"])
-    v = Voce(f"corsa|{cs['stagione']}|{w}", "corsa", f"Corsa ai playoff week {w}", ADESSO + timedelta(days=3),
-             f"📈 La corsa ai playoff dopo la week {w}: la probabilità di ogni squadra di entrare, da "
-             f"{cs.get('simulazioni', 4000):,} simulazioni del resto della stagione.".replace(",", ".") +
-             f"\n\nClassifiche e partite decisive:\n👉 {SITO}\n\n{tag('NFL', 'NFLPlayoffs', 'NFLItalia', 'PureStats')}")
-    for i, conf in enumerate(("AFC", "NFC"), 1):
-        sq = sorted([s for s in cs["squadre"] if s["conference"] == conf], key=lambda s: -s["p"])
-        righe = ""
-        for n, s in enumerate(sq, 1):
-            pc = s["p"] * 100
-            et = "dentro" if pc >= 99.95 else "fuori" if pc == 0 else "<1%" if pc < 1 else ">99%" if pc > 99 else f"{pc:.0f}%"
-            righe += (f'<div class="r{" taglio" if n == 7 else ""}"><div class="pos">{n}</div>{stemma(s["squadra"], 44)}<div class="nm">'
-                      f'{e(nome(s["squadra"]))}<span>{e(s.get("bilancio", ""))}</span></div><div class="bar"><div style="width:{max(pc, 0.6):.1f}%"></div>'
-                      f'</div><div class="pc">{et}</div></div>')
-        css = """.tit{position:absolute;top:140px;left:64px;right:64px}.tit h1{font-size:84px}
-.lista{position:absolute;top:350px;left:64px;right:64px}
-.r{display:flex;align-items:center;gap:16px;height:54px}.r.taglio{border-bottom:2px dashed #EF4444;margin-bottom:6px}
-.pos{width:34px;font:800 26px 'Barlow Condensed';color:#6B7690}.nm{width:300px;font:700 25px Inter}.nm span{font:600 19px Inter;color:#8A93A8;margin-left:10px}
-.bar{flex:1;height:16px;background:#1B2338;border-radius:8px;overflow:hidden}.bar div{height:100%;background:#EF4444;border-radius:8px}
-.pc{width:110px;text-align:right;font:800 30px 'Barlow Condensed'}
-.nota{position:absolute;left:64px;right:64px;top:1240px;font:500 18px Inter;color:#6B7690}"""
-        v.slide.append((css, testata(f"Corsa ai playoff · Week {w}") +
-                        f'<div class="tit"><h1>Corsa ai playoff <span class="rosso">{conf}</span></h1><div class="sotto" style="margin-top:8px">'
-                        f'Probabilità di entrare · {cs.get("simulazioni", 4000):,} simulazioni del resto della stagione'.replace(",", ".") + '</div></div>'
-                        f'<div class="lista">{righe}</div><div class="nota">Tratteggio rosso: i 7 posti dei playoff. Calcolo PureStats sui risultati nflverse.</div>'
-                        + piede(i, 2)))
+    w, data_l = u["settimanaGiocata"], f"{OGGI.day}{'°' if OGGI.day == 1 else ''} {MESI[OGGI.month - 1]}"
+    slide = Z.corsa(cs, u, data_l, 18 - w)
+    if not slide:
+        return []
+    vere, posti = [x for x in Z.in_lotta(cs, u) if x["p"] >= .01][:12], 14 - len(u["qualificate"])
+    v = Voce(f"corsa|{cs['stagione']}|{w}|campo", "corsa", f"Corsa ai playoff dopo la week {w}", ADESSO + timedelta(days=3),
+             f"📈 Dopo la Week {w} {'resta un posto' if posti == 1 else f'restano {Z.NUM[posti]} posti'} ai playoff e {Z.NUM[len(vere)]} squadre ci sperano ancora: "
+             f"{', '.join(nome(x['squadra']) for x in vere)}. Tu chi vedi dentro?\n\nClassifiche e partite decisive:\n👉 {SITO}\n\n{tag('NFL', 'NFLPlayoffs', 'NFLItalia', 'PureStats')}")
+    v.slide = slide
+    return [v]
+
+
+def tabellone():
+    """Tabellone «Biglietti» (scelto da Valerio il 01/01/2027). Sfondo di Valerio (Gemini) in data/social/tabellone.jpg."""
+    u = _ufficiale()
+    if not u or not u.get("tabellone"):
+        return []
+    w, sf = u["settimanaGiocata"], os.path.join(RADICE, "data/social/tabellone.jpg")
+    finale = w >= 18
+    v = Voce(f"tabellone|{u['stagione']}|{w}", "tabellone", "Il tabellone dei playoff" + ("" if finale else f" dopo la week {w}"), ADESSO + timedelta(days=3),
+             ("🎟️ Il tabellone dei playoff NFL è completo: 14 squadre, un solo Super Bowl. Chi arriva in fondo?" if finale else
+              f"🎟️ Se i playoff cominciassero oggi, il tabellone sarebbe questo. Ma qualche biglietto è ancora in bilico: chi lo perde?")
+             + f"\n\n👉 {SITO}\n\n{tag('NFL', 'NFLPlayoffs', 'SuperBowl', 'NFLItalia', 'PureStats')}")
+    v.slide = Z.tabellone(H.get("corsa") or {}, u, "Playoff 2026" if finale else f"Dopo la Week {w}", f"file://{sf}" if os.path.exists(sf) else "")
+    return [v]
+
+
+def draft():
+    """Draft 2027 «Lavagna» (01/01/2027): i contenuti li scrive l'attività del mercoledì, qui si disegnano soltanto."""
+    ed = privato(f"draft/{OGGI.isoformat()}.json")
+    if not ed:
+        return []
+    v = Voce(f"draft|{OGGI.isoformat()}", "draft", ed["titolo"], ADESSO + timedelta(days=2), ed["didascalia"].strip())
+    v.slide = Z.draft(ed)
     return [v]
 
 
@@ -1050,7 +1099,7 @@ def main():
         coda = {"voci": [], "fatti": {}}
     fatti = coda.get("fatti") or {}
     voci_nuove, saltati, ritoccate = [], [], 0
-    for produttore in (guida, carte, leggende, articoli, risultati, accadde, corsa):
+    for produttore in (guida, carte, leggende, articoli, risultati, accadde, corsa, tabellone, draft):
         try:
             candidati = produttore()
         except Exception as x:                     # noqa: BLE001 - un tipo che fallisce non ferma gli altri
