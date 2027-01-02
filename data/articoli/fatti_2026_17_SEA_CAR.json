@@ -130,7 +130,7 @@
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Limited Participation in Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Shoulder"
     }
    },
@@ -144,7 +144,7 @@
     "rispettoAllAnnoScorso": "sugli stessi livelli",
     "rapportoInfortuni": {
      "stato": "",
-     "allenamento": "Did Not Participate In Practice",
+     "allenamento": "Full Participation in Practice",
      "infortunio": "Not injury related - resting player"
     }
    },
@@ -185,7 +185,7 @@
    {
     "nome": "DeMarcus Lawrence",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
@@ -194,15 +194,15 @@
     "nome": "Quenton Nelson",
     "ruolo": "G",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Knee",
     "giocatoreImportante": false
    },
    {
     "nome": "Josh Jobe",
     "ruolo": "CB",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
    },
@@ -210,7 +210,7 @@
     "nome": "Jaxon Smith-Njigba",
     "ruolo": "WR",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Not injury related - resting player",
     "giocatoreImportante": true
    },
@@ -218,7 +218,7 @@
     "nome": "Emanuel Wilson",
     "ruolo": "RB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
    },
@@ -226,7 +226,7 @@
     "nome": "Derick Hall",
     "ruolo": "LB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Shoulder",
     "giocatoreImportante": true
    },
@@ -241,10 +241,18 @@
    {
     "nome": "George Holani",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Full Participation in Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Julian Neal",
+    "ruolo": "CB",
+    "stato": "Out",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Hamstring",
+    "giocatoreImportante": false
    }
   ]
  },
@@ -381,10 +389,18 @@
    {
     "nome": "Darren Waller",
     "ruolo": "TE",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Damien Lewis",
+    "ruolo": "G",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
    },
    {
     "nome": "Chuba Hubbard",
@@ -398,7 +414,7 @@
     "nome": "Jaelan Phillips",
     "ruolo": "LB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Not injury related - resting player",
     "giocatoreImportante": true
    },
@@ -406,7 +422,7 @@
     "nome": "Devin Lloyd",
     "ruolo": "LB",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Not injury related - resting player",
     "giocatoreImportante": true
    },
@@ -417,6 +433,14 @@
     "allenamento": "Full Participation in Practice",
     "infortunio": "Foot",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Torricelli Simpkins III",
+    "ruolo": "G",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": false
    }
   ]
  },

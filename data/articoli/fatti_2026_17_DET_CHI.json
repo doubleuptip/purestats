@@ -17,7 +17,7 @@
  "sfidaDiDivision": true,
  "mercato": {
   "favorita": "Chicago Bears",
-  "vantaggio": 5.5,
+  "vantaggio": 6.0,
   "totale": 49.5,
   "nota": "solo per dire chi parte favorito, a parole comuni (favoriti di poco fino a 3, favoriti, nettamente favoriti da 7,5), senza citare mercato, bookmaker, linea o totale"
  },
@@ -124,8 +124,8 @@
     "eta": 24,
     "rispettoAllAnnoScorso": "in netta crescita",
     "rapportoInfortuni": {
-     "stato": "",
-     "allenamento": "Did Not Participate In Practice",
+     "stato": "Questionable",
+     "allenamento": "Limited Participation in Practice",
      "infortunio": "Ankle"
     }
    },
@@ -182,9 +182,25 @@
   ],
   "rapportoInfortuni": [
    {
+    "nome": "Kelvin Beachum",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Triceps",
+    "giocatoreImportante": false
+   },
+   {
+    "nome": "Chris Hubbard",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Knee",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "DJ Wonnum",
     "ruolo": "DE",
-    "stato": "(stato non ancora dato)",
+    "stato": "Questionable",
     "allenamento": "Limited Participation in Practice",
     "infortunio": "Back",
     "giocatoreImportante": true
@@ -200,34 +216,58 @@
    {
     "nome": "Malcolm Rodriguez",
     "ruolo": "LB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Questionable",
     "allenamento": "Full Participation in Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
    },
    {
+    "nome": "Kerby Joseph",
+    "ruolo": "S",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Not injury related - personal matter",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Jahmyr Gibbs",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "stato": "Questionable",
+    "allenamento": "Limited Participation in Practice",
     "infortunio": "Ankle",
     "giocatoreImportante": true
    },
    {
     "nome": "Brian Branch",
     "ruolo": "S",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Concussion",
     "giocatoreImportante": true
    },
    {
+    "nome": "Giovanni Manu",
+    "ruolo": "T",
+    "stato": "Out",
+    "allenamento": "Full Participation in Practice",
+    "infortunio": "Achilles",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Sione Vaki",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "stato": "Questionable",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Ribs",
     "giocatoreImportante": true
+   },
+   {
+    "nome": "Thomas Harper",
+    "ruolo": "S",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Ankle",
+    "giocatoreImportante": false
    }
   ]
  },
@@ -371,7 +411,7 @@
     "nome": "Cam Lewis",
     "ruolo": "S",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Did Not Participate In Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Illness",
     "giocatoreImportante": true
    },
@@ -384,9 +424,17 @@
     "giocatoreImportante": true
    },
    {
+    "nome": "Buddy Johnson",
+    "ruolo": "LB",
+    "stato": "Out",
+    "allenamento": "Did Not Participate In Practice",
+    "infortunio": "Hamstring",
+    "giocatoreImportante": false
+   },
+   {
     "nome": "Kyler Gordon",
     "ruolo": "CB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Hamstring",
     "giocatoreImportante": true
@@ -394,7 +442,7 @@
    {
     "nome": "Kyle Monangai",
     "ruolo": "RB",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "Knee",
     "giocatoreImportante": true
@@ -403,14 +451,14 @@
     "nome": "Dillon Thieneman",
     "ruolo": "S",
     "stato": "(stato non ancora dato)",
-    "allenamento": "Limited Participation in Practice",
+    "allenamento": "Full Participation in Practice",
     "infortunio": "Hamstring",
     "giocatoreImportante": true
    },
    {
     "nome": "Sam Roush",
     "ruolo": "TE",
-    "stato": "(stato non ancora dato)",
+    "stato": "Out",
     "allenamento": "Did Not Participate In Practice",
     "infortunio": "kidney",
     "giocatoreImportante": true
