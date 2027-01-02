@@ -38,9 +38,9 @@
   "puntiFattiPartita": 41.4,
   "puntiSubitiPartita": 21.1,
   "spPlus": {
-   "posizione": 5,
+   "posizione": 7,
    "attacco": 2,
-   "difesa": 24,
+   "difesa": 26,
    "squadre": 139,
    "nota": "SP+ di CollegeFootballData: indice di forza; dire «tra le migliori/peggiori», non i decimali"
   },
@@ -50,41 +50,41 @@
     "nome": "Darian Mensah",
     "ruolo": "quarterback",
     "misura": "yard passate",
-    "mediaStagione": 309.3,
+    "mediaStagione": 305.4,
     "mediaUltime3": 298.0,
     "mediaAnnoScorso": 280.5,
     "forma": null,
-    "nota": "14 partite su 14 · 38 TD, 4 INT"
+    "nota": "13 partite su 13 · 36 TD, 4 INT"
    },
    {
     "nome": "Mark Fletcher Jr.",
     "ruolo": "running back",
     "misura": "yard corse",
-    "mediaStagione": 57.2,
+    "mediaStagione": 59.7,
     "mediaUltime3": 59.7,
     "mediaAnnoScorso": 68.5,
     "forma": null,
-    "nota": "13 partite su 14 · 168 corse, 16 TD"
+    "nota": "12 partite su 13 · 156 corse, 15 TD"
    },
    {
     "nome": "Cooper Barkate",
     "ruolo": "ricevitore",
     "misura": "yard ricevute",
-    "mediaStagione": 59.1,
+    "mediaStagione": 60.2,
     "mediaUltime3": 67.0,
     "mediaAnnoScorso": 82.2,
     "forma": null,
-    "nota": "14 partite su 14 · 69 ricezioni, 9 TD"
+    "nota": "13 partite su 13 · 63 ricezioni, 8 TD"
    },
    {
     "nome": "Malachi Toney",
     "ruolo": "ricevitore",
     "misura": "yard ricevute",
-    "mediaStagione": 126.9,
+    "mediaStagione": 131.0,
     "mediaUltime3": 140.3,
     "mediaAnnoScorso": 80.8,
     "forma": "in forma",
-    "nota": "10 partite su 14 · 101 ricezioni, 13 TD"
+    "nota": "9 partite su 13 · 89 ricezioni, 13 TD"
    }
   ],
   "soprannome": "Miami"
@@ -163,5 +163,187 @@
  "colori": {
   "ospite": "#f47321",
   "casa": "#be0000"
+ },
+ "partitaGiocata": {
+  "risultato": "Miami 18 - Utah 35",
+  "puntiOspite": 18,
+  "puntiCasa": 35,
+  "vincitore": "Utah",
+  "scarto": 17,
+  "parziali": [],
+  "marcature": [],
+  "momentiDecisivi": [
+   {
+    "quarto": "2",
+    "tempo": "11:57",
+    "squadra": "Utah",
+    "azione": "W.Parker corre a destra, 85 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Utah da 30% a 48%",
+    "giocatori": [
+     "Wayshawn Parker"
+    ]
+   },
+   {
+    "quarto": "2",
+    "tempo": "10:39",
+    "squadra": "Utah",
+    "azione": "D.Mensah subisce un sack, −10 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Utah da 51% a 55%",
+    "giocatori": [
+     "Darian Mensah"
+    ]
+   },
+   {
+    "quarto": "3",
+    "tempo": "13:55",
+    "squadra": "Utah",
+    "azione": "W.Parker corre a sinistra, 2 yard",
+    "evento": "",
+    "probabilitaVittoria": "Utah da 46% a 69%",
+    "giocatori": [
+     "Wayshawn Parker"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "14:20",
+    "squadra": "Utah",
+    "azione": "D.Mensah subisce un sack, −8 yard",
+    "evento": "sack",
+    "probabilitaVittoria": "Utah da 84% a 88%",
+    "giocatori": [
+     "Darian Mensah"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "13:33",
+    "squadra": "Miami",
+    "azione": "D.Mensah lancia lungo a sinistra per D.Upshaw, 42 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Miami da 12% a 33%",
+    "giocatori": [
+     "Darian Mensah",
+     "Daylyn Upshaw"
+    ]
+   },
+   {
+    "quarto": "4",
+    "tempo": "9:58",
+    "squadra": "Utah",
+    "azione": "W.Parker corre a sinistra, 19 yard: touchdown",
+    "evento": "",
+    "probabilitaVittoria": "Utah da 78% a 92%",
+    "giocatori": [
+     "Wayshawn Parker"
+    ]
+   }
+  ],
+  "numeri": {
+   "ospiti": {
+    "yardTotali": 338,
+    "azioni": 65,
+    "palle perse": 1,
+    "penalita": 9,
+    "yardPenalita": 81
+   },
+   "padroniDiCasa": {
+    "yardTotali": 392,
+    "azioni": 62,
+    "palle perse": 1,
+    "penalita": 6,
+    "yardPenalita": 35
+   }
+  },
+  "protagonisti": {
+   "ospiti": [
+    {
+     "ruolo": "QB",
+     "nome": "Darian Mensah",
+     "completiTentati": "31/41",
+     "yardLanciate": 255,
+     "tdLancio": 1,
+     "intercettiSubiti": 1
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Mark Fletcher Jr.",
+     "corse": 12,
+     "yardCorsa": 47,
+     "tdCorsa": 0
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Daylyn Upshaw",
+     "ricezioni": 4,
+     "yardRicevute": 63,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Malachi Toney",
+     "ricezioni": 7,
+     "yardRicevute": 58,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Marquise Lightfoot",
+     "placcaggi": 8,
+     "sack": 1.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ],
+   "padroniDiCasa": [
+    {
+     "ruolo": "QB",
+     "nome": "Devon Dampier",
+     "completiTentati": "17/26",
+     "yardLanciate": 171,
+     "tdLancio": 2,
+     "intercettiSubiti": 0
+    },
+    {
+     "ruolo": "Corse",
+     "nome": "Wayshawn Parker",
+     "corse": 16,
+     "yardCorsa": 153,
+     "tdCorsa": 2
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Creed Whittemore",
+     "ricezioni": 5,
+     "yardRicevute": 62,
+     "tdRicezione": 1
+    },
+    {
+     "ruolo": "Ricezioni",
+     "nome": "Larry Simmons",
+     "ricezioni": 1,
+     "yardRicevute": 28,
+     "tdRicezione": 0
+    },
+    {
+     "ruolo": "Difesa",
+     "nome": "Elijah Elliss",
+     "placcaggi": 6,
+     "sack": 2.0,
+     "intercetti": 0,
+     "fumbleForzati": 0,
+     "passaggiDeviati": 0
+    }
+   ]
+  },
+  "contoLaLinea": {},
+  "bilancioDopo": {
+   "ospiti": "12-3",
+   "padroniDiCasa": "14-0"
+  },
+  "video": "BVDGyeWLerY"
  }
 }
