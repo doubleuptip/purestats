@@ -4423,7 +4423,7 @@ function vArticolo(id){
   // paragrafo). Anteprima che apre YouTube: la NFL blocca la visione dei suoi video dentro altri siti (21/11/2026).
   const video = cronaca && a.video ? `<figure class="ar-video" id="ar-video">
       ${bottoneHighlights(a.video,"Video ufficiale della partita · si apre su YouTube")}
-      <figcaption>Gli highlights ufficiali della partita: la NFL ne permette la visione solo su YouTube.</figcaption>
+      <figcaption>${a.lega==="college"?"Gli highlights ufficiali della partita si aprono su YouTube.":"Gli highlights ufficiali della partita: la NFL ne permette la visione solo su YouTube."}</figcaption>
     </figure>` : "";
   const par=(a.paragrafi||[]).map(p=>`<p>${esc(p).replace(/(\d+)-(\d+)/g,'<span class="ar-nw">$1-$2</span>')}</p>`);
   if(video) par.splice(Math.min(par.length, Math.max(2, Math.floor(par.length/2))), 0, video);
