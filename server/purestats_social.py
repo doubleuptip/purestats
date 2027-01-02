@@ -216,21 +216,29 @@ class Bot:
 
     def preavvisa(self, voce, numero, esce):
         """Contenuto automatico (12/12/2026): immagini + «esce alle HH:MM» + ❌ Annulla (stesso bottone «Scarta»)."""
-        self.mostra(voce)
+        nota = ""
+        try:
+            self.mostra(voce)
+        except Exception as x:               # noqa: BLE001
+            # 02/01/2027: Telegram non scaricava un'immagine (WEBPAGE_CURL_FAILED) e il post restava fermo per ore:
+            # l'avviso parte lo stesso, solo testo, e l'uscita si programma (i file li ricontrolla file_pronto prima di Meta)
+            scrivi(f"{voce['chiave']}: immagini non mandate su Telegram ({x}), avviso solo con il testo")
+            nota = "⚠️ <i>Telegram non ha caricato le immagini: il post esce lo stesso, completo.</i>\n"
         bottoni = {"inline_keyboard": [[{"text": "❌ Annulla", "callback_data": f"s|x|{numero}"}]]}
         return self.chiama("sendMessage", chat_id=self.chat, parse_mode="HTML", reply_markup=bottoni,
                            text=f"<b>{NOMI_TIPO.get(voce['tipo'], voce['tipo'])}</b> · esce da solo {quando_it(esce)}\n"
-                                f"<i>Su Instagram e Facebook. Se non va bene premi Annulla prima di quell'ora.</i>\n\n"
+                                f"<i>Su Instagram e Facebook. Se non va bene premi Annulla prima di quell'ora.</i>\n{nota}\n"
                                 f"{esc(voce['didascalia'])}")["message_id"]
 
     def mostra(self, voce):
+        t = f"?t={int(time.time())}"         # indirizzo nuovo a ogni tentativo: Telegram ricorda quelli falliti (02/01/2027)
         if voce.get("video"):
-            self.chiama("sendVideo", chat_id=self.chat, video=f"{RAMO}/{voce['video']}", supports_streaming="true")
+            self.chiama("sendVideo", chat_id=self.chat, video=f"{RAMO}/{voce['video']}{t}", supports_streaming="true")
         elif len(voce["immagini"]) == 1:
-            self.chiama("sendPhoto", chat_id=self.chat, photo=f"{RAMO}/{voce['immagini'][0]}")
+            self.chiama("sendPhoto", chat_id=self.chat, photo=f"{RAMO}/{voce['immagini'][0]}{t}")
         else:
             self.chiama("sendMediaGroup", chat_id=self.chat,
-                        media=[{"type": "photo", "media": f"{RAMO}/{x}"} for x in voce["immagini"][:10]])
+                        media=[{"type": "photo", "media": f"{RAMO}/{x}{t}"} for x in voce["immagini"][:10]])
 
     def esito(self, msg_id, testo_vecchio, riga, bottone=None):
         """Riscrive il messaggio della proposta con il risultato (sostituisce quello di prima). bottone = (testo,
