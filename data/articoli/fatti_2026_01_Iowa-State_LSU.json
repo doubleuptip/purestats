@@ -6,12 +6,12 @@
  "partita": "Iowa State @ LSU",
  "ospite": "Iowa State",
  "casa": "LSU",
- "quando": "nella notte tra sabato e domenica 3 gennaio, alle 1:30 italiane",
+ "quando": "nella notte tra sabato e domenica 3 gennaio, alle 1:50 italiane",
  "dataIt": "2027-01-03",
- "oraIt": "01:30",
- "inizioUtc": "2027-01-03T00:30+00:00",
+ "oraIt": "01:50",
+ "inizioUtc": "2027-01-03T00:50+00:00",
  "stadio": "Simmons Bank Liberty Stadium",
- "citta": "",
+ "citta": "Memphis",
  "campoNeutro": true,
  "coperto": false,
  "sfidaDiConference": false,
@@ -164,5 +164,10 @@
  "colori": {
   "ospite": "#c8102e",
   "casa": "#461d7c"
+ },
+ "correzione": {
+  "campo": "orario",
+  "valore": "18:50 locali (1:50 italiane), venti minuti dopo il previsto per il rinvio del Rose Bowl",
+  "fonte": "https://www.wafb.com/2026/12/30/how-watch-lsu-vs-iowa-state-liberty-bowl"
  }
 }
