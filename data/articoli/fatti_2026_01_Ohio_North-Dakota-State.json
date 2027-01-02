@@ -11,9 +11,9 @@
  "oraIt": "22:30",
  "inizioUtc": "2027-01-02T21:30+00:00",
  "stadio": "Casino Del Sol Stadium",
- "citta": "",
+ "citta": "Tucson",
  "campoNeutro": true,
- "coperto": true,
+ "coperto": false,
  "sfidaDiConference": false,
  "precedenti": [],
  "mercato": {
@@ -164,5 +164,10 @@
  "colori": {
   "ospite": "#024230",
   "casa": "#00583d"
+ },
+ "correzione": {
+  "campo": "coperto",
+  "valore": "no: Casino Del Sol Stadium di Tucson è all'aperto; il dato di partenza era quello dello stadio di casa di North Dakota State",
+  "fonte": "https://allsportstucson.com/2027/01/01/snoop-dogg-arizona-bowl-north-dakota-state-continues-to-chase-history-with-matchup-vs-ohio/"
  }
 }
